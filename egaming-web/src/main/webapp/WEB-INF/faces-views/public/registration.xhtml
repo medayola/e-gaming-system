@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+<h:head>
+
+    <!-- Basic Page Needs -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="E-GMS Enugu Gaming Platform" />
+    <meta name="author" content="CWGPLC" />
+
+    <!-- Page Title -->
+    <title> Welcome to E-GMS Enugu Gaming Platform </title>
+
+    <link rel="shortcut icon" href="#{resource['vanilla-layout:images/fav.png']}" type="image/png" />
+
+    <!-- Mobile Specific Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Bootstrap core CSS -->
+    <h:outputStylesheet name="css/bootstrap.min.css" library="vanilla-layout" />
+    <!-- Font Awesome CSS -->
+    <h:outputStylesheet name="fonts/font-awesome/css/font-awesome.min.css" library="vanilla-layout" />
+    <!-- Flex Slider -->
+    <h:outputStylesheet name="css/flexslider.css" library="vanilla-layout" />
+    <!-- Owl Carousel -->
+    <h:outputStylesheet name="css/owl.carousel.min.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/owl.theme.min.css" library="vanilla-layout" />
+    <!-- Custom styles for this template -->
+    <h:outputStylesheet name="css/style.css" library="vanilla-layout" />
+
+    <h:outputScript name="js/nanoscroller.js" library="atlantis-layout" />
+    <h:outputScript name="js/layout.js" library="atlantis-layout" />
+
+    <style type="text/css">
+        .ui-widget {
+            font-size: 100%;
+        }
+    </style>
+</h:head>
+
+<f:view>
+    <f:metadata>
+        <f:viewParam name="t" value="#{preAgentRegMB.preAgentRegId}" required="false"/>
+        <f:viewAction action="#{preAgentRegMB.initNew}"/>
+    </f:metadata>
+</f:view>
+
+
+<h:body styleClass="homepage" style="background-color: #f7f7f7">
+
+    <!-- Page Wrapper -->
+    <div class="wrapper">
+
+        <!-- Header Section -->
+        <header>
+            <div class="header-area">
+
+                <!-- Top Contact Info -->
+                <div class="row logo-top-info">
+                    <div class="container">
+                        <div class="col-md-3 logo">
+                            <!-- Main Logo -->
+                            <a href="index.xhtml"><img src="#{resource['vanilla-layout:images/logo.png']}" alt="Offshore Logo" /></a>
+                            <!-- Responsive Toggle Menu -->
+                            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                                <span class="sr-only"> Main Menu </span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </button>
+                        </div>
+                        <div class="col-md-9 top-info-social">
+                            <div class="pull-right">
+                                <div class="top-info">
+                                    <div class="call">
+                                        <h3> CALL US </h3>
+                                        <p> +2348141381197 </p>
+                                    </div>
+                                    <div class="email">
+                                        <h3> EMAIL US </h3>
+                                        <p> info@cwg-plc.com </p>
+                                    </div>
+
+                                </div>
+                                <div class="social">
+                                    <ul class="social-icons">
+                                        <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                                        <li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+                                        <li><a href="#"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Navigation Section -->
+                <nav id="navbar" class="collapse navbar-collapse main-menu">
+                    <div class="container">
+                        <ul class="main-menu">
+                            <li class="active"> <a href="/"> Home </a></li>
+                            <li><a href="/ss/about"> About</a></li>
+                            <li><a href="/ss/profile"> Organization Profile </a></li>
+                            <li class="dropdown"><a href="#" data-toggle="dropdown"> Legislation
+                                <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
+                                <ul>
+                                    <li> <a href="#"> Enugu Gaming Laws</a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Betting </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Promotions</a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Operators / Agents </a> </li>
+                                </ul>
+                            </li>
+                            <li class="dropdown"><a href="#" data-toggle="dropdown"> Register
+                                <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
+                                <ul>
+                                    <li> <a href="/ss/registration?t=0"> Operator</a> </li>
+                                    <li> <a href="/ss/registration?t=1"> Agent</a> </li>
+                                </ul>
+                            </li>
+
+                            <li><a href="#"> CAREERS </a> </li>
+                            <li><a href="/ss/contact"> CONTACT </a> </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <!-- Header Section -->
+
+        <!-- Main Content Section -->
+        <main class="main">
+
+            <div id="page" class="page">
+                <div class="container height-100">
+                    <h:form id="registerNewAgent" prependId="false" enctype="multipart/form-data">
+                        <div class="ui-g">
+                            <div class="ui-g-10" style="width: 80%; margin: 0 auto">
+
+                                <div class="card card-w-title" style="overflow: hidden" >
+                                    <div style="width: 100%;" class="clearfix" >
+                                        <h1 style="color: #606060">
+                                            <i class="fa #{preAgentRegMB.faIcon}" style="font-size: larger"></i>
+                                            <p:outputLabel value="#{preAgentRegMB.agentTypeName}"
+                                                           style="padding-left: 5px;" /> Registration
+                                        </h1>
+                                    </div>
+
+                                    <p:growl id="growl" autoUpdate="true" showDetail="false" sticky="false" />
+                                    <p:wizard style="width: 100%">
+                                        <p:spacer/><p:spacer/><p:spacer/><p:spacer/>
+                                        <p:tab  title="Corporate Details">
+                                            <p:messages id="agentRegId" showDetail="false" />
+                                            <p style="margin: 2% 0px ">
+                                                Register your details by providing some information about your
+                                                registered company. If you already have being profiled and approved by the
+                                                state and have an account, please <a href="/account/sign-in">log in instead.</a>
+                                            </p>
+                                            <p:panel id="createAgentPanel" header="Corporate Profile">
+                                                <p style="margin: 2% 0px ">
+                                                    Enter your company information and <i>Click Next</i> to proceed.<br />
+                                                    <strong>Note:</strong> Fields mark * are mandatory.
+                                                </p>
+                                                <div class="ui-fluid">
+                                                    <p:panelGrid id="display" columns="2"  styleClass="ui-panelgrid-blank"
+                                                                 columnClasses="ui-grid-col-6,ui-grid-col-6"
+                                                                 layout="grid"
+                                                                 style="width: 100%; margin: 0 auto"
+                                                                 rendered="#{preAgentRegMB.preAgentRegDto!=null}" >
+                                                        <p:outputLabel value="Business Name #{(preAgentRegMB.preAgentRegId eq '7446050B_A984')?'/ Full Name':''}"
+                                                                       for="profileName" />
+                                                        <p:outputLabel value="RC Number #{(preAgentRegMB.preAgentRegId eq '7446050B_A984')?'/ NAICOM Licence NO ':''}"
+                                                                       for="rcNo" />
+
+                                                        <p:inputText id="profileName" size="40" placeholder="i.e "
+                                                                     required="true"
+                                                                     style="width: 100%;"
+                                                                     title=" Business Name e.g. ABC LIMITED "
+                                                                     requiredMessage="Profile Name is required"
+                                                                     value="#{preAgentRegMB.preAgentRegDto.profileName}" >
+                                                            <p:tooltip id="toolTipFocus" for="profileName" showEvent="focus" hideEvent="blur" />
+                                                            <p:ajax event="blur" update="profileName" />
+                                                        </p:inputText>
+
+                                                        <p:inputText id="rcNo" size="40" placeholder="i.e 111999"
+                                                                     style="width: 100%;"
+                                                                     required="true"
+                                                                     title=" e.g. 111999"
+                                                                     requiredMessage="Registered Number is required"
+                                                                     value="#{preAgentRegMB.preAgentRegDto.rcNo}"  >
+                                                            <p:ajax event="blur" update="rcNo" />
+                                                            <p:tooltip id="toolTipFocus2" for="rcNo" showEvent="focus" hideEvent="blur" />
+                                                        </p:inputText>
+
+                                                        <p:outputLabel value="Business #{(preAgentRegMB.preAgentRegId eq '7446050B_A984')?'/Agency ':''} Type"
+                                                                       for="companyTypeId" />
+                                                        <p:outputLabel value="Contact Person" for="contactPerson" />
+
+                                                        <p:selectOneMenu id="companyTypeId" value="#{preAgentRegMB.preAgentRegDto.companyTypeId}"
+                                                                         required="true"
+                                                                         placeholder="* Nature of Business"
+                                                                         style="width: 100%;"
+                                                                         requiredMessage="Please Select Company Type">
+                                                            <f:selectItem itemLabel="Select Company Type" itemValue=""/>
+                                                            <f:selectItems value="#{preAgentRegMB.companyTypeMap}"/>
+                                                            <f:ajax event="change" update="companyTypeId"
+                                                                    listener="#{preAgentRegMB.onCompanyTypeSelected}"/>
+                                                        </p:selectOneMenu>
+
+                                                        <p:inputText id="contactPerson" size="40" placeholder="Contact Person"
+                                                                     style="width: 100%;"
+                                                                     required="true"
+                                                                     title="Company's Contact Person Name  e.g. HR,MD e.t.c."
+                                                                     requiredMessage="Contact person is required"
+                                                                     value="#{preAgentRegMB.preAgentRegDto.contactPerson}"  >
+                                                            <p:ajax event="blur" update="contactPerson" />
+                                                            <p:tooltip id="toolTipFocus3" for="contactPerson" showEvent="focus" hideEvent="blur" />
+                                                        </p:inputText>
+
+                                                    </p:panelGrid>
+                                                    <p:panelGrid id="displayGrid2" columns="2"  styleClass="ui-panelgrid-blank"
+                                                                 columnClasses="ui-grid-col-6,ui-grid-col-6"
+                                                                 layout="grid"
+                                                                 style="width: 100%; margin: 0 auto"
+                                                                 rendered="#{preAgentRegMB.preAgentRegDto!=null and preAgentRegMB.preAgentRegId ne '7446050B_A984'}">
+
+                                                        <p:outputLabel value="Establishment Year" for="establishmentYear" />
+                                                        <p:outputLabel value="Staff Strength" for="staffStrength" />
+
+                                                        <p:calendar id="establishmentYear" value="#{preAgentRegMB.preAgentRegDto.selectedDate}"
+                                                                    navigator="true" selectOtherMonths="true"
+                                                                    showOn="button" mindate="1900-1-1" maxdate="2018-12-31"
+                                                                    required="true"
+                                                                    requiredMessage="Please Select a Valid Date!"
+                                                                    pattern="yyyy-mm-dd" />
+
+
+                                                        <p:inputText id="staffStrength" size="40" placeholder="Staff Strength"
+                                                                     style="width: 100%;"
+                                                                     value="#{preAgentRegMB.preAgentRegDto.staffStrength}"
+                                                                     required="true"
+                                                                     title="The Total No of Staff in your company e.g. 500 "
+                                                                     requiredMessage="Staff Strength is required"
+                                                                     validatorMessage="Maximum Number of Staff cannot be more than 10,000"
+                                                                     styleClass="form-control">
+
+                                                            <f:validateLongRange minimum="1" maximum="10000" />
+                                                            <p:ajax event="blur" update="staffStrength" />
+                                                            <p:tooltip id="toolTipFocus4" for="staffStrength" showEvent="focus" hideEvent="blur" />
+                                                        </p:inputText>
+
+                                                        <p:outputLabel value="No Of Branches" for="noOfBranches" />
+                                                        <p:outputLabel value="Total Staff At Head Office" for="totalStaffAtHeadOffice" />
+
+                                                        <p:inputText id="noOfBranches" size="40"
+                                                                     style="width: 100%;"
+                                                                     placeholder="No Of Branches"
+                                                                     required="true"
+                                                                     title="Number of Branches the Company hase.g. 10"
+                                                                     requiredMessage="No Of branches is required"
+                                                                     value="#{preAgentRegMB.preAgentRegDto.noOfBranches}"
+                                                                     validatorMessage="Number of Branches cannot be more than 10,000 "
+                                                                     styleClass="form-control">
+
+                                                            <f:validateLongRange minimum="1" maximum="10000" />
+                                                            <p:ajax event="blur" update="noOfBranches" />
+                                                            <p:tooltip id="toolTipFocus5" for="noOfBranches" showEvent="focus" hideEvent="blur" />
+                                                        </p:inputText>
+
+                                                        <p:inputText id="totalStaffAtHeadOffice" size="40"
+                                                                     style="width: 100%;"
+                                                                     placeholder="Total Staff At Head Office"
+                                                                     required="true"
+                                                                     requiredMessage="Total Staff is required"
+                                                                     title="Total Number of Staff @ the Head office e.g. 100"
+                                                                     value="#{preAgentRegMB.preAgentRegDto.totalStaffAtHeadOffice}"
+                                                                     validatorMessage=" Total Number of Staff cannot be less than 10000"
+                                                                     styleClass="form-control">
+
+                                                            <f:validateLongRange minimum="1" maximum="10000" />
+                                                            <p:ajax event="blur" update="totalStaffAtHeadOffice" />
+                                                            <p:tooltip id="toolTipFocus6" for="totalStaffAtHeadOffice" showEvent="focus" hideEvent="blur" />
+                                                        </p:inputText>
+
+                                                        <p:outputLabel value="Registered Capital" for="registeredCapital" />
+                                                        <p:outputLabel value="Board Members" for="boardMembers" />
+
+                                                        <p:inputText id="registeredCapital" size="40"
+                                                                     style="width: 100%;"
+                                                                     placeholder="Registered Capital"
+                                                                     required="true"
+                                                                     title="Shared Capital e.g. 350000.00"
+                                                                     requiredMessage="Registered Capital is required"
+                                                                     value="#{preAgentRegMB.preAgentRegDto.registeredCapital}" >
+                                                            <p:ajax event="blur" update="registeredCapital" />
+                                                            <p:tooltip id="toolTipFocus7" for="registeredCapital" showEvent="focus" hideEvent="blur" />
+                                                        </p:inputText>
+                                                        <p:chips id="boardMembers"
+                                                                 placeholder="Enter a name"
+                                                                 required="true"
+                                                                 title="The list of Board Members e.g. John Smith,ola ola. After every name inputed press the keypad 'enter'to input the next name "
+                                                                 requiredMessage="Board member is required"
+                                                                 value="#{preAgentRegMB.boardMembers}" >
+                                                            <p:ajax event="blur" update="boardMembers" />
+                                                            <p:tooltip id="toolTipFocus8" for="boardMembers" showEvent="focus" hideEvent="blur" />
+                                                        </p:chips>
+
+                                                        <p:outputLabel value="" />
+                                                        <p:outputLabel value="" style="font-weight: 100">
+                                                            Enter a name and press <i>Enter</i> in the box above i.e John Smith (Enter)
+                                                        </p:outputLabel>
+
+                                                    </p:panelGrid>
+                                                    <p:panelGrid columns="2" styleClass="ui-panelgrid-blank"
+                                                                 columnClasses="ui-grid-col-6,ui-grid-col-6"
+                                                                 layout="grid"
+                                                                 style="width: 100%; margin: 0 auto"
+                                                                 rendered="#{preAgentRegMB.preAgentRegDto!=null}">
+                                                        <p:outputLabel value="Company Logo" />
+                                                        <p:outputLabel value="" />
+
+                                                        <div style="width: 100%; background: #fefefe;" align="center">
+                                                            <a  href="#">
+                                                                <h:graphicImage id="idCompanyLogo"
+                                                                                value="/resources/images/logo/#{preAgentRegMB.preAgentRegDto.companyLogo}"
+                                                                                styleClass="img-responsive"
+                                                                                style="width: 100px; height: 100px; border-radius: 100%; border: solid thin #eeeeee"
+                                                                                onclick="PF('dlg4').show()" />
+                                                            </a>
+
+                                                        </div>
+                                                        <p:outputLabel value="" />
+                                                    </p:panelGrid>
+
+                                                </div>
+                                            </p:panel>
+
+                                            <p:panel id="captchaId" header="Verification" style="margin-top: 1%">
+                                                To prove that you are a real person, please follow the prompt below
+                                                <br />
+                                                <br />
+                                                <p:captcha label="Captcha" requiredMessage="Please click on the box to revalidate your entry"/>
+                                            </p:panel>
+                                        </p:tab>
+                                        <p:tab title="Address and Bank Details">
+                                            <p:panel id="contactId" header="Contact Details" >
+                                                <p style="margin: 2% 0px ">
+                                                    Enter your company contact details and <i>Click Next</i> to proceed.<br />
+                                                    <strong>Note:</strong> Fields mark * are mandatory.
+                                                </p>
+                                                <p:panelGrid id="display21" columns="2"  styleClass="ui-panelgrid-blank" columnClasses="ui-grid-col-4,ui-grid-col-8"  rendered="#{preAgentRegMB.preAgentRegDto!=null}" >
+                                                    <p:outputLabel value="Website" for="website" />
+                                                    <p:inputText id="website" size="40" placeholder="www.olaz.com"  required="true" requiredMessage="Website is required"  value="#{preAgentRegMB.preAgentRegDto.website}"  />
+                                                    <p:outputLabel value="Business Home Address" for="address" />
+                                                    <p:inputText id="address" size="40" placeholder="Address" required="true" requiredMessage="Address is required"   value="#{preAgentRegMB.preAgentRegDto.address}"  />
+                                                    <p:outputLabel value="Business Email"
+                                                                   for="email" />
+                                                    <p:inputText id="email" size="40"  required="true" requiredMessage="Email is required"   value="#{preAgentRegMB.preAgentRegDto.email}"
+                                                                 validatorMessage="Invalid Email address"
+                                                                 placeholder="john.smith@yahoo.com"
+                                                                 styleClass="form-control">
+
+                                                        <f:validateRegex
+                                                                pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$"/>
+                                                    </p:inputText>
+
+
+                                                    <p:outputLabel value="Business Phone"
+                                                                   for="phone" />
+                                                    <p:inputText id="phone" size="40"  required="true"
+                                                                 requiredMessage="Business Phone is required"
+                                                                 value="#{preAgentRegMB.preAgentRegDto.phoneNumber}"
+                                                                 validatorMessage="Invalid Phone Number"
+                                                                 placeholder="08010010090"
+                                                                 styleClass="form-control">
+                                                        <f:validateRegex pattern="^0[7-9][0-4]\d{8}$"/>
+                                                    </p:inputText>
+                                                </p:panelGrid>
+                                            </p:panel>
+                                            <p:panel id="bankDetailId" header="Bank Details" style="margin-top: 1%">
+                                                <p:panelGrid id="display2" columns="2"  styleClass="ui-panelgrid-blank" columnClasses="ui-grid-col-4,ui-grid-col-8"  rendered="#{preAgentRegMB.preAgentRegDto!=null}" >
+                                                    <p:outputLabel value="Bank" for="accountName" />
+                                                    <p:selectOneMenu id="bankId" value="#{preAgentRegMB.preAgentRegDto.bankId}"
+                                                                     required="true"
+                                                                     placeholder="* Choose a Bank"
+                                                                     style="width: 100%;"
+                                                                     requiredMessage="Please Select A Bank">
+                                                        <f:selectItem itemLabel="Select Bank" itemValue=""/>
+                                                        <f:selectItems value="#{preAgentRegMB.bankDtoMap}"/>
+                                                        <f:ajax event="change" update="bankId"
+                                                                listener="#{preAgentRegMB.onBankSelected}"/>
+                                                    </p:selectOneMenu>
+
+                                                    <p:outputLabel value="Account Name" for="accountName" />
+                                                    <p:inputText id="accountName" size="40"  placeholder="Account Name"
+                                                                 title="Company's Account Name"
+                                                                 required="true" requiredMessage="Account Name is required"
+                                                                 value="#{preAgentRegMB.preAgentRegDto.accountName}">
+                                                        <p:ajax event="blur" update="accountName" />
+                                                        <p:tooltip id="toolTipFocus10" for="accountName" showEvent="focus" hideEvent="blur" />
+                                                    </p:inputText>
+
+                                                    <p:outputLabel value="Account Number" for="accountNo" />
+                                                    <p:inputText id="accountNo" size="40"
+                                                                 required="true" requiredMessage="Account Number is required"  value="#{preAgentRegMB.preAgentRegDto.accntNumber}"
+                                                                 validatorMessage="Invalid Account Number"
+                                                                 placeholder="0010013409"
+                                                                 title="Your Company's Account No e.g. 0010013409"
+                                                                 styleClass="form-control">
+                                                        <f:validateLongRange minimum="10"/>
+                                                        <p:ajax event="blur" update="accountNo" />
+                                                        <p:tooltip id="toolTipFocus9" for="accountNo" showEvent="focus" hideEvent="blur" />
+
+
+                                                    </p:inputText>
+
+                                                </p:panelGrid>
+                                            </p:panel>
+                                        </p:tab>
+                                        <p:tab title="Attachment" rendered="#{not empty preAgentRegMB.customAttachmentDtoList}">
+                                            <p:panel id="attachmentId" header="Requirement" >
+                                                <p style="margin: 2% 0px ">
+                                                    Please click the upload button and attach
+                                                    the required documents and
+                                                    <i>Click Next</i> to proceed.<br />
+                                                    <strong>Note:</strong> <span style="color: #FC0000;">The
+                                                <strong>#{preAgentRegMB.customAttachmentDtoList.size()}</strong>
+                                                documents below are required</span>
+                                                </p>
+                                                <p:dataTable id="attachedId" var="entity"
+                                                             value="#{preAgentRegMB.customAttachmentDtoList}"
+                                                             reflow="true"
+                                                             rowKey="#{entity.id}"
+                                                             paginatorPosition="bottom"
+                                                             paginator="true" rows="10">
+
+                                                    <f:facet name="header">
+                                                        Attachment List
+                                                    </f:facet>
+
+                                                    <p:column headerText="Document" >
+                                                        <h:outputText value="#{entity.attachmentDto.name}" />
+                                                    </p:column>
+
+                                                    <p:column headerText="Document Size" width="12%" style="text-align: center;">
+                                                        <h:outputText value="#{(entity.attachmentDto.fileSize) / (((entity.attachmentDto.fileSize) ge 1048576)?1048576:1024)} #{((entity.attachmentDto.fileSize) ge 1048576)?'MB':'KB'}"
+                                                                      style="text-align: center;"/>
+                                                    </p:column>
+
+                                                    <p:column headerText="Document Type" width="12%" style="text-align: center;">
+                                                        <h:outputText value="#{fn:toUpperCase(entity.attachmentDto.extension)}"/>
+                                                    </p:column>
+
+                                                    <p:column headerText="Uploaded Document">
+                                                        <p:inputText value="#{entity.fileName}"
+                                                                     required="true"
+                                                                     readonly="true"
+                                                                     requiredMessage="Please upload the document #{entity.attachmentDto.name} "
+                                                                     style="width: 100%;"/>
+                                                    </p:column>
+
+                                                    <p:column width="15%">
+                                                        <p:commandButton update="@form:uploadActionPanel"
+                                                                         value="Upload"
+                                                                         oncomplete="PF('attachementOp').show('#{component.clientId}')"
+                                                                         styleClass="blue-btn"
+                                                                         icon="fa fa-paperclip" >
+                                                            <f:setPropertyActionListener value="#{entity}"
+                                                                                         target="#{preAgentRegMB.selectedCustomAttachmentDto}" />
+                                                        </p:commandButton>
+
+                                                    </p:column>
+                                                </p:dataTable>
+
+                                            </p:panel>
+                                        </p:tab>
+                                        <p:tab title="Confirmation">
+                                            <p style="margin: 2% 0px ">
+                                                Please review and confirm the information you are about to submit.
+                                                If you need to make any adjustment please click the <i>Back</i> button
+                                                until you get to the desired tab. Click the <i>Submit</i> button once you
+                                                have certified all information provided is correct.
+                                            </p>
+                                            <div class="ui-fluid">
+                                                <div class="ui-g">
+                                                    <div class="card ui-g-12 ui-md-12" style="overflow: hidden;">
+                                                        <p:panel header="Corporate Profile">
+                                                            <p:panelGrid columns="2"  styleClass="ui-panelgrid-blank"
+                                                                         columnClasses="ui-grid-col-6,ui-grid-col-6"
+                                                                         style="width: 100%; margin: 0 auto" >
+
+                                                                <p:outputLabel value="Business Logo" />
+                                                                <p:outputLabel value="Business Name" />
+
+                                                                <p:outputPanel style="width: 100%; background: #fefefe;" align="center">
+                                                                    <h:graphicImage value="/resources/images/logo/#{preAgentRegMB.preAgentRegDto.companyLogo}"
+                                                                                    styleClass="img-responsive"
+                                                                                    style="width: 100px; height: 100px; border-radius: 100%; border: solid thin #eeeeee"
+                                                                    />
+                                                                </p:outputPanel>
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.profileName}"
+                                                                               style="font-weight: 100"/>
+
+                                                                <p:outputLabel value="Rc Number" />
+                                                                <p:outputLabel value="Business Type" />
+
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.rcNo}"
+                                                                               style="font-weight: 100"/>
+                                                                <p:outputLabel value="#{preAgentRegMB.companyTypeId}"
+                                                                               style="font-weight: 100"/>
+
+                                                                <p:outputLabel value="Contact Person" />
+                                                                <p:outputLabel value="Board Members" />
+
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.contactPerson}"
+                                                                               style="font-weight: 100"/>
+                                                                <p:outputLabel value="#{preAgentRegMB.boardMembers}"
+                                                                               style="font-weight: 100"/>
+
+                                                                <p:outputLabel value="Establishment Year" />
+                                                                <p:outputLabel value="Staff Strength" />
+
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.establishmentYear}"
+                                                                               style="font-weight: 100"/>
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.staffStrength}"
+                                                                               style="font-weight: 100"
+                                                                />
+
+                                                                <p:outputLabel value="No Of Branches" />
+                                                                <p:outputLabel value="Total Staff At Head Office" />
+
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.noOfBranches}"
+                                                                               style="font-weight: 100"/>
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.totalStaffAtHeadOffice}"
+                                                                               style="font-weight: 100"/>
+
+                                                                <p:outputLabel value="Registered Capital" />
+                                                                <p:outputLabel value="" />
+
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.registeredCapital}"
+                                                                               style="font-weight: 100"/>
+                                                                <p:outputLabel value="" />
+
+
+                                                            </p:panelGrid>
+                                                        </p:panel>
+                                                    </div>
+
+                                                    <div class="ui-g-12 ui-md-6 card">
+                                                        <p:panel header="Contact/Bank Details">
+                                                            <p:panelGrid columns="2"  styleClass="ui-panelgrid-blank"
+                                                                         columnClasses="ui-grid-col-6,ui-grid-col-6"
+                                                                         style="width: 100%; margin: 0 auto" >
+                                                                <p:outputLabel value="Website" />
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.website}"
+                                                                               style="font-weight: 100" />
+
+                                                                <p:outputLabel value="Business Address" />
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.address}"
+                                                                               style="font-weight: 100"/>
+
+                                                                <p:outputLabel value="Business Email" />
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.email}"
+                                                                               style="font-weight: 100"/>
+
+                                                                <p:outputLabel value="Business Phone" />
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.phoneNumber}"
+                                                                               style="font-weight: 100" />
+
+                                                                <p:outputLabel value="Bank" />
+                                                                <p:outputLabel value="#{preAgentRegMB.bankId}"
+                                                                               style="font-weight: 100" />
+
+                                                                <p:outputLabel value="Account Name" />
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.accountName}"
+                                                                               style="font-weight: 100" />
+
+                                                                <p:outputLabel value="Account Number" />
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.accntNumber}"
+                                                                               style="font-weight: 100" />
+                                                            </p:panelGrid>
+                                                        </p:panel>
+                                                    </div>
+                                                    <div class="ui-g-12 ui-md-6 card">
+                                                        <p:panel header="Attachment" style="padding: 0px;">
+                                                            <p:dataTable var="entity"
+                                                                         value="#{preAgentRegMB.customAttachmentDtoList}"
+                                                                         reflow="true"
+                                                                         rowKey="#{entity.id}">
+                                                                <p:column headerText="Document" >
+                                                                    <h:outputText value="#{entity.attachmentDto.name}" />
+                                                                </p:column>
+
+                                                                <p:column headerText="Uploaded Document">
+                                                                    <h:outputText value="#{entity.fileName}" style="width: 100%;"/>
+                                                                </p:column>
+                                                            </p:dataTable>
+                                                        </p:panel>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="pull-right">
+
+                                                <p:commandButton id="createAgentId" value=" Submit "
+                                                                 actionListener="#{preAgentRegMB.saveNewEntity}"
+                                                                 process="@form"
+                                                                 style="margin-bottom:10px;" >
+
+                                                    <p:confirm header="Registration Confirm "
+                                                               message="Are you sure you want to register?" icon="fa fa-warning" />
+                                                </p:commandButton>
+
+                                            </div>
+                                        </p:tab>
+                                    </p:wizard>
+
+
+
+                                    <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" width="300">
+                                        <p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes GreenButton" icon="ui-icon-check" />
+                                        <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no RedButton" icon="ui-icon-close" />
+                                    </p:confirmDialog>
+
+                                    <p:overlayPanel widgetVar="attachementOp" showEffect="fade" hideEffect="fade"
+                                                    dismissable="false" showCloseIcon="true">
+                                        <p:outputPanel id="uploadActionPanel" style="text-align:center;">
+                                            Attache File for: <strong>
+                                            #{preAgentRegMB.selectedCustomAttachmentDto.attachmentDto.name}
+                                        </strong>
+
+                                            <p:fileUpload value="#{preAgentRegMB.uploadedFile}"
+                                                          fileUploadListener="#{preAgentRegMB.upload}" mode="advanced"
+                                                          dragDropSupport="false"
+                                                          multiple="false" update="@form:attachedId"
+                                                          sizeLimit="#{preAgentRegMB.selectedCustomAttachmentDto.attachmentDto.fileSize}"
+                                                          fileLimit="5"
+                                                          allowTypes="#{preAgentRegMB.selectedCustomAttachmentDto.attachmentDto.extensionRegex}"
+                                                          style="width:100%"
+                                                          oncomplete="PF('attachementOp').hide();" />
+
+                                        </p:outputPanel>
+                                    </p:overlayPanel>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <p:dialog header="Image/Logo Upload"
+                                  widgetVar="dlg4" id="idItems_dlg3"
+                                  modal="true" height="165" width="375">
+                            <h:form>
+                                <div class="ui-g-12">
+                                    <div>
+                                        <p:fileUpload
+                                                fileUploadListener="#{preAgentRegMB.uploadImage}"
+                                                update="idCompanyLogo"
+                                                mode="advanced" dragDropSupport="true" auto="true" oncomplete="PF('dlg4').hide()"
+                                                sizeLimit="204800" allowTypes="/(\.|\/)(gif|jpe?g|png)$/" />
+                                    </div>
+                                    <div class="help-block" align="center">Allow GIF or JPEG or PNG. <br />Maximum File Size: 200 KB</div>
+
+                                </div>
+                            </h:form>
+                        </p:dialog>
+                        <p:dialog modal="true" resizable="false" header="Values" widgetVar="dlg" showEffect="fold">
+                            <p:panelGrid id="displayCal" columns="2" columnClasses="label,value">
+                                <h:outputText value="EestablishmentYear:" />
+                                <h:outputText value="#{preAgentRegMB.preAgentRegDto.selectedDate}">
+                                    <f:convertDateTime pattern="yyyy-MM-dd" />
+                                </h:outputText>
+                            </p:panelGrid>
+                        </p:dialog>
+                    </h:form>
+                </div>
+            </div><!-- /#page -->
+        </main>
+        <!-- Main Content Section -->
+
+        <!-- Footer Section -->
+        <footer>
+            <div class="footer">
+                <div class="container">
+                    <!-- Prefooter Section -->
+                    <div class="row pre-footer">
+                        <div class="col-md-4">
+                            <div class="contact-box">
+                                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                                <div class="contact-details">
+                                    <h4 class="pre-footer-title">HEAD OFFICE</h4>
+                                    <p>Block 54A, Plot 10, Off Rufus Giwa Street, Lekki Phase 1, Lagos </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="contact-box">
+                                <i class="fa fa-phone" aria-hidden="true"></i>
+                                <div class="contact-details">
+                                    <h4 class="pre-footer-title">CALL US</h4>
+                                    <p>SUPPORT1: +2348141381197
+                                        <br /> SUPPORT2: +2348141381198</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="contact-box">
+                                <i class="fa fa-envelope" aria-hidden="true"></i>
+                                <div class="contact-details">
+                                    <h4 class="pre-footer-title">EMAIL US</h4>
+                                    <p>info@cwg-plc.com<br /><br /></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Prefooter Section -->
+
+                    <!-- Footer widgets -->
+                    <div class="row widgets">
+                        <div class="col-md-4 col-sm-6">
+                            <div class="about-txt widget">
+                                <img src="#{resource['vanilla-layout:images/footer-logo.png']}" alt="logo" />
+
+                                <p>Enugu State Gaming Commission was established under an Edict in 1991. It has the mandate for the regulation, promotion, control and taxation of gaming activities such as casino, lotteries, lotto, pools betting, and such other games. Its operations are directed at providing a healthy ambient socioeconomic environment for gaming culture in the State, and in that regard increasing Internally Generated Revenue (IGR) for the State.</p>
+
+                                <div class="widgets-social">
+                                    <a href="#"> <i class="fa fa-facebook" aria-hidden="true"></i> </a>
+                                    <a href="#"> <i class="fa fa-twitter" aria-hidden="true"></i></a>
+                                    <a href="#"> <i class="fa fa-linkedin" aria-hidden="true"></i></a>
+                                    <a href="#"> <i class="fa fa-instagram" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-6">
+                            <div class="quick-links widget">
+                                <h2 class="widget-title">REGISTRATION</h2>
+                                <ul>
+                                    <li> <a href="/ss/registration?t=0"> Operator</a> </li>
+                                    <li> <a href="/ss/registration?t=1"> Agent</a> </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="spacer-50 visible-sm"></div>
+
+                        <div class="col-md-3 col-sm-6">
+                            <div class="our-services widget">
+                                <h2 class="widget-title">LEGISLATION</h2>
+                                <ul>
+                                    <li> <a href="#"> Enugu Gaming Laws </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Betting </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Promotions </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Operators / Agents </a> </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="newsletter widget">
+                                <h2 class="widget-title">Newsletter</h2>
+                                <p>Subscribe to our newsletters to receive latest news and updates.</p>
+                                <!-- ============= Mailchimp Subscribe Form ============= -->
+
+                                <form action="#" id="subscribeform" method="post">
+                                    <div class="form-group">
+                                        <input type="email" id="email" name="email" placeholder="Enter your email" class="form-control" title="Please enter your email" data-msg-email="Please enter a valid email" />
+                                    </div>
+                                    <button type="submit" class="btn btn-block" id="js-subscribe-btn"> Subscribe Now! </button>
+
+                                    <div id="js-subscribe-result" data-success-msg="Done. Subscribed" data-error-msg="Oops. Error!"></div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Footer widgets -->
+                </div>
+            </div>
+            <!-- Copyright -->
+            <div class="copyright">
+                <div class="container">
+                    <div class="row copyright-bar">
+                        <div class="col-md-6">
+                            <p>Copyright © 2017 E-GMS. All rights reserved.</p>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <p> <a href="#"> Terms of use</a> <a href="#">Privacy Policy</a> <span></span></p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Copyright -->
+        </footer>
+        <!-- Footer Section -->
+
+        <!-- back-to-top link -->
+        <a href="#0" class="cd-top"> Top </a>
+
+    </div>
+    <!-- Page Wrapper -->
+
+
+
+
+
+    <p:ajaxStatus style="width:32px;height:32px;position:fixed;right:7px;bottom:7px">
+        <f:facet name="start">
+            <i class="fa fa-circle-o-notch fa-spin ajax-loader" aria-hidden="true"></i>
+        </f:facet>
+
+        <f:facet name="complete">
+            <h:outputText value="" />
+        </f:facet>
+    </p:ajaxStatus>
+
+    <h:outputStylesheet name="css/nanoscroller.css" library="atlantis-layout" />
+    <h:outputStylesheet name="css/animate.css" library="atlantis-layout" />
+    <h:outputStylesheet name="css/layout-dark.css" library="atlantis-layout" />
+
+
+    <!-- Bootstrap core JavaScript -->
+    <h:outputScript name="js/bootstrap.min.js" library="vanilla-layout" />
+    <!-- Back to top -->
+    <h:outputScript name="js/back-to-top.js" library="vanilla-layout" />
+    <!-- Main JS -->
+    <h:outputScript name="js/main.js" library="vanilla-layout" />
+
+</h:body>
+
+</html>
