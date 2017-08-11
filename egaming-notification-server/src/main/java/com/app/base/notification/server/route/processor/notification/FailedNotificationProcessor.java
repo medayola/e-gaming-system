@@ -1,0 +1,26 @@
+package com.app.base.notification.server.route.processor.notification;
+
+import org.apache.camel.Exchange;
+import org.apache.camel.Processor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
+/**
+ * @author .: Chukwudum Ekwueme
+ * @email ..: chidumekwueme@gmail.com, chukwudum.ekwueme@cwlgroup.com
+ * @created : 11 23,2016 12:01 PM
+ */
+
+@Component
+public class FailedNotificationProcessor implements Processor{
+
+    private static Logger LOGGER = LoggerFactory.getLogger(FailedNotificationProcessor.class);
+
+    @Override
+    public void process(Exchange exchange) throws Exception {
+
+        LOGGER.error("this is an error that happened");
+
+    }
+}

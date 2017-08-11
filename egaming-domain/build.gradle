@@ -34,15 +34,12 @@ dependencies {
     compile "org.assertj:assertj-core"
     compile "org.mockito:mockito-core:1.+"
 
-
     compile "com.fasterxml.jackson.datatype:jackson-datatype-json-org:${JACKSON_VERSION}"
     compile "com.fasterxml.jackson.datatype:jackson-datatype-hppc:${JACKSON_VERSION}"
     compile "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${JACKSON_VERSION}"
     compile "com.fasterxml.jackson.datatype:jackson-datatype-hibernate4"
     compile "com.fasterxml.jackson.core:jackson-annotations:${JACKSON_VERSION}"
     compile "com.fasterxml.jackson.core:jackson-databind:${JACKSON_VERSION}"
-
-
 
     compile "org.springframework:spring-test"
 

@@ -36,7 +36,6 @@ bootRepackage {
     mainClass = 'com.cwg.egaming.web.WebAppServer'
 }
 
-
 dependencies {
 
     compile project(":egaming-service")

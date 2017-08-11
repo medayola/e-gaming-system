@@ -1,14 +1,27 @@
-group 'com.cwg.egaming'
-version '1.0-SNAPSHOT'
+apply plugin: 'war'
+apply plugin: 'org.springframework.boot'
+apply plugin: 'application'
 
-apply plugin: 'java'
 
-sourceCompatibility = 1.8
-
-repositories {
-    mavenCentral()
+springBoot {
+    executable = true
 }
+war {
+    baseName = 'egaming-notification-server'
+    version = ''
+}
+jar {
+    baseName = 'egaming-notification-server'
+    version = ''
+}
+
+bootRun {
+    addResources = true
+}
+
+mainClassName = 'com.app.base.notification.server.NotificationAppServer'
 
 dependencies {
-    testCompile group: 'junit', name: 'junit', version: '4.12'
+    compile project(":egaming-camel-core")
 }
+

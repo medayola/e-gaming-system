@@ -1,0 +1,256 @@
+server.port: 8779
+
+notification.server.url: http://localhost:8779
+
+application.version: 2.0
+
+spring.application.name: app-notification-server
+
+# temp Settings -- Would be moved to the DB
+scheme.name: 'Lagos State Digitized Compulsory Insurance'
+evaluating.office: 'Lagos Safety Commission'
+
+# token expiration settings
+token.expiration.days: 2
+
+### Async service settings
+async.core.pool.size: 7
+async.max.pool.size: 42
+async.queue.capacity: 11
+async.name.prefix: cip-
+# user font-awesome
+fa.icon:
+# images and logos
+profile.image.path: /resources/images
+company.logo.path: /resources/images/logo
+file.upload.path: /resources/files
+file.upload.temp.path: /resources/temp
+default.profile.picture: avatar_default1.png
+default.company.logo: default_company_logo.png
+filename.length: 45
+
+# receipt as mail attachment
+receipt.file.download.path: /
+
+cron:
+  notification:
+    reminder: 0+0+0/3+*+*+?
+    clean.up: 0+41+13+*+*+?
+
+# Server settings (ServerProperties)
+server:
+#  address: 127.0.0.1
+  session:
+    timeout: 600
+#  contextPath: /
+
+  # Tomcat specifics
+  tomcat:
+    accesslog:
+      enabled: false
+    protocolHeader: x-forwarded-proto
+    remoteIpHeader: x-forwarded-for
+    basedir:
+    backgroundProcessorDelay: 30 # secs
+
+#With issues faced in UBA/FIDELITY BANK
+servlet.container.maxThreads: 750
+
+endpoints:
+   enabled: false
+   info:
+     enabled: true
+   health:
+     enabled: true
+   metrics:
+     enabled: true
+
+#logging.level.org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver: DEBUG
+
+logging.level.org.hibernate.cache.ehcache.AbstractEhcacheRegionFactory: ERROR
+
+logging:
+  level:
+    ROOT: INFO
+    com.app: DEBUG
+    org.springframework.security: INFO
+
+#Camel settings
+logging.trace.enabled: false
+
+camel.alert.email: josleke@gmail.com
+camel.env: localhost
+
+# API documentation settings
+swagger.port: 8773
+
+#10 secs sms
+api.connection.timeout: 10000
+
+#SMS
+smslive247.login.command: http://www.smslive247.com/http/index.aspx?cmd=login&owneremail=mary.adeyemi@cwg-plc.com&subacct=CWG%20EBPP&subacctpwd=ebpp
+smslive247.sendMsg.uri: http://www.smslive247.com/http/index.aspx?cmd=sendmsg&sessionid={0}&message={1}&sendto={2}&msgtype=0&sender={3}
+
+spring:
+    profiles:
+      active: development
+    datasource:
+        dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
+        driverClassName: com.mysql.jdbc.Driver
+        maximumPoolSize: 5
+        poolName: SpringBootHikariCP
+        minimumIdle: 3
+        maxLifetime: 2000000
+        connectionTimeout: 30000
+        idleTimeout: 30000
+        pool-prepared-statements: true
+        max-open-prepared-statements: 250
+    mvc:
+      favicon:
+        enabled: false
+      view:
+        prefix: /WEB-INF/jsp-views/
+        suffix: .jsp
+      throw-exception-if-no-handler-found: true
+      resources.add-mappings: false
+
+    messages:
+      cache-seconds: 1
+      basename: i18n/messages
+
+    thymeleaf:
+      mode: XHTML
+
+spring.devtools:
+  restart:
+      enabled: true
+  livereload:
+      enabled: false # we use gulp + BrowserSync for livereload
+
+
+spring.datasource:
+  hikari:
+    data-source-properties:
+      cachePrepStmts: true
+      prepStmtCacheSize: 250
+      prepStmtCacheSqlLimit: 2048
+      useServerPrepStmts: true
+
+spring.jpa.show-sql: false
+spring.jpa:
+  database-platform: org.hibernate.dialect.MySQLInnoDBDialect
+  database: MYSQL
+  show_sql: true
+  properties:
+    hibernate.cache.use_second_level_cache: false
+    hibernate.cache.use_query_cache: false
+#    hibernate.generate_statistics: true # this is useful when testing but can slow performance in production
+    hibernate.cache.region.factory_class: org.hibernate.cache.ehcache.SingletonEhCacheRegionFactory
+    hibernate.cache.use_minimal_puts: true
+    hibernate.cache.hazelcast.use_lite_member: true
+    hibernate.enable_lazy_load_no_trans: true
+
+---
+spring:
+  profiles: production
+  datasource:
+    url: jdbc:mysql://159.8.29.26:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: cipuser
+    password: Z@@fKj96_p$qw#y
+
+rabbitmq:
+  host: localhost
+  port: 5672
+  virtualHost: /
+  username: cipbrok
+  password: k0mpul$0ry
+
+
+#EMAIL
+email.host: mail.cwlgroup.com
+email.port: 587
+email.username: info.lagosinsure-lsc@cwlgroup.com
+email.password: CWG2016Mailnetwork@2016##
+email.from: 5CI <info.lagosinsure-lsc@cwlgroup.com>
+email.enableSsl: true
+email.smtpAuth: true
+email.replyTo: noreply@cwlgroup.com
+
+#App URL
+cip.app.url: https://www.insurelagos-lsc.com
+---
+spring:
+  profiles: development
+  datasource:
+    url: jdbc:mysql://localhost:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: test
+    password: testtest
+#    username: EagleUser
+#    password: $JHKZYV@_007
+
+rabbitmq:
+  host: localhost
+  port: 5672
+  virtualHost: /
+  username: guest
+  password: guest
+
+#  username: jrabbit
+# password: P@$$w05d_1234
+#  username: guest
+#  password: guest
+
+#EMAIL
+#email.host: mail.gmail.com
+email.host: mail.cwlgroup.com
+email.port: 587
+email.username: info.lagosinsure-lsc@cwlgroup.com
+email.password: P@ssw0rd
+email.from: LagosDCIP <info.lagosinsure-lsc@cwlgroup.com>
+email.enableSsl: true
+email.smtpAuth: true
+email.replyTo: info.lagosinsure-lsc@cwlgroup.com
+
+#App URL
+cip.app.url: http://41.78.157.142:8778
+#cip.app.url: http://localhost:8778
+---
+spring:
+  profiles: staging
+  datasource:
+    url: jdbc:mysql://localhost:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: testtest
+
+rabbitmq:
+  host: localhost
+  port: 5672
+  virtualHost: /
+  username: cipbrok
+  password: k0mpul$0ry
+
+
+#EMAIL
+email.host: mail.cwlgroup.com
+email.port: 587
+email.username: info.lagosinsure-lsc@cwlgroup.com
+email.password: P@ssw0rd
+email.from: 5CI <info.lagosinsure-lsc@cwlgroup.com>
+email.enableSsl: true
+email.smtpAuth: true
+email.replyTo: noreply@cwlgroup.com
+
+#App URL
+cip.app.url: http://41.78.157.142:8778
+---
+
+# ===================================================================
+# Supersun specific properties
+# ===================================================================
+supersun:
+    async:
+        corePoolSize: 10 #2
+        maxPoolSize: 50
+        queueCapacity: 10000
+
+

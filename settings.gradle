@@ -6,4 +6,5 @@ include 'egaming-web'
 include 'egaming-camel-core'
 include 'egaming-notification-server'
 include 'egaming-api-server'
+include 'app-uaa-server'
 

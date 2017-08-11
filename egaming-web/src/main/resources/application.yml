@@ -54,7 +54,7 @@ token.expiration.days: 2
 async.core.pool.size: 7
 async.max.pool.size: 42
 async.queue.capacity: 11
-async.name.prefix: cip-
+async.name.prefix: egms-
 ---
 spring:
   profiles:
@@ -96,7 +96,7 @@ spring.jpa.open-in-view: true
 spring:
   profiles: development
   datasource:
-    url: jdbc:mysql://localhost:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
     username: test
     password: testtest
 # Captcha KEYS
@@ -109,7 +109,7 @@ captcha:
 spring:
   profiles: production
   datasource:
-    url: jdbc:mysql://159.8.29.26:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    url: jdbc:mysql://159.8.29.26:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
     username: cipuser
     password: Z@@fKj96_p$qw#y
 # Captcha KEYS
@@ -122,7 +122,7 @@ captcha:
 spring:
   profiles: staging
   datasource:
-    url: jdbc:mysql://localhost:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
     username: root
     password: testtest
 # Captcha KEYS
@@ -135,7 +135,7 @@ captcha:
 spring:
   profiles: olamide
   datasource:
-    url: jdbc:mysql://localhost:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
     username: olamide
     password: test1234
 # Captcha KEYS
@@ -149,7 +149,7 @@ captcha:
 spring:
   profiles: leToya
   datasource:
-    url: jdbc:mysql://10.211.55.4:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    url: jdbc:mysql://10.211.55.4:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
     username: hawkdbuser
     password: hawk
 # Captcha KEYS
@@ -162,7 +162,7 @@ captcha:
 spring:
   profiles: ayeola
   datasource:
-    url: jdbc:mysql://localhost:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
     username: root
     password: ayeola2014
 # Captcha KEYS
