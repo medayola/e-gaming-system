@@ -50,7 +50,7 @@
                     <div class="container">
                         <div class="col-md-3 logo">
                             <!-- Main Logo -->
-                            <a href="index.html"><img src="#{resource['vanilla-layout:images/logo.png']}" alt="Offshore Logo" /></a>
+                            <a href="index.xhtml"><img src="#{resource['vanilla-layout:images/logo.png']}" alt="Offshore Logo" /></a>
                             <!-- Responsive Toggle Menu -->
                             <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
                                 <span class="sr-only"> Main Menu </span>
@@ -88,15 +88,9 @@
                 <nav id="navbar" class="collapse navbar-collapse main-menu">
                     <div class="container">
                         <ul class="main-menu">
-                            <li class="active"> <a href="index.html"> Home </a></li>
-                            <li><a href="#"> About</a></li>
-                            <li class="dropdown"><a href="#" data-toggle="dropdown"> Organization Profile
-                                <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
-                                <ul>
-                                    <li> <a href="#"> Management Profile</a> </li>
-                                    <li> <a href="#"> Structure (Organogram) </a> </li>
-                                </ul>
-                            </li>
+                            <li class="active"> <a href="/"> Home </a></li>
+                            <li><a href="/ss/about"> About</a></li>
+                            <li><a href="/ss/profile"> Organization Profile </a></li>
                             <li class="dropdown"><a href="#" data-toggle="dropdown"> Legislation
                                 <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
                                 <ul>
@@ -111,14 +105,11 @@
                                 <ul>
                                     <li> <a href="#"> Operator</a> </li>
                                     <li> <a href="#"> Agent</a> </li>
-                                    <li> <a href="#"> Personel </a> </li>
-                                    <li> <a href="#"> Devices </a> </li>
-                                    <li> <a href="#"> Premises </a> </li>
                                 </ul>
                             </li>
 
                             <li><a href="#"> CAREERS </a> </li>
-                            <li><a href="#"> CONTACT </a> </li>
+                            <li><a href="/ss/contact"> CONTACT </a> </li>
                         </ul>
                     </div>
                 </nav>
@@ -128,149 +119,91 @@
 
         <!-- Main Content Section -->
         <main class="main">
+            <!-- Page Title -->
+            <div class="page-title text-center">
+                <h2 class="title"> ABOUT ESLC </h2>
+                <p class="description light"> Everything you need to know about us</p>
+            </div>
+            <!-- Page Title -->
 
-            <section class="home-slider">
-                <div class="flexslider">
-                    <ul class="slides">
-
-                        <li class="has-overlay">
-                            <img src="#{resource['vanilla-layout:images/slider1.jpg']}" alt="Slider 1" />
-                            <div class="slider-content text-center">
-                                <div class="container">
-
-                                    <h2>Welcome to EGMS</h2>
-                                    <p>A Gaming Management System (GMS), a platform that provides flexible payment options<br />
-                                        for renumeration, registering, licensing, collection and administration of betting<br />
-                                        levies and  revenue accrued from gaming activities in the state.  </p>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="has-overlay">
-                            <img src="#{resource['vanilla-layout:images/slider2.jpg']}" alt="Slider 2" />
-                            <div class="slider-content text-center">
-                                <div class="container">
-
-                                    <h2>Most advanced gaming platform</h2>
-                                    <p> A platform that enables online and offline monitoring and enforcement of operators<br />
-                                        and agents betting operations across within the state.</p>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="has-overlay">
-                            <img src="#{resource['vanilla-layout:images/slider3.jpg']}" alt="slider 3" />
-                            <div class="slider-content text-center">
-                                <div class="container">
-
-                                    <h2>Welcome to Enugu</h2>
-                                    <p> Land of opportunites</p>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </section>
-
-            <section class="home-company">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumbs">
                 <div class="container">
-                    <div class="row company">
-                        <div class="col-md-5 col-sm-8">
-                            <div class="company-details">
-                                <h2 class="company-title color-title"> E-GMS </h2>
-                                <h4 class="company-subtitle subtitle"> Enugu State Gaming/Lotto Commission was established under an Edict in 1991.</h4>
-                                <p>It has the mandate for the regulation, promotion, control and taxation of gaming activities such as casino, lotteries, lotto, pools betting, and such other games. Its operations are directed at providing a healthy ambient socioeconomic environment for gaming culture in the State, and in that regard increasing Internally Generated Revenue (IGR) for the State.</p>
-                                <a href="#" class="btn btn-primary" role="button"> READ MORE </a>
-                            </div>
-                        </div>
-
-                        <div class="col-md-7 col-sm-12">
-                            <div class="company-image">
-
-                                <div class="img-right hover-effect">
-                                    <img src="#{resource['vanilla-layout:images/lottery_art.png']}" alt="Company Image" />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <span class="parent"> <i class="fa fa-home"></i> <a href="/"> Home </a> </span>
+                    <i class="fa fa-chevron-right"></i>
+                    <span class="child"> <a href="/ss/about"> About ESLC </a> </span>
                 </div>
-            </section>
+            </div>
 
-            <!-- Section here -->
-            <section class="home-services-other">
+            <div class="spacer-80"></div>
+
+            <div class="container">
+                <div class="services-content">
+
+                    <section class="about-innovations">
+                        <div class="section-title text-center">
+                            <h2 class="title-services-other color-title"> ABOUT ESLC </h2>
+                            <h4 class="subtitle-services-other subtitle">Mission / Vision / Who we are</h4>
+                            <div class="spacer-30"> </div>
+                        </div>
+                        <div class="row service-details">
+                            <div class="col-sm-6">
+                                <h4 class="subtitle-services-other subtitle">Vision</h4>
+                                <p>
+                                    Ensuring a structured and lucrative gaming culture.
+                                </p>
+                            </div>
+                            <div class="col-sm-6">
+                                <h4 class="subtitle-services-other subtitle">Mission</h4>
+                                <p>
+                                    To provide a suitable environment for gainful gaming practices in a safe regulated setting and with adequate operational enablement for all stakeholders in Enugu State
+                                </p>
+                            </div>
+                        </div>
+
+                    </section>
+
+                </div>
+            </div>
+
+            <section class="services-hood">
                 <div class="container">
-                    <div class="section-title text-center">
-                        <h2 class="title-services-other title-2">FEATURES</h2>
-                        <h4 class="subtitle-services-other subtitle-2">Our GMS will help harness the potentials in the state and aggregate operations, while generating incremental revenue.</h4>
-                        <div class="spacer-50"> </div>
-                    </div>
-
-                    <div class="row services-other">
-                        <div class="col-sm-4">
-                            <div class="img-box">
-                                <img src="#{resource['vanilla-layout:images/service-icon1.png']}" alt="SHELL CHEMICALS" />
-                            </div>
-                            <div class="services-info">
-                                <h4 class="services-title-one subtitle">ONLINE REGISTRATION</h4>
-                                <p>Online Registration and Licensing (New and Renewal) management with an integrated payment gateway that supports multiple payment options</p>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-4">
-                            <div class="img-box">
-                                <img src="#{resource['vanilla-layout:images/service-icon2.png']}" alt="COMMERCIAL FUELS" />
-                            </div>
-                            <div class="services-info">
-                                <h4 class="services-title-one subtitle">LICENSE APPROVAL</h4>
-                                <p>Operator /Agents license approval Management</p>
+                    <div class="row">
+                        <div class="col-md-6 hood">
+                            <div class="service-slider">
+                                <ul class="slides">
+                                    <li>
+                                        <img src="#{resource['vanilla-layout:images/hood.jpg']}" alt="" />
+                                        <div class="slider-caption">
+                                            <p> Enugu State View </p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <img src="#{resource['vanilla-layout:images/hood_2.jpg']}" alt="" />
+                                        <div class="slider-caption">
+                                            <p> Enugu State View </p>
+                                        </div>
+                                    </li>
+                                </ul>
                             </div>
                         </div>
-
-                        <div class="col-sm-4">
-                            <div class="img-box">
-                                <img src="#{resource['vanilla-layout:images/service-icon3.png']}" alt="AVIATION FUELS" />
-                            </div>
-                            <div class="services-info">
-                                <h4 class="services-title-one subtitle">FEES COLLECTION</h4>
-                                <p>Registration, License and Betting Fees Collection</p>
-                            </div>
-                        </div>
-
-                        <div class="clearfix spacer-70"></div>
-
-                        <div class="col-sm-4">
-                            <div class="img-box">
-                                <img src="#{resource['vanilla-layout:images/service-icon4.png']}" alt="LUBRICANTS" />
-                            </div>
-                            <div class="services-info">
-                                <h4 class="services-title-one subtitle">NOTIFICATIONS</h4>
-                                <p>Draw Result Management and Notifications</p>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-4">
-                            <div class="img-box">
-                                <img src="#{resource['vanilla-layout:images/service-icon5.png']}" alt="MARINE FUELS" />
-                            </div>
-                            <div class="services-info">
-                                <h4 class="services-title-one subtitle">REPORTS</h4>
-                                <p>Management Dashboard for Reports</p>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-4">
-                            <div class="img-box">
-                                <img src="#{resource['vanilla-layout:images/service-icon6.png']}" alt="LIQUIFIED PETROLIUM GAS" />
-                            </div>
-                            <div class="services-info">
-                                <h4 class="services-title-one subtitle">LOTTO</h4>
-                                <p>Lottery Management System</p>
-                            </div>
+                        <div class="col-md-6">
+                            <h2 class="hood-title color-title"> ABOUT ESLC</h2>
+                            <h4 class="hood-subtitle subtitle"> Enugu State Gaming/Lotto Commission was established under an Edict in 1991. </h4>
+                            <p>It has the mandate for the regulation, promotion, control and taxation of gaming activities such as casino, lotteries, lotto, pools betting, and such other games. Its operations are directed at providing a healthy ambient socioeconomic environment for gaming culture in the State, and in that regard increasing Internally Generated Revenue (IGR) for the State.
+                                Key functions of the Commission includes;
+                            </p>
+                            <ul>
+                                <li><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Issuance, renewal and cancellation of licenses for proprietors and agents</li>
+                                <li><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Registration and licensing of business premises and gaming machines</li>
+                                <li><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Regulating the lotteries conducted within the State</li>
+                                <li><i class="fa fa-dot-circle-o" aria-hidden="true"></i> Offering customer protection</li>
+                            </ul>
                         </div>
                     </div>
-
                 </div>
-
             </section>
-
+            <div class="spacer-30"> </div>
         </main>
         <!-- Main Content Section -->
 
