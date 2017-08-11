@@ -1,0 +1,200 @@
+package com.cwg.egaming.service.custom.impl;
+
+import com.cwg.egaming.domain.AppUser;
+import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
+import com.cwg.egaming.domain.util.AppConstant;
+import com.cwg.egaming.service.config.CurrentAppUserDto;
+import com.cwg.egaming.service.custom.UtilOperationService;
+import com.cwg.egaming.service.dto.FeeBuilderDto;
+import com.cwg.egaming.service.dto.FormGroup;
+import com.cwg.egaming.service.exception.ModelAlreadyExistException;
+import com.cwg.egaming.service.gen.AppUserService;
+import com.google.gson.Gson;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.text.MessageFormat;
+import java.util.*;
+
+/**
+ * @Author: Josiah Adetayo
+ * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
+ * @Created: 5/29/17
+ */
+@Service
+@Transactional
+public class UtilOperationServiceImpl implements UtilOperationService {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(UtilOperationServiceImpl.class);
+
+    //Inject the appropriate service(s)
+    @Autowired
+    AppUserService appUserService;
+    @Autowired
+    Gson gson;
+
+    @Override
+    public CurrentAppUserDto getCurrentAppUser(CurrentAppUserDto currentAppUserDto) {
+        return (currentAppUserDto != null)? currentAppUserDto :null;
+    }
+
+    @Override
+    public boolean verifyEntityExistence(String searchValue, AppConstant.EntityType entity)
+            throws ModelAlreadyExistException {
+        if(searchValue == null || entity == null)
+            throw new ModelAlreadyExistException("searchValue","No Search Value/Type");
+
+        LOGGER.debug("*** Checking for Entity existence with the value {} ***", searchValue);
+        switch (entity) {
+            case USER_EMAIL: {
+                Optional<AppUser> userOptional = appUserService.getRepository().findByEmail(searchValue);
+                return userOptional.isPresent();
+            }
+            case USER_PHONE: {
+                Optional<AppUser> userOptional = appUserService.getRepository().findByPhoneNumber(searchValue);
+                return userOptional.isPresent();
+            }
+            case USER_EMAIL_OR_PHONE: {
+                Optional<AppUser> userOptional = appUserService.getRepository().findByEmailOrPhoneNumber(searchValue);
+                return userOptional.isPresent();
+            }
+
+        }
+
+        return false;
+    }
+
+    @Override
+    public List<FormGroup> generateFormGroupObjectFromJson(String jsonString) {
+        // convert JSON to java object format,
+        // and returned as Form Arrays Object to Array List
+        //https://stackoverflow.com/questions/2965747/why-do-i-get-an-unsupportedoperationexception-when-trying-to-remove-an-element-f
+        return new LinkedList<>(Arrays.asList(gson.fromJson(jsonString, FormGroup[].class)));
+    }
+
+    @Override
+    public String generateJsonObjectFromFormGroup(List<FormGroup> fg) {
+        // convert java object to JSON format,
+        // and returned as JSON formatted string
+        return new Gson().toJson(fg);
+    }
+
+    @Override
+    public String generateReferenceNumber(int counter) {
+        Random random = new Random();
+        String letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        String transValue = "";
+        String randonGenValue = "";
+
+        for (int i = 7; i > 0; --i) {
+            transValue += letters.charAt(random.nextInt(26));
+        }
+        transValue += "-";
+        for(int i = counter; i > 0; --i)
+            randonGenValue += Math.abs(random.nextLong());
+
+        LOGGER.info("Generated Transaction Ref {}",transValue + randonGenValue);
+        return (transValue + randonGenValue);
+    }
+
+    @Override
+    public String generateReferenceNumber(long preAppendCharacterCounter) {
+        Random random = new Random();
+        String letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        String transValue = "";
+
+        for (long i = preAppendCharacterCounter; i > 0; --i) {
+            transValue += letters.charAt(random.nextInt(26));
+        }
+        transValue += "-" + System.nanoTime();
+
+        LOGGER.info("Generated Form Ref Number {}",transValue);
+        return transValue;
+    }
+
+    @Override
+    public String buildSwitchResponseJson(Map<String, String> params) {
+        StringBuilder toJsonStr = new StringBuilder("{\n");
+        String quote = "\"";
+
+        for (Map.Entry<String, String> map : params.entrySet()) {
+            toJsonStr
+                    .append(quote)
+                    .append(map.getKey())
+                    .append(quote)
+                    .append(":")
+                    .append(quote)
+                    .append(map.getValue())
+                    .append(quote)
+                    .append(",\n");
+        }
+        toJsonStr.append("}");
+
+        return toJsonStr.toString();
+    }
+
+
+
+    // This is a temporary measure. The Strategy Pattern will be applied in a later version
+    @Override
+    public boolean selectSwitchResponseStrategy(Optional<PaymentInvoiceDto> paymentInvoiceDto,
+                                                String strippedAmount, String requestSwitch,
+                                                Map<String, String> parameterMap) {
+        LOGGER.info("Processing response from {} with response code {}",
+                requestSwitch,
+                parameterMap.get("status"));
+
+        switch(requestSwitch.toLowerCase()) {
+            case "remita": {
+
+                // Retreive the transactionId for Remita
+                String transactionId = parameterMap.get("rrr");
+                String orderId = parameterMap.get("orderId");
+                String amount = parameterMap.get("amount");
+                // To care for the requery timeout issue
+                String status = parameterMap.get("status");
+
+                // Check if the transactionId was found
+                transactionId = (transactionId != null)?transactionId:"";
+                orderId = (orderId != null)?orderId:"";
+
+                if((!transactionId.isEmpty() && !orderId.isEmpty())
+                        && (status.equals("00") || status.equals("01"))
+                        || (status.equals("021")))
+                    return true;
+
+            }
+
+        }
+        LOGGER.info("*** Payment Processor returned an unsuccessful status!***");
+        return false;
+    }
+
+    @Override
+    public String buildFeeLabel(FeeBuilderDto feeBuilderDto) {
+        if(feeBuilderDto == null) return "";
+
+        if(AppConstant.FeeStrategy.FLAT.name().equalsIgnoreCase(feeBuilderDto.getStrategyName())) {
+            return MessageFormat.format(feeBuilderDto.getStrategyExpression(),
+                    feeBuilderDto.getActualValue().doubleValue());
+        }else if(AppConstant.FeeStrategy.PERCENTAGE.name().equalsIgnoreCase(feeBuilderDto.getStrategyName())) {
+            return MessageFormat.format(feeBuilderDto.getStrategyExpression(),
+                    feeBuilderDto.getActualValue().longValue(),
+                    feeBuilderDto.getSelectedFormLabel());
+        }else if(AppConstant.FeeStrategy.PER.name().equalsIgnoreCase(feeBuilderDto.getStrategyName())) {
+            return MessageFormat.format(feeBuilderDto.getStrategyExpression(),
+                    feeBuilderDto.getActualValue().doubleValue(),
+                    feeBuilderDto.getAdditionalValue(),
+                    feeBuilderDto.getSelectedFormLabel());
+        }
+        return "";
+    }
+
+    @Override
+    public long convertToKobo(final double amount) {
+        return (long)(amount * 100);
+    }
+}

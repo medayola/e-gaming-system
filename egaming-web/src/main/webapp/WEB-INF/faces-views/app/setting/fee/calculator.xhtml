@@ -1,0 +1,367 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">System Attachment Type</ui:define>
+
+    <ui:define name="viewname">Attachments Type</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewParam name="pid" value="#{feeCalculatorMB.policyDtoId}" required="false"/>
+            <f:viewAction action="#{feeCalculatorMB.initNew}"/>
+            <f:viewAction action="#{feeCalculatorMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="appRoleForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-calculator"></i> Premium Calculator</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by Rule Name"
+                                             value="#{feeCalculatorMB.searchEntry}">
+                                    <p:ajax listener="#{feeCalculatorMB.filterList}" update="permID"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <div class="chat">
+                            <p:dataTable id="permID" var="entity" value="#{feeCalculatorMB.feeCalculatorRuleDtoList}"
+                                         reflow="true"
+                                         rowKey="#{entity.id}"
+                                         paginatorPosition="bottom"
+                                         rendered="#{p:ifAllGranted('ROLE_LIST_ATTACHMENT')}"
+                                         paginator="true" rows="10">
+
+                                <f:facet name="header">
+                                     Premium Calculator Rule List
+                                </f:facet>
+
+                                <p:column headerText="Name" sortBy="#{entity.ruleName}">
+                                    <h:commandLink type="button" >
+                                        #{entity.ruleName}
+                                        <p:ajax listener="#{feeCalculatorMB.onFeeCalculatorRuleSelected(entity)}"
+                                                update="@form:groupPanelId @form:attachPanelist" event="click"/>
+                                    </h:commandLink>
+                                </p:column>
+
+                                <p:column headerText="Expression" sortBy="#{entity.ruleExpression}">
+                                    <h:outputText value="#{entity.ruleExpression}"/>
+                                </p:column>
+
+                                <p:column headerText="Result" sortBy="#{entity.ruleOutcome}">
+                                    <h:outputText value="#{entity.ruleOutcome}"/>
+                                </p:column>
+
+
+                                <p:column headerText="Action" width="10%">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_ATTACHMENT')}">
+                                        <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{feeCalculatorMB.onEditFeeCalculatorRuleDtoSelected(entity)}"
+                                                event="click" update="@form:newPanel"/>
+                                    </h:commandLink>
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_ATTACHMENT')}">
+                                        <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{feeCalculatorMB.onDeleteFeeCalculatorRuleDtoSelected(entity)}"
+                                                event="click" update="permID"/>
+                                    </h:commandLink>
+                                </p:column>
+                            </p:dataTable>
+                        </div>
+
+                        <div class="chat">
+                            <p:outputPanel id="attachPanelist" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
+                                <p:panel header="Fee Info for #{feeCalculatorMB.selectedFeeCalculatorRuleDto.ruleName}"
+                                         style="margin: 2% 0px"
+                                         rendered="#{not feeCalculatorMB.toggle}">
+
+                                    <p style="margin: 2% 0px ">
+                                        Add and Modify Fee for this Premium Calculator.<br />
+                                        The Fee(s) you add will be used to compute the premium amount for this Rule
+                                        Option<br /><br />
+                                        <i>Click <strong>#{feeCalculatorMB.selectedFeeCalculatorRuleDto.ruleName}</strong></i>
+                                        to switch back to the Fee Calculator Rule Screen.
+                                    </p>
+
+                                    <p:dataTable id="attachment_id" var="entity"
+                                                 value="#{feeCalculatorMB.feeCalculatorDtoList}"
+                                                 reflow="true"
+                                                 rowKey="#{entity.id}"
+                                                 paginatorPosition="bottom"
+                                                 rendered="#{p:ifAllGranted('ROLE_LIST_ATTACHMENT')}"
+                                                 paginator="true" rows="10">
+
+                                        <f:facet name="header">
+                                            Fee Calculator List
+                                        </f:facet>
+
+                                        <p:column headerText="Name" sortBy="#{entity.label}">
+                                            <h:outputText value="#{entity.label}"/>
+                                        </p:column>
+
+                                        <p:column headerText="Source" sortBy="#{entity.formFieldLabel}">
+                                            <h:outputText value="#{entity.formFieldLabel}"/>
+                                        </p:column>
+
+                                        <p:column headerText="Action" width="10%">
+                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_ATTACHMENT')}">
+                                                <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                                <p:ajax listener="#{feeCalculatorMB.onEditFeeCalculatorDtoSelected(entity)}"
+                                                        event="click"
+                                                        update="@form:newFeeCalc"
+                                                        />
+                                            </h:commandLink>
+
+                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_ATTACHMENT')}">
+                                                <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                                <p:ajax listener="#{feeCalculatorMB.onDeleteFeeCalculatorDtoSelected(entity)}"
+                                                        event="click" update="@form:newFeeCalc attachPanelist"
+                                                        />
+                                            </h:commandLink>
+                                        </p:column>
+                                    </p:dataTable>
+                                </p:panel>
+                            </p:outputPanel>
+                        </div>
+                    </div>
+                    <!-- RIGHT PANE -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <p:outputPanel id="groupPanelId" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
+                            <p:panel id="newPanel" header="Add/Edit Premium Calculator Rule"
+                                     rendered="#{feeCalculatorMB.toggle}">
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+                                    <p:outputLabel value="Rule Name:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple" value="#{feeCalculatorMB.feeCalculatorRuleDto.ruleName}"
+                                                 placeholder="i.e. OfficeBuildingPublicPrivate"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Rule Name"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Rule Expression:" for="acSimple1" style="font-weight: bold"/>
+                                    <p:outputPanel >
+                                        <p:panelGrid layout="grid" columns="2"
+                                                     columnClasses="ui-grid-col-10,ui-grid-col-2"
+                                                     style="padding: 0px !important;">
+                                            <p:inputText id="acSimple1"
+                                                         value="#{feeCalculatorMB.feeCalculatorRuleDto.ruleExpression}"
+                                                         placeholder="i.e. input.label >= 5"
+                                                         required="true"
+                                                         requiredMessage="Please enter the Rule Name"
+                                                         style="margin-bottom:5px;" />
+                                            <p:commandButton id="exprBtn" value="..." type="button" />
+                                        </p:panelGrid>
+
+                                        <p:overlayPanel id="expr" for="exprBtn"
+                                                        style="width: 250px;"
+                                                        showEffect="fade" hideEffect="fade"
+                                                        dismissable="false" showCloseIcon="true">
+                                            <div class="ui-g-12" style="overflow: hidden">
+                                                <p:selectOneMenu id="exprBdr"
+                                                                 value="#{feeCalculatorMB.feeCalculatorRuleDto.formLabel}"
+                                                                 required="true" requiredMessage="Please Select Form Field">
+                                                    <f:selectItem itemLabel="Select Field" itemValue="" />
+                                                    <f:selectItems value="#{feeCalculatorMB.allFormComponentMap}"/>
+                                                    <p:ajax event="change" update="exprBdr"  />
+                                                </p:selectOneMenu>
+                                            </div>
+
+                                                <div class="ui-g-8">
+                                                    <p:inputText value="#{feeCalculatorMB.selectedFormLabel}" >
+                                                        <p:ajax event="blur"
+                                                                listener="#{feeCalculatorMB.buildRulesExpression}"
+                                                                update="acSimple1" />
+                                                    </p:inputText>
+                                                </div>
+                                                <div class="ui-g-4">
+                                                    <p:selectOneMenu id="operatorId"
+                                                                     value="#{feeCalculatorMB.selectedOperator}"
+                                                                     required="true" requiredMessage="Please Select Form Field">
+                                                        <f:selectItem itemLabel="Select Field" itemValue="" />
+                                                        <f:selectItem itemLabel="Equals" itemValue="==" />
+                                                        <f:selectItem itemLabel="Greater Than or Equals" itemValue="gt=" />
+                                                        <f:selectItem itemLabel="Less Than or Equals" itemValue="ls=" />
+                                                        <f:selectItem itemLabel="Not Equals" itemValue="!=" />
+                                                        <f:selectItem itemLabel="Greater Than" itemValue="gt" />
+                                                        <f:selectItem itemLabel="Less Than" itemValue="gt" />
+                                                        <p:ajax event="change" update="operatorId acSimple1"
+                                                                listener="#{feeCalculatorMB.buildRulesExpression}" />
+                                                    </p:selectOneMenu>
+                                                </div>
+
+                                        </p:overlayPanel>
+
+                                    </p:outputPanel>
+
+                                    <p:outputLabel value="Rule Action Name:" for="acSimple2" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple2" value="#{feeCalculatorMB.feeCalculatorRuleDto.ruleOutcome}"
+                                                 placeholder="i.e. OBPP-ACTION"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Rule Action Name"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Rule Priority:" for="acSimple3" style="font-weight: bold"/>
+                                    <p:spinner id="acSimple3"
+                                               value="#{feeCalculatorMB.feeCalculatorRuleDto.rulePriority}"
+                                               placeholder="(Between 1 - 10) i.e. 1"
+                                               min="1" max="10"
+                                               required="true"
+                                               requiredMessage="Please enter the Rule Priority Value"
+                                               style="margin-bottom:5px; width: 20%;"/>
+
+                                    <p:outputLabel value="Rule Category Name:" for="acSimple4" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple4"
+                                                 value="#{feeCalculatorMB.feeCalculatorRuleDto.ruleNamespace}"
+                                                 placeholder="i.e. occupier.liability"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Rule Category Name"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Rule Description:" for="acSimple5" style="font-weight: bold"/>
+                                    <p:inputTextarea id="acSimple5"
+                                                     value="#{feeCalculatorMB.feeCalculatorRuleDto.ruleDescription}"
+                                                     rows="3"
+                                                     placeholder="This rule applies to all Single Occupier Building with occupant's more than 5 persons"
+                                                     style="margin-bottom:5px;"/>
+
+                                </p:panelGrid>
+
+                                <div  class="pull-right">
+                                    <p:commandButton id="addBtnId" actionListener="#{feeCalculatorMB.saveNewEntity}"
+                                                     value="Add Rule"
+                                                     icon="fa fa-plus"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_ATTACHMENT'))}"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{feeCalculatorMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+                                    <p:commandButton id="updateBtnId"
+                                                     actionListener="#{feeCalculatorMB.saveUpdatedEntity}"
+                                                     value="Save Update"
+                                                     icon="fa fa-pencil"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_ATTACHMENT'))}"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{not feeCalculatorMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+                                </div>
+                            </div>
+                        </p:panel>
+
+                            <p:panel id="newFeeCalc" header="Add/Edit a Fee Calculation"
+                                     rendered="#{not feeCalculatorMB.toggle}">
+                                <div class="card card-w-title half_box">
+
+                                    <p:panelGrid id="roleAttach1" columns="2"
+                                                 styleClass="form-group ui-panelgrid-blank"
+                                                 columnClasses="ui-md-6 ui-md-6"
+                                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                                 layout="grid">
+                                        <p:inputNumber id="amt" value="#{feeCalculatorMB.feeCalculatorDto.value}"
+                                                       required="true" styleClass="form-control"
+                                                       requiredMessage="Please enter the amount"
+                                                       validatorMessage="Please enter Numbers Only"
+                                                       symbol="&#8358; " symbolPosition="p"
+                                                       decimalSeparator="." thousandSeparator=","
+                                                       decimalPlaces="2" placeholder="i.e. 5000"/>
+
+                                        <p:selectOneMenu id="sel"
+                                                         value="#{feeCalculatorMB.feeCalculatorDto.feeCalculatorStrategyId}"
+                                                         required="true" requiredMessage="Please Select A Fee Type">
+                                            <f:selectItem itemLabel="Select Fee Type" itemValue="" />
+                                            <f:selectItems value="#{feeCalculatorMB.feeStrategyMap}"/>
+                                            <p:ajax event="change" update="sel additionalFieldId"
+                                                    listener="#{feeCalculatorMB.onFeeStrategySelected}"/>
+                                        </p:selectOneMenu>
+                                    </p:panelGrid>
+                                    <p:outputPanel id="additionalFieldId">
+                                        <p:panelGrid id="feeField" columns="#{(feeCalculatorMB.showFieldToggle)?2:1}"
+                                                     styleClass="form-group ui-panelgrid-blank"
+                                                     style="border-bottom: solid thin #cccccc; border-top: solid thin #cccccc; margin-bottom: 5px;"
+                                                     columnClasses="ui-md-6 ui-md-6"
+                                                     rendered="#{feeCalculatorMB.showFormToggle}"
+                                                     layout="grid">
+                                            <p:inputNumber id="additionValue"
+                                                           value="#{feeCalculatorMB.feeCalculatorDto.additionalValue}"
+                                                           required="true" styleClass="form-control"
+                                                           requiredMessage="Please enter the additional value"
+                                                           rendered="#{feeCalculatorMB.showFieldToggle}"
+                                                           thousandSeparator=","
+                                                           decimalPlaces="0"
+                                                           placeholder="i.e 10" />
+
+                                            <p:selectOneMenu id="sel1"
+                                                             value="#{feeCalculatorMB.feeCalculatorDto.formFieldLabel}"
+                                                             required="true" requiredMessage="Please Select a Field">
+                                                <f:selectItem itemLabel="Select..." itemValue="" />
+                                                <f:selectItems value="#{feeCalculatorMB.controlListMap}"/>
+                                            </p:selectOneMenu>
+                                        </p:panelGrid>
+                                    </p:outputPanel>
+
+                                    <div  class="pull-right">
+                                        <p:commandButton id="addBtnId1"
+                                                         actionListener="#{feeCalculatorMB.saveFee}"
+                                                         value="Add Fee"
+                                                         icon="fa fa-plus"
+                                                         disabled="#{not (p:ifAllGranted('ROLE_CREATE_ATTACHMENT'))}"
+                                                         update="@form:attachPanelist @form:groupPanelId newFeeCalc"
+                                                         rendered="#{feeCalculatorMB.newAndEditBtn}"
+                                                         style="margin-bottom:10px;"/>
+
+                                        <p:commandButton id="updateBtnId1"
+                                                         actionListener="#{feeCalculatorMB.saveUpdatedFee}"
+                                                         value="Save Update"
+                                                         icon="fa fa-pencil"
+                                                         disabled="#{not (p:ifAllGranted('ROLE_MODIFY_ATTACHMENT'))}"
+                                                         update="@form:attachPanelist @form:groupPanelId newFeeCalc"
+                                                         rendered="#{not feeCalculatorMB.newAndEditBtn}"
+                                                         style="margin-bottom:10px;"/>
+                                    </div>
+                                </div>
+                            </p:panel>
+                        </p:outputPanel>
+                    </div>
+
+
+                </div>
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

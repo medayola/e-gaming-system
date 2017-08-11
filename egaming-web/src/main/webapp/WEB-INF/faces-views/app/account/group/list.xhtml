@@ -1,0 +1,148 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">User Groups</ui:define>
+
+    <ui:define name="viewname">User Groups</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{appGroupMB.initNew}"/>
+            <f:viewAction action="#{appGroupMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+
+    <ui:define name="head">
+        <style type="text/css">
+            .ui-steps .ui-steps-item {
+                width: 25%;
+            }
+        </style>
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form id="appGroupForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_USER_GROUP')}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- Left Side -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <!-- PAGE HEADING -->
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-users"></i> Group Permission</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by Group Name"
+                                             value="#{appGroupMB.searchEntry}">
+                                    <p:ajax listener="#{appGroupMB.filterList}" update="groupListId"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+
+                            <div style="clear: both; display: block; margin-bottom: 5px; padding: 5px;">
+                                Manage User Groups created by clicking on the Group name. This will allow
+                                the grouping of permissions for easier user management.
+                            </div>
+
+                        </div>
+                        <!-- END PAGE HEADING -->
+
+                        <div class="chat">
+                            <p:dataGrid id="groupListId" var="entity"
+                                        value="#{appGroupMB.appGroupList}" columns="1"
+                                        layout="grid" rows="5"
+                                        rendered="#{p:ifAllGranted('ROLE_LIST_GROUP')}"
+                                        paginator="true" paginatorPosition="bottom" style="">
+
+                                <f:facet name="header">
+                                    User Group List
+                                </f:facet>
+
+                                <p:panel style="width: 100%; overflow: hidden"
+                                         rendered="#{p:ifAllGranted('ROLE_LIST_GROUP')}">
+                                    <h:commandLink type="button"
+                                    >
+                                        #{entity.name}
+                                        <p:ajax listener="#{appGroupMB.onSelectedAppGroup(entity)}" event="click"
+                                                update="groupListId"/>
+                                    </h:commandLink>
+
+                                    <span class="pull-right" >
+                                        <h:commandLink type="button" rendered="#{p:ifAllGranted('ROLE_EDIT_GROUP')}">
+                                            <span class="fa fa-pencil" ></span>
+                                            <p:ajax listener="#{appGroupMB.onEditAppGroupSelected(entity)}" event="click"
+                                                    update="newGroupId"/>
+                                        </h:commandLink>
+                                        <h:commandLink type="button" rendered="#{p:ifAllGranted('ROLE_DELETE_GROUP')}">
+                                            <span class="fa fa-trash" ></span>
+                                            <p:ajax listener="#{appGroupMB.onDeleteAppGroupSelected(entity)}" event="click"
+                                                    update="groupListId"/>
+                                        </h:commandLink>
+                                    </span>
+                                </p:panel>
+
+                            </p:dataGrid>
+                        </div>
+                    </div>
+                    <!-- Right Side -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <p:panel id="newGroupId" header="Add/Edit User Group"
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_USER_GROUP')}">
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="rolePanel" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+                                    <p:outputLabel value="Group Name:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple" value="#{appGroupMB.appGroup.name}"
+                                                 placeholder="Administrator"
+                                                 required="true"
+                                                 requiredMessage="Please enter a group name"
+                                                 style="margin-bottom:10px;"/>
+
+                                    <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
+                                    <p:inputTextarea id="dd" value="#{appGroupMB.appGroup.description}"
+                                                     rows="3" placeholder="Full administrative control"
+                                                     required="true"
+                                                     requiredMessage="Please enter the Group Description"
+                                                     validatorMessage="Please enter a maximum of 80 letters with space inclusive"
+                                                     style="margin-bottom:5px;">
+                                        <f:validateLength maximum="80"/>
+                                    </p:inputTextarea>
+
+                                </p:panelGrid>
+
+                                <div  class="pull-right">
+                                    <p:commandButton id="addBtnId" actionListener="#{appGroupMB.saveNewEntity}"
+                                                     value="Add Group"
+                                                     icon="fa fa-plus"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_ADD_GROUP'))}"
+                                                     update="@form:groupListId newGroupId"
+                                                     rendered="#{appGroupMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+                                    <p:commandButton id="updateBtnId"
+                                                     actionListener="#{appGroupMB.saveUpdatedEntityWithoutRoles}"
+                                                     value="Save Update"
+                                                     icon="fa fa-pencil"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_EDIT_GROUP'))}"
+                                                     update="@form:groupListId newGroupId"
+                                                     rendered="#{not appGroupMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+
+                                </div>
+                            </div>
+                        </p:panel>
+                    </div>
+
+                </div>
+
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

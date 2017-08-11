@@ -1,0 +1,151 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Payment Status</ui:define>
+
+    <ui:define name="viewname">Payment Status</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{paymentStatusMB.initNew}"/>
+            <f:viewAction action="#{paymentStatusMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="beneficiaryTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-lock"></i> Payment Status</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by Payment Status Name"
+                                             value="#{paymentStatusMB.searchEntry}">
+                                    <p:ajax listener="#{paymentStatusMB.filterList}" update="permID"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; "> Payment Status helps you to manage defined payemnt status.
+                            <br />
+                            Here you can :
+                            <br /> 1.<strong>View</strong> payment status
+                            <br />2. <strong>Edit</strong> its details by clicking on <span class="fa fa-pencil" ></span>
+                            <br />  3. <strong>Delete</strong> existing payment status by clicking on <span class="fa fa-trash"></span>
+                            <br /> 4. <strong>Add</strong> new payment status by clicking on <span class="fa fa-plus"></span>
+
+                        </p>
+
+                        <div class="chat">
+                            <p:dataTable id="permID" var="entity"
+                                         value="#{paymentStatusMB.paymentStatusList}"
+                                         selection="#{paymentStatusMB.selectedPaymentStatus}"
+                                         reflow="true"
+                                         rowKey="#{entity.id}"
+                                         paginatorPosition="bottom"
+                                         paginator="true" rows="10">
+
+                                <f:facet name="header">
+                                    Payment Status List
+                                </f:facet>
+
+                                <p:column headerText="Payment Status" sortBy="#{entity.type}">
+                                    <h:outputText value="#{entity.type}"/>
+                                </p:column>
+
+
+
+                                <p:column headerText="Action" width="10%">
+                                    <h:commandLink type="button" >
+                                        <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{paymentStatusMB.onEditPaymentStatusDtoSelected(entity)}" event="click"
+                                                update="@form:newPanel"/>
+                                    </h:commandLink>
+                                    <h:commandLink type="button" >
+                                        <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{paymentStatusMB.onDeletePaymentStatusDtoSelected(entity)}"
+                                                event="click"
+                                                update="permID"/>
+                                    </h:commandLink>
+                                </p:column>
+
+                            </p:dataTable>
+                        </div>
+                    </div>
+                    <!-- RIGHT PANE -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <p:panel id="newPanel" header="Add/Edit Payment Status  Type"
+                        >
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+                                    <p:outputLabel value="Payment Status Name:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple" value="#{paymentStatusMB.paymentStatusDto.type}"
+                                                 placeholder="i.e. Paid "
+                                                 required="true"
+                                                 requiredMessage="Please enter the policy status"
+                                                 style="margin-bottom:5px;"/>
+
+
+
+                                </p:panelGrid>
+
+                                <div  class="pull-right">
+                                    <p:commandButton id="addBtnId" actionListener="#{paymentStatusMB.saveNewEntity}"
+                                                     value="Add Payment Status"
+                                                     icon="fa fa-plus"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{paymentStatusMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+                                    <p:commandButton id="updateBtnId"
+                                                     actionListener="#{paymentStatusMB.saveUpdatedEntity}"
+                                                     value="Save Update"
+                                                     icon="fa fa-pencil"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{not paymentStatusMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+                                </div>
+                            </div>
+                        </p:panel>
+                    </div>
+
+
+                </div>
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

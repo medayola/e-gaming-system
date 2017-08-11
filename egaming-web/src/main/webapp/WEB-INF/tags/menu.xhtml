@@ -1,0 +1,271 @@
+<ui:composition 
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:pa="http://primefaces.org/atlantis">
+    
+    <div class="layout-sidebar layout-sidebar-light">
+        <pa:tabMenu>
+            <pa:tab icon="fa fa-cube" title="Features">
+                <h:form id="menu-form">
+                    <pa:menu widgetVar="me">
+                        <p:menuitem id="om_dashboard" value="Dashboard" icon="fa fa-fw fa-home" actionListener="#{navigationMB.redirectToHome('welcome')}" ajax="false"/>
+                        <p:submenu id="um_customization2" label="Agent Management" icon="fa fa-fw fa-user"
+                                   rendered="#{(p:ifAllGranted('ROLE_MANAGE_AGENT'))}">
+                            <p:menuitem id="menu1" value="Pending Review" icon="fa fa-pencil-square-o"
+                                        rendered="#{(p:ifAllGranted('ROLE_MANAGE_PENDING_AGENT_APPLICATION'))}"
+                                        actionListener="#{navigationMB.redirectToPage('agent/registered/list?rt=REVIEW')}" ajax="false"/>
+                            <p:menuitem id="menu2" value="Pending Approval" icon="fa fa-pencil-square-o"
+                                        rendered="#{(p:ifAllGranted('ROLE_MANAGE_REVIEW_AGENT_APPLICATION'))}"
+                                        actionListener="#{navigationMB.redirectToPage('agent/registered/list?rt=FINAL_REVIEW')}" ajax="false"/>
+                            <p:menuitem id="menu3" value="Manage Agent" icon="fa fa-fw fa-users"
+                                        rendered="false"
+                                        actionListener="#{navigationMB.redirectToPage('agent/register/list')}" ajax="false"/>
+                        </p:submenu>
+
+                        <p:submenu id="um_customization3" label=" My Policy" icon="fa fa-umbrella">
+
+                        <p:menuitem id="view_policy" value="View Policy" icon="fa fa-eye"
+                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                    actionListener="#{navigationMB.redirectToPage('setting/policy/user-policy')}" ajax="false" />
+                        <p:menuitem id="buy_policy_status" value="Buy Policy" icon="fa fa-shopping-cart"
+                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                    actionListener="#{navigationMB.redirectToHome('/ss/buy-policy')}" ajax="false" />
+                        </p:submenu>
+
+                        <p:submenu id="om_components" label="Reports" icon="fa fa-fw fa-book" rendered="false">
+                            <p:menuitem id="om_sample" value="Sample Page" icon="fa fa-fw fa-columns" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_forms" value="Forms" icon="fa fa-fw fa-code" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_data" value="Data" icon="fa fa-fw fa-table" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_panels" value="Panels" icon="fa fa-fw fa-list-alt" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_overlays" value="Overlays" icon="fa fa-fw fa-square" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_menus" value="Menus" icon="fa fa-fw fa-minus-square-o" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_messages" value="Messages" icon="fa fa-fw fa-circle-o-notch" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_charts" value="Charts" icon="fa fa-fw fa-area-chart" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_file" value="File" icon="fa fa-fw fa-arrow-circle-o-up" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_misc" value="Misc" icon="fa fa-fw fa-user-secret" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                        </p:submenu>
+
+                        <p:submenu id="om_settings" label="System Settings" icon="fa fa-fw fa-sitemap" rendered="false">
+                            <p:menuitem id="om_systemAttachment" value="System Attachments" icon="fa fa-cogs" actionListener="#{systemAttachmentMB.redirectToPage('setting/attachment/list')}" ajax="false" />
+                            <p:menuitem id="om_forms1" value="Forms" icon="fa fa-fw fa-code" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_data23" value="Data" icon="fa fa-fw fa-table" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+
+                        </p:submenu>
+                        <p:menuitem id="om_db_landing" value="Landing" icon="fa fa-fw fa-certificate"
+                                    rendered="false"
+                                    actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false"/>
+                        <p:submenu id="om_default" label="Template Pages" icon="fa fa-fw fa-life-saver" rendered="false">
+                            <p:menuitem id="om_empty" value="Empty Page" icon="fa fa-fw fa-square-o" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_login" value="Login Page" icon="fa fa-fw fa-sign-in" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_error" value="Error Page" icon="fa fa-fw fa-exclamation-circle" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_404" value="404 Page" icon="fa fa-fw fa-times" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                            <p:menuitem id="om_access" value="Access Denied Page" icon="fa fa-fw fa-exclamation-triangle" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
+                        </p:submenu>
+                        <p:submenu id="om_hierarchy" label="Menu Hierarchy" icon="fa fa-fw fa-gg" rendered="false">
+                            <p:submenu id="om_sm1" label="Submenu 1" icon="fa fa-fw fa-sign-in">
+                                <p:submenu id="om_sm11" label="Submenu 1.1" icon="fa fa-fw fa-sign-in">
+                                    <p:menuitem id="om_lnk111" value="Link 1.1.1" icon="fa fa-fw fa-sign-in" url="#" />
+                                    <p:menuitem id="om_lnk112" value="Link 1.1.2" icon="fa fa-fw fa-sign-in" url="#" />
+                                    <p:menuitem id="om_lnk113" value="Link 1.1.3" icon="fa fa-fw fa-sign-in" url="#" />
+                                </p:submenu>
+                                <p:submenu id="om_sm12" label="Submenu 1.2" icon="fa fa-fw fa-sign-in">
+                                    <p:menuitem id="om_lnk121" value="Link 1.2.1" icon="fa fa-fw fa-sign-in" url="#" />
+                                </p:submenu>
+                            </p:submenu>
+                            <p:submenu id="om_sm2" label="Submenu 2" icon="fa fa-fw fa-sign-in">
+                                <p:submenu id="om_sm21" label="Submenu 2.1" icon="fa fa-fw fa-sign-in">
+                                    <p:menuitem id="om_lnk211" value="Link 2.1.1" icon="fa fa-fw fa-sign-in" url="#" />
+                                    <p:menuitem id="om_lnk212" value="Link 2.1.2" icon="fa fa-fw fa-sign-in" url="#" />
+                                </p:submenu>
+                                <p:submenu id="om_sm22" label="Submenu 2.2" icon="fa fa-fw fa-sign-in">
+                                    <p:menuitem id="om_lnk221" value="Link 2.2.1" icon="fa fa-fw fa-sign-in" url="#" />
+                                </p:submenu>
+                            </p:submenu>
+                        </p:submenu>
+                        <p:menuitem id="om_doc" value="Documentation" icon="fa fa-fw fa-book"
+                                    rendered="false"
+                                    actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false"/>
+                    </pa:menu>
+                </h:form>
+            </pa:tab>
+
+             <pa:tab icon="fa fa-sliders" title="Settings">
+                 <h:form id="form-settingId">
+                     <pa:menu widgetVar="setting">
+                        <p:submenu id="om_policy_mgmt" label="Policy Management" icon="fa fa-fw fa-umbrella"
+                                   rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                             <p:menuitem id="om_policy_type" value="Manage Policy Type" icon="fa fa-fw fa-columns"
+                                         actionListener="#{navigationMB.redirectToPage('setting/policy/list')}"
+                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
+                                         ajax="false" />
+
+                            <p:menuitem id="om_fee_calc" value="Fee Strategy" icon="fa fa-fw fa-puzzle-piece"
+                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
+                                         actionListener="#{navigationMB.redirectToPage('setting/fee/strategy')}" ajax="false" />
+
+                        </p:submenu>
+
+                         <p:submenu id="om_payment_mgmt" label="Payment Management" icon="fa fa-fw fa-money"
+                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                             <p:menuitem id="om_payment_status" value="Payment Status " icon="fa fa-fw fa-columns"
+                                         actionListener="#{navigationMB.redirectToPage('setting/payment/status')}"
+                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
+                                         ajax="false" />
+                             <p:menuitem id="om_payment_method" value="Payment Method" icon="fa fa-fw fa-bank"
+                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                         actionListener="#{navigationMB.redirectToPage('setting/payment/method')}" ajax="false" />
+                             <p:menuitem id="om_payment_Option" value="Payment Options" icon="fa fa-fw fa-calculator"
+                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
+                                         actionListener="#{navigationMB.redirectToPage('setting/payment/option')}" ajax="false" />
+
+                         </p:submenu>
+
+                         <p:submenu id="om_components2" label="Sharing Management" icon="fa fa-fw fa-sitemap" rendered="true">
+                             <p:menuitem id="om_sample2" value="Manage Scheme" icon="fa fa-fw fa-gears"
+                                         actionListener="#{navigationMB.redirectToPage('setting/settlement/scheme')}" ajax="false" />
+                             <p:menuitem id="om_forms2" value="Manage Payee" icon="fa fa-fw fa-user"
+                                         actionListener="#{navigationMB.redirectToPage('setting/settlement/payee')}" ajax="false" />
+
+
+                            <p:menuitem id="om_forms5" value="Manage Payee Type" icon="fa fa-fw fa-users"
+                                         actionListener="#{navigationMB.redirectToPage('setting/settlement/payee-type')}" ajax="false" />
+                             <p:menuitem id="om_data2" value="Manage Strategy" icon="fa fa-fw fa-table"
+                                         actionListener="#{navigationMB.redirectToPage('setting/settlement/strategy')}" ajax="false" />
+                        </p:submenu>
+                        <p:menuitem id="om_system" value="Manage Attachment" icon="fa fa-fw fa-paperclip"
+                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                    actionListener="#{navigationMB.redirectToPage('setting/attachment/list')}" ajax="false" />
+
+                         <p:menuitem id="om_company_type" value="Manage Bank" icon="fa fa-fw fa-bank"
+                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                     actionListener="#{navigationMB.redirectToPage('setting/bank/list')}" ajax="false" />
+
+                         <p:menuitem id="om_bank" value="Manage Company Type" icon="fa fa-fw fa-briefcase"
+                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                     actionListener="#{navigationMB.redirectToPage('setting/company/type')}" ajax="false" />
+
+                         <p:menuitem id="om_agent_type" value="Manage Agent Type" icon="fa fa-fw fa-cloud"
+                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                     actionListener="#{navigationMB.redirectToPage('setting/agent/type')}" ajax="false" />
+
+
+                     </pa:menu>
+                 </h:form>
+            </pa:tab>
+
+             <pa:tab icon="fa fa-users" title="User Management">
+                 <h:form id="user-mgmt">
+                     <pa:menu widgetVar="me">
+                         <p:menuitem id="om_userMgmt" value="Manage User" icon="fa fa-fw fa-user"
+                                     rendered="#{(p:ifAllGranted('ROLE_MANAGE_USER'))}"
+                                     actionListener="#{navigationMB.redirectToPage('account/user/list')}" ajax="false"/>
+                         <p:menuitem id="om_userType" value="Manage User Type" icon="fa fa-fw fa-user"
+                                     rendered="#{(p:ifAllGranted('ROLE_MANAGE_USER_TYPE'))}"
+                                     actionListener="#{navigationMB.redirectToPage('account/type/list')}" ajax="false"/>
+                         <p:menuitem id="om_userGroup" value="Manage Group" icon="fa fa-fw fa-users"
+                                     rendered="#{(p:ifAllGranted('ROLE_MANAGE_USER_GROUP'))}"
+                                     actionListener="#{navigationMB.redirectToPage('account/group/list')}" ajax="false"/>
+                         <p:menuitem id="om_userPerm" value="Manage Permission" icon="fa fa-fw fa-lock"
+                                     rendered="#{(p:ifAllGranted('ROLE_MANAGE_PERMISSION'))}"
+                                     actionListener="#{navigationMB.redirectToPage('account/authority/permission')}" ajax="false"/>
+
+                         <p:menuitem id="usr_userPerm" value="Assign Permission" icon="fa fa-fw fa-lock" rendered="false"
+                                     actionListener="#{navigationMB.redirectToPage('account/user/permission?i=69B4E1CBF0550A1D8365CB9435395320FE30A4014D08F4AC2CF7D678948555BD8005449D42AEC52CFA04BC7CAF78B134')}" ajax="false"/>
+                     </pa:menu>
+                 </h:form>
+            </pa:tab>
+
+            <pa:tab icon="fa fa-fw fa-book" title="Report"
+                    rendered="#{(p:ifAllGranted('ROLE_VIEW_REPORT'))}">
+                    <div class="inbox-tab">
+                        <h:form id="rpt-mgmt">
+                            <pa:menu widgetVar="me">
+                                <p:submenu id="om_agent_rpts2" label="Agent"
+                                           icon="fa fa-fw fa-sitemap" rendered="true">
+
+                                    <p:menuitem id="om_allAgentRpt" value="All Registration"
+                                                icon="fa fa-fw fa-users"
+                                                rendered="#{(p:ifAllGranted('ROLE_VIEW_AGENT_ENROLLMENT_REPORT'))}"
+                                                actionListener="#{navigationMB.redirectToPage('report/agent/list?rt=A')}"
+                                                ajax="false"/>
+
+                                    <p:menuitem id="om_approvedAgentPRT" value="Approved Registration"
+                                                icon="fa fa-fw fa-thumbs-up"
+                                                rendered="#{(p:ifAllGranted('ROLE_VIEW_APPROVED_ENROLLMENT_REPORT'))}"
+                                                actionListener="#{navigationMB.redirectToPage('report/agent/list?rt=AP')}"
+                                                ajax="false"/>
+
+                                    <p:menuitem id="om_declinedAgentRpt" value="Declined Registration"
+                                                icon="fa fa-fw fa-thumbs-down"
+                                                rendered="#{(p:ifAllGranted('ROLE_VIEW_DECLINED_ENROLLMENT_REPORT'))}"
+                                                actionListener="#{navigationMB.redirectToPage('report/agent/list?rt=DC')}"
+                                                ajax="false"/>
+                                </p:submenu>
+
+                            </pa:menu>
+                        </h:form>
+                    </div>
+                </pa:tab>
+
+            <pa:tab icon="fa fa-calendar-o" title="Calendar" rendered="false" >
+                <div class="calendar-tab" style="display: none;">
+                    <ul>
+                        <li class="clearfix">
+                            <div class="calendar-event-date">
+                                <span>21</span>
+                                <span>OCT</span>
+                            </div>
+                            <div class="calendar-event-detail">
+                                <span class="calendar-event-title">Project Meeting</span>
+                                <i class="fa fa-map-marker"></i>
+                                <span class="calendar-event-location">Chicago</span>
+                                <span class="calendar-event-rsvp calendar-event-rsvp-yes">Going</span>
+                            </div>
+                        </li>
+                        <li class="clearfix">
+                            <div class="calendar-event-date">
+                                <span>13</span>
+                                <span>NOV</span>
+                            </div>
+                            <div class="calendar-event-detail">
+                                <span class="calendar-event-title">Presentation 1</span>
+                                <i class="fa fa-map-marker"></i>
+                                <span class="calendar-event-location">New York</span>
+                                <span class="calendar-event-rsvp calendar-event-rsvp-yes">Going</span>
+                            </div>
+                        </li>
+                        <li class="clearfix">
+                            <div class="calendar-event-date">
+                                <span>01</span>
+                                <span>DEC</span>
+                            </div>
+                            <div class="calendar-event-detail">
+                                <span class="calendar-event-title">Presentation 2</span>
+                                <i class="fa fa-map-marker"></i>
+                                <span class="calendar-event-location">New York</span>
+                                <span class="calendar-event-rsvp calendar-event-rsvp-maybe">Maybe</span>
+                            </div>
+                        </li>
+                        <li class="clearfix">
+                            <div class="calendar-event-date">
+                                <span>25</span>
+                                <span>DEC</span>
+                            </div>
+                            <div class="calendar-event-detail">
+                                <span class="calendar-event-title">New Year Party</span>
+                                <i class="fa fa-map-marker"></i>
+                                <span class="calendar-event-location">San Francisco</span>
+                                <span class="calendar-event-rsvp calendar-event-rsvp-maybe">Maybe</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </pa:tab>
+
+        </pa:tabMenu>
+    </div>
+    
+</ui:composition>

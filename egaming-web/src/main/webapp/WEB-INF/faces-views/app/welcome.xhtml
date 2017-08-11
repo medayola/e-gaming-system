@@ -1,0 +1,469 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{dashboardMB.initDashboardContent}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="title">Dashboard</ui:define>
+
+    <ui:define name="viewname">Dashboard</ui:define>
+
+    <ui:define name="head">
+        <script type="text/javascript">
+            //<![CDATA[
+            function skinBar() {
+                this.cfg.shadow = false;
+                this.cfg.title = '';
+                this.cfg.seriesColors = ['#68bafc', '#f97bb2'];
+                this.cfg.grid = {
+                    background: '#ffffff',
+                    borderColor: '#ffffff',
+                    gridLineColor: '#F5F5F5',
+                    shadow: false
+                };
+                this.cfg.axesDefaults = {
+                    borderWidth: 0.1,
+                    borderColor: 'bdbdbd',
+                    rendererOptions: {
+                        textColor: '#666F77'
+                    }
+                };
+                this.cfg.seriesDefaults = {
+                    shadow: false,
+                    lineWidth: 1,
+                    renderer: $.jqplot.BarRenderer,
+                    markerOptions: {
+                        shadow: false,
+                        size: 7,
+                        style: 'circle'
+                    }
+                }
+            }
+            //]]>
+        </script>
+        <style type="text/css">
+            .main-content {
+                padding: 0;
+            }
+        </style>
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form>
+        <div class="ui-g dashboard">
+            <div class="ui-g-12 ui-md-6 ui-lg-3">
+                <div class="ui-g card overview-box overview-box-1">
+                    <div class="ui-g-4 overview-box-icon">
+                        <i class="fa fa-inbox"></i>
+                    </div>
+                    <div class="ui-g-8">
+                        <span class="overview-box-count">0</span>
+                        <span class="overview-box-name">Occupier's Liability</span>
+                    </div>
+                    <div class="ui-g-12 overview-box-footer">
+                        <!--%12 more than yesterday-->
+                    </div>
+                </div>
+            </div>
+            <div class="ui-g-12 ui-md-6 ui-lg-3">
+                <div class="ui-g card overview-box overview-box-2">
+                    <div class="ui-g-4 overview-box-icon">
+                        <i class="fa fa-map-marker"></i>
+                    </div>
+                    <div class="ui-g-8">
+                        <span class="overview-box-count">0</span>
+                        <span class="overview-box-name">Builder's Liability</span>
+                    </div>
+                    <div class="ui-g-12 overview-box-footer">
+                        <!--%20 less than yesterday-->
+                    </div>
+                </div>
+            </div>
+            <div class="ui-g-12 ui-md-6 ui-lg-3">
+                <div class="ui-g card overview-box overview-box-3">
+                    <div class="ui-g-4 overview-box-icon">
+                        <i class="fa fa-cloud"></i>
+                    </div>
+                    <div class="ui-g-8">
+                        <span class="overview-box-count">0</span>
+                        <span class="overview-box-name">3rd party Insurance</span>
+                    </div>
+                    <div class="ui-g-12 overview-box-footer">
+                        <!--%20 more than last week-->
+                    </div>
+                </div>
+            </div>
+            <div class="ui-g-12 ui-md-6 ui-lg-3">
+                <div class="ui-g card overview-box overview-box-4">
+                    <div class="ui-g-4 overview-box-icon">
+                        <i class="fa fa-key"></i>
+                    </div>
+                    <div class="ui-g-8">
+                        <span class="overview-box-count">4</span>
+                        <span class="overview-box-name">Login Attempts</span>
+                    </div>
+                    <div class="ui-g-12 overview-box-footer">
+                        %50 less than last week
+                    </div>
+                </div>
+            </div>
+
+            <!--<div class="ui-g-12 ui-md-4">-->
+                <!--<div class="user-card">-->
+                    <!--<div class="user-card-header"></div>-->
+                    <!--<div class="user-card-content">-->
+                        <!--<p:graphicImage name="images/profile-image.png" library="atlantis-layout" />-->
+                        <!--<span class="user-card-name">Jane White</span>-->
+                        <!--<span class="user-card-role">System Admin</span>-->
+                        <!--<p:commandButton type="button" value="Connect"></p:commandButton>-->
+                    <!--</div>-->
+                    <!--<div class="user-card-footer">-->
+                        <!--<div class="ui-g">-->
+                            <!--<div class="ui-g-4">-->
+                                <!--<span>Issues</span>-->
+                                <!--<span>52</span>-->
+                            <!--</div>-->
+                            <!--<div class="ui-g-4">-->
+                                <!--<span>Open</span>-->
+                                <!--<span>25</span>-->
+                            <!--</div>-->
+                            <!--<div class="ui-g-4">-->
+                                <!--<span>Closed</span>-->
+                                <!--<span>27</span>-->
+                            <!--</div>-->
+                        <!--</div>-->
+                    <!--</div>-->
+                <!--</div>-->
+            <!--</div>-->
+            <!--<div class="ui-g-12 ui-md-8 chat">-->
+                <!--<p:panel header="Chat">-->
+                    <!--<ul>-->
+                        <!--<li class="clearfix message-from">-->
+                            <!--<p:graphicImage name="images/avatar2.png" library="atlantis-layout" />-->
+                            <!--<span>Retro occupy organic, stumptown shabby chic pour-over roof party DIY normcore.</span>-->
+                        <!--</li>-->
+                        <!--<li class="clearfix message-own">-->
+                            <!--<p:graphicImage name="images/profile-image.png" library="atlantis-layout" />-->
+                            <!--<span>Actually artisan organic occupy, Wes Anderson ugh whatever pour-over gastropub selvage.</span>-->
+                        <!--</li>-->
+                        <!--<li class="clearfix message-from">-->
+                            <!--<p:graphicImage name="images/avatar2.png" library="atlantis-layout" />-->
+                            <!--<span>Chillwave craft beer tote bag stumptown quinoa hashtag.</span>-->
+                        <!--</li>-->
+                        <!--<li class="clearfix message-own">-->
+                            <!--<p:graphicImage name="images/profile-image.png" library="atlantis-layout" />-->
+                            <!--<span>Dreamcatcher locavore iPhone chillwave, occupy trust fund slow-carb distillery art party narwhal.</span>-->
+                        <!--</li>-->
+                        <!--<li class="clearfix message-own">-->
+                            <!--<span>Sed ut perspiciatis unde omnis iste natus.</span>-->
+                        <!--</li>-->
+                        <!--<li class="clearfix message-from">-->
+                            <!--<p:graphicImage name="images/avatar2.png" library="atlantis-layout" />-->
+                            <!--<span>Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse.</span>-->
+                        <!--</li>-->
+                        <!--<li class="clearfix message-own">-->
+                            <!--<p:graphicImage name="images/profile-image.png" library="atlantis-layout" />-->
+                            <!--<span>At vero eos et accusamus.</span>-->
+                        <!--</li>-->
+                    <!--</ul>-->
+                <!--</p:panel>-->
+            <!--</div>-->
+
+            <!--<div class="ui-g-12 ui-md-6 ui-lg-4 task-list">-->
+                <!--<p:panel header="Tasks" style="min-height:360px">-->
+                    <!--<ul>-->
+                        <!--<li>-->
+                            <!--<p:selectBooleanCheckbox />-->
+                            <!--<span class="task-name">Sales Reports</span>-->
+                            <!--<i class="fa fa-briefcase"></i>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<p:selectBooleanCheckbox />-->
+                            <!--<span class="task-name">Pay Invoices</span>-->
+                            <!--<i class="fa fa-credit-card"></i>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<p:selectBooleanCheckbox />-->
+                            <!--<span class="task-name">Dinner with Tony</span>-->
+                            <!--<i class="fa fa-cutlery"></i>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<p:selectBooleanCheckbox />-->
+                            <!--<span class="task-name">Client Meeting</span>-->
+                            <!--<i class="fa fa-user"></i>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<p:selectBooleanCheckbox />-->
+                            <!--<span class="task-name">New Theme</span>-->
+                            <!--<i class="fa fa-paint-brush"></i>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<p:selectBooleanCheckbox />-->
+                            <!--<span class="task-name">Flight Ticket</span>-->
+                            <!--<i class="fa fa-fighter-jet"></i>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<p:selectBooleanCheckbox />-->
+                            <!--<span class="task-name">Generate Charts</span>-->
+                            <!--<i class="fa fa-area-chart"></i>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<p:selectBooleanCheckbox />-->
+                            <!--<span class="task-name">Call Client</span>-->
+                            <!--<i class="fa fa-phone"></i>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<p:selectBooleanCheckbox />-->
+                            <!--<span class="task-name">Share location</span>-->
+                            <!--<i class="fa fa-map-marker"></i>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<p:selectBooleanCheckbox />-->
+                            <!--<span class="task-name">Create Feed</span>-->
+                            <!--<i class="fa fa-rss"></i>-->
+                        <!--</li>-->
+                    <!--</ul>-->
+                <!--</p:panel>-->
+            <!--</div>-->
+            <!--<div class="ui-g-12 ui-md-6 ui-lg-4 ui-fluid contact-form">-->
+                <!--<p:panel header="Contact Us" style="min-height:360px">-->
+                    <!--<div class="ui-g">-->
+                        <!--<div class="ui-g-12">-->
+
+                        <!--</div>-->
+                        <!--<div class="ui-g-12">-->
+                            <!--<p:inputText placeholder="Name"/>-->
+                        <!--</div>-->
+                        <!--<div class="ui-g-12">-->
+                            <!--<p:inputText placeholder="Email"/>-->
+                        <!--</div>-->
+                        <!--<div class="ui-g-12">-->
+                            <!--<p:inputText placeholder="Age"/>-->
+                        <!--</div>-->
+                        <!--<div class="ui-g-12">-->
+                            <!--<p:inputText placeholder="Location"/>-->
+                        <!--</div>-->
+                        <!--<div class="ui-g-12">-->
+                            <!--<p:inputTextarea placeholder="Message" cols="5"/>-->
+                        <!--</div>-->
+                    <!--</div>-->
+                    <!--<p:commandButton type="button" value="Send" icon="fa fa-paper-plane-o"></p:commandButton>-->
+                <!--</p:panel>-->
+            <!--</div>-->
+            <!--<div class="ui-g-12 ui-lg-4 contacts">-->
+                <!--<p:panel header="Contacts" style="min-height:360px">-->
+                    <!--<ul>-->
+                        <!--<li class="clearfix">-->
+                            <!--<p:graphicImage name="images/profile-image.png" library="atlantis-layout" width="45"/>-->
+                            <!--<div class="contact-info">-->
+                                <!--<span class="name">Jane White (me)</span>-->
+                                <!--<span class="location">jane@pf-atlantis.com</span>-->
+                            <!--</div>-->
+                            <!--<div class="contact-actions">-->
+                                <!--<span class="connection-status online">online</span>-->
+                                <!--<i class="fa fa-paper-plane-o"></i>-->
+                                <!--<i class="fa fa-phone"></i>-->
+                            <!--</div>-->
+                        <!--</li>-->
+                        <!--<li class="clearfix">-->
+                            <!--<p:graphicImage name="images/avatar1.png" library="atlantis-layout" width="45"/>-->
+                            <!--<div class="contact-info">-->
+                                <!--<span class="name">Joshua Williams</span>-->
+                                <!--<span class="location">joshua@pf-atlantis.com</span>-->
+                            <!--</div>-->
+                            <!--<div class="contact-actions">-->
+                                <!--<span class="connection-status online">online</span>-->
+                                <!--<i class="fa fa-paper-plane-o"></i>-->
+                                <!--<i class="fa fa-phone"></i>-->
+                            <!--</div>-->
+                        <!--</li>-->
+                        <!--<li class="clearfix">-->
+                            <!--<p:graphicImage name="images/avatar2.png" library="atlantis-layout" width="45"/>-->
+                            <!--<div class="contact-info">-->
+                                <!--<span class="name">Emily Clark</span>-->
+                                <!--<span class="location">emily@pf-atlantis.com</span>-->
+                            <!--</div>-->
+                            <!--<div class="contact-actions">-->
+                                <!--<span class="connection-status offline">offline</span>-->
+                                <!--<i class="fa fa-paper-plane-o"></i>-->
+                                <!--<i class="fa fa-phone"></i>-->
+                            <!--</div>-->
+                        <!--</li>-->
+                        <!--<li class="clearfix">-->
+                            <!--<p:graphicImage name="images/avatar3.png" library="atlantis-layout" width="45"/>-->
+                            <!--<div class="contact-info">-->
+                                <!--<span class="name">Tim Johnson</span>-->
+                                <!--<span class="location">tim@pf-atlantis.com</span>-->
+                            <!--</div>-->
+                            <!--<div class="contact-actions">-->
+                                <!--<span class="connection-status online">online</span>-->
+                                <!--<i class="fa fa-paper-plane-o"></i>-->
+                                <!--<i class="fa fa-phone"></i>-->
+                            <!--</div>-->
+                        <!--</li>-->
+                        <!--<li class="clearfix">-->
+                            <!--<p:graphicImage name="images/avatar4.png" library="atlantis-layout" width="45"/>-->
+                            <!--<div class="contact-info">-->
+                                <!--<span class="name">David Stark</span>-->
+                                <!--<span class="location">kelly@pf-atlantis.com</span>-->
+                            <!--</div>-->
+                            <!--<div class="contact-actions">-->
+                                <!--<span class="connection-status offline">offline</span>-->
+                                <!--<i class="fa fa-paper-plane-o"></i>-->
+                                <!--<i class="fa fa-phone"></i>-->
+                            <!--</div>-->
+                        <!--</li>-->
+                    <!--</ul>-->
+                <!--</p:panel>-->
+            <!--</div>-->
+
+            <!--<div class="ui-g-12 ui-md-4">-->
+                <!--<div class="card timeline ui-fluid">-->
+                    <!--<div class="ui-g">-->
+                        <!--<div class="ui-g-3">-->
+                            <!--<span class="event-time">just now</span>-->
+                            <!--<i class="fa fa-map-signs" style="color:#009688"></i>-->
+                        <!--</div>-->
+                        <!--<div class="ui-g-9">-->
+                            <!--<span class="event-owner" style="color:#009688">Katherine May</span>-->
+                            <!--<span class="event-text">Lorem ipsun dolor amet</span>-->
+                            <!--<div class="event-content">-->
+                                <!--<p:graphicImage name="images/dashboard/bridge.png" library="atlantis-layout" width="100"/>-->
+                            <!--</div>-->
+                        <!--</div>-->
+
+                        <!--<div class="ui-g-3">-->
+                            <!--<span class="event-time">12h ago</span>-->
+                            <!--<i class="fa fa-star" style="color:#f1b263"></i>-->
+                        <!--</div>-->
+                        <!--<div class="ui-g-9">-->
+                            <!--<span class="event-owner" style="color:#f1b263">Brandon Santos</span>-->
+                            <!--<span class="event-text">Ab nobis, magnam sunt eum. Laudantium, repudiandae, similique!.</span>-->
+                        <!--</div>-->
+
+                        <!--<div class="ui-g-3">-->
+                            <!--<span class="event-time">15h ago</span>-->
+                            <!--<i class="fa fa-comment" style="color:#2f8ee5"></i>-->
+                        <!--</div>-->
+                        <!--<div class="ui-g-9">-->
+                            <!--<span class="event-owner" style="color:#2f8ee5">Stephan Ward</span>-->
+                            <!--<span class="event-text">Omnis veniam quibusdam ratione est repellat qui nam quisquam ab mollitia dolores ullam voluptates, similique, dignissimos.</span>-->
+                        <!--</div>-->
+
+                        <!--<div class="ui-g-3">-->
+                            <!--<span class="event-time">2d ago</span>-->
+                            <!--<i class="fa fa-marker" style="color:#2f8ee5"></i>-->
+                        <!--</div>-->
+                        <!--<div class="ui-g-9">-->
+                            <!--<span class="event-owner" style="color:#2f8ee5">Jason Smith</span>-->
+                            <!--<span class="event-text">Laudantium, repudiandae, similique!</span>-->
+                            <!--<div class="event-content">-->
+                                <!--<p:graphicImage name="images/dashboard/map.png" library="atlantis-layout" />-->
+                            <!--</div>-->
+                        <!--</div>-->
+
+                        <!--<div class="ui-g-3">-->
+                            <!--<span class="event-time">1w ago</span>-->
+                            <!--<i class="fa fa-heart" style="color:#6c76af"></i>-->
+                        <!--</div>-->
+                        <!--<div class="ui-g-9">-->
+                            <!--<span class="event-owner">Kevin Cox</span>-->
+                            <!--<span class="event-text">Quibusdam ratione est repellat qui nam quisquam veniam quibusdam ratione.</span>-->
+                        <!--</div>-->
+
+                        <!--<div class="ui-g-3">-->
+                            <!--<span class="event-time">2w ago</span>-->
+                            <!--<i class="fa fa-history" style="color:#2d353c"></i>-->
+                        <!--</div>-->
+                        <!--<div class="ui-g-9">-->
+                            <!--<span class="event-owner" style="color:#2d353c">Walter White</span>-->
+                            <!--<span class="event-text">I am the one who knocks!</span>-->
+                        <!--</div>-->
+
+                        <!--<div class="ui-g-12">-->
+                            <!--<p:commandButton type="button" value="Refresh" icon="ui-icon-refresh" />-->
+                        <!--</div>-->
+                    <!--</div>-->
+                <!--</div>-->
+            <!--</div>-->
+
+            <!--<div class="ui-g-12 ui-md-8">-->
+                <!--<div class="card">-->
+                    <!--<h:form>-->
+
+                    <!--</h:form>-->
+                <!--</div>-->
+            <!--</div>-->
+
+
+            <!--<div class="ui-g-12 ui-md-4">-->
+                <!--<p:panel header="Activity" style="height:100%">-->
+                    <!--<div class="activity-header">-->
+                        <!--<div class="ui-g">-->
+                            <!--<div class="ui-g-6">-->
+                                <!--<span style="font-weight:bold">Last Activity</span>-->
+                                <!--<p>Updated 1 minute ago</p>-->
+                            <!--</div>-->
+                            <!--<div class="ui-g-6" style="text-align:right">-->
+                                <!--<p:commandButton type="button" icon="fa fa-refresh" />-->
+                            <!--</div>-->
+                        <!--</div>-->
+                    <!--</div>-->
+                    <!--<ul class="activity-list">-->
+                        <!--<li>-->
+                            <!--<div class="count">$900</div>-->
+                            <!--<div class="ui-g">-->
+                                <!--<div class="ui-g-6">Income</div>-->
+                                <!--<div class="ui-g-6">95%</div>-->
+                            <!--</div>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<div class="count" style="background-color:#00acac">$250</div>-->
+                            <!--<div class="ui-g">-->
+                                <!--<div class="ui-g-6">Tax</div>-->
+                                <!--<div class="ui-g-6">24%</div>-->
+                            <!--</div>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<div class="count" style="background-color:#2f8ee5">$125</div>-->
+                            <!--<div class="ui-g">-->
+                                <!--<div class="ui-g-6">Invoices</div>-->
+                                <!--<div class="ui-g-6">55%</div>-->
+                            <!--</div>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<div class="count" style="background-color:#f1b263">$250</div>-->
+                            <!--<div class="ui-g">-->
+                                <!--<div class="ui-g-6">Expenses</div>-->
+                                <!--<div class="ui-g-6">15%</div>-->
+                            <!--</div>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<div class="count" style="background-color:#6c76af">$350</div>-->
+                            <!--<div class="ui-g">-->
+                                <!--<div class="ui-g-6">Bonus</div>-->
+                                <!--<div class="ui-g-6">5%</div>-->
+                            <!--</div>-->
+                        <!--</li>-->
+                        <!--<li>-->
+                            <!--<div class="count" style="background-color:#2f8ee5">$500</div>-->
+                            <!--<div class="ui-g">-->
+                                <!--<div class="ui-g-6">Revenue</div>-->
+                                <!--<div class="ui-g-6">25%</div>-->
+                            <!--</div>-->
+                        <!--</li>-->
+                    <!--</ul>-->
+                <!--</p:panel>-->
+            <!--</div>-->
+        </div>
+        </h:form>
+    </ui:define>
+
+</ui:composition>

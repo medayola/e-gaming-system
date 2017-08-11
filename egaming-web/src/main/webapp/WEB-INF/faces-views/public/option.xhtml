@@ -1,0 +1,163 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Payment Method</ui:define>
+
+    <ui:define name="viewname">Payment Method</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewParam name="cref" value="#{paymentMB.cartCode}" required="false"/>
+            <f:viewAction action="#{paymentMB.initPaymentProcessor}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="beneficiaryTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-lock"></i> payment Method</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by payment Method Name"
+                                             value="#{paymentMB.searchEntry}">
+                                    <p:ajax listener="#{paymentMB.filterList}"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+                         <div>
+
+                        <h3 align="center">
+                            <h:outputText value="#{paymentMB.customerProductDetailsDto.customerDetails.customerName}"/> for
+                            <h:outputText value="#{paymentMB.customerProductDetailsDto.productDetails.productName}"/> with
+                            (₦ <h:outputText value="#{paymentMB.customerProductDetailsDto.productDetails.productPrice}">
+                            <f:convertNumber pattern="#,###.00" />
+                        </h:outputText> )
+                        </h3>
+                         </div>
+
+
+
+                                <p:dataTable id="permID" var="entity"
+                                             value="#{paymentMB.paymentMethodListDto}"
+                                             selection="#{paymentMB.selectedPaymentMethodListDto}"
+                                             reflow="true"
+                                             rowKey="#{entity.id}"
+                                             paginatorPosition="bottom"
+                                             paginator="true" rows="10">
+
+                                    <f:facet name="header">
+                                        Payment Method List
+                                    </f:facet>
+
+                                    <p:column headerText="Method Name" sortBy="#{entity.name}">
+                                        <h:outputText value="#{entity.name}"/>
+                                    </p:column>
+
+                                    <p:column headerText="Client Id" sortBy="#{entity.clientId}">
+                                        <h:outputText value="#{entity.clientId}"/>
+                                    </p:column>
+
+                                    <p:column headerText="Client Secret" sortBy="#{entity.clientSecret}">
+                                        <h:outputText value="#{entity.clientSecret}"/>
+                                    </p:column>
+
+                                    <p:column headerText="Action" width="10%">
+                                        <h:commandLink type="button" >
+                                            <span class="fa fa-money" style="font-size:30px"></span>
+                                            <p:ajax listener="#{paymentMB.onPaymentMethodSelected(entity)}" event="click"
+                                              update = "pmtOptionId" oncomplete="PF('pmtOptionDlg').show()"      />
+                                        </h:commandLink>
+
+                                    </p:column>
+
+
+
+                                </p:dataTable>
+
+                        <!-- RIGHT PANE -->
+
+                        <p:dialog  id="pmtOptionId" header="Select Payment Option"
+                                   widgetVar="pmtOptionDlg" showEffect="explode"
+                                   hideEffect="bounce" height="300" width="550"
+                                   var="entity"
+                                     value="#{paymentMB.paymentOptionDtoList}"
+                                     selection="#{paymentMB.selectedPaymentOptionDto}"
+                                     reflow="true"
+                                     rowKey="#{entity.id}"
+                                     paginatorPosition="bottom"
+                                     paginator="true" rows="10"
+                                     rendered="#{(p:ifAllGranted('ROLE_SETTING_GENERAL'))}">
+                                <div class="ui-g">
+                                    <div class="ui-g-12">
+                                        <div class="header24 customDivider" style="margin-bottom: 5px; padding-bottom: 5px; overflow: hidden;">
+                            <span style="float: left">
+                                <strong>Select A Payment Type</strong>
+                            </span>
+                                        </div>
+
+                                        <ui:repeat value="#{paymentMB.paymentOptionDtoList}" var="entity">
+                                            <div class="ui-g-3 fadeInLeft animated shadow"
+                                                 style="text-align: center; margin: 7px;">
+                                                <p:commandLink
+                                                        actionListener="#{paymentMB.onPaymentOptionSelected(entity)}">
+                                                    <i class="#{entity.faIcon}" style="font-size: 6em; display: block"
+                                                       aria-hidden="true"></i>
+                                                    <strong>#{entity.description}</strong>
+                                                </p:commandLink>
+                                            </div>
+                                        </ui:repeat>
+
+                                    </div>
+                                    <div style="width: 100%; clear: both;">
+                                        <h:graphicImage id="idPaymentOptionsLogo"
+                                                        value="/resources/images/remita-payment-logo-horizonal.png"
+                                                        styleClass="img-responsive"
+                                                        style="width: 100%;"/>
+
+                                    </div>
+                                </div>
+
+
+                        </p:dialog>
+
+                    </div>
+
+                  </div>
+                </div>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,120 @@
+buildscript {
+    ext {
+        SPRING_SECURITY_VERSION = "4.2.2.RELEASE"
+        TOMCAT_VERSION = "9.0.0.M1"
+    }
+}
+//apply plugin: 'idea'
+//apply plugin: 'spring-boot'
+apply plugin: 'org.springframework.boot'
+apply plugin: 'application'
+apply plugin: 'war'
+
+project.webAppDirName = 'src/main/webapp'
+
+springBoot {
+    executable = true
+}
+war {
+    baseName = 'ROOT'
+    version = ''
+}
+
+test {
+    exclude 'com/cwg/egaming/**'
+    exclude 'com/app/base/**'
+}
+
+bootRun {
+    addResources = true
+    systemProperties System.properties
+}
+
+mainClassName = 'com.cwg.egaming.web.WebAppServer'
+
+bootRepackage {
+    mainClass = 'com.cwg.egaming.web.WebAppServer'
+}
+
+
+dependencies {
+
+    compile project(":egaming-service")
+
+    compile "org.springframework:spring-web"
+    compile "org.springframework:spring-webmvc"
+//    compile "org.springframework.boot:spring-boot-starter"
+    compile "org.springframework.boot:spring-boot-starter-web"
+    //compile "org.springframework.boot:spring-boot-starter-tomcat"
+    compile "org.springframework.boot:spring-boot-starter-actuator"
+    compile "org.springframework.boot:spring-boot-starter-aop"
+
+    compile "org.springframework.webflow:spring-faces:2.4.4.RELEASE"
+    compile("org.springframework.boot:spring-boot-starter-data-jpa")
+    // https://mvnrepository.com/artifact/commons-fileupload/commons-fileupload
+    compile group: 'commons-fileupload', name: 'commons-fileupload', version: '1.2'
+
+
+//    compile group: 'com.sun.faces', name: 'jsf-api', version: '2.2.12' // Not used
+//    compile group: 'com.sun.faces', name: 'jsf-api', version: '2.2.13'
+//    compile group: 'com.sun.faces', name: 'jsf-impl', version: '2.2.8-02' //Not used
+//    compile group: 'com.sun.faces', name: 'jsf-impl', version: '2.2.13'
+
+
+    compile group: 'javax', name: 'javaee-web-api', version: '7.0'
+    compile group: 'org.glassfish', name: 'javax.faces', version: '2.2.13'
+    compile group: 'org.glassfish.web', name: 'el-impl', version: '2.2.1-b05'
+
+    // ---- REWRITE ----
+//    compile group: 'org.ocpsoft.rewrite', name: 'rewrite-servlet', version: '3.4.1.Final'
+    compile group: 'org.ocpsoft.rewrite', name: 'rewrite-servlet', version: '2.0.12.Final'
+    compile "org.primefaces:primefaces:6+"
+//    compile "org.primefaces.extensions:primefaces-extensions:6.0.0"
+
+    compile "org.primefaces.themes:atlantis:1.0.1"
+
+    providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
+    compile "org.apache.tomcat.embed:tomcat-embed-core:${TOMCAT_VERSION}"
+    compile "org.apache.tomcat.embed:tomcat-embed-el:${TOMCAT_VERSION}"
+    compile "org.apache.tomcat.embed:tomcat-embed-logging-juli:${TOMCAT_VERSION}"
+    compile("org.apache.tomcat.embed:tomcat-embed-jasper:${TOMCAT_VERSION}") {
+        exclude group: "org.eclipse.jdt.core.compiler"
+    }
+
+    //SPRING SECURITY
+    compile "org.springframework.security:spring-security-core:${SPRING_SECURITY_VERSION}"
+    compile "org.springframework.security:spring-security-web:${SPRING_SECURITY_VERSION}"
+    compile "org.springframework.security:spring-security-config:${SPRING_SECURITY_VERSION}"
+    compile "org.springframework.boot:spring-boot-starter-security"
+    compile "org.springframework.security:spring-security-taglibs:${SPRING_SECURITY_VERSION}"
+    compile "org.springframework.security:spring-security-test:${SPRING_SECURITY_VERSION}"
+
+
+    compile "org.eclipse.jdt.core.compiler:ecj:4.6.1"
+    compile "org.projectlombok:lombok:1.16.10"
+    compile 'javax.inject:javax.inject:1'
+
+//    compile('com.h2database:h2')
+    compile("org.springframework.boot:spring-boot-devtools")
+    //poi for excel
+    compile group: 'org.apache.poi', name: 'poi', version: '3.9'
+
+    //TEST
+    testCompile group: 'junit', name: 'junit', version: '4+'
+    testCompile("org.mockito:mockito-core:1.+")
+
+    compile("org.springframework.boot:spring-boot-test")
+    compile("org.assertj:assertj-core")
+    compile("org.springframework:spring-test")
+
+    /**************************************************************************/
+    /**************************** retrofit *******************************/
+    /**************************************************************************/
+
+    compile 'com.squareup.retrofit2:retrofit:2.1.0'
+    compile 'com.squareup.retrofit2:converter-gson:2.1.0'
+    compile 'com.squareup.retrofit2:converter-jackson:2.1.0'
+    compile 'com.squareup.okhttp3:logging-interceptor:3.3.0'
+    compile group: 'com.itextpdf.tool', name: 'xmlworker', version: '5.5.6'
+
+}

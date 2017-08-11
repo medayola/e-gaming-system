@@ -1,0 +1,180 @@
+<ui:composition template="/WEB-INF/template/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+                xmlns:sec="http://www.springframework.org/security/tags"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:p="http://primefaces.org/ui">
+
+
+
+    <f:metadata>
+        <f:viewParam name="transactionId" value="#{receiptMB.transactionId}"/>
+        <f:viewAction action="#{receiptMB.initReceipt}"/>
+    </f:metadata>
+
+    <ui:define name="title">
+        Receipt
+    </ui:define>
+
+
+    <ui:define name="content">
+        <h:form>
+            <div class="fadeInDownBig animated" style="width: 70%; margin: 0 auto">
+                <div style="background-color: #d9ffb3; width: 98%; border-radius: 10px 10px 0px 0px; padding: 1%;">
+                    <i class="fa fa-info-circle" aria-hidden="true"></i>
+                    <span style="padding-left: 5px">Payment Transaction Successful</span>
+                </div>
+                <p:outputPanel id="receiptPan" style="display: block;" class="card card-w-title" >
+                    <div class="ui-fluid">
+                        <div class="ui-g">
+                            <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
+                                <div style="float: left">
+                                    <h:graphicImage id="idCompanyLogo"
+                                                    value="/resources/images/lasaco.png"                                               styleClass="img-responsive"
+                                                    style="width: 100px; height: 100px;" />
+                                </div>
+                                <div style="float: right">
+                                    <h:graphicImage id="idCompanyLogo1"
+                                                    value="/resources/images/naicomLogo.png"                                               styleClass="img-responsive"
+                                                    style="width: 100px; height: 100px;" />
+                                </div>
+                            </div>
+
+                            <div class="chat ui-g-12 ui-md-12" style="overflow: hidden; border-bottom: solid thin #cecece">
+                                <div class="ui-g-6 ui-md-6" ></div>
+                                <div class="ui-g-6 ui-md-6" >
+                                    <div class="ui-g-4 ui-md-4">
+                                        <span style="display: block"><strong>Date</strong></span>
+                                        <span style="display: block"><strong>Reciept Number</strong></span>
+                                    </div>
+                                    <div class="ui-g-8 ui-md-8">
+                                        <span style="display: block">
+                                            <h:outputText value="#{receiptMB.receiptDto.receiptDate}" >
+                                                <f:convertDateTime pattern="MMM, dd yyyy"
+                                                                   binding="#{customDateTimeConverter}" />
+                                            </h:outputText>
+                                        </span>
+                                        <span style="display: block">#{receiptMB.receiptDto.receiptNo}</span>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
+                                <div class="ui-g-6 ui-md-6" >
+                                    <span style="display: block; font-weight: bold">CUSTOMER NAME</span>
+                                    <span style="display: block">#{receiptMB.receiptDto.recipientName}</span>
+                                    <br />
+                                    <br />
+                                    <span style="display: block; font-weight: bold">CUSTOMER ADDRESS</span>
+                                    <span style="display: block; width: 50%">#{receiptMB.receiptDto.recipientAddress}</span>
+                                </div>
+                                <div class="ui-g-6 ui-md-6" >
+                                    <span style="display: block; font-weight: bold">EMAIL</span>
+                                    <span style="display: block">#{receiptMB.receiptDto.recipientEmail}</span>
+                                    <br />
+                                    <br />
+                                    <span style="display: block; font-weight: bold">PHONE NUMBER</span>
+                                    <span style="display: block">#{receiptMB.receiptDto.recipientPhone}</span>
+                                </div>
+                            </div>
+
+                            <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
+                                <div class="ui-g-6 ui-md-6" >Your Premium Details</div>
+                            </div>
+
+                            <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
+                                <table border="0" cellpadding="5px"
+                                       style="border-collapse: collapse; width: 100%;">
+                                    <tr
+                                            style="border-bottom: solid 1px #000000; border-top: solid 1px #000000;">
+                                        <td style="font-weight: bold">Policy No</td>
+                                        <td style="font-weight: bold">Policy Bought</td>
+                                        <td style="font-weight: bold">Amount</td>
+                                        <td style="font-weight: bold">Year(s)</td>
+                                        <td style="font-weight: bold">Expiry</td>
+                                    </tr>
+                                    <ui:repeat value="#{receiptMB.receiptDto.premiumDetailsDtoList}" var="entity">
+                                        <tr>
+                                            <td style="padding-top: 5px"><h:outputText
+                                                    value="#{entity.productNo}" /></td>
+                                            <td><h:outputText
+                                                    value="#{entity.productType}" /></td>
+                                            <td><h:outputText
+                                                    value="#{entity.amount}">
+                                                <f:convertNumber type="currency" currencySymbol="NGN " />
+                                            </h:outputText></td>
+                                            <td><h:outputText
+                                                    value="#{entity.duration}" /></td>
+                                            <td><h:outputText
+                                                    value="#{entity.expiryDate}">
+                                                    <f:convertDateTime pattern="MMM, dd yyyy"
+                                                                   binding="#{customDateTimeConverter}" />
+                                            </h:outputText></td>
+                                        </tr>
+                                    </ui:repeat>
+                                </table>
+                            </div>
+
+                            <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
+                                <p style="margin-top: 25px; padding: 5px; background-color: #eeeeee;" >
+                                    Thank you for purchasing your premium. You are now insured</p>
+                                <br />
+                                <table border="0" cellpadding="5px"
+                                       style="border-collapse: collapse; width: 100%;">
+                                    <tr>
+                                        <td width="25%"></td>
+                                        <td width="25%"></td>
+                                        <td style="font-weight: bold; width: 20%">Subtotal: </td>
+                                        <td>
+                                            <h:outputText
+                                                    value="#{receiptMB.receiptDto.subTotalAmount}">
+                                                <f:convertNumber type="currency" currencySymbol="NGN " />
+                                            </h:outputText>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td width="25%"></td>
+                                        <td width="25%"></td>
+                                        <td style="font-weight: bold; width: 20%">Charges: </td>
+                                        <td>NGN 0</td>
+                                    </tr>
+                                    <tr>
+                                        <td width="25%"></td>
+                                        <td width="25%"></td>
+                                        <td style="font-weight: bold; width: 20%;border-bottom: solid 1px #000000; border-top: solid 1px #000000">Total Amount: </td>
+                                        <td style="border-bottom: solid 1px #000000; border-top: solid 1px #000000">
+                                            <h:outputText
+                                                    value="#{receiptMB.receiptDto.totalAmount}">
+                                                <f:convertNumber type="currency" currencySymbol="NGN " />
+                                            </h:outputText> (Paid)
+                                        </td>
+                                    </tr>
+
+                                </table>
+                            </div>
+
+                            <div class="chat ui-g-12 ui-md-8" style="overflow: hidden;">
+                                <h3>Thank you for using the online payment</h3>
+                                Please click <a href="/welcome">here</a> to return to the home page
+                            </div>
+                        </div>
+                    </div>
+                </p:outputPanel>
+                <p:outputPanel style="display: block; overflow: hidden;" class="card card-w-title" >
+                    <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
+                        <p:commandButton value="Print Reciept" type="button" icon="ui-icon-print" styleClass="pull-right"
+                                         style="display:block; margin-bottom: 20px; width: 20%; height: 50px; background-color: #ee6600">
+                            <p:printer target="receiptPan" />
+                        </p:commandButton>
+                    </div>
+                </p:outputPanel>
+            </div>
+
+        </h:form>
+    </ui:define>
+
+</ui:composition>

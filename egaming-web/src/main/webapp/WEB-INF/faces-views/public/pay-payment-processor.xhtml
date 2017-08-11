@@ -1,0 +1,31 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:body onload="postToExternalResource();">
+    <f:metadata>
+        <f:viewAction action="#{paymentMB.computeProcessorRequestForViewAction}"/>
+    </f:metadata>
+
+    <div id="wrapper">
+        <form id="form1" action="#{paymentMB.paymentProcessorUrl}" method="post">
+            <ui:repeat var="fields" value="#{paymentMB.formFields}">
+                <input name="#{fields.name}"
+                       type="#{fields.type}"
+                       value="#{fields.value}" />
+            </ui:repeat>
+        </form>
+
+        <script>
+            function postToExternalResource() {
+                document.getElementById('form1').submit();
+            }
+        </script>
+
+    </div>
+</h:body>
+</ui:composition>
+
+
+

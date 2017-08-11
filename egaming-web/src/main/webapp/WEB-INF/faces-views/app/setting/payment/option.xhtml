@@ -1,0 +1,194 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">payment Option</ui:define>
+
+    <ui:define name="viewname">payment Option</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{paymentOptionMB.initNew}"/>
+            <f:viewAction action="#{paymentOptionMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="settlementStrategyForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_STRATEGY')}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-puzzle-piece"></i> Payment Option</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by PaymentOption Name"
+                                             value="#{paymentOptionMB.searchEntry}">
+                                    <p:ajax listener="#{paymentOptionMB.filterList}" update="permID"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
+                            This page shows you the available options of payment on this platform and allows you to add more.
+                            <br /><br />Here you can :
+                            <br /> 1.<strong>View</strong> already defined payment options
+                            <br />2. click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing payment option
+                            <br />  3. click on <span class="fa fa-trash"></span>   to <strong>Delete</strong> an existing payment option
+                            <br /> 4. click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new payment option
+                            <br /><br />
+                        </p>
+
+                        <div class="chat">
+                            <p:dataTable id="permID" var="entity"
+                                         value="#{paymentOptionMB.paymentOptionList}"
+                                         selection="#{paymentOptionMB.selectedPaymentOption}"
+                                         reflow="true"
+                                         rowKey="#{entity.id}"
+                                         paginatorPosition="bottom"
+                                         paginator="true" rows="10">
+
+                                <f:facet name="header">
+                                    Payment Option List
+                                </f:facet>
+
+                                <p:column headerText="PaymentOption" sortBy="#{entity.name}">
+                                    <h:outputText value="#{entity.name}"/>
+                                </p:column>
+
+                                <p:column headerText="Account Number" sortBy="#{entity.description}">
+                                    <h:outputText value="#{entity.description}"/>
+                                </p:column>
+
+                                <p:column headerText="Payment Method" sortBy="#{entity.paymentMethodName}">
+                                    <h:outputText value="#{entity.paymentMethodName}"/>
+                                </p:column>
+
+                                <p:column headerText="Category" sortBy="#{entity.category}">
+                                    <h:outputText value="#{entity.category}"/>
+                                </p:column>
+
+                                <p:column headerText="Action" width="10%">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_SETTLEMENT_STRATEGY')}">
+                                        <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{paymentOptionMB.onEditPaymentOptionDtoSelected(entity)}" event="click"
+                                                update="@form:newPanel"/>
+                                    </h:commandLink>
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_SETTLEMENT_STRATEGY')}">
+                                        <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{paymentOptionMB.onDeletePaymentOptionDtoSelected(entity)}"
+                                                event="click"
+                                                update="permID"/>
+                                    </h:commandLink>
+                                </p:column>
+
+                            </p:dataTable>
+                        </div>
+                    </div>
+                    <!-- RIGHT PANE -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <p:panel id="newPanel" header="Add/Edit PaymentOption"
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_STRATEGY')}">
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+                                    <p:outputLabel value="Payment Option Name:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple" value="#{paymentOptionMB.paymentOptionDto.name}"
+                                                 placeholder="i.e. Payment Option  "
+                                                 required="true"
+                                                 requiredMessage="Please enter the Payment Option  "
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Description:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple2" value="#{paymentOptionMB.paymentOptionDto.description}"
+                                                 placeholder="i.e.Describe the payment Option "
+                                                 required="true"
+                                                 style="margin-bottom:5px;"
+                                                 validatorMessage="Describe the payment Option"
+                                                 requiredMessage="payment Option Description">
+
+
+                                    </p:inputText>
+
+                                    <p:outputLabel value="Category:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple3" value="#{paymentOptionMB.paymentOptionDto.category}"
+                                                 placeholder="i.e. Category "
+                                                 required="true"
+                                                 style="margin-bottom:5px;"
+                                                 validatorMessage="Describe the payment Option category"
+                                                 requiredMessage="payment Option Description category">
+
+
+                                    </p:inputText>
+
+
+
+                                    <p:outputLabel value="Payment Method Type:" for="paymentMethodId" style="font-weight: bold"/>
+                                    <p:selectOneMenu id="paymentMethodId"
+                                                     value="#{paymentOptionMB.paymentOptionDto.paymentMethodId}"
+                                                     required="true"
+                                                     placeholder="* Payment Method"
+                                                     style="width: 100%;"
+                                                     requiredMessage="Please Select Bank Type">
+                                        <f:selectItem itemLabel="Select Paymnet Method" itemValue=""/>
+                                        <f:selectItems value="#{paymentOptionMB.paymentMethodMap}"/>
+                                        <f:ajax event="change" update="paymentMethodId" />
+                                    </p:selectOneMenu>
+                                </p:panelGrid>
+
+                                <div  class="pull-right">
+                                    <p:commandButton id="addBtnId" actionListener="#{paymentOptionMB.saveNewEntity}"
+                                                     value="Add Payment Option"
+                                                     icon="fa fa-plus"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{paymentOptionMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+                                    <p:commandButton id="updateBtnId"
+                                                     actionListener="#{paymentOptionMB.saveUpdatedEntity}"
+                                                     value="Save Update"
+                                                     icon="fa fa-pencil"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{not paymentOptionMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+                                </div>
+                            </div>
+                        </p:panel>
+                    </div>
+
+
+                </div>
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

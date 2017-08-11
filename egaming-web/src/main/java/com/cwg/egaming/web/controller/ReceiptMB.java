@@ -1,0 +1,152 @@
+package com.cwg.egaming.web.controller;
+
+
+import com.cwg.egaming.domain.dto.*;
+import com.cwg.egaming.service.custom.PaymentOperationService;
+import com.cwg.egaming.service.custom.UtilOperationService;
+import com.cwg.egaming.service.dto.CustomPaymentDto;
+import com.cwg.egaming.service.dto.CustomerProductDetailsDto;
+import com.cwg.egaming.service.dto.model.FormField;
+import com.cwg.egaming.web.dto.PremiumDetailsDto;
+import com.cwg.egaming.web.dto.ReceiptDto;
+import com.cwg.egaming.web.util.BaseBackingBean;
+import lombok.Getter;
+import lombok.Setter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.time.ZonedDateTime;
+import java.util.*;
+
+/**
+ * @author: Fatimah Alayaki
+ * @email: medayola@gmail.com, fatimah.alayaki@cwg-plc.com
+ * @createdDate: 7/12/2017
+ */
+@Component
+@Scope("view")
+public class ReceiptMB extends BaseBackingBean implements Serializable {
+
+    private  static  final Logger LOGGER = LoggerFactory.getLogger(ReceiptMB.class);
+    private  static final String ENTITY_URL = "/pay";
+
+    @Autowired
+    private PaymentOperationService paymentOperationService;
+    @Autowired
+    private UtilOperationService utilOperationService;
+
+    @Getter@Setter private CustomPaymentDto customPaymentDto;
+    @Getter@Setter private ReceiptDto receiptDto;
+
+    @Getter@Setter private CustomerProductDetailsDto customerProductDetailsDto;
+    @Getter@Setter private List<CustomPaymentDto> paymentMethodList;
+    @Getter@Setter private List<PaymentMethodDto> paymentMethodListDto;
+    @Getter@Setter private List<PaymentOptionDto> paymentOptionDtoList;
+    @Getter@Setter private PaymentMethodDto selectedPaymentMethodListDto;
+    @Getter@Setter private PaymentOptionDto selectedPaymentOptionDto;
+    @Getter@Setter private String transactionId;
+    @Getter@Setter private String  paymentId;
+    @Getter@Setter private String  paymentProcessorUrl;
+    @Getter@Setter private List<FormField> formFields;
+    @Getter@Setter private String transRef;
+    @Getter@Setter private Map<String, List<FormField>> field;
+
+    @Getter @Setter private boolean newAndEditBtn = true;
+    @Getter @Setter private String searchEntry;
+
+    /************************************************
+        * Programmatic Page Flow Implementation
+        * @param pageType
+        ************************************************/
+    public void redirectToPage(final String pageType) {
+    redirect(ENTITY_URL + "/" + pageType);
+}
+
+
+    /***************************************************
+    * Page Initialization Activity
+    **************************************************/
+   public void initReceipt () {
+       if (paymentOperationService != null) {
+           LOGGER.info("*** Retrieving Payment Receipt {} ***", transactionId);
+           Optional<PaymentInvoiceDto> paymentInvoiceDto = paymentOperationService
+                   .findOnePaymentInvoiceById(transactionId);
+
+           if(!paymentInvoiceDto.isPresent()){redirect("/"); return;}
+           LOGGER.info("*** Retrieving Payment Receipt 1 {} ***", paymentInvoiceDto.get());
+           Optional<PaymentDto> paymentDto = paymentOperationService
+                   .findPaymentByInvoiceId(paymentInvoiceDto.get().getId());
+           LOGGER.info("*** Retrieving Payment Receipt 2{} ***", paymentDto.get());
+           List<PremiumDetailsDto> premiumDetailsDtos =
+                   buildPremiumDetails(paymentInvoiceDto.get().getBillTransactionRef());
+
+           BigDecimal totalAmount = premiumDetailsDtos
+                   .stream()
+                   .map(PremiumDetailsDto::getAmount)
+                   .reduce(BigDecimal::add)
+                   .get();
+           // This for demo please
+           BigDecimal subTotal = totalAmount;
+
+           try {
+               receiptDto = ReceiptDto.builder()
+                       .receiptNo(paymentInvoiceDto.get().getBillTransactionRef().replaceAll("[^\\d]", ""))
+                       .receiptDate(paymentDto.get().getPaymentDate())
+                       .recipientName(getCurrentAppUserDto().getFirstname() + " " + getCurrentAppUserDto().getLastname())
+                       .recipientAddress("")
+                       .recipientEmail(getCurrentAppUserDto().getUsername())
+                       .recipientPhone(getCurrentAppUserDto().getAppUser().getAppUserDetail().getPhoneNumber())
+                       .subTotalAmount(subTotal)
+                       .totalAmount(totalAmount)
+                       .charges(new BigDecimal(0))
+                       .premiumDetailsDtoList(premiumDetailsDtos)
+                       .build();
+
+               LOGGER.info("Invoice {}", paymentInvoiceDto);
+           }catch (Exception exx){
+               exx.printStackTrace();
+               redirect("/");
+           }
+       }
+   }
+
+    private List<PremiumDetailsDto> buildPremiumDetails(String id) {
+        Optional<List<CartLineItemDto>> cartLineItemDtos = paymentOperationService.getCartDetails(Optional.of(id));
+        // Iterate through the list an build the PremiumDetails
+        if(!cartLineItemDtos.isPresent() || cartLineItemDtos.get().isEmpty()) return new ArrayList<>();
+        List<PremiumDetailsDto> premiumDetailsDtos = new ArrayList<>();
+
+        cartLineItemDtos.get().stream().forEach(cartLineItemDto -> premiumDetailsDtos.add(PremiumDetailsDto.builder()
+                .productType(cartLineItemDto.getProductName())
+                .productionDate(new Date())
+                .productNo(cartLineItemDto.getPolicyTypeId().replaceAll("[^\\d]", "").substring(0, 7))
+                .duration(1)
+                .expiryDate(ZonedDateTime.now().plusYears(1).toLocalDate() )
+                .amount(cartLineItemDto.getProductPrice())
+                .build()));
+
+        return premiumDetailsDtos;
+    }
+
+
+    /********************************************
+    *  Event Action Implementations
+    ********************************************/
+   public void onPaymentOptionSelected(PaymentOptionDto paymentOptionDto) {
+
+   }
+
+
+
+    /*************************************************
+        * Event Handlers
+        * @param paymentMethodDto
+        **************************************************/
+
+
+}

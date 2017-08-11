@@ -1,0 +1,749 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pe="http://primefaces.org/ui/extensions"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Form Designer</ui:define>
+    n
+    <ui:define name="viewname">Form Designer</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewParam name="pid" value="#{formElementTemplateMB.policyId}"/>
+            <f:viewAction action="#{formElementTemplateMB.initNew}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+            .ui-action-btn {
+                float: left;
+                margin-right: .5em;
+            }
+
+            .ui-label-md-3 {
+                width: 30%;
+                float: left;
+                text-align: left;
+            }
+
+            .ui-field-md-2 {
+                width: 20%;
+                float: left;
+            }
+
+            .ui-field-md-3 {
+                width: 30%;
+                float: left;
+            }
+
+            .ui-field-md-4 {
+                width: 40%;
+                float: left;
+            }
+
+            .ui-field-md-5 {
+                width: 50%;
+                float: left;
+            }
+
+            .ui-field-md-6 {
+                width: 60%;
+                float: left;
+            }
+
+            .ui-separator {
+                font-size: xx-small !important;
+                color: #cccccc;
+            }
+
+            .ui-chips-container-custom {
+                width: 100% !important;
+            }
+
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="policyTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <div class="card ui-g-12">
+                            <h1>
+                                <i class="fa fa-dashboard"></i> #{formElementTemplateMB.customFormDto.policyTypeDto.name}
+                            </h1>
+                        </div>
+
+                        <!--Base Panel Container -->
+                        <div class="card ui-g-12">
+                            <p:outputPanel id="baseContainer" autoUpdate="true">
+                                <!--Form Rendering Panel Container -->
+                                <p:panelGrid id="formPanel" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                         layout="grid">
+                                    <p:repeat id="panelRep" value="#{formElementTemplateMB.formGroups}" var="panel">
+                                        <!--Form Rendering Section -->
+                                        <p:panel id="p" header="#{panel.headerTitle}"
+                                             style="margin-bottom:10px; overflow: hidden">
+
+                                            <f:facet name="actions">
+                                                <h:commandLink type="button"
+                                                               styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default">
+                                                    <h:outputText styleClass="fa fa-close" />
+                                                    <p:ajax event="click" listener="#{formElementTemplateMB.removePanel(panel)}"
+                                                            update="formPanel newFieldPanel baseContainer"
+                                                            process="@this"/>
+                                                </h:commandLink>
+                                            </f:facet>
+
+                                            <f:facet name="actions">
+                                                <h:commandLink type="button"
+                                                               styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default">
+                                                    <h:outputText styleClass="fa fa-edit" />
+                                                    <p:ajax event="click" update="newPanel newFieldPanel" process="@this"
+                                                            listener="#{formElementTemplateMB.onSelectFormGroup(panel)}" />
+                                                </h:commandLink>
+                                            </f:facet>
+
+                                            <!--Dynamic Form Rendering Section -->
+                                            <pe:dynaForm id="frm" value="#{panel.model}" var="data"
+                                                     style="width: 100%; overflow: hidden"
+                                                styleClass="form-group">
+
+                                                <!-- Form Control for text box -->
+                                                <pe:dynaFormControl type="input" for="txt">
+                                                    <div style="width: 100%; overflow: hidden;">
+                                                        <div class="ui-action-btn">
+                                                            <h:commandLink type="button" >
+                                                                <i class="fa fa-edit"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 1)}" />
+                                                            </h:commandLink>
+
+                                                            <h:commandLink type="button">
+                                                                <i class="fa fa-close"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 0)}" />
+                                                            </h:commandLink>
+                                                            <span class="ui-separator">
+                                                                <i class="fa fa-ellipsis-v"></i>
+                                                            </span>
+
+                                                        </div>
+
+                                                        <div class="ui-label-md-3">
+                                                            <span style="color: #CC0000">
+                                                                <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                            </span>
+                                                            #{data.label}
+                                                        </div>
+
+                                                        <div class="ui-field-md-6">
+                                                            <p:inputText id="txt" value="#{data.value}"
+                                                                         placeholder="#{data.hints}"
+                                                                         required="#{data.required}" />
+                                                        </div>
+                                                    </div>
+                                                </pe:dynaFormControl>
+
+                                                <!-- Form Control for calendar -->
+                                                <pe:dynaFormControl type="calendar" for="cal"
+                                                                    styleClass="calendar">
+                                                    <div style="width: 100%; overflow: hidden;">
+                                                        <div class="ui-action-btn">
+                                                            <h:commandLink type="button" >
+                                                                <i class="fa fa-edit"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 1)}" />
+                                                            </h:commandLink>
+
+                                                            <h:commandLink type="button">
+                                                                <i class="fa fa-close"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 0)}" />
+                                                            </h:commandLink>
+                                                            <span class="ui-separator">
+                                                                    <i class="fa fa-ellipsis-v"></i>
+                                                                </span>
+
+                                                        </div>
+
+                                                        <div class="ui-label-md-3">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                            #{data.label}
+                                                        </div>
+
+                                                        <div class="ui-field-md-2">
+                                                            <p:calendar id="cal" value="#{data.value}"
+                                                                        placeholder="#{data.hints}" readonly="true"
+                                                                        required="#{data.required}" effect="fold"
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                </pe:dynaFormControl>
+
+                                                <!-- Form Control for text area -->
+                                                <pe:dynaFormControl type="textarea" for="txtarea"
+                                                                    styleClass="textarea">
+                                                    <div style="width: 100%; overflow: hidden;">
+                                                        <div class="ui-action-btn">
+                                                            <h:commandLink type="button" >
+                                                                <i class="fa fa-edit"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 1)}" />
+                                                            </h:commandLink>
+
+                                                            <h:commandLink type="button">
+                                                                <i class="fa fa-close"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 0)}" />
+                                                            </h:commandLink>
+                                                            <span class="ui-separator">
+                                                                    <i class="fa fa-ellipsis-v"></i>
+                                                                </span>
+
+                                                        </div>
+
+                                                        <div class="ui-label-md-3">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                            #{data.label}
+                                                        </div>
+
+                                                        <div class="ui-field-md-6">
+                                                            <p:inputTextarea id="txtarea" value="#{data.value}"
+                                                                             placeholder="#{data.hints}"
+                                                                             required="#{data.required}"
+                                                                             autoResize="false" />
+                                                        </div>
+                                                    </div>
+                                                </pe:dynaFormControl>
+
+                                                <!-- Form Control for rating -->
+                                                <pe:dynaFormControl type="rating" for="rat"
+                                                                    styleClass="rating">
+                                                    <div style="width: 100%; overflow: hidden;">
+                                                        <div class="ui-action-btn">
+                                                            <h:commandLink type="button" >
+                                                                <i class="fa fa-edit"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 1)}" />
+                                                            </h:commandLink>
+
+                                                            <h:commandLink type="button">
+                                                                <i class="fa fa-close"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 0)}" />
+                                                            </h:commandLink>
+                                                            <span class="ui-separator">
+                                                                    <i class="fa fa-ellipsis-v"></i>
+                                                                </span>
+
+                                                        </div>
+
+                                                        <div class="ui-label-md-3">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                            #{data.label}
+                                                        </div>
+
+                                                        <div class="ui-field-md-6">
+                                                            <p:rating id="rat" value="#{data.value}"
+                                                                      required="#{data.required}" />
+                                                        </div>
+                                                    </div>
+                                                </pe:dynaFormControl>
+
+                                                <!-- Form Control for Drop Down -->
+                                                <pe:dynaFormControl type="select" for="sel"
+                                                                    styleClass="select">
+                                                    <div style="width: 100%; overflow: hidden;">
+                                                        <div class="ui-action-btn">
+                                                            <h:commandLink type="button" >
+                                                                <i class="fa fa-edit"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 1)}" />
+                                                            </h:commandLink>
+
+                                                            <h:commandLink type="button">
+                                                                <i class="fa fa-close"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 0)}" />
+                                                            </h:commandLink>
+                                                            <span class="ui-separator">
+                                                                    <i class="fa fa-ellipsis-v"></i>
+                                                                </span>
+
+                                                        </div>
+
+                                                        <div class="ui-label-md-3">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                            #{data.label}
+                                                        </div>
+
+                                                        <div class="ui-field-md-6">
+                                                            <p:selectOneMenu id="sel" value="#{data.value}"
+                                                                             required="#{data.required}">
+                                                                <f:selectItem itemLabel="Select One" itemValue="" />
+                                                                <f:selectItems value="#{data.selectItemList}"/>
+                                                            </p:selectOneMenu>
+                                                        </div>
+                                                    </div>
+                                                </pe:dynaFormControl>
+
+                                                <!-- Form Control for text box mobile -->
+                                                <pe:dynaFormControl type="mobile" for="mob"
+                                                                styleClass="form-group">
+                                                    <div style="width: 100%; overflow: hidden;">
+                                                        <div class="ui-action-btn">
+                                                            <h:commandLink type="button" >
+                                                                <i class="fa fa-edit"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 1)}" />
+                                                            </h:commandLink>
+
+                                                            <h:commandLink type="button">
+                                                                <i class="fa fa-close"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 0)}" />
+                                                            </h:commandLink>
+                                                            <span class="ui-separator">
+                                                                    <i class="fa fa-ellipsis-v"></i>
+                                                                </span>
+
+                                                        </div>
+
+                                                        <div class="ui-label-md-3">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                            #{data.label}
+                                                        </div>
+
+                                                        <div class="ui-field-md-6">
+                                                            <p:inputText id="mob" value="#{data.value}"
+                                                                          required="#{data.required}"
+                                                                          requiredMessage="Please Enter a Phone/Mobile Number!"
+                                                                          styleClass="form-control"
+                                                                          placeholder="#{data.hints}">
+                                                                <!-- <f:validateRegex
+                                                                    pattern="((^[0])?[7-9][0-1][1-9]\d{3}\d{4})|(\d{2}\d{3}\d{4})" /> -->
+                                                            </p:inputText>
+                                                        </div>
+                                                    </div>
+                                                </pe:dynaFormControl>
+
+                                                <!-- Form Control for Email -->
+                                                <pe:dynaFormControl type="email" for="email"
+                                                                styleClass="form-group">
+                                                    <div style="width: 100%; overflow: hidden;">
+                                                        <div class="ui-action-btn">
+                                                            <h:commandLink type="button" >
+                                                                <i class="fa fa-edit"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 1)}" />
+                                                            </h:commandLink>
+
+                                                            <h:commandLink type="button">
+                                                                <i class="fa fa-close"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 0)}" />
+                                                            </h:commandLink>
+                                                            <span class="ui-separator">
+                                                                    <i class="fa fa-ellipsis-v"></i>
+                                                                </span>
+
+                                                        </div>
+
+                                                        <div class="ui-label-md-3">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                            #{data.label}
+                                                        </div>
+
+                                                        <div class="ui-field-md-6">
+                                                            <p:inputText id="email" value="#{data.value}"
+                                                                         required="#{data.required}"
+                                                                         validatorMessage="Invalid Email Address!"
+                                                                         requiredMessage="Please Enter your Email Address"
+                                                                         styleClass="form-control" placeholder="#{data.hints}">
+                                                                <f:validateRegex pattern="(^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$)|(^\s*$)" />
+                                                            </p:inputText>
+                                                        </div>
+                                                    </div>
+                                                </pe:dynaFormControl>
+
+                                                <!-- Form Control for input number text box -->
+                                                <pe:dynaFormControl type="numeric" for="numtxt" styleClass="form-group">
+                                                    <div style="width: 100%; overflow: hidden;">
+                                                        <div class="ui-action-btn">
+                                                            <h:commandLink type="button" >
+                                                                <i class="fa fa-edit"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 1)}" />
+                                                            </h:commandLink>
+
+                                                            <h:commandLink type="button">
+                                                                <i class="fa fa-close"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 0)}" />
+                                                            </h:commandLink>
+                                                            <span class="ui-separator">
+                                                                    <i class="fa fa-ellipsis-v"></i>
+                                                                </span>
+
+                                                        </div>
+
+                                                        <div class="ui-label-md-3">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                            #{data.label}
+                                                        </div>
+
+                                                        <div class="ui-field-md-6">
+                                                            <p:inputNumber id="numtxt" value="#{data.value}"
+                                                                         required="false" styleClass="form-control"
+                                                                         validatorMessage="Please enter Numbers Only"
+                                                                           thousandSeparator=","
+                                                                           decimalPlaces="0"
+                                                                         placeholder="#{data.hints}" />
+                                                        </div>
+                                                    </div>
+
+                                                </pe:dynaFormControl>
+
+                                                <!-- Form Control for currency box -->
+                                                <pe:dynaFormControl type="currency" for="money"
+                                                                styleClass="form-group">
+                                                    <div style="width: 100%; overflow: hidden;">
+                                                        <div class="ui-action-btn">
+                                                            <h:commandLink type="button" >
+                                                                <i class="fa fa-edit"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 1)}" />
+                                                            </h:commandLink>
+
+                                                            <h:commandLink type="button">
+                                                                <i class="fa fa-close"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 0)}" />
+                                                            </h:commandLink>
+                                                            <span class="ui-separator">
+                                                                    <i class="fa fa-ellipsis-v"></i>
+                                                                </span>
+
+                                                        </div>
+
+                                                        <div class="ui-label-md-3">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                            #{data.label}
+                                                        </div>
+
+                                                        <div class="ui-field-md-6">
+                                                            <p:inputNumber id="money" value="#{data.value}"
+                                                                            required="false" styleClass="form-control"
+                                                                            validatorMessage="Please enter Numbers Only"
+                                                                            symbol="&#8358; " symbolPosition="p"
+                                                                            decimalSeparator="." thousandSeparator=","
+                                                                            decimalPlaces="2"
+                                                                            placeholder="#{data.hints}" />
+                                                        </div>
+                                                    </div>
+                                                </pe:dynaFormControl>
+
+                                                <!-- Form Control for Radio buttons list -->
+                                                <pe:dynaFormControl type="radiobtn" for="rad" styleClass="form-group">
+                                                    <div style="width: 100%; overflow: hidden;">
+                                                        <div class="ui-action-btn">
+                                                            <h:commandLink type="button" >
+                                                                <i class="fa fa-edit"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 1)}" />
+                                                            </h:commandLink>
+
+                                                            <h:commandLink type="button">
+                                                                <i class="fa fa-close"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 0)}" />
+                                                            </h:commandLink>
+                                                            <span class="ui-separator">
+                                                                    <i class="fa fa-ellipsis-v"></i>
+                                                                </span>
+
+                                                        </div>
+
+                                                        <div class="ui-label-md-3">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                            #{data.label}
+                                                        </div>
+
+                                                        <div class="ui-field-md-6">
+                                                            <h:selectOneRadio id="rad" value="#{data.value}"
+                                                                              required="false" style="margin-left: 5px; width: 25px; height: 25px;">
+                                                                <f:selectItems value="#{data.radioSelectItemList}" />
+                                                            </h:selectOneRadio>
+                                                        </div>
+                                                    </div>
+                                                </pe:dynaFormControl>
+
+                                                <!-- Form Control for yes/no -->
+                                                <pe:dynaFormControl type="yesno" for="yesn" styleClass="form-group">
+                                                    <div style="width: 100%; overflow: hidden;">
+                                                        <div class="ui-action-btn">
+                                                            <h:commandLink type="button" >
+                                                                <i class="fa fa-edit"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 1)}" />
+                                                            </h:commandLink>
+
+                                                            <h:commandLink type="button">
+                                                                <i class="fa fa-close"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 0)}" />
+                                                            </h:commandLink>
+                                                            <span class="ui-separator">
+                                                                    <i class="fa fa-ellipsis-v"></i>
+                                                                </span>
+
+                                                        </div>
+
+                                                        <div class="ui-label-md-3">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                            #{data.label}
+                                                        </div>
+
+                                                        <div class="ui-field-md-6">
+                                                            <p:inputSwitch id="yesn" value="#{data.value}"
+                                                                           required="false"
+                                                                           onLabel="Yes"
+                                                                           offLabel="No"
+                                                                           style="width: 25px; height: 25px;"
+                                                                           placeholder="#{data.hints}"/>
+                                                        </div>
+                                                    </div>
+                                                </pe:dynaFormControl>
+
+                                                <!-- Form Control for label -->
+                                                <pe:dynaFormControl type="label" for="labeltxt" styleClass="form-group">
+                                                    <div style="width: 100%; overflow: hidden;">
+                                                        <div class="ui-action-btn">
+                                                            <h:commandLink type="button" >
+                                                                <i class="fa fa-edit"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 1)}" />
+                                                            </h:commandLink>
+
+                                                            <h:commandLink type="button">
+                                                                <i class="fa fa-close"></i>
+                                                                <p:ajax event="click" process="@this" update="newFieldPanel"
+                                                                        listener="#{formElementTemplateMB.onSelectFormControl(panel, data, 0)}" />
+                                                            </h:commandLink>
+                                                            <span class="ui-separator">
+                                                                    <i class="fa fa-ellipsis-v"></i>
+                                                                </span>
+
+                                                        </div>
+
+                                                        <div class="ui-label-md-3">
+                                                            #{data.label}
+                                                        </div>
+
+                                                        <div class="ui-field-md-6">
+                                                            <p:outputLabel id="labeltxt" value="#{data.hints}"
+                                                                           style="width: 25px; height: 25px; font-weight: bold"
+                                                                           placeholder="#{data.hints}"/>
+                                                        </div>
+                                                    </div>
+                                                </pe:dynaFormControl>
+
+                                            </pe:dynaForm>
+
+
+                                            <f:facet name="footer">
+                                                <p:commandButton value="Add New Field" process="@this" update="formPanel"
+                                                    actionListener="#{formElementTemplateMB.addNewFormComponent(panel)}"/>
+                                            </f:facet>
+
+                                    </p:panel>
+                                </p:repeat>
+                            </p:panelGrid>
+
+                            <!-- Form Template Save and Edit Button  -->
+                            <div style="border-top: solid 1px #CECECE; margin-top: 5px; padding: 10px;">
+                                <p:commandButton id="saveFormBtnId" value="Save New Form Template"
+                                                 process="@this"
+                                                 update="formPanel"
+                                                 rendered="#{formElementTemplateMB.customFormDto.defaultTemplate}"
+                                                 styleClass="black-btn"
+                                                 disabled="#{empty formElementTemplateMB.formGroups}"
+                                                 actionListener="#{formElementTemplateMB.saveNewEntity}"/>
+
+                                <p:commandButton id="updateFormBtnId" value="Update Form Template"
+                                                 process="@this"
+                                                 rendered="#{not formElementTemplateMB.customFormDto.defaultTemplate}"
+                                                 update="formPanel"
+                                                 styleClass="black-btn"
+                                                 disabled="#{empty formElementTemplateMB.formGroups}"
+                                                 actionListener="#{formElementTemplateMB.saveUpdatedEntity}"/>
+
+
+                            </div>
+                            </p:outputPanel>
+                        </div>
+                    </div>
+                    <!-- RIGHT PANE -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <div style="position: fixed; width: 30%">
+                            <p:panel id="newPanel" header="Add/Edit Section" style="overflow: hidden; margin-bottom: 10px;"
+                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                                <div class="chat card-w-title half_box">
+                                    <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                                 layout="grid">
+                                        <p:outputLabel value="Title:" for="acSimple" style="font-weight: bold"/>
+                                        <p:inputText id="acSimple" value="#{formElementTemplateMB.panelTitle}"
+                                                     placeholder="i.e. Policy Details"
+                                                     required="true"
+                                                     requiredMessage="Please enter the Section Title "
+                                                     style="margin-bottom:5px;"/>
+                                    </p:panelGrid>
+
+                                    <div  class="pull-left">
+                                        <p:commandButton id="addSectionBtnId"
+                                                         actionListener="#{formElementTemplateMB.addNewPanel}"
+                                                         value=" Add "
+                                                         icon="fa fa-plus"
+                                                         disabled="#{not (p:ifAllGranted('ROLE_CREATE_POLICY_TYPE'))}"
+                                                         process="newPanel"
+                                                         update="formPanel newPanel"
+                                                         rendered="#{formElementTemplateMB.newAndEditBtn}"
+                                                         style="margin-bottom:10px;"/>
+
+                                        <p:commandButton id="updateBtnId"
+                                                         actionListener="#{formElementTemplateMB.updatePanelTitle}"
+                                                         value="Update"
+                                                         icon="fa fa-pencil"
+                                                         disabled="#{not (p:ifAllGranted('ROLE_MODIFY_POLICY_TYPE'))}"
+                                                         process="newPanel"
+                                                         update="formPanel newPanel"
+                                                         rendered="#{not formElementTemplateMB.newAndEditBtn}"
+                                                         style="margin-bottom:10px;"/>
+                                    </div>
+                                </div>
+                            </p:panel>
+
+                            <p:outputPanel id="newFieldPanel">
+                                <p:panel header="Add/Edit Field" style="overflow: hidden"
+                                         rendered="#{formElementTemplateMB.editFieldDisplayed}">
+
+                                    <p:overlayPanel id="listPanelId" widgetVar="listItemId"
+                                                    showEffect="fade"
+                                                    style="width: 90%;"
+                                                    hideEffect="fade"
+                                                    dismissable="false" showCloseIcon="true">
+                                            <div style="width: 100%; overflow: hidden">
+                                                Please enter your items in the box below and press enter to add it. <br />
+                                                <p:chips value="#{formElementTemplateMB.selectedFormControl.strItemList}"
+                                                         styleClass="ui-chips-container-custom" >
+                                                    <p:ajax event="blur" listener="#{formElementTemplateMB.addListItems}"
+                                                            update="formPanel" />
+                                                </p:chips>
+                                            </div>
+                                    </p:overlayPanel>
+
+                                    <div class="chat card-w-title half_box">
+
+                                        <p:panelGrid id="fieldPanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                                     layout="grid">
+                                            <p:outputLabel value="Label:" for="labelId" style="font-weight: bold"/>
+                                            <p:inputText id="labelId"
+                                                         value="#{formElementTemplateMB.selectedFormControl.label}"
+                                                         placeholder="i.e. First Name"
+                                                         style="margin-bottom:5px;">
+                                                <p:ajax event="keyup" listener="#{formElementTemplateMB.onEditSelectedFormControl}"
+                                                        update="formPanel"/>
+                                            </p:inputText>
+
+                                            <p:outputLabel value="Placeholder Text:" for="descId" style="font-weight: bold"/>
+                                            <p:inputText id="descId" value="#{formElementTemplateMB.selectedFormControl.hints}"
+                                                         placeholder="i.e. John Smith"
+                                                         style="margin-bottom:5px;">
+                                                <p:ajax event="keyup" listener="#{formElementTemplateMB.onEditSelectedFormControl}"
+                                                        update="formPanel"/>
+                                            </p:inputText>
+
+                                            <p:outputLabel value="Field Type:" for="selFieldTypeId" style="font-weight: bold"/>
+                                            <p:selectOneMenu id="selFieldTypeId"
+                                                             value="#{formElementTemplateMB.selectedFormControl.fieldType}"
+                                                             required="true" style="margin-bottom:5px;"
+                                                             requiredMessage="Please Select Field Type">
+                                                <f:selectItem itemLabel="Select Field Type" itemValue=""/>
+                                                <f:selectItems value="#{formElementTemplateMB.fieldTypes}"/>
+                                                <p:ajax event="change" listener="#{formElementTemplateMB.onEditSelectedFormControl}"
+                                                        update="selFieldTypeId formPanel"/>
+                                            </p:selectOneMenu>
+
+                                        </p:panelGrid>
+
+                                        <p:panelGrid columns="2" styleClass="form-group ui-panelgrid-blank" layout="grid" >
+                                            <p:outputLabel value="Required:"
+                                                           for="requiredStatusId" style="font-weight: bold"/>
+                                            <p:inputSwitch id="requiredStatusId" style="margin-bottom:5px;"
+                                                           onLabel="Yes" offLabel="No"
+                                                           value="#{formElementTemplateMB.selectedFormControl.required}" >
+                                                <p:ajax event="change" listener="#{formElementTemplateMB.onEditSelectedFormControl}"
+                                                        update="formPanel"/>
+                                            </p:inputSwitch>
+                                        </p:panelGrid>
+
+                                    </div>
+                                </p:panel>
+                            </p:outputPanel>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

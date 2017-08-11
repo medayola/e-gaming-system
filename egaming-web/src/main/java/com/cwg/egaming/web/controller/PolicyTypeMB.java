@@ -1,0 +1,211 @@
+package com.cwg.egaming.web.controller;
+
+
+import com.cwg.egaming.domain.dto.PolicyTypeDto;
+import com.cwg.egaming.domain.util.EncDec;
+import com.cwg.egaming.service.custom.PolicyOperationService;
+import com.cwg.egaming.web.util.BaseBackingBean;
+import lombok.Getter;
+import lombok.Setter;
+import org.primefaces.event.SelectEvent;
+import org.primefaces.event.UnselectEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+
+/**
+ *	PolicyTypeController by JCodeGenTool v1.2
+ * @Author: Josiah Adetayo
+ * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
+ * 
+ */
+@Component
+@Scope("view")
+public class PolicyTypeMB extends BaseBackingBean implements Serializable {
+
+    private  static  final Logger LOGGER = LoggerFactory.getLogger(PolicyTypeMB.class);
+    private  static final String ENTITY_URL = "/app/setting/policy/type";
+    private  static final String CUSTOM_ENTITY_URL = "/app/setting/policy/type?id=";
+    private static final String POLICY_URL = "/policy/buyPolicy";
+
+    @Autowired
+    PolicyOperationService policyTypeService;
+
+    @Getter@Setter private PolicyTypeDto policyType;
+    @Getter@Setter private PolicyTypeDto selectedPolicyType;
+    @Getter@Setter private List<PolicyTypeDto> policyTypeList;
+    @Getter@Setter private String  policyTypeId;
+    @Getter@Setter private boolean newAndEditBtn = true;
+    @Getter@Setter private String searchEntry;
+    @Getter@Setter private boolean  readOnlyFlag = true;
+
+    /************************************************
+    * Programmatic Page Flow Implementation
+    * @param pageType
+    ************************************************/
+    public void redirectToPage( final String pageType ){
+        switch (pageType){
+            case "LIST": redirect(ENTITY_URL + "/list");
+            break;
+            case "NEW": redirect(ENTITY_URL + "/new");
+            break;
+            case "EDIT": {
+                String entityId = "policyType"; /*(selectedPolicyType != null)
+                ?selectedPolicyType.getIde()
+                :"";*/
+                redirect(ENTITY_URL + "/edit/" + entityId);
+            }
+            break;
+        }
+    }
+
+
+    /****************************************************
+    * Page Initialization Activity
+    ***************************************************/
+    public void initList(){
+        if(policyTypeService != null) {
+            Optional<List<PolicyTypeDto>> listOptional = policyTypeService.retrieveAllPolicyType();
+
+            this.policyTypeList = (listOptional.isPresent())?
+                    listOptional.get()
+                    :new ArrayList<>();
+        }
+    }
+
+    public void initNew(){
+        if (policyTypeService != null){
+            LOGGER.info("*** Policy Type Object Created ***");
+            this.policyType = PolicyTypeDto.builder().build();
+        }
+    }
+
+    public void initEdit(){
+        if (policyTypeService != null){
+
+             Optional<PolicyTypeDto> policyTypeDto = policyTypeService.retrievePolicyTypeById(
+                    EncDec.INSTANCE.decodeAndDecrypt(policyTypeId));
+
+            this.policyType  = (policyTypeDto.isPresent())?
+                    policyTypeDto.get()
+                    :PolicyTypeDto.builder().build();
+        }
+    }
+
+    /********************************************
+    *  Page Action Implementations
+    ********************************************/
+    public void saveNewEntity(){
+        if(policyTypeService != null && this.policyType != null){
+            try {
+                // Save New PolicyType Record
+                LOGGER.info("Saving Policy Type {} ", policyType.getName());
+                Optional<PolicyTypeDto> entity = policyTypeService.createPolicyType(policyType,
+                        getCurrentAppUserDto());
+
+                if(entity.isPresent()){
+                    addInfoMessage("The New Policy Type Details was Successfully Created!");
+                    // Re-Initialize the PolicyType Object
+                    initNew();
+                    // Add the new Object to the list
+                    this.policyTypeList.add(entity.get());
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+
+    }
+
+    public void saveUpdatedEntity(){
+        if(policyTypeService != null && this.policyType != null){
+            try {
+
+                LOGGER.info("*** About Updating Policy Type {} *** ", policyType.getName());
+                Optional<PolicyTypeDto> entity = policyTypeService.modifyPolicyType(policyType,
+                        getCurrentAppUserDto());
+                if(entity.isPresent()){
+                    addInfoMessage("The Policy Type Details was Successfully Updated!");
+
+                    // Re-Initialize the AppRole Object
+                    initNew();
+                    newAndEditBtn = true;
+                }
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+    }
+
+    /*************************************************
+    * Event Handlers
+    * @param event
+    **************************************************/
+    public void onRowSelect(SelectEvent event) {
+        PolicyTypeDto object = (PolicyTypeDto) event.getObject();
+        selectedPolicyType = object;
+        redirectToPage("LIST");
+    }
+
+    public void onRowUnselect(UnselectEvent event) {
+        selectedPolicyType = null;
+    }
+
+    public void onEditPolicyTypeDtoSelected(PolicyTypeDto aPolicyType) {
+        LOGGER.info("Editing Policy Type with name {}", aPolicyType.getName());
+        this.policyType = aPolicyType;
+        newAndEditBtn = false;
+    }
+
+    public void onDeletePolicyTypeDtoSelected(PolicyTypeDto aPolicyType) {
+
+        LOGGER.info("About Deleting the Policy Type with name {}", aPolicyType.getName());
+        try {
+            Optional<PolicyTypeDto> ar = policyTypeService.deletePolicyType(aPolicyType);
+            if(ar.isPresent())  {
+                // Remove the selected Object from the list
+                this.policyTypeList.remove(aPolicyType);
+                addInfoMessage("The Policy Type " + aPolicyType.getName() +" was successfully removed!");
+            }
+            else addErrorMessage("Selected Policy Type COULD NOT be deleted");
+        }catch(Exception ex) {
+            ex.printStackTrace();
+            addErrorMessage("The server cannot process your request at this time!");
+        }
+    }
+
+    public void onPolicyTypeSelected(PolicyTypeDto entity, final String pageUrl) {
+        if(entity != null)  redirect(pageUrl + EncDec.INSTANCE.encryptAndEncode(entity.getId()));
+    }
+
+    public void onPolicyTypeDtoSelected (PolicyTypeDto entity){
+        if(entity == null)
+            return;
+        LOGGER.info(" I got here {}",entity);
+        this.selectedPolicyType = entity;
+        this.selectedPolicyType.setName(entity.getName() != null?entity.getName():"");
+        LOGGER.info(" I Got It Here {}",selectedPolicyType);
+    }
+
+    public void filterList() {
+
+        if(searchEntry == null || searchEntry.isEmpty()) {
+            initList();
+            return;
+        }
+
+        Optional<List<PolicyTypeDto>> aPolicyTypeDto = policyTypeService.searchForPolicyType(searchEntry);
+        this.policyTypeList = aPolicyTypeDto.get();
+    }
+}

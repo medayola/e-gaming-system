@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+<h:head>
+
+    <title>Lagos State Digitalized Compulsory Insurance</title>
+
+    <link rel="shortcut icon" href="#{resource['vanilla-layout:img/favicon.png']}" type="image/png" />
+
+    <h:outputStylesheet name="css/plugins.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/main.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/responsive.css" library="vanilla-layout" />
+
+    <h:outputScript name="js/nanoscroller.js" library="atlantis-layout" />
+    <h:outputScript name="js/layout.js" library="atlantis-layout" />
+</h:head>
+
+<f:view>
+    <f:metadata>
+        <f:viewAction action="#{appUserMB.initNew}"/>
+    </f:metadata>
+</f:view>
+
+<h:body styleClass="loaded">
+    <div id="preloader">
+        <div class="loader">
+            <img src="#{resource['vanilla-layout:img/three-dots.svg']}" width="60" alt="" />
+        </div>
+    </div><!-- Preloader -->
+    <div id="page" class="page">
+        <header id="header" class="header9" style="height:105px;">
+            <nav class="" navbar="">
+                <div class="container">
+                    <div class="navbar-header">
+                        <button type="button" class="nav-btn navbar-toggle collapsed" data-toggle="collapse"
+                                data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                        <a href="#" class="brand"><img src="#{resource['vanilla-layout:img/uploads/logo.png']}"
+                                                       style="width:230px; height:81px;" alt="Lagos State Digitalized Compulsory Insurance"/></a>
+                    </div>
+                    <div id="navbar" class="collapse navbar-collapse navbar-right">
+                        <ul class="nav navbar-nav nav-menu">
+                            <li class="active"><a data-scroll="" href="/">Home <span class="sr-only">(current)</span></a></li>
+                        </ul>
+                    </div><!--/.navbar-collapse -->
+                </div>
+                <!-- Navigation Bar -->
+            </nav>
+        </header> <!-- Header -->
+
+        <section id="hero8" class="hero_section editBG hero8" style="background-color: rgba(0, 0, 0, 0);
+                background-image: url(#{resource['vanilla-layout:img/hero/banner3.jpg']});"
+                 src="#{resource['vanilla-layout:img/hero/banner3.jpg']}">
+            <div class="container height-100">
+                <div class="display-table">
+                    <div class="table-cell">
+                        <div class="col-md-3 col-sm-3"></div>
+                        <div class="col-md-6 col-sm-6">
+                            <div class="form_container editBG">
+                                <h4 class="text-white editContent fz-24 mb-30">
+                                    <span style="color: rgba(99,224,252,.87); text-align: center">
+                                        Sign up for your insurance
+                                    </span> <br />
+                                </h4>
+                                <div class="reg_form_wtap editContent">
+                                    <h:form id="loginFormId" prependId="false" enctype="multipart/form-data"
+                                            styleClass="form-horizontal reg_form mb-20">
+                                        <p:messages id="msg" showDetail="true" showSummary="false" autoUpdate="true" />
+                                        <div class="form-group">
+                                            <div class="col-sm-12">
+                                                <p:inputText id="userName" required="true"
+                                                             value="#{appUserMB.appUserDto.email}"
+                                                             requiredMessage="* Please enter Email"
+                                                             styleClass="form-control"
+                                                             placeholder="Email" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="col-sm-12">
+                                                <p:inputText id="firstName" required="true"
+                                                             value="#{appUserMB.appUserDetailDto.firstName}"
+                                                             requiredMessage="* Please enter FirstName"
+                                                             styleClass="form-control"
+                                                             placeholder="First Name" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="col-sm-12">
+                                                <p:inputText id="lastName" required="true"
+                                                             value="#{appUserMB.appUserDetailDto.lastName}"
+                                                             requiredMessage="* Please enter LastName"
+                                                             styleClass="form-control"
+                                                             placeholder="Last Name" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="col-sm-12">
+                                                <p:inputText id="phoneNumber" required="true"
+                                                             value="#{appUserMB.appUserDetailDto.phoneNumber}"
+                                                             requiredMessage="* Please enter phoneNumber"
+                                                             styleClass="form-control"
+                                                             placeholder="Phone Number"/>
+                                            </div>
+                                        </div>
+
+                                        <p:commandButton id="btnLoginId" value=" Sign Up "
+                                                         actionListener="#{appUserMB.saveNewUserdetails}"
+                                                         icon="fa fa-check-square-o"
+                                                         ajax="false"
+                                                         update="@form" styleClass="fs_btn "/>
+
+                                    </h:form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- /.hero_section -->
+
+        <section id="widget6" class="widget6 editBlock align-center padding">
+            <div class="container editContent">
+                <h2 style="color:black;">Lagos State Digitalized Compulsory Insurance</h2>
+                <ul class="social_menu">
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Google+</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">linkedin</a></li>
+                </ul>
+            </div>
+        </section><!-- /.widget_section -->
+        <footer class="footer2 editBlock">
+            <p class="editContent">© 2017 Lagos State Digitalized Compulsory Insurance Powered by CWG Plc</p>
+        </footer>
+    </div><!-- /#page -->
+
+    <h:outputScript name="js/plugins.js" library="vanilla-layout" />
+    <h:outputScript name="js/main.js" library="vanilla-layout" />
+
+    <h:outputStylesheet name="css/nanoscroller.css" library="atlantis-layout" />
+    <h:outputStylesheet name="css/animate.css" library="atlantis-layout" />
+    <h:outputStylesheet name="css/layout-dark.css" library="atlantis-layout" />
+</h:body>
+
+</html>

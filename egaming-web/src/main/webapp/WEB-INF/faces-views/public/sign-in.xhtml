@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+<h:head>
+
+    <title>Lagos State Digitalized Compulsory Insurance</title>
+
+    <link rel="shortcut icon" href="#{resource['vanilla-layout:img/favicon.png']}" type="image/png" />
+
+    <h:outputStylesheet name="css/plugins.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/main.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/responsive.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/menu.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/styles.css" library="vanilla-layout" />
+</h:head>
+
+<h:body styleClass="loaded">
+    <div id="preloader">
+        <div class="loader">
+            <img src="#{resource['vanilla-layout:img/three-dots.svg']}" width="60" alt="" />
+        </div>
+    </div><!-- Preloader -->
+    <div id="page" class="page">
+        <header id="header" class="header9" style="height:105px;">
+            <nav class="" navbar="">
+                <div class="container">
+                    <div class="navbar-header">
+                        <button type="button" class="nav-btn navbar-toggle collapsed" data-toggle="collapse"
+                                data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                        <a href="#" class="brand"><img src="#{resource['vanilla-layout:img/uploads/logo.png']}"
+                                                       style="width:230px; height:81px;" alt="Lagos State Digitalized Compulsory Insurance"/></a>
+                    </div>
+                    <div id="navbar" class="collapse navbar-collapse navbar-right">
+                        <div id='cssmenu'>
+                            <ul>
+                                <li><a href='/'>HOME</a></li>
+                                <li><a href='/ss/buy-policy'>BUY POLICY</a></li>
+                                <li><a href='/ss/signup'>SIGN UP</a></li>
+                                <li><a href='/ss/pre-company-reg?t=8BA8785B_848D'>REGISTER AS UNDERWRITER</a></li>
+                                <li class='has-sub'><a href='#'>REGISTER AS AGENTS</a>
+                                    <ul>
+                                        <li><a href='/ss/pre-company-reg?t=8F794BCC_339F'>BROKER</a></li>
+                                        <li><a href='/ss/pre-company-reg?t=7446050B_A984'>INDEPENDENT AGENT</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="active"><a href='/account/sign-in'>LOGIN</a></li>
+                            </ul>
+                        </div>
+                    </div><!--/.navbar-collapse -->
+                </div>
+                <!-- Navigation Bar -->
+            </nav>
+        </header> <!-- Header -->
+
+        <section id="hero8" class="hero_section editBG hero8" style="background-color: rgba(0, 0, 0, 0);
+                background-image: url(#{resource['vanilla-layout:img/hero/banner3.jpg']});"
+                 src="#{resource['vanilla-layout:img/hero/banner3.jpg']}">
+            <div class="container height-100">
+                <div class="display-table">
+                    <div class="table-cell">
+                        <div class="col-md-8 col-sm-8">
+                            <div class="hero_content editContent" style="color: white; font-size: 14px; font-weight: 400; background-color: rgba(0, 0, 0, 0); font-family: Roboto, sans-serif;"
+                                 src="#{resource['vanilla-layout:img/uploads/logo.png']}">
+                                <h1 class="text-white">Register here today for all types of compulsory insurance</h1>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-4">
+                            <div class="form_container editBG">
+                                <h4 class="text-white editContent fz-24 mb-30">
+                                    <span style="color: rgba(70,224,252,.87);"> Welcome</span> <br />Please login here</h4>
+                                <div class="reg_form_wtap editContent">
+                                    <h:form id="loginFormId" prependId="false" styleClass="form-horizontal reg_form mb-20">
+                                        <div class="form-group">
+                                            <div class="col-sm-12">
+                                                <p:inputText id="userName" required="true"
+                                                             value="#{loginMB.username}"
+                                                             requiredMessage="* Please enter Username"
+                                                             styleClass="form-control"
+                                                             placeholder="Email" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="col-sm-12">
+                                                <p:password id="password" required="true"
+                                                            value="#{loginMB.password}"
+                                                            requiredMessage="* Please enter password"
+                                                            styleClass="form-control"
+                                                            placeholder="Password" feedback="false"/>
+                                            </div>
+                                        </div>
+
+                                        <p:commandButton id="btnLoginId" value="Login"
+                                                         actionListener="#{loginMB.login}"
+                                                         icon="fa fa-user"
+                                                         update="@form"
+                                                         styleClass="fs_btn"/>
+                                        <div style="padding: 5px 0px; color: #AD0303; font-size: small; text-align: center; width: 100%;">
+                                            <!--<c:if test="${param.status=='error'}">-->
+                                            <label style="color: rgba(173, 3, 3,.87); line-height: 18px;">
+                                                #{(loginMB.loginError)}
+                                            </label>
+                                            <!--</c:if>-->
+                                            <c:if test="${param.status=='logout'}">
+                                                <span style="width: inherit">
+                                                    <label style="color: rgba(70,224,252,.87); line-height: 6px;">
+                                                        Logged out successfully!
+                                                    </label>
+                                                </span>
+                                            </c:if>
+                                        </div>
+                                        <p><i class="fa fa-key"></i>
+                                            Forgot Password?</p>
+                                    </h:form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- /.hero_section -->
+        <section id="content15" class="content15 editBlock padding">
+            <div class="container">
+                <div class="col-sm-6">
+                    <div class="idea_content editContent">
+                        <div class="section_heading mb-20">
+                            <h2>Welcome to the Lagos State Digitized Compulsory Insurance Program Website!<br /></h2>
+                        </div>
+                        <p>This program is an integrated insurance ecosystem serving the needs of government
+                            and agencies, insurance industry and the public.
+                        </p>
+                        <p>A Platform developed to make Lagos Safer by ensuring compliance to safety standard,
+                            curbing fraudulent activities within the insurance industry and drive insurance penetration.
+                        </p>
+                        <p>This initiative is a Synergy between LASG, CWG Plc, and Insurance Industry to provide a
+                            digital platform for compulsory insurance policies (Public Building, Builder’s Liability and
+                            Professional Indemnity) towards MAKING LAGOS A SAFE PLACE.
+                        </p>
+                    </div>
+                </div>
+                <div class="container-fluid">
+                    <div class="col-sm-6">
+                        <img src="#{resource['vanilla-layout:img/hero/insure.png']}" alt="idea-images" class="idea_images_2" style="border-radius: 0px; border-color: rgb(85, 85, 85); border-style: none; " />
+                    </div>
+                </div>
+            </div>
+        </section> <!-- /.about_section -->
+        <section id="feature17" class="feature17 editBlock padding overlay"
+                 src="#{resource['vanilla-layout:img/uploads/acc3.jpg']}"
+                 style="background-image: url(#{resource['vanilla-layout:img/hero/banner1.jpg']});">
+            <div class="container">
+                <div class="col-sm-6 col-sm-offset-6">
+                    <div class="service_wrap">
+                        <div class="section_heading editContent mb-30">
+                            <h2 class="text-white">Benefits of the insurance covers</h2>
+                        </div><!-- /.section_heading -->
+                        <ul class="service_items">
+                            <li class="service_content editContent medium-editor-element" contenteditable="true" spellcheck="true" data-medium-editor-element="true" role="textbox" aria-multiline="true" data-medium-editor-editor-index="37" medium-editor-index="59173811-f362-1d3f-158a-4f5abe6c7041" data-placeholder="Type your text" data-medium-focused="true">
+                                <div class="service_icon">
+                                    <i class="fa  fa-users"></i>
+                                </div>
+                                <p><br /></p><h4 class="text-white">Public Safety<br /></h4>
+                            </li>
+                            <li class="service_content editContent">
+                                <div class="service_icon">
+                                    <i class="fa  fa-industry"></i>
+                                </div>
+                                <p><br /></p><h4 class="text-white">Insurance Industry Sanity and regulatory compliance
+                                <br /></h4>
+                            </li>
+                            <li class="service_content editContent">
+                                <div class="service_icon">
+                                    <i class="fa  fa-briefcase"></i>
+                                </div>
+                                <p><br /></p><h4 class="text-white">Employment Generation<br /></h4>
+                            </li>
+                            <li class="service_content editContent">
+                                <div class="service_icon">
+                                    <i class="fa  fa-money"></i>
+                                </div>
+                                <p><br /></p><h4 class="text-white">Adequate Compensation and Settlement<br /></h4>
+                            </li>
+                            <li class="service_content editContent">
+                                <div class="service_icon">
+                                    <i class="fa  fa-thumbs-o-up"></i>
+                                </div>
+                                <p><br /></p><h4 class="text-white">Access to quality Insurance services<br /></h4>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="feature12" class="feature12 editBlock padding">
+            <div class="container">
+                <div class="section_heading editContent align-center mb-40">
+                    <h2>Key features</h2>
+                </div><!--/.section_heading -->
+                <div class="service_lists">
+                    <div class="col-sm-4 col-xs-6">
+                        <div class="service_content editContent">
+                            <i class="fa fa-sitemap"><br /></i>
+                            <p>Accommodate Multiple Underwriters &amp; Brokers</p><p><br /></p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-xs-6">
+                        <div class="service_content editContent">
+                            <i class="fa fa-eye"></i>
+                            <p>Agency &amp; Channels to ensure effective Field Monitoring &amp; Enforcement</p><p><br /></p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-xs-6">
+                        <div class="service_content editContent">
+                            <i class="fa fa-database"><br /></i>
+                            <p>Central Data Base &amp; Repository</p><p><br /></p><p><br /></p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-xs-6">
+                        <div class="service_content editContent">
+                            <i class="fa fa-newspaper-o"><br /></i>
+                            <p>Dashboard, Reports and Settlement</p><p><br /><br /></p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-xs-6">
+                        <div class="service_content editContent">
+                            <i class="fa fa-id-card-o"><br /></i>
+                            <p>Registration, Monitoring and Control</p><p><br /><br /></p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-xs-6">
+                        <div class="service_content editContent">
+                            <p><i class="fa fa-line-chart"><br /></i></p>
+                            <p>Value Propositions</p><p><br /><br /></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- /.schedule_section -->
+        <section id="widget6" class="widget6 editBlock align-center padding">
+            <div class="container editContent">
+                <h2 style="color:black;">Lagos State Digitalized Compulsory Insurance</h2>
+                <ul class="social_menu">
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">Google+</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">linkedin</a></li>
+                </ul>
+            </div>
+        </section><!-- /.widget_section -->
+        <footer class="footer2 editBlock">
+            <p class="editContent">© 2017 Lagos State Digitalized Compulsory Insurance Powered by CWG Plc</p>
+        </footer>
+    </div><!-- /#page -->
+
+    <script src="http://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
+    <h:outputScript name="js/script.js" library="vanilla-layout" />
+    <h:outputScript name="js/plugins.js" library="vanilla-layout" />
+    <h:outputScript name="js/main.js" library="vanilla-layout" />
+</h:body>
+
+</html>

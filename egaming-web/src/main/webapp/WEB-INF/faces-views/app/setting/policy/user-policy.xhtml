@@ -1,0 +1,144 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Purchase Policy</ui:define>
+
+    <ui:define name="viewname">Purchase Policy</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{userDataMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="appUserTypeForm" prependId="false" rendered="#{(p:ifAllGranted('ROLE_SETTING_GENERAL'))}">
+            <div class="ui-g">
+                <div class="ui-g-12">
+                    <div class="card" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-bank"></i>User Policy</h1>
+                            <div class="pull-right search-item clearfix" style="width: 20%">
+                                <p:inputText placeholder="Filter by Bank Code"
+                                             value="#{userDataMB.searchEntry}">
+                                    <p:ajax listener="#{userDataMB.filterList}" update="datalist"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
+                            You can view the list of available user policies <strong>reviewed</strong>
+                            <br />
+                            <br />1. Click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing policy type
+                            <br />  2. Click on <span class="fa fa-trash"></span>   to <strong>Delete</strong> existing policy type
+                            <br /> 3. Click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new policy type
+
+                        </p>
+
+
+                        <div class="chat">
+                            <p:dataTable id="datalist" var="entity" value="#{userDataMB.formDataDtoList}"
+                                         selection="#{userDataMB.selectedFormData}"
+                                         reflow="true"
+                                         rowKey="#{entity.id}"
+                                         paginatorPosition="bottom"
+                                         rendered="#{(p:ifAllGranted('ROLE_SETTING_GENERAL'))}"
+                                         paginator="true" rows="10">
+
+
+                                <f:facet name="header">
+                                    User Policy List
+                                </f:facet>
+
+                                <p:column headerText="policy Name" sortBy="#{entity.policyName}">
+                                    <h:outputText value="#{entity.policyName}"/>
+                                </p:column>
+
+                                <p:column headerText="Reference Number" sortBy="#{entity.formReferenceNumber}">
+                                    <h:outputText value="#{entity.formReferenceNumber}"/>
+                                </p:column>
+
+
+
+                                <p:column  headerText="Share" style="width:100px;text-align: center">
+
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_SETTING_GENERAL')}">
+                                        <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{userDataMB.sendPolicy(entity)}" event="click"
+                                                update="@form"/>
+                                    </h:commandLink>
+                                </p:column>
+
+                                <p:column  headerText="Download" style="width:100px;text-align: center">
+                                    <p:commandButton update="@form" id="downloadButton" ajax="false"
+                                                     actionListener="#{userDataMB.onPolicySelected(entity)}"
+                                                     onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthick-1-s"
+                                                     process="datalist" value="Download"
+                                    >
+                                        <p:fileDownload value="#{userDataMB.streamedContent}" />
+
+                                    </p:commandButton>
+                                </p:column>
+
+
+                                <p:column  headerText="Receipt" style="width:100px;text-align: center">
+                                    <p:commandButton update="@form" id="receiptButton" ajax="false"
+                                                     actionListener="#{userDataMB.downloadReceipt(entity)}"
+                                                     onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthick-1-s"
+                                                     process="datalist" value="Download"
+                                    >
+                                        <p:fileDownload value="#{userDataMB.streamedContent}" />
+
+                                    </p:commandButton>
+                                </p:column>
+
+
+                            </p:dataTable>
+
+                        </div>
+                    </div>
+                    <!-- RIGHT PANE -->
+
+
+
+                </div>
+            </div>
+
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" width="300">
+                <p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes GreenButton" icon="ui-icon-check" />
+                <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no RedButton" icon="ui-icon-close" />
+            </p:confirmDialog>
+        </h:form>
+
+
+    </ui:define>
+
+</ui:composition>

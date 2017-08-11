@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+
+
+<ui:composition>
+    <p:dialog id="signUpId" for="checkButton" header="Sign Up" styleClass="hero_section editBG hero8"  width="470" height="570"
+              src="#{resource['vanilla-layout:img/hero/banner3.jpg']}" widgetVar="SignUpDlg"  resizable="false">
+
+
+
+        <div class="form_container editBG">
+            <h4 class="text-white editContent fz-24 mb-30">
+                <span style="color: rgba(70,224,252,.87);"> Quick Sign Up</span> <br /></h4>
+            <div class="reg_form_wtap editContent">
+                <h:form id="signUpFormId" prependId="false" styleClass="form-horizontal reg_form mb-20">
+
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <p:inputText id="first_name" required="true"
+                                         value="#{appUserMB.appUserDetailDto.firstName}"
+                                         requiredMessage="* Please enter the firstname"
+                                         styleClass="form-control"
+                                         placeholder="First Name" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <p:inputText id="last_name" required="true"
+                                         value="#{appUserMB.appUserDetailDto.lastName}"
+                                         requiredMessage="* Please enter the lastname"
+                                         styleClass="form-control"
+                                         placeholder="Last Name" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <p:inputText id="phone_number" required="true"
+                                         value="#{appUserMB.appUserDetailDto.phoneNumber}"
+                                         requiredMessage="* Please enter the phone number"
+                                         styleClass="form-control"
+                                         placeholder="Phone Number" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <p:inputText id="user_name" required="true"
+                                         value="#{appUserMB.appUserDto.email}"
+                                         requiredMessage="* Please enter Username"
+                                         styleClass="form-control"
+                                         placeholder="Username" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <p:password id="pass_word" required="true"
+                                        value="#{appUserMB.appUserDto.password}"
+                                        requiredMessage="* Please enter password"
+                                        styleClass="form-control"
+                                        placeholder="Password" feedback="false"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <p:password id="confirm_password" required="true"
+                                        value="#{appUserMB.appUserDto.password}"
+                                        requiredMessage="* Please confirm your password"
+                                        styleClass="form-control"
+                                        placeholder="Confirm Password" feedback="false"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <p:selectOneMenu id="userTypeId" value="#{appUserMB.appUserTypeId}"
+                                             required="true"
+                                             placeholder="* User Type"
+                                             requiredMessage="Please Select User Type">
+                                <f:selectItem itemLabel="Select User Type" itemValue=""/>
+                                <f:selectItems value="#{appUserMB.appUserTypeMap}"/>
+                                <f:ajax event="change" listener="#{appUserMB.onUserTypeSelected}" update="userTypeId"/>
+                            </p:selectOneMenu>
+                        </div>
+                    </div>
+
+
+
+                    <p:commandButton id="btnSignId" value="Save"
+                                     actionListener="#{appUserMB.createNewUserAccount}"
+                                     icon="fa fa-user"
+                                     process="signUpFormId"
+                                     update="signUpFormId" style="width: auto"
+                                     styleClass="fs_btn"/>
+
+                    <div style="padding: 5px 0px; color: #AD0303; font-size: small; text-align: center; width: 100%;">
+                        <!--<c:if test="${param.status=='error'}">-->
+                        <label style="color: rgba(173, 3, 3,.87); line-height: 18px;">
+                            #{(policyCartMB.policyDetails.loginError)}
+                        </label>
+                        <!--</c:if>-->
+                        <c:if test="${param.status=='logout'}">
+                                                <span style="width: inherit">
+                                                    <label style="color: rgba(70,224,252,.87); line-height: 6px;">
+                                                        Logged out successfully!
+                                                    </label>
+                                                </span>
+                        </c:if>
+                    </div>
+
+
+                </h:form>
+            </div>
+        </div>
+
+
+
+    </p:dialog>
+</ui:composition>
+
+</html>

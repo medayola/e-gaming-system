@@ -1,0 +1,217 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Payment Method</ui:define>
+
+    <ui:define name="viewname">Payment Method</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{paymentMethodMB.initNew}"/>
+            <f:viewAction action="#{paymentMethodMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="beneficiaryTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-lock"></i> payment Method</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by payment Method Name"
+                                             value="#{paymentMethodMB.searchEntry}">
+                                    <p:ajax listener="#{paymentMethodMB.filterList}" update="permID"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
+                            This page shows you the available methods of payment on this platform and allows you to add more.
+                            <br />
+                            <br />On this Page you can :
+                            <br /> 1.<strong>View</strong> already defined payment Methods
+                            <br />2. <strong>Edit</strong> its details by clicking on <span class="fa fa-pencil" ></span>
+                            <br />  3. <strong>Delete</strong> existing payment Methods by clicking on <span class="fa fa-trash"></span>
+                            <br /> 4. <strong>Add</strong> a new payment Method by clicking on <span class="fa fa-plus"></span>
+
+                        </p>
+
+                        <div class="chat">
+                            <p:dataTable id="permID" var="entity"
+                                         value="#{paymentMethodMB.paymentMethodList}"
+                                         selection="#{paymentMethodMB.selectedPaymentMethod}"
+                                         reflow="true"
+                                         rowKey="#{entity.id}"
+                                         paginatorPosition="bottom"
+                                         paginator="true" rows="10">
+
+                                <f:facet name="header">
+                                    Payment Method List
+                                </f:facet>
+
+                                <p:column headerText="Payment Method" sortBy="#{entity.name}">
+                                    <h:outputText value="#{entity.name}"/>
+                                </p:column>
+
+                                <p:column headerText="Description" sortBy="#{entity.description}">
+                                    <h:outputText value="#{entity.description}"/>
+                                </p:column>
+
+                                <p:column headerText="Processing Fee Percentage" sortBy="#{entity.processingFeePercentage}">
+                                    <h:outputText value="#{entity.processingFeePercentage}"/>
+                                </p:column>
+
+                                <p:column headerText="Call Back Url" sortBy="#{entity.callBackUrl}">
+                                    <h:outputText value="#{entity.callBackUrl}"/>
+                                </p:column>
+
+                                <p:column headerText="Processing Fee Flat Rate" sortBy="#{entity.processingFeeFlatRateAmount}">
+                                    <h:outputText value="#{entity.processingFeeFlatRateAmount}"/>
+                                </p:column>
+
+
+
+                                <p:column headerText="Action" width="10%">
+                                    <h:commandLink type="button" >
+                                        <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{paymentMethodMB.onEditPaymentMethodDtoSelected(entity)}" event="click"
+                                                update="@form:newPanel"/>
+                                    </h:commandLink>
+                                    <h:commandLink type="button" >
+                                        <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{paymentMethodMB.onDeletePaymentMethodDtoSelected(entity)}"
+                                                event="click"
+                                                update="permID"/>
+                                    </h:commandLink>
+                                </p:column>
+
+                            </p:dataTable>
+                        </div>
+                    </div>
+                    <!-- RIGHT PANE -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <p:panel id="newPanel" header="Add/Edit Payment Method"
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+                                    <p:outputLabel value="Payment Method Name:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple" value="#{paymentMethodMB.paymentMethodDto.name}"
+                                                 placeholder="i.e. Remita"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Payment Method "
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
+                                    <p:inputText id="dd" value="#{paymentMethodMB.paymentMethodDto.description}"
+                                                 rows="3" placeholder="Create a Payment Method Label"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Payment  MethodLabel"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Client Secret:" for="dd" style="font-weight: bold"/>
+                                    <p:inputText id="dd2" value="#{paymentMethodMB.paymentMethodDto.clientSecret}"
+                                                 rows="3" placeholder="clientsecret"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Payment  Method Client Secret"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Client Id:" for="dd" style="font-weight: bold"/>
+                                    <p:inputText id="dd4" value="#{paymentMethodMB.paymentMethodDto.clientId}"
+                                                 rows="3" placeholder="cleintId"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Payment  Method clientID"
+                                                 style="margin-bottom:5px;"/>
+
+
+
+                                    <p:outputLabel value="Payment Processor Url:" for="dd" style="font-weight: bold"/>
+                                    <p:inputText id="dd3" value="#{paymentMethodMB.paymentMethodDto.paymentProcessorUrl}"
+                                                 rows="3" placeholder="url"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Payment  Method payment processor url"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Call Back Url:" for="dd" style="font-weight: bold"/>
+                                    <p:inputText id="dd5" value="#{paymentMethodMB.paymentMethodDto.callBackUrl}"
+                                                 rows="3" placeholder="url"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Payment  Method call back url"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Processing Fee Percentage:" for="dd" style="font-weight: bold"/>
+                                    <p:inputText id="dd6" value="#{paymentMethodMB.paymentMethodDto.processingFeePercentage}"
+                                                 rows="3" placeholder="%"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Payment  Method processing fee per"
+                                                 style="margin-bottom:5px;"/>
+                                    <p:outputLabel value="Processing Fee Flat Rate:" for="dd" style="font-weight: bold"/>
+                                    <p:inputText id="dd7" value="#{paymentMethodMB.paymentMethodDto.processingFeeFlatRateAmount}"
+                                                 rows="3" placeholder=""
+                                                 required="true"
+                                                 requiredMessage="Please enter the Payment  Method processing fee flat Rate"
+                                                 style="margin-bottom:5px;"/>
+
+
+
+                                </p:panelGrid>
+
+                                <div  class="pull-right">
+                                    <p:commandButton id="addBtnId" actionListener="#{paymentMethodMB.saveNewEntity}"
+                                                     value="Add Payment Method"
+                                                     icon="fa fa-plus"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{paymentMethodMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+                                    <p:commandButton id="updateBtnId"
+                                                     actionListener="#{paymentMethodMB.saveUpdatedEntity}"
+                                                     value="Save Update"
+                                                     icon="fa fa-pencil"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{not paymentMethodMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+                                </div>
+                            </div>
+                        </p:panel>
+                    </div>
+
+
+                </div>
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

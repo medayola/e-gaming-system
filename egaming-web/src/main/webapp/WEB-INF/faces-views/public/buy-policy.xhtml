@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+      xmlns:pe="http://primefaces.org/ui/extensions">
+
+<h:head>
+
+    <title>Lagos State Digitalized Compulsory Insurance</title>
+
+    <link rel="shortcut icon" href="#{resource['vanilla-layout:img/favicon.png']}" type="image/png" />
+
+    <h:outputStylesheet name="css/plugins.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/main.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/responsive.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/menu.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/styles.css" library="vanilla-layout" />
+
+
+
+    <style type="text/css">
+
+        /*.ui-button{*/
+            /*width:50px;*/
+            /*height:100px;*/
+        /*}*/
+        .form-elements .ui-grc-2{
+            margin-left: 80px;
+        }
+
+        @media (max-width:1024px) {
+            .form-elements .ui-grc-2{
+                margin-left: 20px;
+            }
+        }
+
+        @media (max-width:640px) {
+            .form-elements .ui-grc-2{
+                margin-left: 0px;
+            }
+        }
+
+        .ui-action-btn {
+            float: left;
+            margin-right: .5em;
+        }
+
+        .ui-label-md-3 {
+            width: 30%;
+            float: left;
+            text-align: left;
+        }
+
+        .ui-field-md-2 {
+            width: 20%;
+            float: left;
+        }
+
+        .ui-field-md-3 {
+            width: 30%;
+            float: left;
+        }
+
+        .ui-field-md-4 {
+            width: 40%;
+            float: left;
+        }
+
+        .ui-field-md-5 {
+            width: 50%;
+            float: left;
+        }
+
+        .ui-field-md-6 {
+            width: 60%;
+            float: left;
+        }
+
+        .ui-field-md-12 {
+            width: 100%;
+            float: left;
+        }
+
+        .ui-separator {
+            font-size: xx-small !important;
+            color: #cccccc;
+        }
+
+        .form-control-custom {
+             padding: 0px !important;
+        }
+
+    </style>
+</h:head>
+
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{policyCartMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+
+<h:body  styleClass="loaded" style="background-color: #f7f7f7">
+
+    <div id="page" class="page">
+        <div id="header" class="header9" style="height:115px;">
+            <div class="" navbar="">
+                <div class="container">
+                    <div class="navbar-header">
+                        <button type="button" class="nav-btn navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                        <a href="#" class="brand"><img src="#{resource['vanilla-layout:img/uploads/logo.png']}" style="width:230px; height:81px;" alt="Lagos State Digitalized Compulsory Insurance"/></a>
+                    </div>
+                    <div id="navbar" class="collapse navbar-collapse navbar-right">
+                        <div id='cssmenu'>
+                            <ul>
+                                <li><a href='/'>HOME</a></li>
+                                <li class="active"><a href='/ss/buy-policy'>BUY POLICY</a></li>
+                                <li class="#{(preAgentRegMB.preAgentRegId eq '8BA8785B_848D')?'active':''}">
+                                    <a href='/ss/pre-company-reg?t=8BA8785B_848D'>REGISTER AS UNDERWRITER</a></li>
+                                <li class="has-sub #{(preAgentRegMB.preAgentRegId eq '8F794BCC_339F')?'active':''}">
+                                    <a href='#'>REGISTER AS AGENTS</a>
+                                    <ul>
+                                        <li><a href='/ss/pre-company-reg?t=8F794BCC_339F'>BROKER</a></li>
+                                        <li><a href='/ss/pre-company-reg?t=7446050B_A984'>INDEPENDENT AGENT</a></li>
+                                    </ul>
+                                </li>
+
+                                <li><a href='/account/sign-in'>LOGIN</a></li>
+                            </ul>
+                        </div>
+                    </div><!--/.navbar-collapse -->
+                </div>
+                <!-- Navigation Bar -->
+            </div>
+        </div> <!-- Header -->
+
+
+
+    </div><!-- /#page -->
+        <h:form id="appUserTypeForm" prependId="false" styleClass="form-horizontal reg_form mb-20" >
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-bank"></i>Policy Cart</h1>
+                            <div class="pull-right search-item clearfix">
+                                <p:commandButton value="Logout" id="LogoutButton"
+                                                 update="appUserTypeForm"
+                                                 actionListener="#{policyCartMB.signout}"
+                                                 process="@this"
+                                                 rendered="false"
+                                                 style="width: auto">
+                                                 <f:setPropertyActionListener value="#{false}" target="#{policyCartMB.disable}"/>
+                                </p:commandButton>
+                            </div>
+                        </div>
+                        <p:growl id="growl" autoUpdate="true" showDetail="false" sticky="false" />
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
+                            Here you can buy available policies by simply selecting them and then add to your cart just click on
+                            <strong>Add</strong>
+
+                        </p>
+                        <div class="chat">
+                            <p:dataTable id="cartListId" var="entity" value="#{policyCartMB.policyCart}"
+                                         selection="#{policyCartMB.selectedPolicyDetails}"
+                                         reflow="true"
+                                         rowKey="#{entity.selectedPolicyId}"
+                                         paginatorPosition="bottom"
+                                         paginator="true" rows="10">
+
+                                <f:facet name="header">
+                                     Cart List
+                                </f:facet>
+
+                                <p:column headerText="PolicyName" sortBy="#{entity.policyName}">
+                                    <h:outputText value="#{entity.policyName}"/>
+                                </p:column>
+
+                                <p:column headerText="Premium" sortBy="#{entity.policyAmount}">
+                                    <h:outputText value="#{entity.policyAmount}"/>
+                                </p:column>
+
+                                <p:column  headerText="Remove Policy" style="width:100px;text-align: center">
+                                    <p:commandButton update="@form:cartListId" id="deletePolicyId"
+                                                     icon="fa fa-trash" style="background-color: #ee0000"
+                                                     actionListener="#{policyCartMB.onPolicyDetailsSelected(entity)}"
+                                                     process="cartListId"
+                                                     title="Remove from Cart">
+
+
+                                    </p:commandButton>
+                                </p:column>
+
+                            </p:dataTable>
+
+                        </div>
+
+                        <h:form id="initLoginId" prependId="false" styleClass="form-horizontal reg_form mb-20">
+                            <p:outputPanel id="testId">
+                                <p:commandButton value="Checkout" id="checkButton"
+                                                 rendered="#{not empty policyCartMB.policyCart}"
+                                                 update="paymentId"
+                                                 actionListener="#{policyCartMB.initNewLogin}"
+                                                 oncomplete="PF('loginDlg').show()"
+                                                 process="@this"
+                                />
+                            </p:outputPanel>
+                        </h:form>
+                        <ui:include src="Signin-dialog.xhtml"/>
+                        <ui:include src="Signup-dialog.xhtml"/>
+                        <ui:include src="payment-dialog.xhtml"/>
+
+                    </div>
+                    <!-- RIGHT PANE -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <p:panel id="newPanel-1" header="Available Policy">
+
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="rolePanel11" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+                                    <p:dataTable id="datalist" var="entity" value="#{policyCartMB.policyTypeList}"
+                                                 selection="#{policyCartMB.selectedPolicyType}"
+                                                 reflow="true"
+                                                 rowKey="#{entity.id}"
+                                                 paginatorPosition="bottom"
+                                                 paginator="true" rows="10">
+                                        <p:ajax event="rowSelect"   update=":datalist:cartButton" listener="#{policyCartMB.enableButton}"/>
+
+                                        <f:facet name="header">
+                                            Buy Policy
+                                        </f:facet>
+
+                                        <p:column headerText="Policy Type" sortBy="#{entity.name}">
+                                            <h:outputText value="#{entity.name}"/>
+                                        </p:column>
+
+
+                                        <p:column  headerText="Buy" style="width:100px;text-align: center">
+                                            <p:commandButton update="@form:addToCartId" id="cartButton"
+                                                             icon="fa fa-shopping-bag"
+                                                             value="Add"
+                                                             style="background-color: #2a9927"
+                                                             actionListener="#{policyCartMB.onPolicyTypeDtoSelected(entity)}"
+                                                             oncomplete="PF('addToCart').show()"
+                                                             process="datalist">
+
+                                            </p:commandButton>
+                                        </p:column>
+
+
+                                    </p:dataTable>
+
+                                </p:panelGrid>
+
+                                <p:dialog id="addToCartId" modal="true" widgetVar="addToCart"
+                                          header="Policy Details " draggable="false"
+                                          width="650"
+                                          height="470"
+                                          styleClass="fadeInDown animated"
+                                          closable="true" resizable="false">
+
+                                    <ui:include src="form.xhtml" />
+
+                                    <div style="width: 100%; border-top: solid thin #999999; overflow: hidden; clear: both">
+                                        <div style=" margin: 1% 1% 0 1%;" class="pull-right">
+                                            <p:commandButton id="editTaxpayerId" value=" Add To Cart "
+                                                             icon="fa fa-shopping-bag"
+                                                             actionListener="#{policyCartMB.addToCart('addToCart')}"
+                                                             process="@form:addToCartId"
+                                                             update="@form:cartListId initLoginId:testId"
+                                                             style="margin-bottom:10px; background-color: #2a8027" >
+                                                <p:confirm header="Confirmation" message="Add the item to cart?" icon="fa fa-warning" />
+                                            </p:commandButton>
+                                        </div>
+
+                                        <div style=" margin-top: 1%;" class="pull-right">
+                                            <p:commandButton id="cancelBtn" value="Cancel"
+                                                             icon="fa fa-trash"
+                                                             style="margin-bottom:10px; background-color: #ee3333"
+                                                             type="button"
+                                                             onclick="PF('addToCart').hide();"/>
+                                        </div>
+
+                                    </div>
+
+
+                                </p:dialog>
+
+                            </div>
+                        </p:panel>
+                    </div>
+
+
+                </div>
+            </div>
+
+
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" width="300">
+                <p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes GreenButton" icon="ui-icon-check" />
+                <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no RedButton" icon="ui-icon-close" />
+            </p:confirmDialog>
+        </h:form>
+
+
+    <p:ajaxStatus style="width:32px;height:32px;position:fixed;right:7px;bottom:7px">
+        <f:facet name="start">
+            <i class="fa fa-circle-o-notch fa-spin ajax-loader" aria-hidden="true"></i>
+        </f:facet>
+
+        <f:facet name="complete">
+            <h:outputText value="" />
+        </f:facet>
+    </p:ajaxStatus>
+
+
+    <h:outputStylesheet name="css/nanoscroller.css" library="atlantis-layout" />
+    <h:outputStylesheet name="css/animate.css" library="atlantis-layout" />
+    <h:outputStylesheet name="css/layout-dark.css" library="atlantis-layout" />
+
+
+    <h:outputScript name="js/script.js" library="vanilla-layout" />
+
+</h:body>
+
+</html>

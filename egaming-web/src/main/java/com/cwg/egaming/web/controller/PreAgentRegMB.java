@@ -1,0 +1,509 @@
+package com.cwg.egaming.web.controller;
+
+
+import com.cwg.egaming.domain.dto.*;
+import com.cwg.egaming.domain.util.AppConstant;
+import com.cwg.egaming.domain.util.EncDec;
+import com.cwg.egaming.service.custom.AgentOperationService;
+import com.cwg.egaming.service.custom.DocumentOperationService;
+import com.cwg.egaming.service.custom.FileUploadManagerService;
+import com.cwg.egaming.service.custom.ReviewerOperationService;
+import com.cwg.egaming.service.dto.CustomAttachmentDto;
+import com.cwg.egaming.web.util.BaseBackingBean;
+import lombok.Getter;
+import lombok.Setter;
+import org.primefaces.event.FileUploadEvent;
+import org.primefaces.event.SelectEvent;
+import org.primefaces.event.UnselectEvent;
+import org.primefaces.model.UploadedFile;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+import java.io.File;
+import java.io.Serializable;
+import java.util.*;
+
+
+/**
+ * PreAgentRegController by JCodeGenTool v1.2
+ *
+ * @Author: Josiah Adetayo
+ * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
+ */
+@Component
+@Scope("view")
+public class PreAgentRegMB extends BaseBackingBean implements Serializable {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(PreAgentRegMB.class);
+    private static final String ENTITY_URL = "/app/agent";
+    private static final String SELF_ENTITY_URL = "/ss/pre-company-reg";
+
+
+    @Autowired
+    private AgentOperationService agentOperationService;
+    @Autowired
+    private DocumentOperationService documentOperationService;
+    @Autowired
+    private ReviewerOperationService reviewerOperationService;
+    @Autowired
+    private FileUploadManagerService fileUploadManagerService;
+
+    @Getter@Setter private PreAgentRegDto preAgentRegDto;
+    @Getter@Setter private PreAgentRegDto selectedPreAgentRegDto;
+    @Getter@Setter private List<PreAgentRegDto> preAgentRegDtoList;
+
+    @Getter@Setter private AgentRegStatusDto agentRegStatusDto;
+    @Getter@Setter private AgentRegStatusDto selectedAgentRegStatusDto;
+    @Getter@Setter private List<AgentRegStatusDto> agentRegStatusDtoList;
+
+    @Getter@Setter private List<UploadedDocumentDto> uploadedDocumentDtoList;
+    @Getter@Setter private UploadedDocumentDto uploadedDocumentDto;
+    @Getter@Setter private String preAgentRegId;
+    @Getter@Setter private String reviewType;
+
+    @Getter@Setter private List<CustomAttachmentDto> customAttachmentDtoList;
+    @Getter@Setter private CustomAttachmentDto selectedCustomAttachmentDto;
+    @Getter@Setter private List<String> boardMembers;
+    @Getter@Setter private UploadedFile uploadedFile;
+
+    @Getter@Setter private Map<String, Object> bankDtoMap;
+    @Getter@Setter private Map<String, Object> companyTypeMap;
+    @Getter@Setter private String bankId;
+    @Getter@Setter private String companyTypeId;
+
+    //====================================================//
+    @Getter@Setter private String agentTypeName;
+    @Getter@Setter private String fileName;
+    @Getter@Setter private String directory;
+    @Getter@Setter private boolean newAndEditBtn = true;
+    @Getter@Setter private String searchEntry;
+    @Getter@Setter private String userComment;
+    @Getter private String fullFilePath;
+    @Getter private String companyLogo;
+    @Getter private String faIcon;
+
+    private String filePath;
+    private String agentTypeId;
+    private int REVIEW_TYPE;
+
+    @Value("${file.upload.temp.path}")
+    private String fileUploadTempPath;
+
+    @Value("${company.logo.path}")
+    private String companyLogoPath;
+
+    @Value("${filename.length}")
+    private int fileNameLength;
+
+    @Value("${default.company.logo}")
+    private String defaultCompanyLogo;
+
+
+    /************************************************
+     * Programmatic Page Flow Implementation
+     * @param pageType
+     ************************************************/
+    public void redirectToPage(final String pageType) {
+        switch (pageType) {
+            case "LIST":
+                redirect(ENTITY_URL + "/registered/list");
+                break;
+            case "NEW":
+                redirect(ENTITY_URL + "/ss/company-reg");
+                break;
+            case "REVIEW": {
+                String entityId = (selectedPreAgentRegDto != null)
+                        ? EncDec.INSTANCE.encryptAndEncode(selectedPreAgentRegDto.getId())
+                        : "";
+                redirect(ENTITY_URL + "/registered/review?r=" + entityId);
+            }
+            break;
+            case "FINAL_REVIEW": {
+                String entityId = (selectedPreAgentRegDto != null)
+                        ? EncDec.INSTANCE.encryptAndEncode(selectedPreAgentRegDto.getId())
+                        : "";
+                redirect(ENTITY_URL + "/registered/final-review?r=" + entityId);
+            }
+            break;
+        }
+    }
+
+
+    /****************************************************
+     * Page Initialization Activity
+     ***************************************************/
+     public void initNew() {
+        try {
+            if (agentOperationService != null && preAgentRegId != null) {
+                LOGGER.info("*** Initialize New Agent Registration Object ***");
+                this.preAgentRegDto = PreAgentRegDto.builder().build();
+                this.preAgentRegDto.setCompanyLogo(defaultCompanyLogo);
+
+                boardMembers = new ArrayList<>();
+                String[] agentDetails= agentOperationService.getStakeholderType(preAgentRegId);
+                agentTypeName = (agentDetails != null && agentDetails.length > 0) ? agentDetails[0] : "";
+                faIcon = (agentDetails != null && agentDetails.length > 1) ? agentDetails[1] : "";
+                agentTypeId = (agentDetails != null && agentDetails.length >= 2) ? agentDetails[2] : "";
+                LOGGER.info("*** Selected Agent Registration, {} with FA {} id {}***", agentTypeName, faIcon, agentTypeId);
+
+                Optional<SystemAttachmentDto> systemAttachmentDto = documentOperationService.
+                        retrieveOneDocumentByAgentType(agentTypeId);
+
+                Optional<List<CustomAttachmentDto>> customAttachmentDtoListOptional =
+                        documentOperationService.retrieveAttachmentByTypeId((systemAttachmentDto.isPresent())?
+                                systemAttachmentDto.get().getId():"");
+
+                this.customAttachmentDtoList = customAttachmentDtoListOptional.isPresent()?
+                        customAttachmentDtoListOptional.get():new ArrayList<>();
+
+                directory = UUID.randomUUID().toString();
+                filePath = "";
+                buildDropdown();
+            } else
+                redirect("/");
+        } catch (Exception ex) {
+            LOGGER.info("*** Wrong/No Registration Type Selected ***");
+            redirect("/");
+        }
+    }
+
+    public void initEdit() {
+        /*if (preAgentRegService != null) {
+            this.preAgentReg = preAgentRegService.findByID(
+                    EncDec.INSTANCE.decodeAndDecrypt(preAgentRegId));
+        }*/
+    }
+
+
+    public void initReviewalList() {
+        try {
+            if (agentOperationService != null) {
+                Optional<List<PreAgentRegDto>> preAgentRegDtoListOptional;
+
+                switch (reviewType) {
+                    case "REVIEW":
+                        preAgentRegDtoListOptional = agentOperationService
+                                .retrieveAllAgentRegistrationByStatus(AppConstant.RegistrationStatus.PENDING);
+                        ;
+                        break;
+                    case "FINAL_REVIEW":
+                        preAgentRegDtoListOptional = agentOperationService
+                                .retrieveAllAgentRegistrationByStatus(AppConstant.RegistrationStatus.REVIEW);
+                        ;
+                        break;
+                    case "AP":
+                        preAgentRegDtoListOptional = agentOperationService
+                                .retrieveAllAgentRegistrationByStatus(AppConstant.RegistrationStatus.APPROVE);
+                        ;
+                        break;
+                    case "DC":
+                        preAgentRegDtoListOptional = agentOperationService
+                                .retrieveAllAgentRegistrationByStatus(AppConstant.RegistrationStatus.DECLINE);
+                        ;
+                        break;
+                    default:
+                        preAgentRegDtoListOptional = agentOperationService
+                                .retrieveAllAgentRegistration();
+
+                }
+
+                this.preAgentRegDtoList = (preAgentRegDtoListOptional.isPresent()) ?
+                        preAgentRegDtoListOptional.get() : new ArrayList<>();
+
+            }
+        } catch (Exception ex) {
+            LOGGER.error("\n*** Could not Load Page. ***\nCause: {}", ex.getLocalizedMessage());
+            redirect("/welcome");
+        }
+    }
+
+    public void initReviewalProcess() {
+        if (agentOperationService != null) {
+            Optional<PreAgentRegDto> preAgentRegDtoOptional = agentOperationService.retrieveOneAgentRegistration(
+                    EncDec.INSTANCE.decodeAndDecrypt(preAgentRegId));
+
+            if (preAgentRegDtoOptional.isPresent()) {
+                this.preAgentRegDto = preAgentRegDtoOptional.get();
+                initAgentAttachment(this.preAgentRegDto);
+            } else
+                this.preAgentRegDto = PreAgentRegDto.builder().build();
+        }
+    }
+
+    public void saveReview(int actionType, String actionName) {
+        LOGGER.info("ActionType (1-Approved 2-Decline) {}\nUser Comments {} ", actionType, userComment);
+
+        fullFilePath = (fullFilePath != null) ? (getWebAppFilePath(fileUploadTempPath)
+                + File.separator + getCurrentAppUserDto().getCurrentUserId())
+                : fullFilePath;
+
+        Optional<PreAgentRegDto> agentRegDto = null;
+        try {
+            agentRegDto = reviewerOperationService.saveAgentRegistrationReview(
+                    preAgentRegDto, actionType, userComment, fullFilePath, getCurrentAppUserDto());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        if (agentRegDto.isPresent()) {
+            addInfoMessage("Your Review has been successfully submitted");
+            redirect(ENTITY_URL + "/registered/list?rt=" + actionName);
+        }
+    }
+
+    public void saveNewEntity() {
+        if (agentOperationService != null && documentOperationService != null && this.preAgentRegDto != null) {
+
+            try {
+
+                if (preAgentRegDto.getSelectedDate() == null)
+                    preAgentRegDto.setSelectedDate( new Date());
+                LOGGER.info(" EstablishmentYear {}", preAgentRegDto.getSelectedDate());
+                if (boardMembers != null) {
+                    LOGGER.info(" Board Members {}", boardMembers);
+                    preAgentRegDto.setBoardMembers(agentOperationService.convertListToString(boardMembers));
+                }
+
+                // Validate attached document
+                if (!documentOperationService.validateAttachedDocument(customAttachmentDtoList)) {
+                    addErrorMessage("Please Attach the missing file(s)!");
+                    return;
+                }
+
+                LOGGER.info("*** About Registering the Agent {} ***", preAgentRegDto.getProfileName());
+                PreAgentRegDto entity = agentOperationService.registerNewAgent(this.filePath, preAgentRegDto,
+                        customAttachmentDtoList, getCurrentAppUserDTO());
+                LOGGER.info("*** Finished Registering the Agent {} ***", preAgentRegDto.getProfileName());
+
+                if (entity != null) {
+                    addInfoMessage("The New " + agentTypeName + " Details was Successfully registered!");
+                    redirect(SELF_ENTITY_URL + "?t=" + preAgentRegId);
+                }
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public void saveUpdatedEntity() {
+        /*if (preAgentRegService != null && this.preAgentReg != null) {
+            try {
+                LOGGER.info("FileName2:", fileName);
+                LOGGER.info("[{}]: Updating PreAgentReg ");
+                PreAgentReg entity = preAgentRegService.saveUpdate(preAgentReg, getCurrentAppUserDto());
+                if (entity != null) {
+                    addInfoMessage("The PreAgentReg Details was Successfully Updated!");
+                    redirectToPage("LIST");
+                }
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }*/
+    }
+
+    /*************************************************
+     * Event Handlers
+     * @param event
+     **************************************************/
+    public void onRowSelect(SelectEvent event) {
+    }
+
+    public void onRowUnselect(UnselectEvent event) {
+    }
+
+    public void buildDropdown() {
+        LOGGER.info("*** Build Dropdown for Bank/CompanyType ***");
+        bankDtoMap = new HashMap<>();
+        companyTypeMap = new HashMap<>();
+
+        // Retrieve a list of the businessType/Bank
+        List<BankDto> bankDtoList = agentOperationService.retrieveAllBank();
+        List<CompanyTypeDto> companyTypeDtoList = agentOperationService.retrieveAllCompanyTypeByAgentTypeId(agentTypeId);
+
+        for (BankDto bt : bankDtoList)
+            bankDtoMap.put(bt.getName(), bt.getId());
+
+        for (CompanyTypeDto ctd : companyTypeDtoList)
+            companyTypeMap.put(ctd.getName(), ctd.getId());
+
+
+    }
+
+    public void onPreAgentRegDtoSelected(PreAgentRegDto preAgentRegDto1) {
+        this.selectedPreAgentRegDto = preAgentRegDto1;
+        redirectToPage(reviewType);
+    }
+
+    public void uploadImage(FileUploadEvent event) {
+        LOGGER.info("*****************************************************************************************");
+        UploadedFile file = event.getFile();
+
+        if (file != null) {
+            LOGGER.info("Start Logo Uploading...");
+            int index = file.getFileName().lastIndexOf('.');
+            String path = getWebAppFilePath(companyLogoPath);
+
+            if (preAgentRegDto.getProfileName() == null || preAgentRegDto.getProfileName().isEmpty()
+                    || preAgentRegDto.getRcNo() == null || preAgentRegDto.getRcNo().isEmpty()) {
+                addErrorMessage("Please Enter Company Profile and Registered Number! ");
+                return;
+            }
+
+            String logoFileName = preAgentRegDto.getProfileName().replace(" ", "")
+                    .concat("_").concat(preAgentRegDto.getRcNo());
+
+            try {
+                Optional<String> fileName = fileUploadManagerService.saveSelectedImageFile(file.getInputstream(),
+                        path, logoFileName, file.getFileName().substring(index));
+
+                if (fileName.isPresent()) {
+                    addInfoMessage("The Selected Logo " + file.getFileName() + " was successfully uploaded.");
+                    this.preAgentRegDto.setCompanyLogo(fileName.get());
+                    companyLogo = fileName.get();
+
+                } else
+                    addInfoMessage("The File " + file.getFileName() + "could not be uploaded.");
+
+            } catch (Exception ioe) {
+                ioe.printStackTrace();
+            }
+            LOGGER.info("Finished Uploading...");
+        }
+
+    }
+
+    public void upload(FileUploadEvent event) {
+        uploadedFile = event.getFile();
+
+        LOGGER.info("About Uploading...{}", uploadedFile);
+        if (uploadedFile != null) {
+
+            String filePath = getWebAppFilePath(fileUploadTempPath);
+            fileName = uploadedFile.getFileName();
+            LOGGER.info("*** FileName {} ***", fileName);
+
+            if (fileName.length() > fileNameLength) {
+                addErrorMessage("The Name of the chosen file is too long!");
+                return;
+            }
+
+            String oldFileName = "";
+            String newDir = filePath + File.separator + directory;
+            int index = -1; // This variable will be used while changing an existing or already uploaded file
+            if (selectedCustomAttachmentDto.getFileName() != null)
+                oldFileName = selectedCustomAttachmentDto.getFileName();
+
+            try {
+                Optional<String> createdFile = fileUploadManagerService.saveSelectedDocument(
+                        uploadedFile.getInputstream(), newDir, fileName, oldFileName);
+
+                if (!createdFile.isPresent()) {
+                    addErrorMessage("The file with the name, " + fileName + " Already Exist");
+                    return;
+                }
+
+                // Get the location for the selected AttachmentDto
+                index = customAttachmentDtoList.indexOf(selectedCustomAttachmentDto);
+                // Set the fileName to the FileName of the CustomAttachmentDto
+                selectedCustomAttachmentDto.setFileName(fileName);
+                customAttachmentDtoList.set(index, selectedCustomAttachmentDto);
+
+                this.filePath = newDir;
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            addInfoMessage("Successful" + uploadedFile.getFileName() + " is uploaded.");
+        } else
+            LOGGER.info("*** Could not upload the file!");
+    }
+
+    private void initAgentAttachment(PreAgentRegDto preAgentRegDto) {
+
+        Optional<List<UploadedDocumentDto>> uploadedDocumentDtoList1 =
+                documentOperationService.retrieveAttachedDocument(preAgentRegDto.getId());
+
+        uploadedDocumentDtoList = (uploadedDocumentDtoList1.isPresent()) ?
+                uploadedDocumentDtoList1.get()
+                : new ArrayList<>();
+
+        uploadedDocumentDto = UploadedDocumentDto.builder().build();
+
+        LOGGER.info("*** Agent has {} document(s) attached", uploadedDocumentDtoList.size());
+    }
+
+    public void onViewSelectedFile(UploadedDocumentDto documentDto) {
+        LOGGER.info("*** Building and Viewing Document ***");
+        this.uploadedDocumentDto = documentDto;
+        fullFilePath = getWebAppFilePath(fileUploadTempPath);
+
+        fullFilePath += File.separator + getCurrentAppUserDto().getCurrentUserId();
+
+        // Prevent White Space in File Names
+        String fileName = documentDto.getName().replace(" ", "_");
+
+        Optional<File> file = documentOperationService.makeUserTempFile(fileName, fullFilePath,
+                documentDto.getFileDocumentId());
+
+        if (file.isPresent()) {
+            fullFilePath = getCurrentAppUserDto().getCurrentUserId() + File.separator + file.get().getName();
+            LOGGER.info("*** {} File was successfully built ***\n*** Path: {} ***",
+                    fileName, fullFilePath);
+        } else
+            LOGGER.info("*** File could not be built ***");
+
+    }
+
+    public void onCompanyTypeSelected() {
+        Optional<CompanyTypeDto> companyTypeDto =
+                agentOperationService.retrieveOneCompanyType(preAgentRegDto.getCompanyTypeId());
+        companyTypeId = (companyTypeDto.isPresent()) ? companyTypeDto.get().getName() : "";
+    }
+
+    public void onBankSelected() {
+        Optional<BankDto> bankDto =
+                agentOperationService.retrieveOneBank(preAgentRegDto.getBankId());
+        bankId = (bankDto.isPresent()) ? bankDto.get().getName() : "";
+    }
+
+    public void filterList() {
+
+        if (searchEntry == null || searchEntry.isEmpty()) {
+            initReviewalList();
+            return;
+        }
+
+        Optional<List<PreAgentRegDto>> agentRegDtoList;
+        switch (reviewType) {
+            case "REVIEW":
+                agentRegDtoList = agentOperationService
+                        .searchForAgentRegDto(searchEntry, AppConstant.RegistrationStatus.PENDING);
+                break;
+            case "FINAL_REVIEW":
+                agentRegDtoList = agentOperationService
+                        .searchForAgentRegDto(searchEntry, AppConstant.RegistrationStatus.REVIEW);
+                break;
+            case "AP":
+                agentRegDtoList = agentOperationService
+                        .searchForAgentRegDto(searchEntry, AppConstant.RegistrationStatus.APPROVE);
+                break;
+            case "DC":
+                agentRegDtoList = agentOperationService
+                        .searchForAgentRegDto(searchEntry, AppConstant.RegistrationStatus.DECLINE);
+                break;
+            default:
+                agentRegDtoList = agentOperationService
+                        .searchForAgentRegDtoByProfileName(searchEntry);
+        }
+
+        this.preAgentRegDtoList = agentRegDtoList.get();
+    }
+
+}

@@ -1,0 +1,174 @@
+server:
+  port: 8557
+
+# Settings for server max file size
+spring.http.multipart.max-file-size: 5MB
+spring.http.multipart.max-request-size: 5MB
+
+spring.freemarker.template-loader-path: /
+
+spring.freemarker.suffix: .ftl
+
+notification.server.url: http://localhost:8779
+
+api:
+  connection:
+    timeout: 1000
+---
+logging:
+  level:
+    org.apache: INFO
+    org.apache.tomcat.util: OFF
+    org.springframework.web: INFO
+    org.springframework.security: INFO
+---
+# report settings
+report.output.path: /
+receipt.template.file: /
+demand.notice.logo.filename: nsukka-white-logo2.png
+
+# images and logos
+profile.image.path: /resources/images
+company.logo.path: /resources/images/logo
+file.upload.path: /resources/files
+file.upload.temp.path: /resources/temp
+default.profile.picture: avatar_default1.png
+default.company.logo: default_company_logo.png
+filename.length: 45
+
+# temp Settings -- Would be moved to the DB
+scheme.name: 'Lagos State Digitized Compulsory Insurance'
+evaluating.office: 'Lagos Safety Commission'
+
+# user font-awesome
+fa.icon: fa-user,fa-umbrella,fa-suitcase,fa-user
+
+# app user permission
+application.user.permission.url: /app/account/user/permission?i=
+
+# token expiration settings
+token.expiration.days: 2
+
+---
+### Async service settings
+async.core.pool.size: 7
+async.max.pool.size: 42
+async.queue.capacity: 11
+async.name.prefix: cip-
+---
+spring:
+  profiles:
+    active: development
+  datasource:
+    dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
+    driverClassName: com.mysql.jdbc.Driver
+    maximumPoolSize: 5
+    poolName: SpringBootHikariCP
+    minimumIdle: 3
+    maxLifetime: 2000000
+    connectionTimeout: 30000
+    idleTimeout: 30000
+    pool-prepared-statements: true
+    max-open-prepared-statements: 250
+  mvc:
+    view:
+      prefix: /WEB-INF/jsp-views/
+      suffix: .jsp
+
+# spring jpa setting
+spring.jpa:
+  database-platform: org.hibernate.dialect.MySQLInnoDBDialect
+  database: MYSQL
+  show_sql: false
+  properties:
+    hibernate.cache.use_second_level_cache: false
+    hibernate.cache.use_query_cache: false
+##    hibernate.generate_statistics: true # this is useful when testing but can slow performance in production
+    hibernate.cache.region.factory_class: org.hibernate.cache.ehcache.SingletonEhCacheRegionFactory
+    hibernate.cache.use_minimal_puts: true
+    hibernate.cache.hazelcast.use_lite_member: true
+    hibernate.enable_lazy_load_no_trans: true
+
+# hibernate
+spring.jpa.hibernate.ddl-auto: none
+spring.jpa.open-in-view: true
+---
+spring:
+  profiles: development
+  datasource:
+    url: jdbc:mysql://localhost:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: test
+    password: testtest
+# Captcha KEYS
+captcha:
+  private:
+    key: 6Le9SiMUAAAAAGG0_Ppay-7zRY7K5bE6Q8KGN3rD
+  public:
+    key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
+---
+spring:
+  profiles: production
+  datasource:
+    url: jdbc:mysql://159.8.29.26:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: cipuser
+    password: Z@@fKj96_p$qw#y
+# Captcha KEYS
+captcha:
+  private:
+    key: 6Lf-vyUUAAAAAOfOmu657c8cwO3_NNR3jY9oYuP3
+  public:
+    key: 6Lf-vyUUAAAAALJ21KECVAJKgeuq17iVZsuEa28V
+---
+spring:
+  profiles: staging
+  datasource:
+    url: jdbc:mysql://localhost:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: testtest
+# Captcha KEYS
+captcha:
+  private:
+    key: 6LfsdSMUAAAAABGbRuFX1LniV1DFLtSUAyTZidwW
+  public:
+    key: 6LfsdSMUAAAAANP5ca9GmOwPi_YBwppYHcqo-fHd
+---
+spring:
+  profiles: olamide
+  datasource:
+    url: jdbc:mysql://localhost:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: olamide
+    password: test1234
+# Captcha KEYS
+captcha:
+  private:
+    key: 6Le9SiMUAAAAAGG0_Ppay-7zRY7K5bE6Q8KGN3rD
+  public:
+    key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
+
+---
+spring:
+  profiles: leToya
+  datasource:
+    url: jdbc:mysql://10.211.55.4:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: hawkdbuser
+    password: hawk
+# Captcha KEYS
+captcha:
+  private:
+    key: 6Le9SiMUAAAAAGG0_Ppay-7zRY7K5bE6Q8KGN3rD
+  public:
+    key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
+---
+spring:
+  profiles: ayeola
+  datasource:
+    url: jdbc:mysql://localhost:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: root
+    password: ayeola2014
+# Captcha KEYS
+captcha:
+  private:
+    key: 6Le9SiMUAAAAAGG0_Ppay-7zRY7K5bE6Q8KGN3rD
+  public:
+    key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
+---

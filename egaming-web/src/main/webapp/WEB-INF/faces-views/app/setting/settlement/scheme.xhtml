@@ -1,0 +1,264 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title"> Settlement Scheme</ui:define>
+    n
+    <ui:define name="viewname"> Settlement Scheme</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{settlementSchemeMB.initNew}"/>
+            <f:viewAction action="#{settlementSchemeMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="settlementSchemeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-gears"></i> Revenue Scheme</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by Scheme/Account Name"
+                                             value="#{settlementSchemeMB.searchEntry}">
+                                    <p:ajax listener="#{settlementSchemeMB.filterList}" update="permID"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <div class="chat">
+                            <p:dataTable id="permID" var="entity"
+                                         value="#{settlementSchemeMB.settlementSchemeList}"
+                                         selection="#{settlementSchemeMB.selectedSettlementScheme}"
+                                         reflow="true"
+                                         rowKey="#{entity.id}"
+                                         paginatorPosition="bottom"
+                                         paginator="true" rows="10">
+
+                                <f:facet name="header">
+                                     Settlement Scheme List
+                                </f:facet>
+
+                                <p:column headerText="Scheme" sortBy="#{entity.name}">
+                                    <h:commandLink type="button" >
+                                        #{entity.name}
+                                        <p:ajax listener="#{settlementSchemeMB.onSelectBeneficiarySettlementSchemeType(entity)}"
+                                                event="click"
+                                                update="@form:groupPanelId @form:attachPanelist"/>
+                                    </h:commandLink>
+                                </p:column>
+
+                                <p:column headerText="Description" sortBy="#{entity.description}">
+                                    <h:outputText value="#{entity.description}"/>
+                                </p:column>
+
+                                <p:column headerText="Pool Account Name" sortBy="#{entity.poolAccountName}">
+                                    <h:outputText value="#{entity.poolAccountName}"/>
+                                </p:column>
+
+                                <p:column headerText="Pool Account #" sortBy="#{entity.poolAccountNumber}">
+                                    <h:outputText value="#{entity.poolAccountNumber}"/>
+                                </p:column>
+
+                                <p:column headerText="Strategy" sortBy="#{entity.settlementStrategyName}">
+                                    <h:outputText value="#{entity.settlementStrategyName}"/>
+                                </p:column>
+
+                                <p:column headerText="Action" width="10%">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_POLICY_TYPE')}">
+                                        <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{settlementSchemeMB.onEditSettlementSchemeDtoSelected(entity)}" event="click"
+                                                update="@form:newPanel"/>
+                                    </h:commandLink>
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_PERMISSION')}">
+                                        <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{settlementSchemeMB.onDeleteSettlementSchemeDtoSelected(entity)}"
+                                                event="click"
+                                                update="permID"/>
+                                    </h:commandLink>
+                                </p:column>
+
+                            </p:dataTable>
+                        </div>
+
+                        <div class="chat">
+                            <p:outputPanel id="payeePanelist" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
+                                <p:panel header="Beneficiary Settlement Info for #{settlementSchemeMB.selectedSettlementScheme.name}"
+                                         style="margin: 2% 0px"
+                                         rendered="#{not settlementSchemeMB.toggle}">
+
+                                    <p style="margin: 2% 0px ">
+                                        Add and Modify document required to for this attachment type.<br />
+                                        The attachment(s) you specify will guide the user on the document needed to complete
+                                        the process successfuly<br /><br />
+                                        <i>Click <strong>#{settlementSchemeMB.selectedSettlementScheme.name}</strong></i>
+                                        to switch back to the Attachment Type Screen.
+                                    </p>
+
+                                    <p:dataTable id="attachment_id" var="entity"
+                                                 value="#{settlementSchemeMB.beneficiarySettlementSchemeDtoList}"
+                                                 reflow="true"
+                                                 rowKey="#{entity.id}"
+                                                 paginatorPosition="bottom"
+                                                 rendered="#{p:ifAllGranted('ROLE_LIST_ATTACHMENT')}"
+                                                 paginator="true" rows="10">
+
+                                        <f:facet name="header">
+                                            Beneficiary Settlement List
+                                        </f:facet>
+
+                                        <p:column headerText="Name" sortBy="#{entity.beneficiaryName}">
+                                            <h:outputText value="#{entity.beneficiaryName}"/>
+                                        </p:column>
+
+                                        <p:column headerText="Account #" sortBy="#{entity.beneficiaryName}">
+                                            <h:outputText value="#{entity.beneficiaryName}"/>
+                                        </p:column>
+
+                                        <p:column headerText="Payee Type" sortBy="#{entity.beneficiaryTypeName}">
+                                            <h:outputText value="#{entity.beneficiaryTypeName}"/>
+                                        </p:column>
+
+                                        <p:column headerText="Amount" sortBy="#{entity.settlementAmount}">
+                                            <h:outputText value="#{entity.settlementAmount}" />
+                                        </p:column>
+
+                                        <p:column headerText="Ratio" sortBy="#{entity.settlementRatio}">
+                                            <h:outputText value="#{entity.settlementRatio}"/>
+                                        </p:column>
+
+                                        <p:column headerText="Ratio" sortBy="#{entity.beneficiarySettlementSchemeStatusName}">
+                                            <h:outputText value="#{entity.beneficiarySettlementSchemeStatusName}"/>
+                                        </p:column>
+
+                                        <p:column headerText="Action" width="10%">
+                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_ATTACHMENT')}">
+                                                <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                                <p:ajax listener="#{settlementSchemeMB.onEditBeneficiarySettlementSchemeDtoSelected(entity)}" event="click"
+                                                        update="@form:newAttachment"/>
+                                            </h:commandLink>
+                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_ATTACHMENT')}">
+                                                <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                                <p:ajax listener="#{settlementSchemeMB.onDeleteBeneficiarySettlementSchemeDtoSelected(entity)}"
+                                                        event="click"
+                                                        update="attachment_id"/>
+                                            </h:commandLink>
+                                        </p:column>
+                                    </p:dataTable>
+                                </p:panel>
+                            </p:outputPanel>
+                        </div>
+                    </div>
+                    <!-- RIGHT PANE -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <p:panel id="newPanel" header="Add/Edit Policy  Type"
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+                                    <p:outputLabel value=" Settlement Scheme Name:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple" value="#{settlementSchemeMB.settlementScheme.name}"
+                                                 placeholder="i.e. Revenue Collection"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Scheme Name"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
+                                    <p:inputTextarea id="dd" value="#{settlementSchemeMB.settlementScheme.description}"
+                                                     rows="3" placeholder="i.e This is the Revenue collected from..."
+                                                     required="true"
+                                                     requiredMessage="Please enter the Revenue Description"
+                                                     style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Pool Account Name:" for="acctName" style="font-weight: bold"/>
+                                    <p:inputText id="acctName"
+                                                 value="#{settlementSchemeMB.settlementScheme.poolAccountName}"
+                                                 placeholder="i.e. Extra Intelligence"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Account Name"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Pool Account Number:" for="acctNo" style="font-weight: bold"/>
+                                    <p:inputText id="acctNo"
+                                                 value="#{settlementSchemeMB.settlementScheme.poolAccountNumber}"
+                                                 placeholder="i.e.1029393999"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Account Number"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Settlement Strategy:" for="acSimple" style="font-weight: bold"/>
+                                    <p:selectOneMenu id="selStrategy"
+                                                     value="#{settlementSchemeMB.settlementScheme.settlementStrategyId}"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Scheme Name"
+                                                     style="margin-bottom:5px;">
+                                        <f:selectItem itemLabel="Select Strategy" itemValue="" />
+                                        <f:selectItems value="#{settlementSchemeMB.strategyMap}" />
+                                        <p:ajax event="change" update="selStrategy" process="@this" />
+                                    </p:selectOneMenu>
+
+
+
+                                </p:panelGrid>
+
+                                <div  class="pull-right">
+                                    <p:commandButton id="addBtnId" actionListener="#{settlementSchemeMB.saveNewEntity}"
+                                                     value="Add  Settlement Scheme"
+                                                     icon="fa fa-plus"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_POLICY_TYPE'))}"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{settlementSchemeMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+                                    <p:commandButton id="updateBtnId"
+                                                     actionListener="#{settlementSchemeMB.saveUpdatedEntity}"
+                                                     value="Save Update"
+                                                     icon="fa fa-pencil"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_POLICY_TYPE'))}"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{not settlementSchemeMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+                                </div>
+                            </div>
+                        </p:panel>
+                    </div>
+
+
+                </div>
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

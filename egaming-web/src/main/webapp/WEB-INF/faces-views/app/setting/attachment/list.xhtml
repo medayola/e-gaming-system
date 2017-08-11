@@ -1,0 +1,316 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">System Attachment Type</ui:define>
+
+    <ui:define name="viewname">Attachments Type</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{systemAttachmentMB.initNew}"/>
+            <f:viewAction action="#{systemAttachmentMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="appRoleForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-paperclip"></i> System Attachment Type</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by Document Name"
+                                             value="#{systemAttachmentMB.searchEntry}">
+                                    <p:ajax listener="#{systemAttachmentMB.filterList}" update="permID"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
+                            This page allows you to manage the attachment required for each agent type.<br />
+                            <br />Here you can :
+                            <br /> 1.<strong>View</strong> existing system attachment type
+                            <br />2. Click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing system attachment type
+                            <br />  3. Click on <span class="fa fa-trash"></span>   to <strong>Delete</strong> existing system attachment type
+                            <br /> 4. Click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new system attachment type
+
+                        </p>
+
+                        <div class="chat">
+                            <p:dataTable id="permID" var="entity" value="#{systemAttachmentMB.systemAttachmentList}"
+                                         reflow="true"
+                                         rowKey="#{entity.id}"
+                                         paginatorPosition="bottom"
+                                         rendered="#{p:ifAllGranted('ROLE_LIST_ATTACHMENT')}"
+                                         paginator="true" rows="10">
+
+                                <f:facet name="header">
+                                    System Attachment Type List
+                                </f:facet>
+
+                                <p:column headerText="Name" sortBy="#{entity.name}">
+                                    <h:commandLink type="button" >
+                                        #{entity.name}
+                                        <p:ajax listener="#{systemAttachmentMB.onSelectAttachmentType(entity)}"
+                                                event="click"
+                                                update="@form:groupPanelId @form:attachPanelist"/>
+                                    </h:commandLink>
+                                </p:column>
+
+                                <p:column headerText="Description" sortBy="#{entity.description}">
+                                    <h:outputText value="#{entity.description}"/>
+                                </p:column>
+
+                                <p:column headerText="Agent Type" sortBy="#{entity.agentTypeName}">
+                                    <h:outputText value="#{entity.agentTypeName}"/>
+                                </p:column>
+
+                                <p:column headerText="Action" width="10%">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_ATTACHMENT')}">
+                                        <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{systemAttachmentMB.onEditsystemAttachmentDtoSelected(entity)}"
+                                                event="click"
+                                                update="@form:newPanel"/>
+                                    </h:commandLink>
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_ATTACHMENT')}">
+                                        <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{systemAttachmentMB.onDeleteSystemAttachmentDtoSelected(entity)}"
+                                                event="click"
+                                                update="permID"/>
+                                    </h:commandLink>
+                                </p:column>
+                            </p:dataTable>
+                        </div>
+                        <div class="chat">
+                            <p:outputPanel id="attachPanelist" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
+                                <p:panel header="Attachment Info for #{systemAttachmentMB.selectedSystemAttachment.name}"
+                                         style="margin: 2% 0px"
+                                         rendered="#{not systemAttachmentMB.toggle}">
+
+                                    <p style="margin: 2% 0px ">
+                                        Add and Modify document required to for this attachment type.<br />
+                                        The attachment(s) you specify will guide the user on the document needed to complete
+                                        the process successfuly<br /><br />
+                                        <i>Click <strong>#{systemAttachmentMB.selectedSystemAttachment.name}</strong></i>
+                                        to switch back to the Attachment Type Screen.
+                                    </p>
+
+                                    <p:dataTable id="attachment_id" var="entity" value="#{systemAttachmentMB.attachmentDtoList}"
+                                                 reflow="true"
+                                                 rowKey="#{entity.id}"
+                                                 paginatorPosition="bottom"
+                                                 rendered="#{p:ifAllGranted('ROLE_LIST_ATTACHMENT')}"
+                                                 paginator="true" rows="10">
+
+                                        <f:facet name="header">
+                                            Attachment List
+                                        </f:facet>
+
+                                        <p:column headerText="Name" sortBy="#{entity.name}">
+                                            <h:outputText value="#{entity.name}"/>
+                                        </p:column>
+
+                                        <p:column headerText="Description" sortBy="#{entity.description}">
+                                            <h:outputText value="#{entity.description}"/>
+                                        </p:column>
+
+                                        <p:column headerText="File Size" sortBy="#{entity.fileSize}">
+                                            <h:outputText value="#{entity.fileSize}"/>
+                                        </p:column>
+
+                                        <p:column headerText="File Type" sortBy="#{entity.extension}">
+                                            <h:outputText value="#{fn:toUpperCase(entity.extension)}" />
+                                        </p:column>
+
+                                        <p:column headerText="Mandatory?" sortBy="#{entity.requiredDoc}">
+                                            <h:outputText value="#{entity.requiredDoc}"/>
+                                        </p:column>
+
+                                        <p:column headerText="Action" width="10%">
+                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_ATTACHMENT')}">
+                                                <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                                <p:ajax listener="#{systemAttachmentMB.onEditAttachmentDtoSelected(entity)}" event="click"
+                                                        update="@form:newAttachment"/>
+                                            </h:commandLink>
+                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_ATTACHMENT')}">
+                                                <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                                <p:ajax listener="#{systemAttachmentMB.onDeleteAttachmentDtoSelected(entity)}"
+                                                        event="click"
+                                                        update="attachment_id"/>
+                                            </h:commandLink>
+                                        </p:column>
+                                    </p:dataTable>
+                                </p:panel>
+                            </p:outputPanel>
+                        </div>
+                    </div>
+                    <!-- RIGHT PANE -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <p:outputPanel id="groupPanelId" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
+                            <p:panel id="newPanel" header="Add/Edit Attachment Type" rendered="#{systemAttachmentMB.toggle}">
+                                <div class="card card-w-title half_box">
+
+                                    <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                                 layout="grid">
+                                        <p:outputLabel value="Attachment Type Name:" for="acSimple" style="font-weight: bold"/>
+                                        <p:inputText id="acSimple" value="#{systemAttachmentMB.systemAttachment.name}"
+                                                     placeholder="i.e. Attachment Type Name"
+                                                     required="true"
+                                                     requiredMessage="Please enter the Attachment Type Name"
+                                                     style="margin-bottom:5px;"/>
+
+                                        <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
+                                        <p:inputTextarea id="dd" value="#{systemAttachmentMB.systemAttachment.description}"
+                                                         rows="3" placeholder="Describe the attachment type"
+                                                         required="true"
+                                                         requiredMessage="Please enter the attachment type description"
+                                                         style="margin-bottom:5px;"/>
+
+                                        <p:outputLabel value="Agent Type:" for="agentTypeId" style="font-weight: bold"/>
+                                        <p:selectOneMenu id="agentTypeId"
+                                                         value="#{systemAttachmentMB.systemAttachment.agentTypeId}"
+                                                         required="true"
+                                                         placeholder="* Agent Type"
+                                                         style="width: 100%;"
+                                                         requiredMessage="Please Select Agent Type">
+                                            <f:selectItem itemLabel="Select Agent Type" itemValue=""/>
+                                            <f:selectItems value="#{systemAttachmentMB.agentTypeMap}"/>
+                                            <f:ajax event="change" update="agentTypeId" />
+                                        </p:selectOneMenu>
+
+                                    </p:panelGrid>
+
+                                    <div  class="pull-right">
+                                        <p:commandButton id="addBtnId" actionListener="#{systemAttachmentMB.saveNewEntity}"
+                                                         value="Add Attachment Type"
+                                                         icon="fa fa-plus"
+                                                         disabled="#{not (p:ifAllGranted('ROLE_CREATE_ATTACHMENT'))}"
+                                                         update="@form:permID @form:newPanel"
+                                                         rendered="#{systemAttachmentMB.newAndEditBtn}"
+                                                         style="margin-bottom:10px;"/>
+
+                                        <p:commandButton id="updateBtnId"
+                                                         actionListener="#{systemAttachmentMB.saveUpdatedEntity}"
+                                                         value="Save Update"
+                                                         icon="fa fa-pencil"
+                                                         disabled="#{not (p:ifAllGranted('ROLE_MODIFY_ATTACHMENT'))}"
+                                                         update="@form:permID @form:newPanel"
+                                                         rendered="#{not systemAttachmentMB.newAndEditBtn}"
+                                                         style="margin-bottom:10px;"/>
+                                    </div>
+                                </div>
+                            </p:panel>
+
+                            <p:panel id="newAttachment" header="Add/Edit Attachment"
+                                     rendered="#{not systemAttachmentMB.toggle}">
+                                <div class="card card-w-title half_box">
+
+                                    <p:panelGrid id="roleAttach1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                                 layout="grid">
+                                        <p:outputLabel value="Attachment Name:" for="acSimple11" style="font-weight: bold"/>
+                                        <p:inputText id="acSimple11" value="#{systemAttachmentMB.attachmentDto.name}"
+                                                     placeholder="i.e. Attachment Name"
+                                                     required="true"
+                                                     requiredMessage="Please enter the Attachment Name"
+                                                     style="margin-bottom:5px;"/>
+
+                                        <p:outputLabel value="Short Description:" for="dd1" style="font-weight: bold"/>
+                                        <p:inputTextarea id="dd1" value="#{systemAttachmentMB.attachmentDto.description}"
+                                                         rows="3" placeholder="Describe the attachment"
+                                                         required="true"
+                                                         requiredMessage="Please enter the attachment description"
+                                                         style="margin-bottom:5px;"/>
+
+                                        <p:outputLabel value="Maximum File Size:" for="fileSizeId" style="font-weight: bold"/>
+                                        <p:inputText id="fileSizeId" value="#{systemAttachmentMB.attachmentDto.fileSize}"
+                                                     rows="3" placeholder="i.e. 1024"
+                                                     required="true"
+                                                     requiredMessage="Please enter the file size"
+                                                     style="margin-bottom:5px;"/>
+
+                                        <p:outputLabel value="File Type" for="fileExtId" style="font-weight: bold"/>
+                                        <p:selectOneMenu id="fileExtId"
+                                                         value="#{systemAttachmentMB.attachmentDto.extension}"
+                                                         required="true"
+                                                         placeholder="* File Type"
+                                                         requiredMessage="Please Select a File Type"
+                                                         style="margin-bottom:5px;">
+                                            <f:selectItem itemLabel="Select File Type" itemValue=""/>
+                                            <f:selectItem itemLabel="PDF" itemValue="pdf"/>
+                                            <f:ajax event="change"
+                                                    update="fileExtId"/>
+                                        </p:selectOneMenu>
+
+                                        <p:outputLabel value="Attachment is" style="font-weight: bold"/>
+                                        <p:selectBooleanCheckbox value="#{systemAttachmentMB.attachmentDto.requiredDoc}"
+                                                                 itemLabel="Mandatory?"
+                                                                 style="width: 100%"/>
+
+
+
+                                    </p:panelGrid>
+
+                                    <div  class="pull-right">
+                                        <p:commandButton id="addBtnId1"
+                                                         actionListener="#{systemAttachmentMB.saveAttachment}"
+                                                         value="Add Attachment"
+                                                         icon="fa fa-plus"
+                                                         disabled="#{not (p:ifAllGranted('ROLE_CREATE_ATTACHMENT'))}"
+                                                         update="@form:attachPanelist @form:groupPanelId"
+                                                         rendered="#{systemAttachmentMB.newAndEditBtn}"
+                                                         style="margin-bottom:10px;"/>
+
+                                        <p:commandButton id="updateBtnId1"
+                                                         actionListener="#{systemAttachmentMB.saveUpdatedAttachment}"
+                                                         value="Save Update"
+                                                         icon="fa fa-pencil"
+                                                         disabled="#{not (p:ifAllGranted('ROLE_MODIFY_ATTACHMENT'))}"
+                                                         update="@form:attachPanelist @form:groupPanelId"
+                                                         rendered="#{not systemAttachmentMB.newAndEditBtn}"
+                                                         style="margin-bottom:10px;"/>
+                                    </div>
+                                </div>
+                            </p:panel>
+                        </p:outputPanel>
+                    </div>
+
+
+                </div>
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

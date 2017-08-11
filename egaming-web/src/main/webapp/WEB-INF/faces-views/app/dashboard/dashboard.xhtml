@@ -1,0 +1,208 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{dashboardMB.initDashboardContent}"/>
+            <f:viewAction action="#{dashboardMB.initPieModel}"/>
+            <f:viewAction action="#{dashboardMB.initDashboardModel}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="title">Dashboard</ui:define>
+
+    <ui:define name="viewname">Dashboard</ui:define>
+
+    <ui:define name="head">
+        <script type="text/javascript">
+            //<![CDATA[
+            function skinBar() {
+                this.cfg.shadow = false;
+                this.cfg.title = '';
+                this.cfg.seriesColors = ['#68bafc', '#f97bb2'];
+                this.cfg.grid = {
+                    background: '#ffffff',
+                    borderColor: '#ffffff',
+                    gridLineColor: '#F5F5F5',
+                    shadow: false
+                };
+                this.cfg.axesDefaults = {
+                    borderWidth: 0.1,
+                    borderColor: 'bdbdbd',
+                    rendererOptions: {
+                        textColor: '#666F77'
+                    }
+                };
+                this.cfg.seriesDefaults = {
+                    shadow: false,
+                    lineWidth: 1,
+                    renderer: $.jqplot.BarRenderer,
+                    markerOptions: {
+                        shadow: false,
+                        size: 7,
+                        style: 'circle'
+                    }
+                }
+            }
+            //]]>
+        </script>
+        <style type="text/css">
+            .main-content {
+                padding: 0;
+            }
+        </style>
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form>
+            <div class="ui-g dashboard">
+                <div class="ui-g-12 ui-md-6 ui-lg-3">
+                    <div class="ui-g card overview-box overview-box-1">
+
+                            <p:chart type="donut" model="#{dashboardMB.donutChartModel}" style="width:400px;height:300px"  showDataTip="false" />
+
+                    </div>
+                </div>
+                <div class="ui-g-12 ui-md-6 ui-lg-3">
+                    <div class="ui-g card overview-box overview-box-2">
+                        <p:chart type="bar" model="#{dashboardMB.appGroupBarChartModel}"   style="width:400px;height:300px" showDataTip="true"/>
+                    </div>
+                </div>
+                <div class="ui-g-12 ui-md-6 ui-lg-3">
+                    <div class="ui-g card overview-box overview-box-3">
+                        <p:chart type="bar" model="#{dashboardMB.companyTypeBarChartModel}"   style="width:400px;height:300px"  showDataLabels="true"/>
+                    </div>
+                </div>
+                <div class="ui-g-12 ui-md-6 ui-lg-3">
+                    <div class="ui-g card overview-box overview-box-4">
+                        <p:chart  type="bar" model="#{dashboardMB.appRoleBarChartModel}" style="width:400px;height:300px"  showDataLabels="true"/>
+                    </div>
+                </div>
+
+
+            <p:dashboard id="board2" model="#{dashboardMB.dashboardModel}">
+
+                <p:panel id="Agents" header="Agents" closable="true" toggleable="true">
+                    <h:form id="appUserTypeForm" prependId="false">
+                        <div class="ui-fluid">
+                            <div class="ui-g">
+                                <!-- LEFT PANE -->
+                                <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+
+                                    <div class="chat">
+                                        <p:dataTable id="usersListId" var="entity" value="#{dashboardMB.preAgentRegDtoList}" reflow="true"
+                                                     selection="#{dashboardMB.selectedPreAgentRegDto}"
+                                                     rowKey="#{entity.id}" paginator="true"
+                                                     paginatorPosition="bottom"
+                                                     rows="10"
+                                                     rendered="#{p:ifAllGranted('ROLE_LIST_AGENT')}"
+                                                     style="margin-bottom:0">
+
+
+                                            <p:column headerText="Profile Name" sortBy="#{entity.profileName}">
+                                                <h:outputText value="#{entity.profileName}"/>
+                                            </p:column>
+
+                                            <p:column headerText="RC No." sortBy="#{entity.rcNo}">
+                                                <h:outputText value="#{entity.rcNo}"/>
+                                            </p:column>
+
+                                            <p:column headerText="Address" sortBy="#{entity.address}">
+                                                <h:outputText value="#{entity.address}"/>
+                                            </p:column>
+
+                                            <p:column headerText="Email" sortBy="#{entity.email}">
+                                                <h:outputText value="#{entity.email}"/>
+                                            </p:column>
+
+                                            <p:column headerText="Phone" sortBy="#{entity.phoneNumber}">
+                                                <h:outputText value="#{entity.phoneNumber}"/>
+                                            </p:column>
+
+                                            <p:column headerText="Staff Strength" sortBy="#{entity.staffStrength}">
+                                                <h:outputText value="#{entity.staffStrength}"/>
+                                            </p:column>
+
+
+
+
+
+                                        </p:dataTable>
+                                    </div>
+                                </div>
+                                <!-- RIGHT PANE -->
+
+                                    <p:chart type="pie" model="#{dashboardMB.pieChartModel}" style="width:400px;height:300px"  showDataTip="false" />
+
+
+                            </div>
+                        </div>
+                    </h:form>
+                </p:panel>
+                <p:panel id="User" header="User" closable="true" toggleable="true">
+                    <h:form id="appGroupForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_USER')}">
+                        <div class="ui-fluid">
+                            <div class="ui-g">
+                                <!-- LEFT PANE -->
+                                <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+
+                                    <div class="chat">
+                                        <!-- End of Toolbar -->
+
+                                        <p:dataTable id="usersList" var="entity" value="#{dashboardMB.userDtoList}" reflow="true"
+                                                     selection="#{dashboardMB.selectedUserDtoList}"
+                                                     rowKey="#{entity.id}" paginator="true"
+                                                     paginatorPosition="bottom"
+                                                     rows="10"
+                                                     rendered="#{p:ifAllGranted('ROLE_LIST_USER')}"
+                                                     style="margin-bottom:0">
+
+
+                                            <p:column headerText="User Name" sortBy="#{entity.appUser.email}">
+                                                <h:commandLink type="button" >
+                                                    #{entity.appUser.email}
+                                                    <p:ajax listener="#{appUserMB.onUserNameSelected(entity)}"
+                                                            event="click" />
+                                                </h:commandLink>
+                                            </p:column>
+
+                                            <p:column headerText="First Name" sortBy="#{entity.appUserDetail.firstName}">
+                                                <h:outputText value="#{entity.appUserDetail.firstName}"/>
+                                            </p:column>
+
+                                            <p:column headerText="Last Name" sortBy="#{entity.appUserDetail.lastName}">
+                                                <h:outputText value="#{entity.appUserDetail.lastName}"/>
+                                            </p:column>
+
+
+                                        </p:dataTable>
+
+                                    </div>
+                                </div>
+
+                                <p:chart  type="bar" model="#{dashboardMB.appUserDetailsBarChartModel}" style="width:400px;height:300px"  showDataLabels="true"/>
+                            </div>
+                        </div>
+
+                    </h:form>
+                </p:panel>
+            </p:dashboard>
+
+
+                <p:dashboard id="board3" model="#{dashboardMB.dashboardModel}">
+
+                </p:dashboard>
+            </div>
+
+
+        </h:form>
+
+
+    </ui:define>
+
+</ui:composition>

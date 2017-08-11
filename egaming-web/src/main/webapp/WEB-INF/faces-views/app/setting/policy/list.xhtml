@@ -1,0 +1,167 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Policy  Type</ui:define>
+    n
+    <ui:define name="viewname">Policy Type</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{policyTypeMB.initNew}"/>
+            <f:viewAction action="#{policyTypeMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="policyTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-lock"></i> Policy Type</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by Policy Type Name"
+                                             value="#{policyTypeMB.searchEntry}">
+                                    <p:ajax listener="#{policyTypeMB.filterList}" update="permID"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
+                            You can perform a number of activities on a created policy type by simply clicking on the
+                            <strong>Policy Type Name</strong>:<br />
+                            <br />
+                            <i>Click on a Policy Type Name i.e. <strong>Abc</strong> </i>
+                            to open the Policy Type Customization Screen.
+                            <br /> 1. <strong>View</strong> the available policy(ies)
+                            <br />2. Click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing policy type
+                            <br />  3. Click on <span class="fa fa-trash"></span>   to <strong>Delete</strong> existing policy type
+                            <br /> 4. Click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new policy type
+
+                        </p>
+
+                        <div class="chat">
+                            <p:dataTable id="permID" var="entity"
+                                         value="#{policyTypeMB.policyTypeList}"
+                                         selection="#{policyTypeMB.selectedPolicyType}"
+                                         reflow="true"
+                                         rowKey="#{entity.id}"
+                                         paginatorPosition="bottom"
+                                         paginator="true" rows="10">
+
+                                <f:facet name="header">
+                                    Policy Type List
+                                </f:facet>
+
+                                <p:column headerText="Policy Type" sortBy="#{entity.name}">
+                                    <h:commandLink type="button" >
+                                        #{entity.name}
+                                        <p:ajax listener="#{policyTypeMB.onPolicyTypeSelected(entity,'/app/setting/policy/type?id=')}"
+                                                event="click" />
+                                    </h:commandLink>
+                                </p:column>
+
+                                <p:column headerText="Label" sortBy="#{entity.description}">
+                                    <h:outputText value="#{entity.description}"/>
+                                </p:column>
+
+                                <p:column headerText="Action" width="10%">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_POLICY_TYPE')}">
+                                        <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{policyTypeMB.onEditPolicyTypeDtoSelected(entity)}" event="click"
+                                                update="@form:newPanel"/>
+                                    </h:commandLink>
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_PERMISSION')}">
+                                        <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{policyTypeMB.onDeletePolicyTypeDtoSelected(entity)}"
+                                                event="click"
+                                                update="permID"/>
+                                    </h:commandLink>
+                                </p:column>
+
+                            </p:dataTable>
+                        </div>
+                    </div>
+                    <!-- RIGHT PANE -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <p:panel id="newPanel" header="Add/Edit Policy  Type"
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+                                    <p:outputLabel value="Policy Type Name:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple" value="#{policyTypeMB.policyType.name}"
+                                                 placeholder="i.e. Occupier's Liability Insurance"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Policy  Name"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
+                                    <p:inputTextarea id="dd" value="#{policyTypeMB.policyType.description}"
+                                                     rows="3" placeholder="Create a Policy Label"
+                                                     required="true"
+                                                     requiredMessage="Please enter the Policy Label"
+                                                     style="margin-bottom:5px;"/>
+
+                                </p:panelGrid>
+
+                                <div  class="pull-right">
+                                    <p:commandButton id="addBtnId" actionListener="#{policyTypeMB.saveNewEntity}"
+                                                     value="Add Policy Type"
+                                                     icon="fa fa-plus"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_POLICY_TYPE'))}"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{policyTypeMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+                                    <p:commandButton id="updateBtnId"
+                                                     actionListener="#{policyTypeMB.saveUpdatedEntity}"
+                                                     value="Save Update"
+                                                     icon="fa fa-pencil"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_POLICY_TYPE'))}"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{not policyTypeMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+                                </div>
+                            </div>
+                        </p:panel>
+                    </div>
+
+
+                </div>
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

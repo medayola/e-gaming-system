@@ -1,0 +1,114 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">User Permission</ui:define>
+
+    <ui:define name="viewname">User Permission</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewParam name="i"  value="#{appUserPermissionMB.appUserId}"  />
+            <f:viewAction action="#{appUserPermissionMB.initUserPermission('/list')}"/>
+        </f:metadata>
+    </f:view>
+
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form id="appGroupForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_USER')}">
+            <div class="ui-g">
+                <div class="ui-g-12">
+                    <div class="card" style="overflow: hidden;">
+
+                        <div style="width: 100%; overflow: hidden;">
+                            <h1><i class="fa fa-user"></i> User Permission</h1>
+                            <h3>
+                                Selected User: #{appUserPermissionMB.customUserDto.appUserDetail.lastName}, #{appUserPermissionMB.customUserDto.appUserDetail.firstName}
+                            </h3>
+                        </div>
+                        <div style="width: 100%; overflow: hidden; margin-bottom: 2px;">
+                            <span class="pull-right">
+                                <p:commandButton id="assPerm" value=" Assign Permission "
+                                                 icon="fa fa-save"
+                                                 actionListener="#{appUserPermissionMB.saveUserPermission('/app/account/user/list')}"
+                                                 immediate="true"
+                                                 styleClass="black-btn"
+                                                 disabled="#{empty appUserPermissionMB.selectedCustomGroupRoleList}"
+                                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_USER')}"/>
+                            </span>
+                            <span class="pull-right">
+                                <p:commandButton id="cancelPerm" value=" Cancel "
+                                                 icon="fa fa-undo"
+                                                 actionListener="#{navigationMB.redirectToPage('account/user/list')}"
+                                                 ajax="false"
+                                                 styleClass="white-btn"/>
+                            </span>
+                        </div>
+                        <!-- End of Toolbar -->
+                        <p:panel header="Assign Roles">
+                            <span style="display: block; padding: 1% 0px">Click the check box next to each permission
+                                for this user.
+                            </span>
+                            <p:dataTable id="rolesId" var="entity" value="#{appUserPermissionMB.customGroupRoleList}"
+                                         sortBy="#{entity.appGroupDto.name}"
+                                         selection="#{appUserPermissionMB.selectedCustomGroupRoleList}"
+                                         rowKey="#{entity.id}"
+                                         style="margin-bottom:0"
+                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_USER')}"
+                                         expandableRowGroups="true">
+                                <p:headerRow>
+                                    <p:column colspan="2">
+                                        <h:outputText value="#{entity.appGroupDto.name}" style="font-weight: bold" />
+                                    </p:column>
+                                </p:headerRow>
+
+                                <p:column headerText="Selection" style="width: 10%; text-align: center;">
+                                    <p:selectBooleanCheckbox value="#{entity.selected}" >
+                                        <p:ajax listener="#{appUserPermissionMB.addRemovePermission(entity)}"
+                                                update="assPerm" />
+                                    </p:selectBooleanCheckbox>
+                                </p:column>
+                                <p:column headerText="Role Description">
+                                    <h:outputText value="#{entity.appRoleDto.description}" />
+                                </p:column>
+
+                            </p:dataTable>
+                        </p:panel>
+                    </div>
+                </div>
+            </div>
+
+
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" width="300">
+                <p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes GreenButton" icon="ui-icon-check" />
+                <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no RedButton" icon="ui-icon-close" />
+            </p:confirmDialog>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

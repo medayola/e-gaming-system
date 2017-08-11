@@ -1,0 +1,241 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Settlement Strategy</ui:define>
+    n
+    <ui:define name="viewname">Settlement Strategy</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{beneficiaryMB.initNew}"/>
+            <f:viewAction action="#{beneficiaryMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="settlementStrategyForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_STRATEGY')}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-puzzle-piece"></i> Beneficiary</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by Beneficiary Name"
+                                             value="#{beneficiaryMB.searchEntry}">
+                                    <p:ajax listener="#{beneficiaryMB.filterList}" update="permID"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <p class="ui-md-12">
+                            <span style="font-weight: bold; display: block">Quick Selection: </span>
+                            You can select from an existing lists of registered and approved agents to become a beneficiary.
+                            <br />
+                            Click to
+                            <p:commandLink id="viewListId" type="button" process="@this" >
+                                <i class="fa fa-eye"> View</i>
+                            </p:commandLink> the list.
+                            <p:overlayPanel id="regListId" for="viewListId"
+                                            style="width: 45%;"
+                                            showEffect="fade" hideEffect="fade"
+                                            dismissable="false" showCloseIcon="true">
+                                <p:dataTable id="regAprovedList" var="entity"
+                                             value="#{beneficiaryMB.agentRegDtoList}"
+                                             reflow="true"
+                                             rowKey="#{entity.id}"
+                                             paginatorPosition="bottom"
+                                             paginator="true" rows="10">
+
+                                    <f:facet name="header">
+                                        Registered Agent List
+                                    </f:facet>
+
+                                    <p:column style="width:20px">
+                                        <h:outputText id="dragIcon" styleClass="ui-icon ui-icon-arrow-4" />
+                                        <p:draggable for="dragIcon" revert="true" helper="clone"/>
+                                    </p:column>
+
+                                    <p:column headerText="Profile Name" sortBy="#{entity.profileName}">
+                                        <h:outputText value="#{entity.profileName}"/>
+                                    </p:column>
+
+                                    <p:column headerText="Bank Name" sortBy="#{entity.bankName}">
+                                        <h:outputText value="#{entity.bankName}"/>
+                                    </p:column>
+
+                                    <p:column headerText="Account Number" sortBy="#{entity.accntNumber}">
+                                        <h:outputText value="#{entity.accntNumber}"/>
+                                    </p:column>
+
+                                </p:dataTable>
+                            </p:overlayPanel>
+                        </p>
+
+                        <div class="chat">
+                            <p:outputPanel id="dropArea">
+                                <p:dataTable id="permID" var="entity"
+                                             value="#{beneficiaryMB.beneficiaryDtoList}"
+                                             selection="#{beneficiaryMB.selectedBeneficiaryDto}"
+                                             reflow="true"
+                                             rowKey="#{entity.id}"
+                                             paginatorPosition="bottom"
+                                             paginator="true" rows="10">
+
+                                    <f:facet name="header">
+                                        Beneficiary List
+                                    </f:facet>
+
+                                    <p:column headerText="Beneficiary" sortBy="#{entity.name}">
+                                        <h:outputText value="#{entity.name}"/>
+                                    </p:column>
+
+                                    <p:column headerText="Bank" sortBy="#{entity.bankName}">
+                                        <h:outputText value="#{entity.bankName}"/>
+                                    </p:column>
+
+                                    <p:column headerText="Account Number" sortBy="#{entity.accountNumber}">
+                                        <h:outputText value="#{entity.accountNumber}"/>
+                                    </p:column>
+
+
+
+
+                                    <p:column headerText="Action" width="10%">
+                                        <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_SETTLEMENT_STRATEGY')}">
+                                            <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                            <p:ajax listener="#{beneficiaryMB.onEditBeneficiaryDtoSelected(entity)}" event="click"
+                                                    update="@form:newPanel"/>
+                                        </h:commandLink>
+                                        <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_SETTLEMENT_STRATEGY')}">
+                                            <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                            <p:ajax listener="#{beneficiaryMB.onDeleteBeneficiaryDtoSelected(entity)}"
+                                                    event="click"
+                                                    update="permID"/>
+                                        </h:commandLink>
+                                    </p:column>
+
+                                </p:dataTable>
+                                <p:droppable for="dropArea" tolerance="touch" activeStyleClass="ui-state-highlight" datasource="regAprovedList" onDrop="handleDrop">
+                                    <p:ajax listener="#{beneficiaryMB.onAgentRecordDrop}" update="dropArea regAprovedList" />
+                                </p:droppable>
+                            </p:outputPanel>
+
+                        </div>
+                    </div>
+                    <!-- RIGHT PANE -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <p:panel id="newPanel" header="Add/Edit Beneficiary"
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_STRATEGY')}">
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+                                    <p:outputLabel value="Beneficiary Name:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple" value="#{beneficiaryMB.beneficiaryDto.name}"
+                                                 placeholder="i.e. Beneficiary Name "
+                                                 required="true"
+                                                 requiredMessage="Please enter the Beneficiary  Name"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Account Number:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple2" value="#{beneficiaryMB.beneficiaryDto.accountNumber}"
+                                                 placeholder="i.e. Account Number "
+                                                 required="true"
+                                                 style="margin-bottom:5px;"
+                                                 validatorMessage="Incomplete Account Number"
+                                                 requiredMessage="Please input your Account Number">
+                                          <f:validateLongRange minimum="10"/>
+
+                                    </p:inputText>
+
+
+                                    <!--<p:outputLabel value="Bvn:" for="acSimple" style="font-weight: bold"/>-->
+                                    <!--<p:inputText id="acSimple4" value="#{beneficiaryMB.beneficiaryDto.bvn}"-->
+                                                 <!--placeholder="i.e. Bvn "-->
+                                                 <!--required="true"-->
+                                                 <!--validatorMessage="Incomplete Bvn"-->
+                                                 <!--style="margin-bottom:5px;"-->
+                                                 <!--requiredMessage="Please enter the Bvn">-->
+                                        <!--<f:validateLongRange minimum="11"/>-->
+
+                                    <!--</p:inputText>-->
+
+
+                                    <p:outputLabel value="Bank Type:" for="bankTypeId" style="font-weight: bold"/>
+                                    <p:selectOneMenu id="bankTypeId"
+                                                     value="#{beneficiaryMB.beneficiaryDto.bankId}"
+                                                     required="true"
+                                                     placeholder="* Bank Type"
+                                                     style="width: 100%;"
+                                                     requiredMessage="Please Select Bank Type">
+                                        <f:selectItem itemLabel="Select Bank Type" itemValue=""/>
+                                        <f:selectItems value="#{beneficiaryMB.bankTypeMap}"/>
+                                        <f:ajax event="change" update="bankTypeId" />
+                                    </p:selectOneMenu>
+                                </p:panelGrid>
+
+                                <div  class="pull-right">
+                                    <p:commandButton id="addBtnId" actionListener="#{beneficiaryMB.saveNewEntity}"
+                                                     value="Add Beneficiary"
+                                                     icon="fa fa-plus"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_SETTLEMENT_STRATEGY'))}"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{beneficiaryMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+                                    <p:commandButton id="updateBtnId"
+                                                     actionListener="#{beneficiaryMB.saveUpdatedEntity}"
+                                                     value="Save Update"
+                                                     icon="fa fa-pencil"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_SETTLEMENT_STRATEGY'))}"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{not beneficiaryMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+                                </div>
+                            </div>
+                        </p:panel>
+                    </div>
+
+                </div>
+            </div>
+            <script type="text/javascript">
+                function handleDrop(event, ui) {
+                    var droppedCar = ui.draggable;
+
+                    droppedCar.fadeOut('fast');
+                }
+            </script>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

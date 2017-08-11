@@ -1,0 +1,489 @@
+package com.cwg.egaming.service.custom.impl;
+
+import com.cwg.egaming.domain.*;
+import com.cwg.egaming.domain.dto.*;
+import com.cwg.egaming.domain.util.AppConstant;
+import com.cwg.egaming.service.config.CurrentAppUserDto;
+import com.cwg.egaming.service.custom.AgentOperationService;
+import com.cwg.egaming.service.custom.DocumentOperationService;
+import com.cwg.egaming.service.dto.CustomAttachmentDto;
+import com.cwg.egaming.service.exception.ModelAlreadyExistException;
+import com.cwg.egaming.service.exception.ModelNotFoundException;
+import com.cwg.egaming.service.gen.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import javax.transaction.Transactional;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * Created by Abiodun.Ayeola on 5/26/2017.
+ */
+@Service
+@Transactional
+public class AgentOperationServiceImpl implements AgentOperationService {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(AgentOperationServiceImpl.class);
+
+    @Autowired
+    private AgentRegStatusService agentRegStatusService;
+    @Autowired
+    private PreAgentRegService preAgentRegService;
+    @Autowired
+    private DocumentOperationService documentOperationService;
+    @Autowired
+    private AgentTypeService agentTypeService;
+    @Autowired
+    private BankService bankService;
+    @Autowired
+    private CompanyTypeService companyTypeService;
+
+    @Value("${fa.icon}")
+    private String fontAwesomeIcon;
+
+    @Override
+    public Optional<PreAgentRegDto> retrieveOneAgentRegistration(String agentId) {
+        PreAgentReg preAgentReg = preAgentRegService.findByID(agentId);
+
+        if(preAgentReg == null)
+            return Optional.empty();
+
+        // Convert the entity to Dto and return as Optional
+        return Optional.of(preAgentRegService.entity2DTO(preAgentReg));
+    }
+
+    @Override
+    public Optional<List<PreAgentRegDto>> retrieveAllAgentRegistration() {
+        List<PreAgentReg> preAgentRegList = preAgentRegService.findAll();
+
+        if(preAgentRegList == null || preAgentRegList.isEmpty())
+            return Optional.empty();
+
+        List<PreAgentRegDto> preAgentRegDtos = (List<PreAgentRegDto>) preAgentRegService.entities2DTOs(preAgentRegList);
+
+        // Return as Optional List
+        return Optional.of(preAgentRegDtos);
+    }
+
+    @Override
+    public Optional<List<PreAgentRegDto>> retrieveAllAgentRegistrationByStatus(int statusId) {
+
+        Optional<AgentRegStatus> agentRegStatus = agentRegStatusService
+                .getRepository()
+                .findAgentRegStatusByStatusCodeEquals(statusId);
+
+        LOGGER.info("*** Evaluating Agent with Status ***");
+        if(!agentRegStatus.isPresent())
+            return Optional.empty();
+        LOGGER.info("*** Evaluated Agent with Status {} ***", agentRegStatus.get().getName());
+
+        Optional<List<PreAgentReg>> preAgentRegList = preAgentRegService
+                .getRepository()
+                .findPreAgentRegByAgentRegStatus(agentRegStatus.get());
+
+        if(!preAgentRegList.isPresent())
+            return Optional.empty();
+
+        List<PreAgentRegDto> preAgentRegDtos =
+                (List<PreAgentRegDto>) preAgentRegService.entities2DTOs(preAgentRegList.get());
+
+        return Optional.of(preAgentRegDtos);
+    }
+
+    @Override
+    public Optional<PreAgentRegDto> updateAgentRegistrationStatus(PreAgentRegDto preAgentRegDto, int regStatus,
+                                                                  CurrentAppUserDto currentAppUserDto) throws Exception {
+        if(preAgentRegDto == null)
+            return Optional.empty();
+
+
+        // Build the Agent Registration Dto Details to the entity
+        PreAgentReg preAgentReg = preAgentRegService.dto2Entity(preAgentRegDto);
+        // Retrieve the Bank and Agent Status Type
+        Bank bank = bankService.findByID(preAgentRegDto.getBankId());
+
+        Optional<AgentRegStatusDto> agentRegStatusDto = getAgentRegistrationStatus(regStatus);
+
+        AgentRegStatus agentRegStatus = (agentRegStatusDto.isPresent())?
+                agentRegStatusService.dto2Entity(agentRegStatusDto.get())
+                :null;
+
+        preAgentReg.setProfileName(preAgentRegDto.getProfileName());
+        preAgentReg.setContactPerson(preAgentRegDto.getContactPerson());
+        preAgentReg.setCompanyType(companyTypeService.findByID(preAgentRegDto.getCompanyTypeId()));
+        preAgentReg.setEstablishmentYear(preAgentRegDto.getEstablishmentYear());
+        preAgentReg.setNoOfBranches(preAgentRegDto.getNoOfBranches());
+        preAgentReg.setTotalStaffAtHeadOffice(preAgentRegDto.getTotalStaffAtHeadOffice());
+        preAgentReg.setStaffStrength(preAgentRegDto.getStaffStrength());
+        preAgentReg.setBoardMembers(preAgentRegDto.getBoardMembers());
+        preAgentReg.setRcNo(preAgentRegDto.getRcNo());
+        preAgentReg.setRegisteredCapital(preAgentRegDto.getRegisteredCapital());
+        preAgentReg.setWebsite(preAgentRegDto.getWebsite());
+        preAgentReg.setEmail(preAgentRegDto.getEmail());
+        preAgentReg.setPhoneNumber(preAgentRegDto.getPhoneNumber());
+        preAgentReg.setAddress(preAgentRegDto.getAddress());
+        preAgentReg.setBank(bank);
+        preAgentReg.setAccntNumber(preAgentRegDto.getAccntNumber());
+        preAgentReg.setAccountName(preAgentRegDto.getAccountName());
+        preAgentReg.setBvn(preAgentRegDto.getBvn());
+        preAgentReg.setAgentRegStatus(agentRegStatus);
+        preAgentReg.setStatus(AppConstant.SEEN_ENTITY);
+
+        try {
+            LOGGER.info("*** About Updating Agent Status Details for {} ***",preAgentReg.getProfileName());
+            PreAgentReg updatedPreAgentReg = preAgentRegService.saveUpdate(preAgentReg, currentAppUserDto);
+            LOGGER.info("*** Finished Updating Agent Status Details ***");
+
+            if(updatedPreAgentReg != null) {
+                return Optional.of(preAgentRegService.entity2DTO(updatedPreAgentReg));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<AgentRegStatusDto> getAgentRegistrationStatus(int statusCode) {
+
+        Optional<AgentRegStatus> agentRegStatusOptional = agentRegStatusService.getRepository()
+                .findAgentRegStatusByStatusCodeEquals(statusCode);
+
+        if(agentRegStatusOptional.isPresent())
+            return Optional.of(agentRegStatusService.entity2DTO(agentRegStatusOptional.get()));
+
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<List<AgentRegStatusDto>> fetchAgentRegistrationByStatus(int statusCode) {
+        List<AgentRegStatus> agentRegStatusList = agentRegStatusService
+                .getRepository()
+                .findAgentRegStatusByStatusCode(statusCode);
+
+       return  (agentRegStatusList.isEmpty())?Optional.empty():
+         Optional.of((List<AgentRegStatusDto>) agentRegStatusService.entities2DTOs(agentRegStatusList));
+    }
+
+    @Override
+    public Optional<List<AgentRegStatusDto>> fetchAllAgentRegistration() {
+        List<AgentRegStatus> agentRegStatusList = agentRegStatusService
+                .getRepository()
+                .findAll();
+
+        return  (agentRegStatusList.isEmpty())?Optional.empty():
+         Optional.of((List<AgentRegStatusDto>) agentRegStatusService.entities2DTOs(agentRegStatusList));
+    }
+
+    @Override
+    public Optional<List<PreAgentRegDto>> searchForAgentRegDto(String searchValue, int statusCode) {
+        Optional<List<PreAgentReg>> agentRegs = preAgentRegService
+                .getRepository()
+                .searchForEntityList(searchValue, statusCode);
+
+        if(!agentRegs.isPresent())
+            return Optional.empty();
+
+        return Optional.of((List<PreAgentRegDto>) preAgentRegService.entities2DTOs(agentRegs.get()));
+    }
+
+    @Override
+    public Optional<List<PreAgentRegDto>> searchForAgentRegDtoByProfileName(String profileName) {
+        Optional<List<PreAgentReg>> agentRegs = preAgentRegService
+                .getRepository()
+                .searchForEntityList(profileName);
+
+        if(!agentRegs.isPresent())
+            return Optional.empty();
+
+        return Optional.of((List<PreAgentRegDto>) preAgentRegService.entities2DTOs(agentRegs.get()));
+    }
+
+
+    @Override
+    public PreAgentRegDto registerNewAgent(String filePath, PreAgentRegDto preAgentRegDto,
+                                                List<CustomAttachmentDto> customAttachmentDtoList,
+                                                CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
+
+        if(filePath == null || preAgentRegDto == null || customAttachmentDtoList == null)
+            return null;
+
+        Optional<AgentRegStatusDto> agentRegStatus =
+                getAgentRegistrationStatus(AppConstant.RegistrationStatus.PENDING);
+
+        AgentRegStatus regStatus = (agentRegStatus.isPresent())?
+                agentRegStatusService.dto2Entity(agentRegStatus.get())
+                :null;
+
+        DateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String  establishmentYear = (sdf.format(preAgentRegDto.getSelectedDate())).substring(0,4);
+
+
+        // Build the Agent Registration Dto Details to the entity
+        PreAgentReg preAgentReg = PreAgentReg.builder()
+                .profileName(preAgentRegDto.getProfileName())
+                .contactPerson(preAgentRegDto.getContactPerson())
+                .companyType(companyTypeService.findByID(preAgentRegDto.getCompanyTypeId()))
+                .establishmentYear(establishmentYear)
+                .noOfBranches(preAgentRegDto.getNoOfBranches())
+                .totalStaffAtHeadOffice(preAgentRegDto.getTotalStaffAtHeadOffice())
+                .staffStrength(preAgentRegDto.getStaffStrength())
+                .boardMembers(preAgentRegDto.getBoardMembers())
+                .rcNo(preAgentRegDto.getRcNo())
+                .registeredCapital(preAgentRegDto.getRegisteredCapital())
+                .website(preAgentRegDto.getWebsite())
+                .email(preAgentRegDto.getEmail())
+                .phoneNumber(preAgentRegDto.getPhoneNumber())
+                .address(preAgentRegDto.getAddress())
+                .bank(bankService.findByID(preAgentRegDto.getBankId()))
+                .accntNumber(preAgentRegDto.getAccntNumber())
+                .accountName(preAgentRegDto.getAccountName())
+                .bvn(preAgentRegDto.getBvn())
+                .agentRegStatus(regStatus)
+                .companyLogo(preAgentRegDto.getCompanyLogo())
+                .status(AppConstant.NEW_ENTITY)
+                .build();
+
+        try {
+            LOGGER.info("*** About Saving Agent Details for {} ***",preAgentReg.getProfileName());
+            PreAgentReg savedPreAgentReg = preAgentRegService.saveNew(preAgentReg, currentAppUserDto);
+            LOGGER.info("*** Finished Saving Agent Details ***");
+
+            if(savedPreAgentReg != null) {
+                Optional<UploadedDocument> uploadedDocument = null;
+                if( customAttachmentDtoList != null && !customAttachmentDtoList.isEmpty() ) {
+                    uploadedDocument = documentOperationService
+                            .saveUploadedDocument(savedPreAgentReg.getId(), filePath,
+                                    customAttachmentDtoList, currentAppUserDto);
+                }
+
+                return preAgentRegService.entity2DTO(savedPreAgentReg);
+//                return (uploadedDocument.isPresent())? preAgentRegService.entity2DTO(savedPreAgentReg) : null;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+
+        return null;
+    }
+
+    @Override
+    public String[] getStakeholderType(String stakeholderId) {
+
+        StringBuilder stakeholderInfo = new StringBuilder();
+
+        switch (stakeholderId) {
+            case AppConstant.StakeholderType.UNDERWRITER: {
+                stakeholderInfo.append(AppConstant.StakeholderType.STAKEHOLDER_NAME[1])
+                        .append(":")
+                        .append(extractFA(fontAwesomeIcon, 1))
+                        .append(":")
+                        .append(AppConstant.StakeholderType.STAKEHOLDER_ID[1]);
+            }
+            break;
+            case AppConstant.StakeholderType.BROKER:
+                stakeholderInfo.append(AppConstant.StakeholderType.STAKEHOLDER_NAME[2])
+                        .append(":")
+                        .append(extractFA(fontAwesomeIcon, 2))
+                        .append(":")
+                        .append(AppConstant.StakeholderType.STAKEHOLDER_ID[2]);
+                break;
+            case AppConstant.StakeholderType.AGENT:
+                stakeholderInfo.append(AppConstant.StakeholderType.STAKEHOLDER_NAME[3])
+                        .append(":")
+                        .append(extractFA(fontAwesomeIcon, 3))
+                        .append(":")
+                        .append(AppConstant.StakeholderType.STAKEHOLDER_ID[3]);
+        }
+
+        return stakeholderInfo.toString().split(":");
+    }
+
+    private String extractFA(String faIcon, int index) {
+        try {
+            if (faIcon == null || faIcon.isEmpty()) return "";
+            return faIcon.split(",")[index];
+        }catch (Exception ex) {return "";}
+    }
+
+    @Override
+    public List<String> convertStringToList(String strValue) {
+        String[] listValue = strValue.split(",");
+        return Arrays.asList(listValue);
+    }
+
+    @Override
+    public String convertListToString(List<String> strList) {
+        StringBuilder converted = new StringBuilder();
+        String comma = "";
+        int i = 0;
+
+        for(String str : strList) {
+            converted.append(comma).append(str);
+            if(i == 0) {
+                comma = ",";
+                i = 1;
+            }
+        }
+        return converted.toString();
+    }
+
+    @Override
+    public List<BankDto> retrieveAllBank() {
+        // Retrieve the Bank List
+        List<Bank> bankList = bankService.findAll();
+
+        if(bankList.isEmpty())
+            return new ArrayList<>();
+
+        return (List<BankDto>) bankService.entities2DTOs(bankList);
+    }
+
+
+    @Override
+    public List<CompanyTypeDto> retrieveAllCompanyType() {
+        // Retrieve the CompanyType List
+        List<CompanyType> companyTypeList = companyTypeService.findAll();
+
+        if(companyTypeList.isEmpty())
+            return new ArrayList<>();
+
+        return (List<CompanyTypeDto>) companyTypeService.entities2DTOs(companyTypeList);
+    }
+
+    @Override
+    public List<CompanyTypeDto> retrieveAllCompanyTypeByAgentTypeId(String agentTypeId) {
+        // Retrieve the CompanyType List
+        List<CompanyType> companyTypeList = companyTypeService.getRepository().findByAgentType_Id(agentTypeId);
+
+        if(companyTypeList.isEmpty()) return new ArrayList<>();
+
+        return (List<CompanyTypeDto>) companyTypeService.entities2DTOs(companyTypeList);
+    }
+
+    @Override
+    public Optional<BankDto> retrieveOneBank(String bankId) {
+        Bank bank = bankService.findByID(bankId);
+
+        if(bank == null)return Optional.empty();
+
+        return Optional.of(bankService.entity2DTO(bank));
+    }
+
+    @Override
+    public Optional<CompanyTypeDto> retrieveOneCompanyType(String companyTypeId) {
+        CompanyType companyType = companyTypeService.findByID(companyTypeId);
+
+        if(companyType == null)return Optional.empty();
+
+        return Optional.of(companyTypeService.entity2DTO(companyType));
+    }
+
+    @Override
+    public Optional<AgentTypeDto> createAgentType(Optional<AgentTypeDto> agentTypeDto, CurrentAppUserDto currentAppUserDto)
+            throws ModelAlreadyExistException {
+        if(!agentTypeDto.isPresent()) throw new ModelAlreadyExistException("", "Invalid Agent Type was selected!");
+
+        AgentType agentType = AgentType.builder()
+                .name(agentTypeDto.get().getName())
+                .description(agentTypeDto.get().getDescription())
+                .build();
+
+
+        LOGGER.info("***** About Saving Agent Type Details ******");
+        AgentType savedAgentType = null;
+        try {
+            savedAgentType = agentTypeService.saveNew(agentType, currentAppUserDto);
+        } catch (Exception e) {
+            LOGGER.error("Could not create Agent Type: {}",e.getMessage());
+            throw new ModelAlreadyExistException("","Sorry We could create the Agent Type at this time!");
+        }
+        LOGGER.info("*** Finished Saving Agent Type ***");
+
+        return (savedAgentType != null)?Optional.of(agentTypeService.entity2DTO(savedAgentType)):Optional.empty();
+    }
+
+    @Override
+    public Optional<AgentTypeDto> modifyAgentype(Optional<AgentTypeDto> agentTypeDto, CurrentAppUserDto currentAppUserDto)
+            throws ModelNotFoundException {
+        if(!agentTypeDto.isPresent()) throw new ModelNotFoundException("", "Invalid Settlement Strategy was selected!");
+
+        AgentType updatedAgentType = agentTypeService.dto2Entity(agentTypeDto.get());
+        updatedAgentType.setName(agentTypeDto.get().getName());
+        updatedAgentType.setDescription(agentTypeDto.get().getDescription());
+
+
+        LOGGER.info("***** About Updating Settlement Strategy Details ******");
+        AgentType at = null;
+        try {
+            at = agentTypeService.saveUpdate(updatedAgentType, currentAppUserDto);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        LOGGER.info("*** Finished Updating Settlement StrategyDetails ***");
+
+        return (at != null)?Optional.of(agentTypeService.entity2DTO(at)):Optional.empty();
+    }
+
+    @Override
+    public Optional<AgentTypeDto> retrieveOneAgentType(String agentTypeId) {
+        if(agentTypeId == null) return Optional.empty();
+
+        LOGGER.info("*** Retrieving AgentType ***");
+        AgentType foundAgentType = agentTypeService.findByID(agentTypeId);
+        LOGGER.info("*** Finished Retrieving Strategy ***");
+
+        return (foundAgentType == null)? Optional.empty():
+                Optional.of(agentTypeService.entity2DTO(foundAgentType));
+    }
+
+    @Override
+    public Optional<List<AgentTypeDto>> retrieveAllAgentType() {
+        LOGGER.info("*** Retrieving Agent Type(s) ***");
+        List<AgentType> agentTypeList = agentTypeService.findAll();
+        LOGGER.info("*** Finished Retrieving Agent Type(s) {} ***", agentTypeList.size());
+
+        if(agentTypeList.isEmpty()) return Optional.empty();
+
+        return Optional.of((List<AgentTypeDto>)agentTypeService.entities2DTOs(agentTypeList));
+    }
+
+    @Override
+    public Optional<AgentTypeDto> deleteAgentType(Optional<AgentTypeDto> agentTypeDto) throws ModelNotFoundException {
+        if(!agentTypeDto.isPresent()) throw new ModelNotFoundException("","Invalid Agent Type!");
+
+        AgentType agentType = agentTypeService.dto2Entity(agentTypeDto.get());
+
+        LOGGER.info("**** About Deleting Chosen Agent Type ****");
+        AgentType deletedAgentType = agentTypeService.delete(agentType);
+        LOGGER.info("**** Completed Deleting the Chosen Agent Type ****");
+
+        return (deletedAgentType == null)?Optional.of(agentTypeService.entity2DTO(agentType)):
+                Optional.empty();
+    }
+
+    @Override
+    public Optional<List<AgentTypeDto>> searchAgentType(String searchValue) {
+        List<AgentType> agentTypeList = agentTypeService.getRepository().searchForEntityList(searchValue);
+
+        return (agentTypeList.isEmpty())?Optional.empty():
+                Optional.of((List<AgentTypeDto>) agentTypeService.entities2DTOs(agentTypeList));
+    }
+
+    /***********************************************************************/
+    /************************** SUPPOTING METHODS *************************/
+    /**********************************************************************/
+
+
+
+}

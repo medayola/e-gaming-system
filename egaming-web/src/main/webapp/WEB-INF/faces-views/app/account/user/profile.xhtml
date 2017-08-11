@@ -1,0 +1,185 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">User Profile</ui:define>
+
+    <ui:define name="viewname"><a href="/welcome">Dashboard</a> > User Profile</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{appUserMB.initUserProfile}" />
+        </f:metadata>
+    </f:view>
+
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form id="appGroupForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_VIEW_USER_PROFILE')}">
+            <div class="ui-g ui-fluid">
+                <div class="ui-g-12">
+
+                    <div class="card" style="overflow: hidden;">
+                        <div style="width: 100%; margin-bottom: 2%; overflow: hidden; border-bottom: solid 1px #CCCCCC">
+                           <h1> <i class="fa fa-pencil"></i>
+                            <strong>Edit </strong> User Profile
+                           </h1>
+                        </div>
+
+
+                        <div style="width: 100%; margin-bottom: 1%; overflow: hidden;">
+                            <div style="width: 25%; float: left">
+                                <div style="font-size: large; font-weight: bold; text-align: center">Profile Picture</div>
+                                <div style="width: 100%; background: #fefefe;" align="center">
+                                    <a  href="#">
+                                    <h:graphicImage id="idProfilePicture"
+                                                     value="/resources/images/#{appUserMB.appUserProfilePicture}"
+                                                     styleClass="img-responsive"
+                                                    style="width: 100px; height: 100px; border-radius: 100%; border: solid thin #eeeeee"
+                                                    onclick="PF('dlg4').show()" />
+                                    </a>
+                                    <div class="help-block">Accepts JPEG / PNG / GIF</div>
+                                </div>
+                            </div>
+                            <div style="width: 70%; float: right">
+                                <div style="font-size: large; font-weight: bold">User Account Details</div>
+                                <p:outputPanel id="userAcctId">
+                                    <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank form-group">
+                                        <p:outputLabel value="" style="font-size: 16px">
+                                            <span class="fa fa-user"></span>  #{appUserMB.userDto.appUser.email}
+                                        </p:outputLabel>
+                                        <p:outputLabel value=""/>
+
+                                        <p:outputLabel value="Password"/>
+                                        <p:outputLabel value="Confirm Password"/>
+
+                                        <p:password id="pwd" value="#{appUserMB.userDto.appUser.password}"
+                                                    required="true"
+                                                    requiredMessage="Please enter your Password"
+                                                    validatorMessage="Your password do not match!"
+                                                    placeholder="Password" match="pwdConf" />
+
+                                        <p:password id="pwdConf" value="#{appUserMB.userDto.appUser.password}"
+                                                    required="true"
+                                                    requiredMessage="Please enter your Password Confirmation!"
+                                                    placeholder="Confirm Password" />
+                                    </p:panelGrid>
+                                </p:outputPanel>
+                                <div style="font-size: large; border-top: solid thin #CCCCCC; font-weight: bold">Personal Details</div>
+                                <p:outputPanel id="userInfoId">
+                                    <p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank form-group">
+                                        <p:outputLabel value="First Name"/>
+                                        <p:outputLabel value="Last Name"/>
+
+                                        <p:inputText value="#{appUserMB.userDto.appUserDetail.firstName}"
+                                                     required="true"
+                                                     requiredMessage="Please Enter your First Name"
+                                                     placeholder="i.e Johhn" />
+                                        <p:inputText value="#{appUserMB.userDto.appUserDetail.lastName}"
+                                                     required="true"
+                                                     requiredMessage="Please Enter your Last Name"
+                                                     placeholder="i.e Smith" />
+
+                                        <p:outputLabel value="Other Name"/>
+                                        <p:outputLabel value="Gender"/>
+
+                                        <p:inputText value="#{appUserMB.userDto.appUserDetail.otherName}"
+                                                     requiredMessage="Please Enter your Other Name"
+                                                     placeholder="i.e Johh" />
+
+                                        <p:selectOneMenu  value="#{appUserMB.userDto.appUserDetail.gender}"
+                                                          required="true"
+                                                          style="width: 100%"
+                                                          requiredMessage="Please Select Gender">
+                                            <f:selectItem itemLabel="Select One" itemValue=""/>
+                                            <f:selectItem itemLabel="Male" itemValue="Male"/>
+                                            <f:selectItem itemLabel="Female" itemValue="Female"/>
+                                            <f:selectItems value="#{appUserMB.userDto.appUserDetail.gender}"/>
+                                        </p:selectOneMenu>
+
+
+                                        <p:outputLabel value="Phone"/>
+                                        <p:outputLabel value="Alternative Phone No"/>
+
+                                        <p:inputText value="#{appUserMB.userDto.appUserDetail.phoneNumber}"
+                                                     placeholder="i.e 08098477787" />
+
+                                        <p:inputText value="#{appUserMB.userDto.appUserDetail.otherPhoneNumber}"
+                                                     placeholder="i.e 08098477754" />
+
+                                        <p:outputLabel value="Alternative Email"/>
+                                        <p:outputLabel value="Date of Birth"/>
+
+                                        <p:inputText id="inline2" value="#{appUserMB.userDto.appUserDetail.alternativeEmail}"
+                                                    placeholder=" i.e  d@j.com"
+                                                     mode="inline2"/>
+
+                                        <p:calendar id="inline" value="#{appUserMB.userDto.appUserDetail.dateOfBirth}"
+                                                    mode="inline"/>
+
+                                    </p:panelGrid>
+                                </p:outputPanel>
+
+                            </div>
+                        </div>
+                        <div style="width: 100%; border-top: solid thin #999999; overflow: hidden">
+                            <div style="width: 10%; margin-top: 1%;" class="pull-right">
+                                <p:commandButton id="editUserId" value=" Save  "
+                                                 actionListener="#{appUserMB.updateUserAccount(2)}"
+                                                 rendered="#{p:ifAllGranted('ROLE_VIEW_USER_PROFILE')}"
+                                                 update="@form"
+                                                 style="margin-bottom:10px;"
+                                        />
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <p:dialog header="Image/Logo Upload"
+                      widgetVar="dlg4" id="idItems_dlg3"
+                      modal="true" height="165" width="375">
+                <h:form>
+                    <div class="ui-g-12">
+                        <div>
+                            <p:fileUpload
+                                    fileUploadListener="#{appUserMB.handleFileUpload}"
+                                    update="idProfilePicture idPermitLogo"
+                                    mode="advanced" dragDropSupport="true" auto="true" oncomplete="PF('dlg4').hide()"
+                                    sizeLimit="204800" allowTypes="/(\.|\/)(gif|jpe?g|png)$/" />
+                        </div>
+						<div class="help-block" align="center">Maximum File Size: 200 KB</div>
+
+                    </div>
+                </h:form>
+            </p:dialog>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

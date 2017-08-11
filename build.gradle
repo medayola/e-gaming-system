@@ -1,0 +1,128 @@
+group 'com.cwg.egaming'
+version '1.0-SNAPSHOT'
+
+buildscript {
+	ext {
+		DEP_MANAGEMENT_VERSION = '0.6.0.RELEASE'
+		SPRING_BOOT_VERSION = '1.5.6.RELEASE'
+	}
+	repositories {
+		mavenCentral()
+		jcenter()
+		maven { url "https://repo.spring.io/snapshot" }
+		maven { url "https://repo.spring.io/milestone" }
+		mavenLocal()
+		maven {
+			url "https://repo.spring.io/plugins-release"
+		}
+	}
+	dependencies {
+		classpath("io.spring.gradle:dependency-management-plugin:${DEP_MANAGEMENT_VERSION}")
+		classpath("org.springframework.boot:spring-boot-gradle-plugin:${SPRING_BOOT_VERSION}")
+		classpath 'org.springframework:springloaded:1.2.0.RELEASE'
+	}
+}
+
+task wrapper(type: Wrapper) {
+	gradleVersion = '2.14.1'
+}
+
+allprojects {
+
+	apply plugin: 'java'
+	apply plugin: 'eclipse'
+
+	group 'com.cwg.egaming'
+	version '1.0-SNAPSHOT'
+}
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+apply plugin: 'org.springframework.boot'
+
+subprojects {
+
+	repositories {
+		mavenCentral()
+		jcenter()
+		maven { url "https://repo.spring.io/snapshot" }
+		maven { url "https://repo.spring.io/milestone" }
+
+		mavenLocal()
+		maven {
+			url "https://repo.spring.io/plugins-release"
+		}
+	}
+
+	apply plugin: 'io.spring.dependency-management'
+
+	sourceCompatibility = 1.8
+	targetCompatibility = 1.8
+
+	ext {
+		SLF4J_VERSION = '1.7.25'
+		JUNIT_VERSION = '4.12'
+
+		JACKSON_VERSION = "2.8.8"
+		SPRING_VERSION = "4.3.8.RELEASE"
+//        TOMCAT_VERSION = "9.0.0.M1"
+		CAMEL_VERSION = "2.17.2"
+		JAVAX_INJECT_VERSION = "1"
+		SPRING_CLOUD_VERSION = 'Brixton.SR4'
+		HAZELCAST_VERSION = "3.8.1"
+		HikariCP_VERSION = "2.5.1"
+		METRICS_SPRING_VERSION = "3.1.2"
+		DROPWIZARD_METRICS_VERSION = "3.1.4"
+		METRICS_SPARK_REPORTER_VERSION = "1.2"
+
+		LIQUIBASE_SLF4J_VERSION = "2.0.0"
+		LIQUIBASE_CORE_VERSION = "3.5.3"
+		LIQUIBASE_HIBERNATE4_VERSION = "3.5"
+		HIBERNATE_VALIDATOR_VERSION = "5.3.5.Final"
+
+
+		COMMONS_LANG_VERSION = "2.6"
+		COMMONS_IO_VERSION = "2.5"
+
+		LOGSTASH_LOGBACK_ENCODER_VERSION = "4.6"
+	}
+
+	dependencyManagement {
+		imports {
+			mavenBom 'io.spring.platform:platform-bom:2.0.5.RELEASE'
+			mavenBom("org.springframework.boot:spring-boot-dependencies:${SPRING_BOOT_VERSION}")
+			mavenBom "org.springframework.cloud:spring-cloud-dependencies:${SPRING_CLOUD_VERSION}"
+			mavenBom "io.pivotal.spring.cloud:spring-cloud-services-dependencies:1.1.1.RELEASE"
+
+		}
+	}
+
+	dependencies {
+
+		compile("org.slf4j:slf4j-api")
+		compile("org.slf4j:jcl-over-slf4j")
+		compile("ch.qos.logback:logback-classic")
+
+		compile("org.projectlombok:lombok:1.16.16")
+		compile("com.lowagie:itext:2.1.7")
+
+
+		testCompile group: 'junit', name: 'junit', version: "${JUNIT_VERSION}"
+	}
+}
+
+clean {
+	println "this is the \n $projectDir"
+	delete fileTree(dir: projectDir , include: '**/*.log')
+	doLast(){}
+}
+
+compileJava{
+	println "this is the last -compileJava  \n $projectDir"
+	delete 'projectDir', 'logs'
+}
+
+test {
+	exclude 'com/cwg/egaming/**'
+}

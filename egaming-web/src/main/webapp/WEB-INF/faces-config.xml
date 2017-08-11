@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config
+        xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd"
+        version="2.2">
+
+    <!--http://www.codebulb.ch/2015/05/jsf-validation-localization-i18n-by-example-part-1.html-->
+    <!--http://stackoverflow.com/questions/2668161/internationalization-in-jsf-when-to-use-message-bundle-and-resource-bundle/2668602#2668602-->
+    <!--http://stackoverflow.com/questions/4830588/localization-in-jsf-how-to-remember-selected-locale-per-session-instead-of-per-->
+    <application>
+        <!--this is used in the pages-->
+        <resource-bundle>
+            <base-name>i18n.messages</base-name>
+            <var>bundle</var>
+        </resource-bundle>
+
+        <locale-config>
+            <default-locale>en</default-locale>
+            <supported-locale>nl</supported-locale>
+            <supported-locale>de</supported-locale>
+            <supported-locale>es</supported-locale>
+            <supported-locale>fr</supported-locale>
+        </locale-config>
+
+        <!--backing-bean-->
+        <!--service-->
+        <!--repository-->
+        <!--this is used when an exception is thrown from the backing bean or any other layer below the backing bean
+        internally-->
+        <message-bundle>ValidationMessages</message-bundle>
+
+        <action-listener>org.primefaces.application.DialogActionListener</action-listener>
+        <navigation-handler>org.primefaces.application.DialogNavigationHandler</navigation-handler>
+        <view-handler>org.primefaces.application.DialogViewHandler</view-handler>
+         <el-resolver>org.springframework.web.jsf.el.SpringBeanFacesELResolver</el-resolver>
+
+    </application>
+    <lifecycle>
+        <phase-listener>com.cwg.egaming.web.util.MultiPageMessagesSupport</phase-listener>
+    </lifecycle>
+
+    <component>
+        <component-type>org.primefaces.component.AtlantisMenu</component-type>
+        <component-class>org.primefaces.atlantis.component.Menu</component-class>
+    </component>
+
+    <component>
+        <component-type>org.primefaces.component.AtlantisTabMenu</component-type>
+        <component-class>org.primefaces.atlantis.component.TabMenu</component-class>
+    </component>
+
+    <component>
+        <component-type>org.primefaces.component.AtlantisTab</component-type>
+        <component-class>org.primefaces.atlantis.component.Tab</component-class>
+    </component>
+
+    <render-kit>
+        <renderer>
+            <component-family>org.primefaces.component</component-family>
+            <renderer-type>org.primefaces.component.AtlantisMenuRenderer</renderer-type>
+            <renderer-class>org.primefaces.atlantis.component.MenuRenderer</renderer-class>
+        </renderer>
+        <renderer>
+            <component-family>org.primefaces.component</component-family>
+            <renderer-type>org.primefaces.component.AtlantisTabMenuRenderer</renderer-type>
+            <renderer-class>org.primefaces.atlantis.component.TabMenuRenderer</renderer-class>
+        </renderer>
+    </render-kit>
+
+</faces-config>

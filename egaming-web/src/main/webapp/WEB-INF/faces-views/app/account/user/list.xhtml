@@ -1,0 +1,367 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Users</ui:define>
+
+    <ui:define name="viewname">Users</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{appUserMB.initManagedUsersList}"/>
+        </f:metadata>
+    </f:view>
+
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form id="appGroupForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_USER')}">
+            <div class="ui-g">
+                <div class="ui-g-12">
+                    <div class="card" style="overflow: hidden;">
+
+                        <div style="width: 100%; margin-bottom: 1%; overflow: hidden;">
+                            <h1 style="float: left"><i class="fa fa-user"></i> Users</h1>
+                            <div class="pull-right search-item " style="width: 40%">
+                                <p:inputText placeholder="Filter by User/First/Last Name" styleClass="pull-right"
+                                             style="width: 50%"
+                                             value="#{appUserMB.searchEntry}">
+                                    <p:ajax listener="#{appUserMB.filterList}" update="usersListId"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
+                            This page helps you to manage each user account.
+                            <br /><br />
+                            You can carry out the following activity on a user account:
+                            <span style="display: block; padding-left: 5px">1. Edit User Account Details</span>
+                            <span style="display: block; padding-left: 5px">2. Remove User Account</span>
+                            <span style="display: block; padding-left: 5px">3. Activate User Account </span>
+                            <span style="display: block; padding-left: 5px">4. De-activate User Account </span>
+                            <br />
+                            <i>Click on a User Name i.e. <strong>abc@xyz.com</strong> </i>
+                            to open the User Permission Screen.
+                        </p>
+
+                        <p:toolbar>
+                            <f:facet name="left">
+                                <span style="font-size: 18px; font-weight: bold;">User List</span>
+                            </f:facet>
+                            <f:facet name="right">
+                                <p:commandButton id="genBillAllId1" value=" New Account "
+                                                 icon="fa fa-user-plus"
+                                                 actionListener="#{appUserMB.initNew}"
+                                                 immediate="true"
+                                                 styleClass="black-btn"
+                                                 rendered="#{p:ifAllGranted('ROLE_CREATE_USER')}"
+                                                 update="newUserScr"
+                                                 oncomplete="PF('newUserDialog').show();"/>
+                            </f:facet>
+
+                        </p:toolbar>
+                        <!-- End of Toolbar -->
+
+                        <p:dataTable id="usersListId" var="entity" value="#{appUserMB.userDtoList}" reflow="true"
+                                     selection="#{appUserMB.selectedUserDtoList}"
+                                     rowKey="#{entity.id}" paginator="true"
+                                     paginatorPosition="bottom"
+                                     rows="10"
+                                     rendered="#{p:ifAllGranted('ROLE_LIST_USER')}"
+                                     style="margin-bottom:0">
+
+
+                            <p:column headerText="Account Type" sortBy="#{entity.selectedAppUserType.name}">
+                                <h:outputText value="#{entity.selectedAppUserType.name}"/>
+                            </p:column>
+
+                            <p:column headerText="User Name" sortBy="#{entity.appUser.email}">
+                                <h:commandLink type="button" >
+                                    #{entity.appUser.email}
+                                    <p:ajax listener="#{appUserMB.onUserNameSelected(entity)}"
+                                            event="click" />
+                                </h:commandLink>
+                            </p:column>
+
+                            <p:column headerText="First Name" sortBy="#{entity.appUserDetail.firstName}">
+                                <h:outputText value="#{entity.appUserDetail.firstName}"/>
+                            </p:column>
+
+                            <p:column headerText="Last Name" sortBy="#{entity.appUserDetail.lastName}">
+                                <h:outputText value="#{entity.appUserDetail.lastName}"/>
+                            </p:column>
+
+                            <p:column headerText="Created Date" sortBy="#{entity.appUser.createdDate}">
+                                <h:outputText value="#{entity.appUser.createdDate}">
+                                    <f:convertDateTime pattern="MMM, dd yyyy"
+                                                       binding="#{customDateTimeConverter}" />
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column headerText="Status" sortBy="#{entity.appUser.password}">
+                                <h:outputText value="#{(entity.appUser.password != null)?'ACTIVE':'INACTIVE'}"/>
+                            </p:column>
+
+                            <p:column headerText="Action" width="10%">
+
+                                <h:commandLink type="button"
+                                               disabled="#{not p:ifAllGranted('ROLE_MODIFY_USER')}"
+                                               process="@this" >
+
+                                    <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                    <p:ajax event="click" update="@form:editUserScr"
+                                            listener="#{appUserMB.onCustomUserDtoSelected(entity)}"
+                                            oncomplete="PF('editUserDialog').show()"/>
+                                </h:commandLink>
+                                <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_PERMISSION')}">
+                                    <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                    <p:ajax listener="#{appUserMB.onDeleteCustomUserDtoSelected(entity)}"
+                                            event="click"
+                                            update="usersListId"/>
+                                </h:commandLink>
+                            </p:column>
+
+
+                        </p:dataTable>
+
+                    </div>
+                </div>
+            </div>
+
+            <p:dialog id="newUserScr" modal="true" widgetVar="newUserDialog"
+                      header="Create New User account" draggable="false"
+                      width="500"
+                      height="320"
+                      rendered="#{p:ifAllGranted('ROLE_CREATE_USER')}"
+                      styleClass="fadeInDown animated"
+                      closable="true" resizable="false">
+
+                <div class="ui-g">
+                    <div class="ui-g-12">
+                        <div class="card" style="overflow: hidden;">
+
+                            <div class="ui-fluid">
+                                <p:panelGrid columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+
+                                    <div class="headerBackground"
+                                         style="overflow: hidden; font-weight: bold;">
+                                        Login Details
+                                    </div>
+
+                                    <p:inputText id="userEmail" value="#{appUserMB.appUserDto.email}"
+                                                 placeholder="* Email. i.e john@smith.org"
+                                                 required="true" requiredMessage="Please enter a valid user name"/>
+
+                                    <p:password id="pwd1" value="#{appUserMB.appUserDto.password}"
+                                                required="true" requiredMessage="Please enter your password"
+                                                placeholder="* Password" match="pwd2"
+                                                feedback="true"
+                                                rendered="false"
+                                                validatorMessage="The Passwords do not match!" />
+
+                                    <p:password id="pwd2" value="#{appUserMB.appUserDto.password}" required="true"
+                                                requiredMessage="Please enter your password Confirm Password"
+                                                rendered="false"
+                                                placeholder="* Re-enter Password"/>
+
+                                    <div class="headerBackground" style="overflow: hidden; font-weight: bold;">
+                                        Profile Details
+                                    </div>
+
+                                    <p:inputText id="firstNameId" value="#{appUserMB.appUserDetailDto.firstName}"
+                                                 required="true"
+                                                 requiredMessage="Please enter your First Name"
+                                                 placeholder="* First Name" />
+
+                                    <p:inputText id="lastNameId" value="#{appUserMB.appUserDetailDto.lastName}"
+                                                 required="true"
+                                                 requiredMessage="Please enter your Last Name"
+                                                 placeholder="* Last Name"/>
+
+                                    <p:selectOneMenu id="userTypeId" value="#{appUserMB.appUserTypeId}"
+                                                     required="true"
+                                                     placeholder="* User Type"
+                                                     requiredMessage="Please Select User Type">
+                                        <f:selectItem itemLabel="Select User Type" itemValue=""/>
+                                        <f:selectItems value="#{appUserMB.appUserTypeMap}"/>
+                                        <f:ajax event="change" listener="#{appUserMB.onUserTypeSelected}" update="userTypeId"/>
+                                    </p:selectOneMenu>
+
+
+                                </p:panelGrid>
+                            </div>
+
+                            <div style="width: 100%; border-top: solid thin #eeeeee; overflow: hidden">
+                                <span class="pull-right" style="padding-top: 3%">
+                                    <p:commandButton id="cancelBtn" value=" Close "
+                                                     style="background-color: #e13131"
+                                                     type="button"
+                                                     onclick="PF('newUserDialog').hide();"/>
+
+                                     <p:commandButton id="newUserId" value=" Create User "
+                                                      actionListener="#{appUserMB.createNewUserAccount}"
+                                                      rendered="#{p:ifAllGranted('ROLE_CREATE_USER')}"
+                                                      styleClass="black-btn"
+                                                      update="usersListId" />
+
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </p:dialog>
+
+            <p:dialog id="editUserScr" modal="true" widgetVar="editUserDialog"
+                      header="Edit User Account " draggable="false"
+                      width="500"
+                      height="320"
+                      rendered="#{p:ifAllGranted('ROLE_MODIFY_USER')}"
+                      styleClass="fadeInDown animated"
+                      closable="true" resizable="false">
+                <div class="ui-g">
+                    <div class="ui-g-12">
+                        <div style="border-bottom: 1px solid #86898d; width: 100%;" class="clearfix">
+                            <div style="float: left">
+                                <h3>User
+                                    <span style="font-size: medium; color: #1c82df">(#{appUserMB.userDto.appUser.email})</span>
+                                </h3>
+                            </div>
+                            <div style="float: right; padding-top: 16px;">
+                                <p:commandLink value="Edit" process="@this">
+                                    <p:ajax listener="#{appUserMB.enableFields}"
+                                            update="userEditPanelId newUserEditId" />
+                                </p:commandLink>
+                                <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                            </div>
+                        </div>
+
+                        <div class="card" style="overflow: hidden;">
+
+                            <div class="ui-fluid">
+                                <p:outputPanel id="userEditPanelId">
+                                    <div class="headerBackground"
+                                         style="overflow: hidden; font-weight: bold;">
+                                        Login Credentials
+                                    </div>
+                                    <p:panelGrid columns="2" styleClass="form-group ui-panelgrid-blank"
+                                                 layout="grid">
+
+
+                                        <p:password id="pwdEdit1" value="#{appUserMB.userDto.appUser.password}"
+                                                    required="true" requiredMessage="Please enter your password"
+                                                    placeholder="* Password" match="pwdEdit2"
+                                                    feedback="true"
+                                                    readonly="#{appUserMB.readOnlyFlag}"
+                                                    validatorMessage="The Passwords do not match!" />
+
+                                        <p:password id="pwdEdit2" value="#{appUserMB.userDto.appUser.password}"
+                                                    required="true"
+                                                    requiredMessage="Please enter your password Confirm Password"
+                                                    readonly="#{appUserMB.readOnlyFlag}"
+                                                    placeholder="* Re-enter Password"/>
+                                    </p:panelGrid>
+                                    <div style="overflow: hidden; font-weight: bold;">
+                                        Profile Details
+                                    </div>
+                                    <p:panelGrid columns="2" styleClass="form-group ui-panelgrid-blank"
+                                                 layout="grid">
+
+                                        <p:inputText id="firstNameEditId" value="#{appUserMB.userDto.appUserDetail.firstName}"
+                                                     required="true"
+                                                     requiredMessage="Please enter your First Name"
+                                                     readonly="#{appUserMB.readOnlyFlag}"
+                                                     placeholder="* First Name" />
+
+                                        <p:inputText id="lastNameEditId" value="#{appUserMB.userDto.appUserDetail.lastName}"
+                                                     required="true"
+                                                     requiredMessage="Please enter your Last Name"
+                                                     readonly="#{appUserMB.readOnlyFlag}"
+                                                     placeholder="* Last Name"/>
+
+                                        <p:inputText id="phoneNoEditId" value="#{appUserMB.userDto.appUserDetail.phoneNumber}"
+                                                     readonly="#{appUserMB.readOnlyFlag}"
+                                                     placeholder="* Phone Number I"/>
+
+                                        <p:inputText id="phoneNoIIEditId" value="#{appUserMB.userDto.appUserDetail.otherPhoneNumber}"
+                                                     readonly="#{appUserMB.readOnlyFlag}"
+                                                     placeholder="* Phone Number II"/>
+
+                                        <p:selectOneMenu id="userTypeEditId" value="#{appUserMB.appUserTypeId}"
+                                                         required="true"
+                                                         placeholder="* User Type"
+                                                         readonly="#{appUserMB.readOnlyFlag}"
+                                                         requiredMessage="Please Select User Type">
+                                            <f:selectItem itemLabel="Select User Type" itemValue=""/>
+                                            <f:selectItems value="#{appUserMB.appUserTypeMap}"/>
+                                            <f:ajax event="change" listener="#{appUserMB.onUserTypeSelected}" update="userTypeEditId"/>
+                                        </p:selectOneMenu>
+
+
+                                    </p:panelGrid>
+                                </p:outputPanel>
+                            </div>
+
+                            <div style="width: 100%; border-top: solid thin #eeeeee; overflow: hidden">
+                                <span class="pull-right" style="padding-top: 3%">
+                                    <p:commandButton id="cancelEditBtn" value=" Close "
+                                                     style="background-color: #e13131"
+                                                     type="button"
+                                                     onclick="PF('editUserDialog').hide();"/>
+
+                                     <p:commandButton id="newUserEditId" value=" Save Changes "
+                                                      actionListener="#{appUserMB.updateUserAccount(1)}"
+
+                                                      rendered="#{p:ifAllGranted('ROLE_MODIFY_USER')}"
+                                                      disabled="#{appUserMB.readOnlyFlag}"
+                                                      process="@form:editUserScr"
+                                                      styleClass="black-btn"
+                                                      update="usersListId" />
+
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </p:dialog>
+
+
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" width="300">
+                <p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes GreenButton" icon="ui-icon-check" />
+                <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no RedButton" icon="ui-icon-close" />
+            </p:confirmDialog>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

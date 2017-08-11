@@ -1,0 +1,57 @@
+package com.cwg.egaming.service.custom;
+
+import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
+import com.cwg.egaming.domain.util.AppConstant;
+import com.cwg.egaming.service.config.CurrentAppUserDto;
+import com.cwg.egaming.service.dto.FeeBuilderDto;
+import com.cwg.egaming.service.dto.FormGroup;
+import com.cwg.egaming.service.exception.ModelAlreadyExistException;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * @Author: Josiah Adetayo
+ * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
+ * @Created: 5/29/17
+ */
+public interface UtilOperationService {
+
+    CurrentAppUserDto getCurrentAppUser(CurrentAppUserDto currentAppUserDto);
+
+    boolean verifyEntityExistence(String searchValue, AppConstant.EntityType entity) throws ModelAlreadyExistException;
+
+    List<FormGroup> generateFormGroupObjectFromJson(final String jsonString);
+
+    String generateJsonObjectFromFormGroup(final List<FormGroup> fg);
+
+    String generateReferenceNumber(int counter);
+
+    String generateReferenceNumber(long counter);
+
+    String buildFeeLabel(FeeBuilderDto feeBuilderDto);
+
+    long convertToKobo(final double amount);
+
+    /**
+     *
+     * @param params
+     * @return
+     */
+    String buildSwitchResponseJson(Map<String, String> params);
+
+    /**
+     *
+     * @param paymentInvoiceDto
+     * @param strippedAmount
+     * @param requestSwitch
+     * @param parameterMap
+     * @return
+     */
+    boolean selectSwitchResponseStrategy(Optional<PaymentInvoiceDto> paymentInvoiceDto,
+                                         String strippedAmount,
+                                         String requestSwitch,
+                                         Map<String, String> parameterMap);
+
+}

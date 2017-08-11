@@ -1,0 +1,119 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Groups</ui:define>
+
+    <ui:define name="viewname"> <a href="/app/account/group/list">Manage Group</a> > Edit Group</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewParam name="id" value="#{appGroupMB.appGroupId}" required="false" />
+            <f:viewAction action="#{appGroupMB.initEdit}"/>
+        </f:metadata>
+    </f:view>
+
+
+    <ui:define name="head">
+        <style type="text/css">
+            .ui-steps .ui-steps-item {
+                width: 25%;
+            }
+        </style>
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form id="appGroupForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_USER_GROUP')}">
+
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- Left Pane -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <!-- PAGE HEADING -->
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-users"></i> Manage Group Permission</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by Permission Name"
+                                             value="#{appGroupMB.searchEntry}">
+                                    <p:ajax listener="#{appGroupMB.filterRoleList}" update="groupPermissionId"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+                        <!-- END PAGE ENDING -->
+
+                        <div class="chat">
+                            <p:dataTable id="groupPermissionId" var="entity" value="#{appGroupMB.appRoleList}"
+                                         reflow="true" selection="#{appGroupMB.selectedAppRoleList}"
+                                         rowKey="#{entity.id}"
+                                         paginatorPosition="bottom"
+                                         paginator="true"
+                                         rendered="#{p:ifAllGranted('ROLE_LIST_GROUP')}"
+                                         rows="10">
+
+                                <f:facet name="header">
+                                    Permissions List
+                                </f:facet>
+
+                                <p:column selectionMode="multiple" style="width:16px;text-align:center"
+                                />
+                                <p:column headerText="Permission Name" sortBy="#{entity.description}" >
+                                    <h:outputText value="#{entity.description}"/>
+                                </p:column>
+
+                            </p:dataTable>
+                        </div>
+                    </div>
+
+                    <!-- Right Pane -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <p:panel id="newGroupId" header="User Group Details"
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_USER_GROUP')}">
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="rolePanel" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+                                    <p:outputLabel value="Group Name:" for="acSimple"/>
+                                    <p:outputLabel id="acSimple" value="#{appGroupMB.appGroup.name}"
+                                                 style="margin-bottom:10px; font-size: 14pt; font-weight: bold"/>
+
+                                    <p:outputLabel value="Short Description:" for="dd"/>
+                                    <p:inputTextarea id="dd" value="#{appGroupMB.appGroup.description}"
+                                                     rows="3" placeholder="Full administrative control"
+                                                     readonly="true"
+                                                     style="margin-bottom:5px;" />
+
+                                </p:panelGrid>
+
+                                <div  class="pull-right">
+                                        <p:commandButton id="addBtnId"
+                                                         disabled="#{not (p:ifAllGranted('ROLE_EDIT_GROUP'))}"
+                                                         actionListener="#{appGroupMB.saveUpdatedEntity}"
+                                                         value="Assign Permission"
+                                                         icon="fa fa-pencil"
+                                                         style="margin-bottom:10px;"/>
+
+                                </div>
+                                <div class="pull-right" style="margin-right: 5px;">
+                                    <p:commandButton id="cancelBtnId"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_EDIT_GROUP'))}"
+                                                     actionListener="#{appGroupMB.redirectToPage('LIST')}"
+                                                     value="Cancel "
+                                                     style="margin-bottom:10px; background: #ff2f14"/>
+                                </div>
+                            </div>
+                        </p:panel>
+                    </div>
+
+                </div>
+
+
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

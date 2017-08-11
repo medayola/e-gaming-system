@@ -1,0 +1,9 @@
+rootProject.name = 'egaming-app'
+include 'egaming-domain'
+include 'egaming-repository'
+include 'egaming-service'
+include 'egaming-web'
+include 'egaming-camel-core'
+include 'egaming-notification-server'
+include 'egaming-api-server'
+

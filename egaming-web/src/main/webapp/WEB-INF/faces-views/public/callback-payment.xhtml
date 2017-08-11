@@ -1,0 +1,100 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                template="/WEB-INF/template/template.xhtml">
+
+    <f:metadata>
+        <f:viewAction action="#{paymentMB.processResponseFromPaymentProcessor}"/>
+
+    </f:metadata>
+
+    <ui:define name="title">Payment</ui:define>
+
+    <ui:define name="viewname">Payment</ui:define>
+
+    <ui:define name="content">
+        <h:form rendered="false">
+            <div class="fadeInDownBig animated">
+                <div style="background-color: #d9ffb3; width: 98%; border-radius: 10px 10px 0px 0px; padding: 1%;">
+                    <i class="fa fa-info-circle" aria-hidden="true"></i>
+                    <span style="padding-left: 5px">Payment Transaction Successful</span>
+                </div>
+                <div style="border-bottom: 1px solid #86898d; width: 100%; margin-bottom: 1%"></div>
+
+                <span class="pull-right">
+
+                        <p:commandButton value="Print" type="button" icon="ui-icon-print">
+                            <p:printer target="image" />
+                        </p:commandButton>
+                    <p:graphicImage id="image" name="demo/images/nature/nature10.jpg" />
+
+                        </span>
+                <div style="display: block;" class="card card-w-title" >
+                    <div>
+
+                        <h3>Thank you for using the online payment options</h3>
+
+                        <h3>Thank you for using the online payment option</h3>
+                        <hr style="border-color: #CCEEEE"/>
+                        <div style="border: solid thin #CCCCCC; border-radius: 5px;">
+                            <h1 style="text-align: center"> Online Reciept</h1>
+                            <hr style="color: #CCCCCC"/>
+                            <p style="padding: 1% 2%; font-size: 1.4em;">
+                                Transaction Details for <strong><p:outputLabel value="#{receiptMB.receiptDto.recipientName}"/>
+                            </strong>:
+                            </p>
+                            <table style="border-collapse: collapse; border: none; margin: 0 2%">
+
+
+                                <tr>
+                                    <td><strong>Email: </strong></td>
+                                    <td>
+                                        <p:outputLabel value="#{receiptMB.receiptDto.recipientEmail}">
+                                        </p:outputLabel>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Phone Number: </strong></td>
+                                    <td>
+                                        <p:outputLabel value= "#{receiptMB.receiptDto.recipientPhone}">
+                                        </p:outputLabel>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Product paid for </strong></td>
+                                    <td><p:outputLabel value= "#{receiptMB.receiptDto.premiumDetailsDtoList.productType}">
+                                    </p:outputLabel>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Transaction Date: </strong></td>
+                                    <td><p:outputLabel value="2017-07-07">
+                                    </p:outputLabel>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Amount: </strong></td>
+                                    <td>
+                                        <p:outputLabel value= "#{receiptMB.receiptDto.premiumDetailsDtoList.amount}">
+                                            <f:convertNumber pattern="#,###,###" />
+                                        </p:outputLabel>
+                                    </td>
+                                </tr>
+
+
+                            </table>
+
+                        </div>
+                        <br /><br />
+                        Please click <a href="/index">here</a> to return to the Home page
+                    </div>
+                </div>
+            </div>
+
+        </h:form>
+    </ui:define>
+
+</ui:composition>
