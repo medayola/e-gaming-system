@@ -50,7 +50,7 @@
                     <div class="container">
                         <div class="col-md-3 logo">
                             <!-- Main Logo -->
-                            <a href="index.html"><img src="#{resource['vanilla-layout:images/logo.png']}" alt="Offshore Logo" /></a>
+                            <a href="index.xhtml"><img src="#{resource['vanilla-layout:images/logo.png']}" alt="Offshore Logo" /></a>
                             <!-- Responsive Toggle Menu -->
                             <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
                                 <span class="sr-only"> Main Menu </span>
@@ -88,15 +88,9 @@
                 <nav id="navbar" class="collapse navbar-collapse main-menu">
                     <div class="container">
                         <ul class="main-menu">
-                            <li class="active"> <a href="index.html"> Home </a></li>
-                            <li><a href="#"> About</a></li>
-                            <li class="dropdown"><a href="#" data-toggle="dropdown"> Organization Profile
-                                <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
-                                <ul>
-                                    <li> <a href="#"> Management Profile</a> </li>
-                                    <li> <a href="#"> Structure (Organogram) </a> </li>
-                                </ul>
-                            </li>
+                            <li class="active"> <a href="/ss/index"> Home </a></li>
+                            <li><a href="/ss/about"> About</a></li>
+                            <li><a href="/ss/profile"> Organization Profile </a></li>
                             <li class="dropdown"><a href="#" data-toggle="dropdown"> Legislation
                                 <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
                                 <ul>
@@ -109,16 +103,13 @@
                             <li class="dropdown"><a href="#" data-toggle="dropdown"> Register
                                 <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
                                 <ul>
-                                    <li> <a href="#"> Operator</a> </li>
-                                    <li> <a href="#"> Agent</a> </li>
-                                    <li> <a href="#"> Personel </a> </li>
-                                    <li> <a href="#"> Devices </a> </li>
-                                    <li> <a href="#"> Premises </a> </li>
+                                    <li> <a href="/ss/registration?t=0"> Operator</a> </li>
+                                    <li> <a href="/ss/registration?t=1"> Agent</a> </li>
                                 </ul>
                             </li>
 
                             <li><a href="#"> CAREERS </a> </li>
-                            <li><a href="#"> CONTACT </a> </li>
+                            <li><a href="/ss/contact"> CONTACT </a> </li>
                         </ul>
                     </div>
                 </nav>
@@ -128,149 +119,89 @@
 
         <!-- Main Content Section -->
         <main class="main">
-
-            <section class="home-slider">
-                <div class="flexslider">
-                    <ul class="slides">
-
-                        <li class="has-overlay">
-                            <img src="#{resource['vanilla-layout:images/slider1.jpg']}" alt="Slider 1" />
-                            <div class="slider-content text-center">
-                                <div class="container">
-
-                                    <h2>Welcome to EGMS</h2>
-                                    <p>A Gaming Management System (GMS), a platform that provides flexible payment options<br />
-                                        for renumeration, registering, licensing, collection and administration of betting<br />
-                                        levies and  revenue accrued from gaming activities in the state.  </p>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="has-overlay">
-                            <img src="#{resource['vanilla-layout:images/slider2.jpg']}" alt="Slider 2" />
-                            <div class="slider-content text-center">
-                                <div class="container">
-
-                                    <h2>Most advanced gaming platform</h2>
-                                    <p> A platform that enables online and offline monitoring and enforcement of operators<br />
-                                        and agents betting operations across within the state.</p>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="has-overlay">
-                            <img src="#{resource['vanilla-layout:images/slider3.jpg']}" alt="slider 3" />
-                            <div class="slider-content text-center">
-                                <div class="container">
-
-                                    <h2>Welcome to Enugu</h2>
-                                    <p> Land of opportunites</p>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </section>
-
-            <section class="home-company">
+            <!-- Page Title -->
+            <div class="page-title text-center">
+                <h2 class="title"> Contact us </h2>
+                <p class="description light"> Please do reach us.
+                    <br> We want to hear from you.</br> </p>
+            </div>
+            <!-- Page Title -->
+            <!-- Breadcrumbs -->
+            <div class="breadcrumbs">
                 <div class="container">
-                    <div class="row company">
-                        <div class="col-md-5 col-sm-8">
-                            <div class="company-details">
-                                <h2 class="company-title color-title"> E-GMS </h2>
-                                <h4 class="company-subtitle subtitle"> Enugu State Gaming/Lotto Commission was established under an Edict in 1991.</h4>
-                                <p>It has the mandate for the regulation, promotion, control and taxation of gaming activities such as casino, lotteries, lotto, pools betting, and such other games. Its operations are directed at providing a healthy ambient socioeconomic environment for gaming culture in the State, and in that regard increasing Internally Generated Revenue (IGR) for the State.</p>
-                                <a href="#" class="btn btn-primary" role="button"> READ MORE </a>
-                            </div>
-                        </div>
+                    <span class="parent"> <i class="fa fa-home"></i> <a href="/ss/index"> Home </a> </span>
+                    <i class="fa fa-chevron-right"></i>
+                    <span class="child"> Contact </span>
+                </div>
+            </div>
+            <!-- Breadcrumbs -->
 
-                        <div class="col-md-7 col-sm-12">
-                            <div class="company-image">
+            <div class="container">
+                <section class="contact">
+                    <div class="row contact-centers">
 
-                                <div class="img-right hover-effect">
-                                    <img src="#{resource['vanilla-layout:images/lottery_art.png']}" alt="Company Image" />
+
+
+                    </div>
+                </section>
+
+                <section class="contact-form">
+                    <div class="row form">
+                        <div class="col-md-6">
+                            <h2 class="title-2"> Send us a message </h2>
+                            <form id="contact_form" class="form well-form" action="#" method="post">
+                                <!-- Text input-->
+                                <div class="form-group">
+                                    <p:outputLabel value="Name:"  style="font-weight: bold"/>
+                                    <p:inputText placeholder="Full Name" class="form-control"
+                                           requiredMessage="Please enter your full name"/>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+                                <!-- Email input-->
+                                <div class="form-group">
+                                    <p:outputLabel value="Email:"  style="font-weight: bold"/>
+                                    <p:inputText name="email" placeholder="Email Address" class="form-control" type="email" requiredMessage="Please enter your email address" data-msg-email="Ouch, that doesn't look like an email"/>
+                                </div>
 
-            <!-- Section here -->
-            <section class="home-services-other">
-                <div class="container">
-                    <div class="section-title text-center">
-                        <h2 class="title-services-other title-2">FEATURES</h2>
-                        <h4 class="subtitle-services-other subtitle-2">Our GMS will help harness the potentials in the state and aggregate operations, while generating incremental revenue.</h4>
-                        <div class="spacer-50"> </div>
-                    </div>
+                                <!-- Phone Number-->
+                                <div class="form-group">
+                                    <p:outputLabel value="Phone Number:"  style="font-weight: bold"/>
+                                    <p:inputNumber name="phone" placeholder="07073452324" class="form-control"   requireMessage="Please enter your phone number" data-msg-phoneUS="Ouch, that doesn't look like a valid phone number" />
+                                </div>
 
-                    <div class="row services-other">
-                        <div class="col-sm-4">
-                            <div class="img-box">
-                                <img src="#{resource['vanilla-layout:images/service-icon1.png']}" alt="SHELL CHEMICALS" />
-                            </div>
-                            <div class="services-info">
-                                <h4 class="services-title-one subtitle">ONLINE REGISTRATION</h4>
-                                <p>Online Registration and Licensing (New and Renewal) management with an integrated payment gateway that supports multiple payment options</p>
-                            </div>
-                        </div>
+                                <!-- Text area -->
+                                <div class="form-group">
+                                    <p:outputLabel value="Short Message:"  style="font-weight: bold"/>
+                                    <p:inputTextarea class="form-control" name="message" placeholder="Message"  data-msg-minlength="Please enter atleast 10 characters" title="Please enter your message"/>
+                                </div>
+                                <!-- Button -->
+                                <button type="submit" class="btn btn-block btn-warning" id="js-contact-btn"> SEND MESSAGE </button>
 
-                        <div class="col-sm-4">
-                            <div class="img-box">
-                                <img src="#{resource['vanilla-layout:images/service-icon2.png']}" alt="COMMERCIAL FUELS" />
-                            </div>
-                            <div class="services-info">
-                                <h4 class="services-title-one subtitle">LICENSE APPROVAL</h4>
-                                <p>Operator /Agents license approval Management</p>
-                            </div>
+                                <div id="js-contact-result" data-success-msg="Form submitted successfully." data-error-msg="Oops. Something went wrong."></div>
+
+                            </form>
                         </div>
 
-                        <div class="col-sm-4">
-                            <div class="img-box">
-                                <img src="#{resource['vanilla-layout:images/service-icon3.png']}" alt="AVIATION FUELS" />
-                            </div>
-                            <div class="services-info">
-                                <h4 class="services-title-one subtitle">FEES COLLECTION</h4>
-                                <p>Registration, License and Betting Fees Collection</p>
-                            </div>
-                        </div>
+                        <div class="col-md-6 contact-map">
+                            <h2 class="title-2"> View Map </h2>
+                            <ul class="nav nav-pills" id="map-address">
+                                <li class="active">
+                                    <a href="#" data-latitude="6.442966" data-longitude="3.463242" data-map-title="CWGPlc" data-map-zoom="13" data-toggle="tab">CWGPlc</a>
+                                </li>
 
-                        <div class="clearfix spacer-70"></div>
+                            </ul>
 
-                        <div class="col-sm-4">
-                            <div class="img-box">
-                                <img src="#{resource['vanilla-layout:images/service-icon4.png']}" alt="LUBRICANTS" />
-                            </div>
-                            <div class="services-info">
-                                <h4 class="services-title-one subtitle">NOTIFICATIONS</h4>
-                                <p>Draw Result Management and Notifications</p>
-                            </div>
-                        </div>
+                            <!-- Google Map will load programatically inside this div.
+                                You may change the Default Latitude and Longitude here. For multiple locations, change above.  -->
 
-                        <div class="col-sm-4">
-                            <div class="img-box">
-                                <img src="#{resource['vanilla-layout:images/service-icon5.png']}" alt="MARINE FUELS" />
+                            <div id="google-map" class="google-map" data-latitude="6.442966" data-longitude="3.463242" data-map-title="CWGPlc" data-map-zoom="13">
+                                <p:gmap center="6.442966, 3.463242" zoom="13" type="HYBRID" style="width:100%;height:400px" />
                             </div>
-                            <div class="services-info">
-                                <h4 class="services-title-one subtitle">REPORTS</h4>
-                                <p>Management Dashboard for Reports</p>
-                            </div>
-                        </div>
 
-                        <div class="col-sm-4">
-                            <div class="img-box">
-                                <img src="#{resource['vanilla-layout:images/service-icon6.png']}" alt="LIQUIFIED PETROLIUM GAS" />
-                            </div>
-                            <div class="services-info">
-                                <h4 class="services-title-one subtitle">LOTTO</h4>
-                                <p>Lottery Management System</p>
-                            </div>
                         </div>
                     </div>
 
-                </div>
-
-            </section>
-
+                </section>
+            </div>
         </main>
         <!-- Main Content Section -->
 
@@ -319,7 +250,7 @@
                             <div class="about-txt widget">
                                 <img src="#{resource['vanilla-layout:images/footer-logo.png']}" alt="logo" />
 
-                                <p>Enugu State Gaming/Lotto Commission was established under an Edict in 1991. It has the mandate for the regulation, promotion, control and taxation of gaming activities such as casino, lotteries, lotto, pools betting, and such other games. Its operations are directed at providing a healthy ambient socioeconomic environment for gaming culture in the State, and in that regard increasing Internally Generated Revenue (IGR) for the State.</p>
+                                <p>Enugu State Gaming Commission was established under an Edict in 1991. It has the mandate for the regulation, promotion, control and taxation of gaming activities such as casino, lotteries, lotto, pools betting, and such other games. Its operations are directed at providing a healthy ambient socioeconomic environment for gaming culture in the State, and in that regard increasing Internally Generated Revenue (IGR) for the State.</p>
 
                                 <div class="widgets-social">
                                     <a href="#"> <i class="fa fa-facebook" aria-hidden="true"></i> </a>
@@ -333,11 +264,8 @@
                             <div class="quick-links widget">
                                 <h2 class="widget-title">REGISTRATION</h2>
                                 <ul>
-                                    <li> <a href="#"> Operator </a> </li>
-                                    <li> <a href="#"> Agent </a> </li>
-                                    <li> <a href="#"> Personnel </a> </li>
-                                    <li> <a href="#"> Devices </a> </li>
-                                    <li> <a href="#"> Premises </a> </li>
+                                    <li> <a href="/ss/registration?t=0"> Operator</a> </li>
+                                    <li> <a href="/ss/registration?t=1"> Agent</a> </li>
                                 </ul>
                             </div>
                         </div>
@@ -400,7 +328,9 @@
     <!-- Page Wrapper -->
 
     <!-- Jquery Library -->
-    <h:outputScript name="js/jquery.min.js" library="vanilla-layout" />
+    <!-- Jquery Library -->
+    <h:outputScript src="js/jquery.min.js"/>
+
     <!-- Bootstrap core JavaScript -->
     <h:outputScript name="js/bootstrap.min.js" library="vanilla-layout" />
     <!-- jQuery Flex Slider -->
@@ -418,6 +348,15 @@
     <h:outputScript name="js/subscribe.js" library="vanilla-layout" />
     <!-- Main JS -->
     <h:outputScript name="js/main.js" library="vanilla-layout" />
+    <!-- Map handler -->
+    <h:outputScript name="text/javascript" library="https://maps.googleapis.com/maps/api/js"/>
+
+    <!-- Add ?key=GOOGLE_API_KEY_HRE to avoid warnings and future API failiures.
+         You may find more information here: https://developers.google.com/maps/documentation/javascript/get-api-key -->
+
+    <!--  Map Functions -->
+    <h:outputScript name="js/maps.js" library="vanilla-layout"/>
+
 </h:body>
 
 </html>
