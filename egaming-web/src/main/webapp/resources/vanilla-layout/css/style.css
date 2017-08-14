@@ -164,6 +164,10 @@ section {
 
 main.main {
     padding-bottom: 75px;
+    padding-bottom: 5px;
+    background-image: url("#{resource['vanilla-layout:images/pagebg.png']}");
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 
