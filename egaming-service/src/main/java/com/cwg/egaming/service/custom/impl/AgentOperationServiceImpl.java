@@ -33,18 +33,12 @@ public class AgentOperationServiceImpl implements AgentOperationService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(AgentOperationServiceImpl.class);
 
-    @Autowired
-    private AgentRegStatusService agentRegStatusService;
-    @Autowired
-    private PreAgentRegService preAgentRegService;
-    @Autowired
-    private DocumentOperationService documentOperationService;
-    @Autowired
-    private AgentTypeService agentTypeService;
-    @Autowired
-    private BankService bankService;
-    @Autowired
-    private CompanyTypeService companyTypeService;
+    @Autowired private AgentRegStatusService agentRegStatusService;
+    @Autowired private PreAgentRegService preAgentRegService;
+    @Autowired private DocumentOperationService documentOperationService;
+    @Autowired private AgentTypeService agentTypeService;
+    @Autowired private BankService bankService;
+    @Autowired private CompanyTypeService companyTypeService;
 
     @Value("${fa.icon}")
     private String fontAwesomeIcon;
@@ -232,7 +226,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
         PreAgentReg preAgentReg = PreAgentReg.builder()
                 .profileName(preAgentRegDto.getProfileName())
                 .contactPerson(preAgentRegDto.getContactPerson())
-                .companyType(companyTypeService.findByID(preAgentRegDto.getCompanyTypeId()))
+                .companyType(processCompanyType(preAgentRegDto))
                 .establishmentYear(establishmentYear)
                 .noOfBranches(preAgentRegDto.getNoOfBranches())
                 .totalStaffAtHeadOffice(preAgentRegDto.getTotalStaffAtHeadOffice())
@@ -267,7 +261,6 @@ public class AgentOperationServiceImpl implements AgentOperationService {
                 }
 
                 return preAgentRegService.entity2DTO(savedPreAgentReg);
-//                return (uploadedDocument.isPresent())? preAgentRegService.entity2DTO(savedPreAgentReg) : null;
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -307,6 +300,26 @@ public class AgentOperationServiceImpl implements AgentOperationService {
         }
 
         return stakeholderInfo.toString().split(":");
+    }
+
+    @Override
+    public Optional<AgentTypeDto> getAgentType(String stakeholderId) {
+        switch (stakeholderId) {
+            case AppConstant.StakeholderType.UNDERWRITER:
+                return Optional.of(agentTypeService.entity2DTO(
+                            agentTypeService.findByID(AppConstant.StakeholderType.STAKEHOLDER_ID[1])
+                        ));
+            case AppConstant.StakeholderType.BROKER:
+                return Optional.of(agentTypeService.entity2DTO(
+                        agentTypeService.findByID(AppConstant.StakeholderType.STAKEHOLDER_ID[2])
+                ));
+            case AppConstant.StakeholderType.AGENT:
+                return Optional.of(agentTypeService.entity2DTO(
+                        agentTypeService.findByID(AppConstant.StakeholderType.STAKEHOLDER_ID[3])
+                ));
+        }
+
+        return Optional.of(AgentTypeDto.builder().build());
     }
 
     private String extractFA(String faIcon, int index) {
@@ -482,8 +495,26 @@ public class AgentOperationServiceImpl implements AgentOperationService {
 
     /***********************************************************************/
     /************************** SUPPOTING METHODS *************************/
-    /**********************************************************************/
+    /**
+     * @param agentRegDto********************************************************************/
+    private CompanyType processCompanyType(PreAgentRegDto agentRegDto) {
+        if(agentRegDto.getCompanyTypeId() == null || agentRegDto.getCompanyTypeId().isEmpty()) {
+            createCompanyType(agentRegDto);
+            return null;
+        }
+        return companyTypeService.findByID(agentRegDto.getCompanyTypeId());
+    }
 
+    private void createCompanyType(PreAgentRegDto agentRegDto) {
+        CompanyType ct = CompanyType.builder()
+                .agentType(agentTypeService.findByID(AppConstant.StakeholderType.STAKEHOLDER_ID[1]))
+                .name(agentRegDto.getProfileName())
+                .description(agentRegDto.getProfileName())
+                .build();
+        try { companyTypeService.saveNew(ct, null); } catch (Exception e) {
+            LOGGER.error("Error Creating New Operator Type {}",e.getLocalizedMessage());
+        }
+    }
 
 
 }

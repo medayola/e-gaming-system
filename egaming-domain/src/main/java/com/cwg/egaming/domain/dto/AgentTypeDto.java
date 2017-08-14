@@ -26,6 +26,7 @@ public class AgentTypeDto implements java.io.Serializable {
 	 private  String name;
 	 private  String id;
 	 private  Character status;
+	 private  String favicon;
 	 private  String description;
 
 	public AgentTypeDto(){}

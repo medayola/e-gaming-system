@@ -60,10 +60,11 @@ public class AgentTypeServiceImpl extends AbstractServiceImpl<AgentType, String>
 			AgentTypeDto dto
 			= AgentTypeDto
 			.builder()
-                	.id(entity.getId())
-                	.description(entity.getDescription())
-                	.name(entity.getName())
-                	.status(entity.getStatus())
+					.description(entity.getDescription())
+					.name(entity.getName())
+					.status(entity.getStatus())
+					.favicon(entity.getFavicon())
+					.id(entity.getId())
 				.build();
 			return dto;
 
