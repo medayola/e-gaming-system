@@ -39,6 +39,8 @@ public interface AgentOperationService {
 
     String[] getStakeholderType(String stakeholderId);
 
+    Optional<AgentTypeDto> getAgentType(String stakeholderId);
+
     List<String> convertStringToList(String strValue);
 
     String convertListToString(List<String> strList);

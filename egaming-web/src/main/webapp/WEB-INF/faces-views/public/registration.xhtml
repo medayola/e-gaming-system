@@ -26,11 +26,6 @@
     <h:outputStylesheet name="css/bootstrap.min.css" library="vanilla-layout" />
     <!-- Font Awesome CSS -->
     <h:outputStylesheet name="fonts/font-awesome/css/font-awesome.min.css" library="vanilla-layout" />
-    <!-- Flex Slider -->
-    <h:outputStylesheet name="css/flexslider.css" library="vanilla-layout" />
-    <!-- Owl Carousel -->
-    <h:outputStylesheet name="css/owl.carousel.min.css" library="vanilla-layout" />
-    <h:outputStylesheet name="css/owl.theme.min.css" library="vanilla-layout" />
     <!-- Custom styles for this template -->
     <h:outputStylesheet name="css/style.css" library="vanilla-layout" />
 
@@ -119,8 +114,8 @@
                             <li class="dropdown"><a href="#" data-toggle="dropdown"> Register
                                 <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
                                 <ul>
-                                    <li> <a href="/ss/registration?t=0"> Operator</a> </li>
-                                    <li> <a href="/ss/registration?t=1"> Agent</a> </li>
+                                    <li> <a href="/ss/registration?t=8BA8785B_848D"> Operator</a> </li>
+                                    <li> <a href="/ss/registration?t=8F794BCC_339F"> Agent</a> </li>
                                 </ul>
                             </li>
 
@@ -145,8 +140,8 @@
                                 <div class="card card-w-title" style="overflow: hidden" >
                                     <div style="width: 100%;" class="clearfix" >
                                         <h1 style="color: #606060">
-                                            <i class="fa #{preAgentRegMB.faIcon}" style="font-size: larger"></i>
-                                            <p:outputLabel value="#{preAgentRegMB.agentTypeName}"
+                                            <i class="fa #{preAgentRegMB.agentTypeDto.favicon}" style="font-size: larger"></i>
+                                            <p:outputLabel value="#{preAgentRegMB.agentTypeDto.name}"
                                                            style="padding-left: 5px;" /> Registration
                                         </h1>
                                     </div>
@@ -172,12 +167,13 @@
                                                                  layout="grid"
                                                                  style="width: 100%; margin: 0 auto"
                                                                  rendered="#{preAgentRegMB.preAgentRegDto!=null}" >
-                                                        <p:outputLabel value="Business Name #{(preAgentRegMB.preAgentRegId eq '7446050B_A984')?'/ Full Name':''}"
+                                                        <p:outputLabel value="Registered Business Name #{(preAgentRegMB.preAgentRegId eq '8F794BCC_339F')?'/ Full Name':''}"
                                                                        for="profileName" />
-                                                        <p:outputLabel value="RC Number #{(preAgentRegMB.preAgentRegId eq '7446050B_A984')?'/ NAICOM Licence NO ':''}"
+                                                        <p:outputLabel value="RC Number #{(preAgentRegMB.preAgentRegId eq '8F794BCC_339F')?'/ Agent NO ':''}"
                                                                        for="rcNo" />
 
-                                                        <p:inputText id="profileName" size="40" placeholder="i.e "
+                                                        <p:inputText id="profileName" size="40"
+                                                                     placeholder="i.e. ABC LIMITED"
                                                                      required="true"
                                                                      style="width: 100%;"
                                                                      title=" Business Name e.g. ABC LIMITED "
@@ -197,44 +193,21 @@
                                                             <p:tooltip id="toolTipFocus2" for="rcNo" showEvent="focus" hideEvent="blur" />
                                                         </p:inputText>
 
-                                                        <p:outputLabel value="Business #{(preAgentRegMB.preAgentRegId eq '7446050B_A984')?'/Agency ':''} Type"
-                                                                       for="companyTypeId" />
-                                                        <p:outputLabel value="Contact Person" for="contactPerson" />
-
-                                                        <p:selectOneMenu id="companyTypeId" value="#{preAgentRegMB.preAgentRegDto.companyTypeId}"
-                                                                         required="true"
-                                                                         placeholder="* Nature of Business"
-                                                                         style="width: 100%;"
-                                                                         requiredMessage="Please Select Company Type">
-                                                            <f:selectItem itemLabel="Select Company Type" itemValue=""/>
-                                                            <f:selectItems value="#{preAgentRegMB.companyTypeMap}"/>
-                                                            <f:ajax event="change" update="companyTypeId"
-                                                                    listener="#{preAgentRegMB.onCompanyTypeSelected}"/>
-                                                        </p:selectOneMenu>
-
-                                                        <p:inputText id="contactPerson" size="40" placeholder="Contact Person"
-                                                                     style="width: 100%;"
-                                                                     required="true"
-                                                                     title="Company's Contact Person Name  e.g. HR,MD e.t.c."
-                                                                     requiredMessage="Contact person is required"
-                                                                     value="#{preAgentRegMB.preAgentRegDto.contactPerson}"  >
-                                                            <p:ajax event="blur" update="contactPerson" />
-                                                            <p:tooltip id="toolTipFocus3" for="contactPerson" showEvent="focus" hideEvent="blur" />
-                                                        </p:inputText>
-
                                                     </p:panelGrid>
                                                     <p:panelGrid id="displayGrid2" columns="2"  styleClass="ui-panelgrid-blank"
                                                                  columnClasses="ui-grid-col-6,ui-grid-col-6"
                                                                  layout="grid"
                                                                  style="width: 100%; margin: 0 auto"
-                                                                 rendered="#{preAgentRegMB.preAgentRegDto!=null and preAgentRegMB.preAgentRegId ne '7446050B_A984'}">
+                                                                 rendered="#{preAgentRegMB.preAgentRegDto!=null and preAgentRegMB.preAgentRegId ne '8F794BCC_339F'}">
 
                                                         <p:outputLabel value="Establishment Year" for="establishmentYear" />
                                                         <p:outputLabel value="Staff Strength" for="staffStrength" />
 
-                                                        <p:calendar id="establishmentYear" value="#{preAgentRegMB.preAgentRegDto.selectedDate}"
+                                                        <p:calendar id="establishmentYear"
+                                                                    value="#{preAgentRegMB.preAgentRegDto.selectedDate}"
                                                                     navigator="true" selectOtherMonths="true"
                                                                     showOn="button" mindate="1900-1-1" maxdate="2018-12-31"
+                                                                    placeholder="Click to select Date or Type i.e YYYY-MM-DD"
                                                                     required="true"
                                                                     requiredMessage="Please Select a Valid Date!"
                                                                     pattern="yyyy-mm-dd" />
@@ -246,8 +219,7 @@
                                                                      required="true"
                                                                      title="The Total No of Staff in your company e.g. 500 "
                                                                      requiredMessage="Staff Strength is required"
-                                                                     validatorMessage="Maximum Number of Staff cannot be more than 10,000"
-                                                                     styleClass="form-control">
+                                                                     validatorMessage="Maximum Number of Staff cannot be more than 10,000">
 
                                                             <f:validateLongRange minimum="1" maximum="10000" />
                                                             <p:ajax event="blur" update="staffStrength" />
@@ -255,7 +227,7 @@
                                                         </p:inputText>
 
                                                         <p:outputLabel value="No Of Branches" for="noOfBranches" />
-                                                        <p:outputLabel value="Total Staff At Head Office" for="totalStaffAtHeadOffice" />
+                                                        <p:outputLabel value="Registered Capital" for="registeredCapital" />
 
                                                         <p:inputText id="noOfBranches" size="40"
                                                                      style="width: 100%;"
@@ -264,31 +236,12 @@
                                                                      title="Number of Branches the Company hase.g. 10"
                                                                      requiredMessage="No Of branches is required"
                                                                      value="#{preAgentRegMB.preAgentRegDto.noOfBranches}"
-                                                                     validatorMessage="Number of Branches cannot be more than 10,000 "
-                                                                     styleClass="form-control">
+                                                                     validatorMessage="Number of Branches cannot be more than 10,000 ">
 
                                                             <f:validateLongRange minimum="1" maximum="10000" />
                                                             <p:ajax event="blur" update="noOfBranches" />
                                                             <p:tooltip id="toolTipFocus5" for="noOfBranches" showEvent="focus" hideEvent="blur" />
                                                         </p:inputText>
-
-                                                        <p:inputText id="totalStaffAtHeadOffice" size="40"
-                                                                     style="width: 100%;"
-                                                                     placeholder="Total Staff At Head Office"
-                                                                     required="true"
-                                                                     requiredMessage="Total Staff is required"
-                                                                     title="Total Number of Staff @ the Head office e.g. 100"
-                                                                     value="#{preAgentRegMB.preAgentRegDto.totalStaffAtHeadOffice}"
-                                                                     validatorMessage=" Total Number of Staff cannot be less than 10000"
-                                                                     styleClass="form-control">
-
-                                                            <f:validateLongRange minimum="1" maximum="10000" />
-                                                            <p:ajax event="blur" update="totalStaffAtHeadOffice" />
-                                                            <p:tooltip id="toolTipFocus6" for="totalStaffAtHeadOffice" showEvent="focus" hideEvent="blur" />
-                                                        </p:inputText>
-
-                                                        <p:outputLabel value="Registered Capital" for="registeredCapital" />
-                                                        <p:outputLabel value="Board Members" for="boardMembers" />
 
                                                         <p:inputText id="registeredCapital" size="40"
                                                                      style="width: 100%;"
@@ -300,21 +253,28 @@
                                                             <p:ajax event="blur" update="registeredCapital" />
                                                             <p:tooltip id="toolTipFocus7" for="registeredCapital" showEvent="focus" hideEvent="blur" />
                                                         </p:inputText>
-                                                        <p:chips id="boardMembers"
-                                                                 placeholder="Enter a name"
-                                                                 required="true"
-                                                                 title="The list of Board Members e.g. John Smith,ola ola. After every name inputed press the keypad 'enter'to input the next name "
-                                                                 requiredMessage="Board member is required"
-                                                                 value="#{preAgentRegMB.boardMembers}" >
-                                                            <p:ajax event="blur" update="boardMembers" />
-                                                            <p:tooltip id="toolTipFocus8" for="boardMembers" showEvent="focus" hideEvent="blur" />
-                                                        </p:chips>
+
+                                                    </p:panelGrid>
+                                                    <p:panelGrid columns="2" styleClass="ui-panelgrid-blank"
+                                                                 columnClasses="ui-grid-col-6,ui-grid-col-6"
+                                                                 layout="grid"
+                                                                 style="width: 100%; margin: 0 auto"
+                                                                 rendered="#{preAgentRegMB.preAgentRegDto!=null and (preAgentRegMB.preAgentRegId eq '8F794BCC_339F')}">
+                                                        <p:outputLabel value="" />
+                                                        <p:outputLabel value="Operator" for="companyTypeId" />
 
                                                         <p:outputLabel value="" />
-                                                        <p:outputLabel value="" style="font-weight: 100">
-                                                            Enter a name and press <i>Enter</i> in the box above i.e John Smith (Enter)
-                                                        </p:outputLabel>
-
+                                                        <p:selectOneMenu id="companyTypeId"
+                                                                         value="#{preAgentRegMB.preAgentRegDto.companyTypeId}"
+                                                                         required="true"
+                                                                         placeholder="* Nature of Business"
+                                                                         style="width: 100%; height: 100%;"
+                                                                         requiredMessage="Please Select an Operator">
+                                                            <f:selectItem itemLabel="Select Operator" itemValue=""/>
+                                                            <f:selectItems value="#{preAgentRegMB.companyTypeMap}"/>
+                                                            <f:ajax event="change" update="companyTypeId"
+                                                                    listener="#{preAgentRegMB.onCompanyTypeSelected}"/>
+                                                        </p:selectOneMenu>
                                                     </p:panelGrid>
                                                     <p:panelGrid columns="2" styleClass="ui-panelgrid-blank"
                                                                  columnClasses="ui-grid-col-6,ui-grid-col-6"
@@ -347,45 +307,54 @@
                                                 <p:captcha label="Captcha" requiredMessage="Please click on the box to revalidate your entry"/>
                                             </p:panel>
                                         </p:tab>
-                                        <p:tab title="Address and Bank Details">
+                                        <p:tab title="Address">
                                             <p:panel id="contactId" header="Contact Details" >
                                                 <p style="margin: 2% 0px ">
-                                                    Enter your company contact details and <i>Click Next</i> to proceed.<br />
+                                                    Enter your contact details and <i>Click Next</i> to proceed.<br />
                                                     <strong>Note:</strong> Fields mark * are mandatory.
                                                 </p>
-                                                <p:panelGrid id="display21" columns="2"  styleClass="ui-panelgrid-blank" columnClasses="ui-grid-col-4,ui-grid-col-8"  rendered="#{preAgentRegMB.preAgentRegDto!=null}" >
-                                                    <p:outputLabel value="Website" for="website" />
-                                                    <p:inputText id="website" size="40" placeholder="www.olaz.com"  required="true" requiredMessage="Website is required"  value="#{preAgentRegMB.preAgentRegDto.website}"  />
-                                                    <p:outputLabel value="Business Home Address" for="address" />
-                                                    <p:inputText id="address" size="40" placeholder="Address" required="true" requiredMessage="Address is required"   value="#{preAgentRegMB.preAgentRegDto.address}"  />
-                                                    <p:outputLabel value="Business Email"
-                                                                   for="email" />
-                                                    <p:inputText id="email" size="40"  required="true" requiredMessage="Email is required"   value="#{preAgentRegMB.preAgentRegDto.email}"
-                                                                 validatorMessage="Invalid Email address"
-                                                                 placeholder="john.smith@yahoo.com"
-                                                                 styleClass="form-control">
+                                                <p:panelGrid id="display21" columns="2"  styleClass="ui-panelgrid-blank"
+                                                             columnClasses="ui-grid-col-4,ui-grid-col-8"
+                                                             rendered="#{preAgentRegMB.preAgentRegDto!=null}" >
+                                                    <p:outputLabel value="Business Address" for="address" />
+                                                    <p:inputText id="address" size="40"
+                                                                 placeholder="i.e. Home Town/LGA/State"
+                                                                 required="true"
+                                                                 requiredMessage="Address is required"
+                                                                 value="#{preAgentRegMB.preAgentRegDto.address}"  />
 
+                                                    <p:outputLabel value="Business Email" for="email" />
+                                                    <p:inputText id="email" size="40"  required="true"
+                                                                 requiredMessage="Email is required"
+                                                                 value="#{preAgentRegMB.preAgentRegDto.email}"
+                                                                 validatorMessage="Invalid Email address"
+                                                                 placeholder="abcbusiness@yahoo.com">
                                                         <f:validateRegex
                                                                 pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$"/>
                                                     </p:inputText>
 
-
-                                                    <p:outputLabel value="Business Phone"
-                                                                   for="phone" />
+                                                    <p:outputLabel value="Mobile/Phone" for="phone" />
                                                     <p:inputText id="phone" size="40"  required="true"
-                                                                 requiredMessage="Business Phone is required"
+                                                                 requiredMessage="Mobile/Phone is required"
                                                                  value="#{preAgentRegMB.preAgentRegDto.phoneNumber}"
                                                                  validatorMessage="Invalid Phone Number"
-                                                                 placeholder="08010010090"
-                                                                 styleClass="form-control">
+                                                                 placeholder="08010010090">
                                                         <f:validateRegex pattern="^0[7-9][0-4]\d{8}$"/>
                                                     </p:inputText>
+
+                                                    <p:outputLabel value="Website" for="website" />
+                                                    <p:inputText id="website" size="40" placeholder="www.abcbusiness.com"
+                                                                 value="#{preAgentRegMB.preAgentRegDto.website}"  />
                                                 </p:panelGrid>
                                             </p:panel>
-                                            <p:panel id="bankDetailId" header="Bank Details" style="margin-top: 1%">
-                                                <p:panelGrid id="display2" columns="2"  styleClass="ui-panelgrid-blank" columnClasses="ui-grid-col-4,ui-grid-col-8"  rendered="#{preAgentRegMB.preAgentRegDto!=null}" >
+                                            <p:panel id="bankDetailId" header="Bank Details" style="margin-top: 1%"
+                                                     rendered="false">
+                                                <p:panelGrid id="display2" columns="2"  styleClass="ui-panelgrid-blank"
+                                                             columnClasses="ui-grid-col-4,ui-grid-col-8"
+                                                             rendered="#{preAgentRegMB.preAgentRegDto!=null}" >
                                                     <p:outputLabel value="Bank" for="accountName" />
-                                                    <p:selectOneMenu id="bankId" value="#{preAgentRegMB.preAgentRegDto.bankId}"
+                                                    <p:selectOneMenu id="bankId"
+                                                                     value="#{preAgentRegMB.preAgentRegDto.bankId}"
                                                                      required="true"
                                                                      placeholder="* Choose a Bank"
                                                                      style="width: 100%;"
@@ -399,24 +368,25 @@
                                                     <p:outputLabel value="Account Name" for="accountName" />
                                                     <p:inputText id="accountName" size="40"  placeholder="Account Name"
                                                                  title="Company's Account Name"
-                                                                 required="true" requiredMessage="Account Name is required"
                                                                  value="#{preAgentRegMB.preAgentRegDto.accountName}">
                                                         <p:ajax event="blur" update="accountName" />
-                                                        <p:tooltip id="toolTipFocus10" for="accountName" showEvent="focus" hideEvent="blur" />
+                                                        <p:tooltip id="toolTipFocus10" for="accountName"
+                                                                   showEvent="focus" hideEvent="blur" />
                                                     </p:inputText>
 
                                                     <p:outputLabel value="Account Number" for="accountNo" />
                                                     <p:inputText id="accountNo" size="40"
-                                                                 required="true" requiredMessage="Account Number is required"  value="#{preAgentRegMB.preAgentRegDto.accntNumber}"
+                                                                 required="true"
+                                                                 requiredMessage="Account Number is required"
+                                                                 value="#{preAgentRegMB.preAgentRegDto.accntNumber}"
                                                                  validatorMessage="Invalid Account Number"
                                                                  placeholder="0010013409"
                                                                  title="Your Company's Account No e.g. 0010013409"
                                                                  styleClass="form-control">
                                                         <f:validateLongRange minimum="10"/>
                                                         <p:ajax event="blur" update="accountNo" />
-                                                        <p:tooltip id="toolTipFocus9" for="accountNo" showEvent="focus" hideEvent="blur" />
-
-
+                                                        <p:tooltip id="toolTipFocus9" for="accountNo"
+                                                                   showEvent="focus" hideEvent="blur" />
                                                     </p:inputText>
 
                                                 </p:panelGrid>
@@ -507,44 +477,36 @@
                                                                                style="font-weight: 100"/>
 
                                                                 <p:outputLabel value="Rc Number" />
-                                                                <p:outputLabel value="Business Type" />
+                                                                <p:outputLabel value="Registered Capital" />
+
 
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.rcNo}"
                                                                                style="font-weight: 100"/>
-                                                                <p:outputLabel value="#{preAgentRegMB.companyTypeId}"
-                                                                               style="font-weight: 100"/>
-
-                                                                <p:outputLabel value="Contact Person" />
-                                                                <p:outputLabel value="Board Members" />
-
-                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.contactPerson}"
-                                                                               style="font-weight: 100"/>
-                                                                <p:outputLabel value="#{preAgentRegMB.boardMembers}"
-                                                                               style="font-weight: 100"/>
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.registeredCapital}"
+                                                                               style="font-weight: 100">
+                                                                    <f:convertNumber pattern="###,###.00" />
+                                                                </p:outputLabel>
 
                                                                 <p:outputLabel value="Establishment Year" />
                                                                 <p:outputLabel value="Staff Strength" />
 
-                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.establishmentYear}"
-                                                                               style="font-weight: 100"/>
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.selectedDate}"
+                                                                               style="font-weight: 100">
+                                                                    <f:convertDateTime pattern="YYYY" />
+                                                                </p:outputLabel>
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.staffStrength}"
                                                                                style="font-weight: 100"
-                                                                />
+                                                                >
+                                                                    <f:convertNumber pattern="###,###.00" />
+                                                                </p:outputLabel>
 
                                                                 <p:outputLabel value="No Of Branches" />
-                                                                <p:outputLabel value="Total Staff At Head Office" />
+                                                                <p:outputLabel value="Business Type" />
 
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.noOfBranches}"
                                                                                style="font-weight: 100"/>
-                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.totalStaffAtHeadOffice}"
+                                                                <p:outputLabel value="#{preAgentRegMB.companyTypeId}"
                                                                                style="font-weight: 100"/>
-
-                                                                <p:outputLabel value="Registered Capital" />
-                                                                <p:outputLabel value="" />
-
-                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.registeredCapital}"
-                                                                               style="font-weight: 100"/>
-                                                                <p:outputLabel value="" />
 
 
                                                             </p:panelGrid>
@@ -552,7 +514,7 @@
                                                     </div>
 
                                                     <div class="ui-g-12 ui-md-6 card">
-                                                        <p:panel header="Contact/Bank Details">
+                                                        <p:panel header="Contact Details">
                                                             <p:panelGrid columns="2"  styleClass="ui-panelgrid-blank"
                                                                          columnClasses="ui-grid-col-6,ui-grid-col-6"
                                                                          style="width: 100%; margin: 0 auto" >
@@ -572,17 +534,6 @@
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.phoneNumber}"
                                                                                style="font-weight: 100" />
 
-                                                                <p:outputLabel value="Bank" />
-                                                                <p:outputLabel value="#{preAgentRegMB.bankId}"
-                                                                               style="font-weight: 100" />
-
-                                                                <p:outputLabel value="Account Name" />
-                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.accountName}"
-                                                                               style="font-weight: 100" />
-
-                                                                <p:outputLabel value="Account Number" />
-                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.accntNumber}"
-                                                                               style="font-weight: 100" />
                                                             </p:panelGrid>
                                                         </p:panel>
                                                     </div>
@@ -741,8 +692,8 @@
                             <div class="quick-links widget">
                                 <h2 class="widget-title">REGISTRATION</h2>
                                 <ul>
-                                    <li> <a href="/ss/registration?t=0"> Operator</a> </li>
-                                    <li> <a href="/ss/registration?t=1"> Agent</a> </li>
+                                    <li> <a href="/ss/registration?t=8BA8785B_848D"> Operator</a> </li>
+                                    <li> <a href="/ss/registration?t=8F794BCC_339F"> Agent</a> </li>
                                 </ul>
                             </div>
                         </div>
@@ -768,7 +719,7 @@
 
                                 <form action="#" id="subscribeform" method="post">
                                     <div class="form-group">
-                                        <input type="email" id="email" name="email" placeholder="Enter your email" class="form-control" title="Please enter your email" data-msg-email="Please enter a valid email" />
+                                        <input type="email" id="email1" name="email" placeholder="Enter your email" class="form-control" title="Please enter your email" data-msg-email="Please enter a valid email" />
                                     </div>
                                     <button type="submit" class="btn btn-block" id="js-subscribe-btn"> Subscribe Now! </button>
 
@@ -825,6 +776,9 @@
 
     <!-- Bootstrap core JavaScript -->
     <h:outputScript name="js/bootstrap.min.js" library="vanilla-layout" />
+    <!-- Counter JS -->
+    <h:outputScript name="js/waypoints.min.js" library="vanilla-layout" />
+    <h:outputScript name="js/jquery.counterup.min.js" library="vanilla-layout" />
     <!-- Back to top -->
     <h:outputScript name="js/back-to-top.js" library="vanilla-layout" />
     <!-- Main JS -->

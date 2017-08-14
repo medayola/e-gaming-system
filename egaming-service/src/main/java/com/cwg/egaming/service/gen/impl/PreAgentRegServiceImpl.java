@@ -74,7 +74,7 @@ public class PreAgentRegServiceImpl extends AbstractServiceImpl<PreAgentReg, Str
 					.status(entity.getStatus())
 					.email(entity.getEmail())
 					.address(entity.getAddress())
-					.companyTypeId(entity.getCompanyType().getId())
+					.companyTypeId(entity.getCompanyType() != null? entity.getCompanyType().getId():"")
 					.website(entity.getWebsite())
 					.rcNo(entity.getRcNo())
 					.totalStaffAtHeadOffice(entity.getTotalStaffAtHeadOffice())
@@ -88,7 +88,7 @@ public class PreAgentRegServiceImpl extends AbstractServiceImpl<PreAgentReg, Str
 					.statusDescription(entity.getAgentRegStatus().getDescription())
 					.bankName(entity.getBank().getName())
 					.bankCode(entity.getBank().getBankCode())
-					.companyTypeName(entity.getCompanyType().getName())
+					.companyTypeName(entity.getCompanyType() != null? entity.getCompanyType().getName():"")
 					.build();
 			return dto;
 

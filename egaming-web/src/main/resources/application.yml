@@ -37,8 +37,8 @@ default.company.logo: default_company_logo.png
 filename.length: 45
 
 # temp Settings -- Would be moved to the DB
-scheme.name: 'Lagos State Digitized Compulsory Insurance'
-evaluating.office: 'Lagos Safety Commission'
+scheme.name: 'Enugu State Gaming Commission'
+evaluating.office: 'Gaming Commission'
 
 # user font-awesome
 fa.icon: fa-user,fa-umbrella,fa-suitcase,fa-user
@@ -58,7 +58,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: olamide
+    active: development
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver

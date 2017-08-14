@@ -44,7 +44,9 @@ public class AgentType implements java.io.Serializable, AbstractEntity<String> {
     
     @Column(name="description")
     private String description;
- 
+
+	@Column(name="favicon")
+	private String favicon;
     
     @Column(name="status", length=1)
     private Character status;
