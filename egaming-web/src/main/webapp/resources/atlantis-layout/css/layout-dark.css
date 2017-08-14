@@ -697,7 +697,9 @@ body {
   .layout-wrapper .topbar .logo {
     width: 60px;
     height: 60px;
-    background-color: #2d353c;
+    margin-top: -15px;
+    /*background-color: #2d353c;*/
+    background-color: #545b61;
     display: inline-block;
     vertical-align: middle;
     text-align: center;
