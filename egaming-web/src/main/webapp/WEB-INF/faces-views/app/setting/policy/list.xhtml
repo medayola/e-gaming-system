@@ -5,9 +5,9 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/template/template.xhtml">
 
-    <ui:define name="title">Policy  Type</ui:define>
+    <ui:define name="title">License</ui:define>
     n
-    <ui:define name="viewname">Policy Type</ui:define>
+    <ui:define name="viewname">License</ui:define>
 
     <f:view>
         <f:metadata>
@@ -46,9 +46,9 @@
                     <!-- LEFT PANE -->
                     <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
                         <div style="width: 100%" class="clearfix">
-                            <h1 style="float: left"><i class="fa fa-lock"></i> Policy Type</h1>
+                            <h1 style="float: left"><i class="fa fa-lock"></i> License</h1>
                             <div class="pull-right search-item clearfix" style="width: 30%">
-                                <p:inputText placeholder="Filter by Policy Type Name"
+                                <p:inputText placeholder="Filter by LicenseName"
                                              value="#{policyTypeMB.searchEntry}">
                                     <p:ajax listener="#{policyTypeMB.filterList}" update="permID"
                                             event="keyup" />
@@ -57,11 +57,11 @@
                         </div>
 
                         <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
-                            You can perform a number of activities on a created policy type by simply clicking on the
-                            <strong>Policy Type Name</strong>:<br />
+                            You can perform a number of activities on a created Licenseby simply clicking on the
+                            <strong>License</strong>:<br />
                             <br />
-                            <i>Click on a Policy Type Name i.e. <strong>Abc</strong> </i>
-                            to open the Policy Type Customization Screen.
+                            <i>Click on a License Name i.e. <strong>Abc</strong> </i>
+                            to open the License Customization Screen.
                             <br /> 1. <strong>View</strong> the available policy(ies)
                             <br />2. Click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing policy type
                             <br />  3. Click on <span class="fa fa-trash"></span>   to <strong>Delete</strong> existing policy type
@@ -79,10 +79,10 @@
                                          paginator="true" rows="10">
 
                                 <f:facet name="header">
-                                    Policy Type List
+                                    LicenseList
                                 </f:facet>
 
-                                <p:column headerText="Policy Type" sortBy="#{entity.name}">
+                                <p:column headerText="License" sortBy="#{entity.name}">
                                     <h:commandLink type="button" >
                                         #{entity.name}
                                         <p:ajax listener="#{policyTypeMB.onPolicyTypeSelected(entity,'/app/setting/policy/type?id=')}"
@@ -119,7 +119,7 @@
 
                                 <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
                                              layout="grid">
-                                    <p:outputLabel value="Policy Type Name:" for="acSimple" style="font-weight: bold"/>
+                                    <p:outputLabel value="License Name:" for="acSimple" style="font-weight: bold"/>
                                     <p:inputText id="acSimple" value="#{policyTypeMB.policyType.name}"
                                                  placeholder="i.e. Occupier's Liability Insurance"
                                                  required="true"

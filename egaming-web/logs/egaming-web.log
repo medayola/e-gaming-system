@@ -835,3 +835,77 @@ password 1,  applicationUser.getPassword() .... $2a$10$d/jStDVW92eFHpgxpLG4secB.
 2017-08-17 17:38:01,405 777300 [http-nio-8557-exec-4] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:467 - *** Finished Retrieving Agent Type(s) 3 ***
 2017-08-17 17:38:01,430 777325 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
 2017-08-17 17:38:01,434 777329 [http-nio-8557-exec-4] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:40:52,099 947994 [http-nio-8557-exec-3] INFO  c.c.e.web.controller.CompanyTypeMB-:92 - Created New State  Object
+2017-08-17 17:40:52,101 947996 [http-nio-8557-exec-3] INFO  c.c.e.web.controller.CompanyTypeMB-:200 - *** Build Dropdown for Agent Type ***
+2017-08-17 17:40:52,103 947998 [http-nio-8557-exec-3] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:465 - *** Retrieving Agent Type(s) ***
+2017-08-17 17:40:52,108 948003 [http-nio-8557-exec-3] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:467 - *** Finished Retrieving Agent Type(s) 3 ***
+2017-08-17 17:40:52,146 948041 [http-nio-8557-exec-3] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:40:52,151 948046 [http-nio-8557-exec-3] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:41:24,267 980162 [http-nio-8557-exec-1] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:41:24,274 980169 [http-nio-8557-exec-1] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:43:10,079 1085974 [http-nio-8557-exec-2] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 17:43:10,150 1086045 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:43:10,153 1086048 [http-nio-8557-exec-2] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:43:12,316 1088211 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:43:12,321 1088216 [http-nio-8557-exec-9] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:45:14,280 1210175 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:45:14,283 1210178 [http-nio-8557-exec-5] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:45:42,090 1237985 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:45:42,093 1237988 [http-nio-8557-exec-9] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:47:20,215 1336110 [http-nio-8557-exec-3] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:47:20,217 1336112 [http-nio-8557-exec-3] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:47:40,445 1356340 [http-nio-8557-exec-10] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 17:47:40,464 1356359 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:47:40,466 1356361 [http-nio-8557-exec-10] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:48:36,331 1412226 [http-nio-8557-exec-7] INFO  c.c.e.web.controller.PreAgentRegMB-:139 - *** Initialize New Agent Registration Object ***
+2017-08-17 17:48:36,339 1412234 [http-nio-8557-exec-7] INFO  c.c.e.web.controller.PreAgentRegMB-:147 - *** Selected Agent Registration, Operator with FA fa-umbrella ***
+2017-08-17 17:48:36,412 1412307 [http-nio-8557-exec-7] INFO  c.c.e.web.controller.PreAgentRegMB-:295 - *** Build Dropdown for Bank/CompanyType ***
+2017-08-17 17:48:40,583 1416478 [http-nio-8557-exec-10] INFO  c.c.e.web.controller.PreAgentRegMB-:139 - *** Initialize New Agent Registration Object ***
+2017-08-17 17:48:40,601 1416496 [http-nio-8557-exec-10] INFO  c.c.e.web.controller.PreAgentRegMB-:147 - *** Selected Agent Registration, Agent with FA fa-user ***
+2017-08-17 17:48:40,638 1416533 [http-nio-8557-exec-10] INFO  c.c.e.web.controller.PreAgentRegMB-:295 - *** Build Dropdown for Bank/CompanyType ***
+2017-08-17 17:49:36,322 1472217 [http-nio-8557-exec-5] INFO  c.c.e.w.c.s.a.WebAppAuthenticationProvider-:41 - 
+*********************************Performing Web Application Authentication  for a@a.com using the AuthenticationProvider
+2017-08-17 17:49:36,324 1472219 [http-nio-8557-exec-5] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:60 - Finding User with the username ...: a@a.com 
+2017-08-17 17:49:36,325 1472220 [http-nio-8557-exec-5] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:118 - Load User with the user name a@a.com
+2017-08-17 17:49:36,331 1472226 [http-nio-8557-exec-5] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:128 - The user with the username a@a.com was found
+2017-08-17 17:49:36,335 1472230 [http-nio-8557-exec-5] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:134 - The AppUserDetail was found for the user with the  username a@a.com
+2017-08-17 17:49:36,336 1472231 [http-nio-8557-exec-5] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:63 - UserDetails user = loadUsersByUsername(userName)
+2017-08-17 17:49:36,352 1472247 [http-nio-8557-exec-5] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:85 - Successful authentication for the user a@a.com
+2017-08-17 17:49:36,354 1472249 [http-nio-8557-exec-5] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:237 -  **************** this is a web request-
+2017-08-17 17:49:36,359 1472254 [http-nio-8557-exec-5] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:256 - applicationUser was found
+2017-08-17 17:49:36,361 1472256 [http-nio-8557-exec-5] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:261 - ...
+password 1,  applicationUser.getPassword() .... $2a$10$d/jStDVW92eFHpgxpLG4secB.wvV3VDgQibrBV7B9BrzrMNdzqihO
+ 
+2017-08-17 17:49:36,474 1472369 [http-nio-8557-exec-5] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:272 - User authentication passed all checks, updating his failedCount to nought
+
+2017-08-17 17:49:36,602 1472497 [http-nio-8557-exec-5] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:327 - It was fun authenticating this user!
+2017-08-17 17:49:36,603 1472498 [http-nio-8557-exec-5] INFO  c.c.egaming.web.controller.LoginMB-:70 - User a@a.com was Successfully Authenticated and is the Group Document and others
+2017-08-17 17:49:36,647 1472542 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:49:36,650 1472545 [http-nio-8557-exec-9] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:49:46,484 1482379 [http-nio-8557-exec-10] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 17:49:46,504 1482399 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:49:46,507 1482402 [http-nio-8557-exec-10] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:51:40,319 1596214 [http-nio-8557-exec-8] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 17:51:40,364 1596259 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:51:40,367 1596262 [http-nio-8557-exec-8] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:51:49,212 1605107 [http-nio-8557-exec-4] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 17:51:49,239 1605134 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:51:49,243 1605138 [http-nio-8557-exec-4] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:52:20,087 1635982 [http-nio-8557-exec-7] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 17:52:20,139 1636034 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:52:20,142 1636037 [http-nio-8557-exec-7] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:54:57,179 1793074 [http-nio-8557-exec-3] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 17:54:57,215 1793110 [http-nio-8557-exec-3] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:54:57,218 1793113 [http-nio-8557-exec-3] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:55:26,975 1822870 [http-nio-8557-exec-8] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 17:55:26,998 1822893 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:55:27,001 1822896 [http-nio-8557-exec-8] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:55:30,360 1826255 [http-nio-8557-exec-7] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 17:55:30,394 1826289 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:55:30,396 1826291 [http-nio-8557-exec-7] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:56:23,918 1879813 [http-nio-8557-exec-1] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 17:56:23,945 1879840 [http-nio-8557-exec-1] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:56:23,948 1879843 [http-nio-8557-exec-1] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:56:38,973 1894868 [http-nio-8557-exec-5] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 17:56:38,992 1894887 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:56:38,995 1894890 [http-nio-8557-exec-5] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***

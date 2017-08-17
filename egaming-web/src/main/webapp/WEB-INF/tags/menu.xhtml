@@ -155,15 +155,16 @@
                                     actionListener="#{navigationMB.redirectToPage('setting/attachment/list')}" ajax="false" />
 
                          <p:menuitem id="om_company_type" value="Manage Bank" icon="fa fa-fw fa-bank"
-                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                     rendered="false"
+
                                      actionListener="#{navigationMB.redirectToPage('setting/bank/list')}" ajax="false" />
 
                          <p:menuitem id="om_bank" value="Manage Company Type" icon="fa fa-fw fa-briefcase"
-                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                     rendered="false"
                                      actionListener="#{navigationMB.redirectToPage('setting/company/type')}" ajax="false" />
 
                          <p:menuitem id="om_agent_type" value="Manage Agent Type" icon="fa fa-fw fa-cloud"
-                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                     rendered="false"
                                      actionListener="#{navigationMB.redirectToPage('setting/agent/type')}" ajax="false" />
 
 
