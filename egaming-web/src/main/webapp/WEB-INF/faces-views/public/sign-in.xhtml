@@ -8,75 +8,152 @@
 
 <h:head>
 
-    <title>Lagos State Digitalized Compulsory Insurance</title>
+    <!-- Basic Page Needs -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="E-GMS Enugu Gaming Platform" />
+    <meta name="author" content="CWGPLC" />
 
-    <link rel="shortcut icon" href="#{resource['vanilla-layout:img/favicon.png']}" type="image/png" />
+    <!-- Page Title -->
+    <title> Welcome to E-GMS Enugu Gaming Platform </title>
 
-    <h:outputStylesheet name="css/plugins.css" library="vanilla-layout" />
-    <h:outputStylesheet name="css/main.css" library="vanilla-layout" />
-    <h:outputStylesheet name="css/responsive.css" library="vanilla-layout" />
-    <h:outputStylesheet name="css/menu.css" library="vanilla-layout" />
-    <h:outputStylesheet name="css/styles.css" library="vanilla-layout" />
+    <link rel="shortcut icon" href="#{resource['vanilla-layout:images/fav.png']}" type="image/png" />
+
+    <!-- Mobile Specific Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Bootstrap core CSS -->
+    <h:outputStylesheet name="css/bootstrap.min.css" library="vanilla-layout" />
+    <!-- Font Awesome CSS -->
+    <h:outputStylesheet name="fonts/font-awesome/css/font-awesome.min.css" library="vanilla-layout" />
+    <!-- Flex Slider -->
+    <h:outputStylesheet name="css/flexslider.css" library="vanilla-layout" />
+    <!-- Owl Carousel -->
+    <h:outputStylesheet name="css/owl.carousel.min.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/owl.theme.min.css" library="vanilla-layout" />
+    <!-- Custom styles for this template -->
+    <h:outputStylesheet name="css/style.css" library="vanilla-layout" />
+
 </h:head>
 
-<h:body styleClass="loaded">
-    <div id="preloader">
-        <div class="loader">
-            <img src="#{resource['vanilla-layout:img/three-dots.svg']}" width="60" alt="" />
-        </div>
-    </div><!-- Preloader -->
-    <div id="page" class="page">
-        <header id="header" class="header9" style="height:105px;">
-            <nav class="" navbar="">
-                <div class="container">
-                    <div class="navbar-header">
-                        <button type="button" class="nav-btn navbar-toggle collapsed" data-toggle="collapse"
-                                data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-                            <span class="sr-only">Toggle navigation</span>
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                        </button>
-                        <a href="#" class="brand"><img src="#{resource['vanilla-layout:img/uploads/logo.png']}"
-                                                       style="width:230px; height:81px;" alt="Lagos State Digitalized Compulsory Insurance"/></a>
-                    </div>
-                    <div id="navbar" class="collapse navbar-collapse navbar-right">
-                        <div id='cssmenu'>
-                            <ul>
-                                <li><a href='/'>HOME</a></li>
-                                <li><a href='/ss/buy-policy'>BUY POLICY</a></li>
-                                <li><a href='/ss/signup'>SIGN UP</a></li>
-                                <li><a href='/ss/pre-company-reg?t=8BA8785B_848D'>REGISTER AS UNDERWRITER</a></li>
-                                <li class='has-sub'><a href='#'>REGISTER AS AGENTS</a>
-                                    <ul>
-                                        <li><a href='/ss/pre-company-reg?t=8F794BCC_339F'>BROKER</a></li>
-                                        <li><a href='/ss/pre-company-reg?t=7446050B_A984'>INDEPENDENT AGENT</a></li>
-                                    </ul>
-                                </li>
+<h:body styleClass="homepage">
+    <!-- Preloader -->
 
-                                <li class="active"><a href='/account/sign-in'>LOGIN</a></li>
-                            </ul>
+
+    <!-- Page Wrapper -->
+    <div class="wrapper">
+
+        <!-- Header Section -->
+        <header>
+            <div class="header-area">
+
+                <!-- Top Contact Info -->
+                <div class="row logo-top-info">
+                    <div class="container">
+                        <div class="col-md-3 logo">
+                            <!-- Main Logo -->
+                            <a href="index.xhtml"><img src="#{resource['vanilla-layout:images/logo.png']}" alt="Offshore Logo" /></a>
+                            <!-- Responsive Toggle Menu -->
+                            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                                <span class="sr-only"> Main Menu </span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </button>
                         </div>
-                    </div><!--/.navbar-collapse -->
-                </div>
-                <!-- Navigation Bar -->
-            </nav>
-        </header> <!-- Header -->
+                        <div class="col-md-9 top-info-social">
+                            <div class="pull-right">
+                                <div class="top-info">
+                                    <div class="call">
+                                        <h3> CALL US </h3>
+                                        <p> +2348141381197 </p>
+                                    </div>
+                                    <div class="email">
+                                        <h3> EMAIL US </h3>
+                                        <p> info@cwg-plc.com </p>
+                                    </div>
 
-        <section id="hero8" class="hero_section editBG hero8" style="background-color: rgba(0, 0, 0, 0);
-                background-image: url(#{resource['vanilla-layout:img/hero/banner3.jpg']});"
-                 src="#{resource['vanilla-layout:img/hero/banner3.jpg']}">
+                                </div>
+                                <div class="social">
+                                    <ul class="social-icons">
+                                        <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                                        <li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+                                        <li><a href="#"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Navigation Section -->
+                <nav id="navbar" class="collapse navbar-collapse main-menu">
+                    <div class="container">
+                        <ul class="main-menu">
+                            <li class="active"> <a href="/"> Home </a></li>
+                            <li><a href="/ss/about"> About</a></li>
+                            <li><a href="/ss/profile"> Organization Profile </a></li>
+                            <li class="dropdown"><a href="#" data-toggle="dropdown"> Legislation
+                                <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
+                                <ul>
+                                    <li> <a href="#"> Enugu Gaming Laws</a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Betting </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Promotions</a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Operators / Agents </a> </li>
+                                </ul>
+                            </li>
+                            <li class="dropdown"><a href="#" data-toggle="dropdown"> Register
+                                <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
+                                <ul>
+                                    <li> <a href="/ss/registration?t=8BA8785B_848D"> Operator</a> </li>
+                                    <li> <a href="/ss/registration?t=8F794BCC_339F"> Agent</a> </li>
+                                </ul>
+                            </li>
+
+                            <!--<li><a href="/account/signup"> SIGN UP </a> </li>-->
+                            <li><a href="#"> CAREERS </a> </li>
+                            <li><a href="/ss/contact"> CONTACT </a> </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <!-- Header Section -->
+
+
+        <section class="services-hood">
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 hood">
+
+                    </div>
+                </div>
+            </div>
             <div class="container height-100">
                 <div class="display-table">
                     <div class="table-cell">
-                        <div class="col-md-8 col-sm-8">
-                            <div class="hero_content editContent" style="color: white; font-size: 14px; font-weight: 400; background-color: rgba(0, 0, 0, 0); font-family: Roboto, sans-serif;"
-                                 src="#{resource['vanilla-layout:img/uploads/logo.png']}">
-                                <h1 class="text-white">Register here today for all types of compulsory insurance</h1>
+                        <div class="col-md-8 hood">
+                            <div class="service-slider">
+
+                                <ul class="slides">
+                                    <li>
+                                        <img src="#{resource['vanilla-layout:images/hood.jpg']}" alt="" />
+                                        <div class="slider-caption">
+                                            <p> Enugu State View </p>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <img src="#{resource['vanilla-layout:images/hood_2.jpg']}" alt="" />
+                                        <div class="slider-caption">
+                                            <p> Enugu State View </p>
+                                        </div>
+                                    </li>
+                                </ul>
+
                             </div>
                         </div>
                         <div class="col-md-4 col-sm-4">
-                            <div class="form_container editBG">
+                            <div class="form_container editBG" style="border: solid thin #cecece; " >
                                 <h4 class="text-white editContent fz-24 mb-30">
                                     <span style="color: rgba(70,224,252,.87);"> Welcome</span> <br />Please login here</h4>
                                 <div class="reg_form_wtap editContent">
@@ -128,145 +205,224 @@
                     </div>
                 </div>
             </div>
-        </section><!-- /.hero_section -->
-        <section id="content15" class="content15 editBlock padding">
-            <div class="container">
-                <div class="col-sm-6">
-                    <div class="idea_content editContent">
-                        <div class="section_heading mb-20">
-                            <h2>Welcome to the Lagos State Digitized Compulsory Insurance Program Website!<br /></h2>
-                        </div>
-                        <p>This program is an integrated insurance ecosystem serving the needs of government
-                            and agencies, insurance industry and the public.
-                        </p>
-                        <p>A Platform developed to make Lagos Safer by ensuring compliance to safety standard,
-                            curbing fraudulent activities within the insurance industry and drive insurance penetration.
-                        </p>
-                        <p>This initiative is a Synergy between LASG, CWG Plc, and Insurance Industry to provide a
-                            digital platform for compulsory insurance policies (Public Building, Builder’s Liability and
-                            Professional Indemnity) towards MAKING LAGOS A SAFE PLACE.
-                        </p>
-                    </div>
-                </div>
-                <div class="container-fluid">
-                    <div class="col-sm-6">
-                        <img src="#{resource['vanilla-layout:img/hero/insure.png']}" alt="idea-images" class="idea_images_2" style="border-radius: 0px; border-color: rgb(85, 85, 85); border-style: none; " />
-                    </div>
-                </div>
-            </div>
-        </section> <!-- /.about_section -->
-        <section id="feature17" class="feature17 editBlock padding overlay"
-                 src="#{resource['vanilla-layout:img/uploads/acc3.jpg']}"
-                 style="background-image: url(#{resource['vanilla-layout:img/hero/banner1.jpg']});">
-            <div class="container">
-                <div class="col-sm-6 col-sm-offset-6">
-                    <div class="service_wrap">
-                        <div class="section_heading editContent mb-30">
-                            <h2 class="text-white">Benefits of the insurance covers</h2>
-                        </div><!-- /.section_heading -->
-                        <ul class="service_items">
-                            <li class="service_content editContent medium-editor-element" contenteditable="true" spellcheck="true" data-medium-editor-element="true" role="textbox" aria-multiline="true" data-medium-editor-editor-index="37" medium-editor-index="59173811-f362-1d3f-158a-4f5abe6c7041" data-placeholder="Type your text" data-medium-focused="true">
-                                <div class="service_icon">
-                                    <i class="fa  fa-users"></i>
-                                </div>
-                                <p><br /></p><h4 class="text-white">Public Safety<br /></h4>
-                            </li>
-                            <li class="service_content editContent">
-                                <div class="service_icon">
-                                    <i class="fa  fa-industry"></i>
-                                </div>
-                                <p><br /></p><h4 class="text-white">Insurance Industry Sanity and regulatory compliance
-                                <br /></h4>
-                            </li>
-                            <li class="service_content editContent">
-                                <div class="service_icon">
-                                    <i class="fa  fa-briefcase"></i>
-                                </div>
-                                <p><br /></p><h4 class="text-white">Employment Generation<br /></h4>
-                            </li>
-                            <li class="service_content editContent">
-                                <div class="service_icon">
-                                    <i class="fa  fa-money"></i>
-                                </div>
-                                <p><br /></p><h4 class="text-white">Adequate Compensation and Settlement<br /></h4>
-                            </li>
-                            <li class="service_content editContent">
-                                <div class="service_icon">
-                                    <i class="fa  fa-thumbs-o-up"></i>
-                                </div>
-                                <p><br /></p><h4 class="text-white">Access to quality Insurance services<br /></h4>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section id="feature12" class="feature12 editBlock padding">
-            <div class="container">
-                <div class="section_heading editContent align-center mb-40">
-                    <h2>Key features</h2>
-                </div><!--/.section_heading -->
-                <div class="service_lists">
-                    <div class="col-sm-4 col-xs-6">
-                        <div class="service_content editContent">
-                            <i class="fa fa-sitemap"><br /></i>
-                            <p>Accommodate Multiple Underwriters &amp; Brokers</p><p><br /></p>
-                        </div>
-                    </div>
-                    <div class="col-sm-4 col-xs-6">
-                        <div class="service_content editContent">
-                            <i class="fa fa-eye"></i>
-                            <p>Agency &amp; Channels to ensure effective Field Monitoring &amp; Enforcement</p><p><br /></p>
-                        </div>
-                    </div>
-                    <div class="col-sm-4 col-xs-6">
-                        <div class="service_content editContent">
-                            <i class="fa fa-database"><br /></i>
-                            <p>Central Data Base &amp; Repository</p><p><br /></p><p><br /></p>
-                        </div>
-                    </div>
-                    <div class="col-sm-4 col-xs-6">
-                        <div class="service_content editContent">
-                            <i class="fa fa-newspaper-o"><br /></i>
-                            <p>Dashboard, Reports and Settlement</p><p><br /><br /></p>
-                        </div>
-                    </div>
-                    <div class="col-sm-4 col-xs-6">
-                        <div class="service_content editContent">
-                            <i class="fa fa-id-card-o"><br /></i>
-                            <p>Registration, Monitoring and Control</p><p><br /><br /></p>
-                        </div>
-                    </div>
-                    <div class="col-sm-4 col-xs-6">
-                        <div class="service_content editContent">
-                            <p><i class="fa fa-line-chart"><br /></i></p>
-                            <p>Value Propositions</p><p><br /><br /></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- /.schedule_section -->
-        <section id="widget6" class="widget6 editBlock align-center padding">
-            <div class="container editContent">
-                <h2 style="color:black;">Lagos State Digitalized Compulsory Insurance</h2>
-                <ul class="social_menu">
-                    <li><a href="#">Facebook</a></li>
-                    <li><a href="#">Twitter</a></li>
-                    <li><a href="#">Google+</a></li>
-                    <li><a href="#">Instagram</a></li>
-                    <li><a href="#">linkedin</a></li>
-                </ul>
-            </div>
-        </section><!-- /.widget_section -->
-        <footer class="footer2 editBlock">
-            <p class="editContent">© 2017 Lagos State Digitalized Compulsory Insurance Powered by CWG Plc</p>
-        </footer>
-    </div><!-- /#page -->
 
-    <script src="http://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
-    <h:outputScript name="js/script.js" library="vanilla-layout" />
-    <h:outputScript name="js/plugins.js" library="vanilla-layout" />
+
+
+
+
+
+        </section>
+
+
+
+
+        <!-- /.schedule_section -->
+
+
+        <main class="main">
+            <!-- Page Title -->
+
+            <!-- Page Title -->
+
+            <!-- Breadcrumbs -->
+
+
+
+            <div class="spacer-30"> </div>
+        </main>
+        <!-- Main Content Section -->
+        <main class="main">
+            <!-- Page Title -->
+            <div class="page-title text-center">
+                <h2 class="title"> ABOUT ESGC </h2>
+                <p class="description light"> Everything you need to know about us</p>
+            </div>
+            <!-- Page Title -->
+
+            <!-- Breadcrumbs -->
+            <div class="breadcrumbs">
+                <div class="container">
+                    <span class="parent"> <i class="fa fa-home"></i> <a href="/"> Home </a> </span>
+                    <i class="fa fa-chevron-right"></i>
+                    <span class="child"> <a href="/ss/about"> About ESGC </a> </span>
+                </div>
+            </div>
+
+            <div class="spacer-80"></div>
+
+            <div class="container">
+                <div class="services-content">
+
+                    <section class="about-innovations">
+                        <div class="section-title text-center">
+                            <h2 class="title-services-other color-title"> ABOUT ESGC </h2>
+                            <h4 class="subtitle-services-other subtitle">Mission / Vision / Who we are</h4>
+                            <div class="spacer-30"> </div>
+                        </div>
+                        <div class="row service-details">
+                            <div class="col-sm-6">
+                                <h4 class="subtitle-services-other subtitle">Vision</h4>
+                                <p>
+                                    Ensuring a structured and lucrative gaming culture.
+                                </p>
+                            </div>
+                            <div class="col-sm-6">
+                                <h4 class="subtitle-services-other subtitle">Mission</h4>
+                                <p>
+                                    To provide a suitable environment for gainful gaming practices in a safe regulated setting and with adequate operational enablement for all stakeholders in Enugu State
+                                </p>
+                            </div>
+                        </div>
+
+                    </section>
+
+                </div>
+            </div>
+
+
+            <div class="spacer-30"> </div>
+        </main>
+
+        <!-- Footer Section -->
+        <footer>
+            <div class="footer">
+                <div class="container">
+                    <!-- Prefooter Section -->
+                    <div class="row pre-footer">
+                        <div class="col-md-4">
+                            <div class="contact-box">
+                                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                                <div class="contact-details">
+                                    <h4 class="pre-footer-title">HEAD OFFICE</h4>
+                                    <p>Block 54A, Plot 10, Off Rufus Giwa Street, Lekki Phase 1, Lagos </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="contact-box">
+                                <i class="fa fa-phone" aria-hidden="true"></i>
+                                <div class="contact-details">
+                                    <h4 class="pre-footer-title">CALL US</h4>
+                                    <p>SUPPORT1: +2348141381197
+                                        <br /> SUPPORT2: +2348141381198</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="contact-box">
+                                <i class="fa fa-envelope" aria-hidden="true"></i>
+                                <div class="contact-details">
+                                    <h4 class="pre-footer-title">EMAIL US</h4>
+                                    <p>info@cwg-plc.com<br /><br /></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Prefooter Section -->
+
+                    <!-- Footer widgets -->
+                    <div class="row widgets">
+                        <div class="col-md-4 col-sm-6">
+                            <div class="about-txt widget">
+                                <img src="#{resource['vanilla-layout:images/footer-logo.png']}" alt="logo" />
+
+                                <p>Enugu State Gaming Commission was established under an Edict in 1991. It has the mandate for the regulation, promotion, control and taxation of gaming activities such as casino, lotteries, lotto, pools betting, and such other games. Its operations are directed at providing a healthy ambient socioeconomic environment for gaming culture in the State, and in that regard increasing Internally Generated Revenue (IGR) for the State.</p>
+
+                                <div class="widgets-social">
+                                    <a href="#"> <i class="fa fa-facebook" aria-hidden="true"></i> </a>
+                                    <a href="#"> <i class="fa fa-twitter" aria-hidden="true"></i></a>
+                                    <a href="#"> <i class="fa fa-linkedin" aria-hidden="true"></i></a>
+                                    <a href="#"> <i class="fa fa-instagram" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-6">
+                            <div class="quick-links widget">
+                                <h2 class="widget-title">REGISTRATION</h2>
+                                <ul>
+                                    <li> <a href="/ss/registration?t=0"> Operator</a> </li>
+                                    <li> <a href="/ss/registration?t=1"> Agent</a> </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="spacer-50 visible-sm"></div>
+
+                        <div class="col-md-3 col-sm-6">
+                            <div class="our-services widget">
+                                <h2 class="widget-title">LEGISLATION</h2>
+                                <ul>
+                                    <li> <a href="#"> Enugu Gaming Laws </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Betting </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Promotions </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Operators / Agents </a> </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="newsletter widget">
+                                <h2 class="widget-title">Newsletter</h2>
+                                <p>Subscribe to our newsletters to receive latest news and updates.</p>
+                                <!-- ============= Mailchimp Subscribe Form ============= -->
+
+                                <form action="#" id="subscribeform" method="post">
+                                    <div class="form-group">
+                                        <input type="email" id="email" name="email" placeholder="Enter your email" class="form-control" title="Please enter your email" data-msg-email="Please enter a valid email" />
+                                    </div>
+                                    <button type="submit" class="btn btn-block" id="js-subscribe-btn"> Subscribe Now! </button>
+
+                                    <div id="js-subscribe-result" data-success-msg="Done. Subscribed" data-error-msg="Oops. Error!"></div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Footer widgets -->
+                </div>
+            </div>
+            <!-- Copyright -->
+            <div class="copyright">
+                <div class="container">
+                    <div class="row copyright-bar">
+                        <div class="col-md-6">
+                            <p>Copyright © 2017 E-GMS. All rights reserved.</p>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <p> <a href="#"> Terms of use</a> <a href="#">Privacy Policy</a> <span></span></p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Copyright -->
+        </footer>
+        <!-- Footer Section -->
+
+        <!-- back-to-top link -->
+        <a href="#0" class="cd-top"> Top </a>
+
+    </div>
+    <!-- Page Wrapper -->
+
+    <!-- Jquery Library -->
+    <h:outputScript name="js/jquery.min.js" library="vanilla-layout" />
+    <!-- Bootstrap core JavaScript -->
+    <h:outputScript name="js/bootstrap.min.js" library="vanilla-layout" />
+    <!-- jQuery Flex Slider -->
+    <h:outputScript name="js/jquery.flexslider-min.js" library="vanilla-layout" />
+    <!-- Owl Carousel -->
+    <h:outputScript name="js/owl.carousel.min.js" library="vanilla-layout" />
+    <!-- Counter JS -->
+    <h:outputScript name="js/waypoints.min.js" library="vanilla-layout" />
+    <h:outputScript name="js/jquery.counterup.min.js" library="vanilla-layout" />
+    <!-- Back to top -->
+    <h:outputScript name="js/back-to-top.js" library="vanilla-layout" />
+    <!-- Form Validation -->
+    <h:outputScript name="js/validate.js" library="vanilla-layout" />
+    <!-- Subscribe Form JS -->
+    <h:outputScript name="js/subscribe.js" library="vanilla-layout" />
+    <!-- Main JS -->
     <h:outputScript name="js/main.js" library="vanilla-layout" />
 </h:body>
 

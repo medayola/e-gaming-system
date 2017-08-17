@@ -11,7 +11,9 @@
             <pa:tab icon="fa fa-cube" title="Features">
                 <h:form id="menu-form">
                     <pa:menu widgetVar="me">
-                        <p:menuitem id="om_dashboard" value="Dashboard" icon="fa fa-fw fa-home" actionListener="#{navigationMB.redirectToHome('welcome')}" ajax="false"/>
+
+                        <p:menuitem id="om_dashboard" value="Dashboard" icon="fa fa-fw fa-home" actionListener="#{navigationMB.redirectToHome('/welcome')}" ajax="false"/>
+
                         <p:submenu id="um_customization2" label="Agent Management" icon="fa fa-fw fa-user"
                                    rendered="#{(p:ifAllGranted('ROLE_MANAGE_AGENT'))}">
                             <p:menuitem id="menu1" value="Pending Review" icon="fa fa-pencil-square-o"
@@ -25,14 +27,27 @@
                                         actionListener="#{navigationMB.redirectToPage('agent/register/list')}" ajax="false"/>
                         </p:submenu>
 
-                        <p:submenu id="um_customization3" label=" My Policy" icon="fa fa-umbrella">
+                        <p:submenu id="um_customization3" label=" My License" icon="fa fa-id-card-o">
 
-                        <p:menuitem id="view_policy" value="View Policy" icon="fa fa-eye"
+                        <p:menuitem id="view_license" value="View License" icon="fa fa-eye"
                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
                                     actionListener="#{navigationMB.redirectToPage('setting/policy/user-policy')}" ajax="false" />
-                        <p:menuitem id="buy_policy_status" value="Buy Policy" icon="fa fa-shopping-cart"
+                        <p:menuitem id="apply_for_license" value="Apply for License" icon="fa fa-shopping-cart"
                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
                                     actionListener="#{navigationMB.redirectToHome('/ss/buy-policy')}" ajax="false" />
+                        </p:submenu>
+
+                        <p:submenu id="um_customization4" label=" My Registration" icon="fa fa-registered">
+
+                        <p:menuitem id="register_premises_status" value="Register Premises" icon="fa fa-building"
+                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                    actionListener="#{navigationMB.redirectToHome('/ss/buy-policy')}" ajax="false" />
+                        <p:menuitem id="register_personnels_status" value="Register Personnel" icon="fa fa-users"
+                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                    actionListener="#{navigationMB.redirectToHome('/ss/buy-policy')}" ajax="false" />
+                        <p:menuitem id="register_device_status" value="Register Device" icon="fa fa-tablet"
+                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                        actionListener="#{navigationMB.redirectToHome('/ss/buy-policy')}" ajax="false" />
                         </p:submenu>
 
                         <p:submenu id="om_components" label="Reports" icon="fa fa-fw fa-book" rendered="false">
@@ -95,9 +110,9 @@
              <pa:tab icon="fa fa-sliders" title="Settings">
                  <h:form id="form-settingId">
                      <pa:menu widgetVar="setting">
-                        <p:submenu id="om_policy_mgmt" label="Policy Management" icon="fa fa-fw fa-umbrella"
+                        <p:submenu id="om_policy_mgmt" label="License Management" icon="fa fa-fw fa-umbrella"
                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
-                             <p:menuitem id="om_policy_type" value="Manage Policy Type" icon="fa fa-fw fa-columns"
+                             <p:menuitem id="om_policy_type" value="Manage License Type" icon="fa fa-fw fa-columns"
                                          actionListener="#{navigationMB.redirectToPage('setting/policy/list')}"
                                          rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
                                          ajax="false" />
@@ -140,15 +155,16 @@
                                     actionListener="#{navigationMB.redirectToPage('setting/attachment/list')}" ajax="false" />
 
                          <p:menuitem id="om_company_type" value="Manage Bank" icon="fa fa-fw fa-bank"
-                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                     rendered="false"
+
                                      actionListener="#{navigationMB.redirectToPage('setting/bank/list')}" ajax="false" />
 
                          <p:menuitem id="om_bank" value="Manage Company Type" icon="fa fa-fw fa-briefcase"
-                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                     rendered="false"
                                      actionListener="#{navigationMB.redirectToPage('setting/company/type')}" ajax="false" />
 
                          <p:menuitem id="om_agent_type" value="Manage Agent Type" icon="fa fa-fw fa-cloud"
-                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                     rendered="false"
                                      actionListener="#{navigationMB.redirectToPage('setting/agent/type')}" ajax="false" />
 
 

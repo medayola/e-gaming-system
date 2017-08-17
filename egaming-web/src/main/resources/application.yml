@@ -58,7 +58,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: development
+    active: olamide
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -123,8 +123,8 @@ spring:
   profiles: staging
   datasource:
     url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
-    username: root
-    password: testtest
+    username: egaming
+    password: 1HRiVL3bfJ
 # Captcha KEYS
 captcha:
   private:
@@ -136,7 +136,7 @@ spring:
   profiles: olamide
   datasource:
     url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
-    username: olamide
+    username: root
     password: test1234
 # Captcha KEYS
 captcha:

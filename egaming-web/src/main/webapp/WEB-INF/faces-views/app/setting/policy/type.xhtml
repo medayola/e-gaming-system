@@ -5,9 +5,9 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/template/template.xhtml">
 
-    <ui:define name="title">Policy Type Customization</ui:define>
+    <ui:define name="title">LicenseCustomization</ui:define>
     n
-    <ui:define name="viewname">Policy Type Customization</ui:define>
+    <ui:define name="viewname">LicenseCustomization</ui:define>
 
     <f:view>
         <f:metadata>
@@ -47,7 +47,7 @@
                     <div class="ui-g-12 ui-md-9 chat" >
                         <div class="card ui-g-12">
                             <h1 style="border-bottom: solid 1px #cecece; padding-bottom: 5px;">
-                                <i class="fa fa-dashboard"></i> Policy Type Customization
+                                <i class="fa fa-dashboard"></i> License Customization
                             </h1>
                             <div class="ui-g-2">#{policyTypeMB.policyType.logo}</div>
                             <div class="ui-g-10"><h1>#{policyTypeMB.policyType.name}</h1></div>
@@ -88,7 +88,7 @@
                                 <div class="chat card-w-title half_box">
                                     <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
                                              layout="grid">
-                                    <p:outputLabel value="Policy Type Name:" for="acSimple" style="font-weight: bold"/>
+                                    <p:outputLabel value="LicenseName:" for="acSimple" style="font-weight: bold"/>
                                     <p:inputText id="acSimple" value="#{policyTypeMB.policyType.name}"
                                                  placeholder="i.e. Occupier's Liability Insurance"
                                                  required="true"

@@ -5,14 +5,14 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/template/template.xhtml">
 
-    <ui:define name="title">Fee Calculator Strategy</ui:define>
-    n
-    <ui:define name="viewname">Fee Calculator Strategy</ui:define>
+    <ui:define name="title">Company Type</ui:define>
+
+    <ui:define name="viewname">Company Type</ui:define>
 
     <f:view>
         <f:metadata>
-            <f:viewAction action="#{feeCalculatorStrategyMB.initNew}"/>
-            <f:viewAction action="#{feeCalculatorStrategyMB.initList}"/>
+            <f:viewAction action="#{companyTypeMB.initNew}"/>
+            <f:viewAction action="#{companyTypeMB.initList}"/>
         </f:metadata>
     </f:view>
 
@@ -40,49 +40,34 @@
 
     <ui:define name="content">
 
-        <h:form id="feeCalculatorStrategyForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_STRATEGY')}">
+        <h:form id="appUserTypeForm" prependId="false" rendered="#{(p:ifAllGranted('ROLE_SETTING_GENERAL'))}">
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
                     <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
                         <div style="width: 100%" class="clearfix">
-                            <h1 style="float: left"><i class="fa fa-puzzle-piece"></i> Fee Calculator Strategy</h1>
+                            <h1 style="float: left"><i class="fa fa-briefcase"></i> Company Type</h1>
                             <div class="pull-right search-item clearfix" style="width: 30%">
-                                <p:inputText placeholder="Filter by Strategy Name"
-                                             value="#{feeCalculatorStrategyMB.searchEntry}">
-                                    <p:ajax listener="#{feeCalculatorStrategyMB.filterList}" update="permID"
+                                <p:inputText placeholder="Filter by Company Type Name"
+                                             value="#{companyTypeMB.searchEntry}">
+                                    <p:ajax listener="#{companyTypeMB.filterList}" update="permID"
                                             event="keyup" />
                                 </p:inputText>
                             </div>
                         </div>
 
-                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
-                            Fee Calculator Strategy helps you to define the sharing formular of each strategy.
-                            <br /> <br/>1. You can <strong>View</strong> available fee calculating strategies
-                            <br />2. <strong>Edit</strong> its details by clicking on <span class="fa fa-pencil" ></span>
-                            <br />  3. <strong>Delete</strong> existing fee calculating strategies by clicking on <span class="fa fa-trash"></span>
-                            <br /> 4. <strong>Add</strong> new fee calculating strategies by clicking on <span class="fa fa-plus"></span>
-                            <br /> <br />
-
-                        </p>
-
-
-
-
                         <div class="chat">
-                            <p:dataTable id="permID" var="entity"
-                                         value="#{feeCalculatorStrategyMB.feeCalculatorStrategyDtoList}"
-                                         selection="#{feeCalculatorStrategyMB.selectedFeeCalculatorStrategyDto}"
+                            <p:dataTable id="permID" var="entity" value="#{companyTypeMB.companyTypeList}"
                                          reflow="true"
                                          rowKey="#{entity.id}"
-                                         paginatorPosition="bottom"
+                                         paginatorPosition="bottom" rendered="#{(p:ifAllGranted('ROLE_SETTING_GENERAL'))}"
                                          paginator="true" rows="10">
 
                                 <f:facet name="header">
-                                    Fee Calculator Strategy List
+                                    Company Type List
                                 </f:facet>
 
-                                <p:column headerText="Strategy Name" sortBy="#{entity.name}">
+                                <p:column headerText="Company Type" sortBy="#{entity.name}">
                                     <h:outputText value="#{entity.name}"/>
                                 </p:column>
 
@@ -90,107 +75,86 @@
                                     <h:outputText value="#{entity.description}"/>
                                 </p:column>
 
-                                <p:column headerText="Expression" sortBy="#{entity.feeExpression}">
-                                    <h:outputText value="#{entity.feeExpression}"/>
+                                <p:column headerText="Agent Type" sortBy="#{entity.agentTypeName}">
+                                    <h:outputText value="#{entity.agentTypeName}"/>
                                 </p:column>
 
-                                <p:column headerText="Label" sortBy="#{entity.feeLabel}">
-                                    <h:outputText value="#{entity.feeLabel}"/>
-                                </p:column>
+
 
                                 <p:column headerText="Action" width="10%">
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_SETTLEMENT_STRATEGY')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_SETTING_GENERAL')}">
                                         <span class="fa fa-pencil" style="margin: 0 5%;"></span>
-                                        <p:ajax listener="#{feeCalculatorStrategyMB.onEditFeeCalculatorStrategyDtoSelected(entity)}" event="click"
+                                        <p:ajax listener="#{companyTypeMB.onEditCompanyTypeSelected(entity)}" event="click"
                                                 update="@form:newPanel"/>
                                     </h:commandLink>
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_SETTLEMENT_STRATEGY')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_SETTING_GENERAL')}">
                                         <span class="fa fa-trash" style="margin: 0 5%;"></span>
-                                        <p:ajax listener="#{feeCalculatorStrategyMB.onDeleteFeeCalculatorStrategyDtoSelected(entity)}"
+                                        <p:ajax listener="#{companyTypeMB.onDeleteCompanyTypeSelected(entity)}"
                                                 event="click"
                                                 update="permID"/>
                                     </h:commandLink>
                                 </p:column>
-
                             </p:dataTable>
                         </div>
                     </div>
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
-                        <p:panel id="newPanel" header="Add/Edit Fee Calculator Strategy"
-                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_STRATEGY')}">
+                        <p:panel id="newPanel" header="Add/Edit Company Type"
+                                 rendered="#{(p:ifAllGranted('ROLE_SETTING_GENERAL'))}">
                             <div class="card card-w-title half_box">
 
                                 <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
                                              layout="grid">
-                                    <p:outputLabel value="Fee Calculator Strategy Name:" for="acSimple" style="font-weight: bold"/>
-                                    <p:inputText id="acSimple" value="#{feeCalculatorStrategyMB.feeCalculatorStrategyDto.name}"
-                                                 placeholder="i.e. Percentage "
+                                    <p:outputLabel value="Company Type Name:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple" value="#{companyTypeMB.companyType.name}"
+                                                 placeholder="i.e. Company Type Name"
                                                  required="true"
-                                                 requiredMessage="Please enter the Strategy  Name"
+                                                 requiredMessage="Please enter the company type name"
                                                  style="margin-bottom:5px;"/>
 
                                     <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
-                                    <p:inputTextarea id="dd" value="#{feeCalculatorStrategyMB.feeCalculatorStrategyDto.description}"
-                                                     rows="3" placeholder="The Sharing formula will be in ratio"
+                                    <p:inputTextarea id="dd" value="#{companyTypeMB.companyType.description}"
+                                                     rows="3" placeholder="Company Type Description"
                                                      required="true"
-                                                     requiredMessage="Please enter the Strategy Description"
+                                                     requiredMessage="Please enter the company type description"
                                                      style="margin-bottom:5px;"/>
 
-                                    <p:outputLabel value="Fee Expression:" for="fe" style="font-weight: bold"/>
-                                    <p:inputText id="fe"
-                                                 value="#{feeCalculatorStrategyMB.feeCalculatorStrategyDto.feeExpression}"
-                                                 placeholder="i.e {0} of {1}"
-                                                 required="true"
-                                                 requiredMessage="Please enter the Fee Expression"
-                                                 style="margin-bottom:5px;"/>
-
-                                    <p:outputLabel value="Fee Label:" for="fl" style="font-weight: bold"/>
-                                    <p:inputText id="fl"
-                                                 value="#{feeCalculatorStrategyMB.feeCalculatorStrategyDto.feeLabel}"
-                                                 placeholder="i.e flat rate"
-                                                 required="true"
-                                                 requiredMessage="Please enter the Fee Label"
-                                                 style="margin-bottom:5px;"/>
-
-                                </p:panelGrid>
-                                <p:panelGrid columns="2" styleClass="form-group ui-panelgrid-blank" layout="grid" >
-                                    <p:outputLabel value="View Form Fields?"
-                                                   for="requiredStatusId" style="font-weight: bold"/>
-                                    <p:inputSwitch id="requiredStatusId" style="margin-bottom:5px;"
-                                                   onLabel="Yes" offLabel="No"
-                                                   value="#{feeCalculatorStrategyMB.feeCalculatorStrategyDto.selectForm}" />
-
-                                    <p:outputLabel value="View Extra Field?"
-                                                   for="requiredFieldId" style="font-weight: bold"/>
-                                    <p:inputSwitch id="requiredFieldId" style="margin-bottom:5px;"
-                                                   onLabel="Yes" offLabel="No"
-                                                   value="#{feeCalculatorStrategyMB.feeCalculatorStrategyDto.extraField}" />
-
+                                    <p:outputLabel value="Agent Type:" for="agentTypeId" style="font-weight: bold"/>
+                                    <p:selectOneMenu id="agentTypeId"
+                                                     value="#{companyTypeMB.companyType.agentTypeId}"
+                                                     required="true"
+                                                     placeholder="* Agent Type"
+                                                     style="width: 100%;"
+                                                     requiredMessage="Please Select Agent Type">
+                                        <f:selectItem itemLabel="Select Agent Type" itemValue=""/>
+                                        <f:selectItems value="#{companyTypeMB.agentTypeMap}"/>
+                                        <f:ajax event="change" update="agentTypeId" />
+                                    </p:selectOneMenu>
 
                                 </p:panelGrid>
 
                                 <div  class="pull-right">
-                                    <p:commandButton id="addBtnId" actionListener="#{feeCalculatorStrategyMB.saveNewEntity}"
-                                                     value="Add Strategy"
+                                    <p:commandButton id="addBtnId" actionListener="#{companyTypeMB.saveNewEntity}"
+                                                     value="Add Company Type"
                                                      icon="fa fa-plus"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_SETTLEMENT_STRATEGY'))}"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_SETTING_GENERAL'))}"
                                                      update="@form:permID @form:newPanel"
-                                                     rendered="#{feeCalculatorStrategyMB.newAndEditBtn}"
+                                                     rendered="#{companyTypeMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
 
                                     <p:commandButton id="updateBtnId"
-                                                     actionListener="#{feeCalculatorStrategyMB.saveUpdatedEntity}"
+                                                     actionListener="#{companyTypeMB.saveUpdatedEntity}"
                                                      value="Save Update"
                                                      icon="fa fa-pencil"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_SETTLEMENT_STRATEGY'))}"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_SETTING_GENERAL'))}"
                                                      update="@form:permID @form:newPanel"
-                                                     rendered="#{not feeCalculatorStrategyMB.newAndEditBtn}"
+                                                     rendered="#{not companyTypeMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
                                 </div>
                             </div>
                         </p:panel>
                     </div>
+
 
                 </div>
             </div>

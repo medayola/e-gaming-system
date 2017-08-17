@@ -10,15 +10,9 @@
 
 <h:head>
 
-    <title>Lagos State Digitalized Compulsory Insurance</title>
+    <title>Enugu State Gaming &amp; lottery</title>
 
     <link rel="shortcut icon" href="#{resource['vanilla-layout:img/favicon.png']}" type="image/png" />
-
-    <h:outputStylesheet name="css/plugins.css" library="vanilla-layout" />
-    <h:outputStylesheet name="css/main.css" library="vanilla-layout" />
-    <h:outputStylesheet name="css/responsive.css" library="vanilla-layout" />
-    <h:outputStylesheet name="css/menu.css" library="vanilla-layout" />
-    <h:outputStylesheet name="css/styles.css" library="vanilla-layout" />
 
 
 
@@ -107,53 +101,14 @@
 
 <h:body  styleClass="loaded" style="background-color: #f7f7f7">
 
-    <div id="page" class="page">
-        <div id="header" class="header9" style="height:115px;">
-            <div class="" navbar="">
-                <div class="container">
-                    <div class="navbar-header">
-                        <button type="button" class="nav-btn navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-                            <span class="sr-only">Toggle navigation</span>
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                        </button>
-                        <a href="#" class="brand"><img src="#{resource['vanilla-layout:img/uploads/logo.png']}" style="width:230px; height:81px;" alt="Lagos State Digitalized Compulsory Insurance"/></a>
-                    </div>
-                    <div id="navbar" class="collapse navbar-collapse navbar-right">
-                        <div id='cssmenu'>
-                            <ul>
-                                <li><a href='/'>HOME</a></li>
-                                <li class="active"><a href='/ss/buy-policy'>BUY POLICY</a></li>
-                                <li class="#{(preAgentRegMB.preAgentRegId eq '8BA8785B_848D')?'active':''}">
-                                    <a href='/ss/pre-company-reg?t=8BA8785B_848D'>REGISTER AS UNDERWRITER</a></li>
-                                <li class="has-sub #{(preAgentRegMB.preAgentRegId eq '8F794BCC_339F')?'active':''}">
-                                    <a href='#'>REGISTER AS AGENTS</a>
-                                    <ul>
-                                        <li><a href='/ss/pre-company-reg?t=8F794BCC_339F'>BROKER</a></li>
-                                        <li><a href='/ss/pre-company-reg?t=7446050B_A984'>INDEPENDENT AGENT</a></li>
-                                    </ul>
-                                </li>
 
-                                <li><a href='/account/sign-in'>LOGIN</a></li>
-                            </ul>
-                        </div>
-                    </div><!--/.navbar-collapse -->
-                </div>
-                <!-- Navigation Bar -->
-            </div>
-        </div> <!-- Header -->
-
-
-
-    </div><!-- /#page -->
         <h:form id="appUserTypeForm" prependId="false" styleClass="form-horizontal reg_form mb-20" >
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
                     <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
                         <div style="width: 100%" class="clearfix">
-                            <h1 style="float: left"><i class="fa fa-bank"></i>Policy Cart</h1>
+                            <h1 style="float: left"><i class="fa fa-bank"></i>License</h1>
                             <div class="pull-right search-item clearfix">
                                 <p:commandButton value="Logout" id="LogoutButton"
                                                  update="appUserTypeForm"
@@ -167,7 +122,7 @@
                         </div>
                         <p:growl id="growl" autoUpdate="true" showDetail="false" sticky="false" />
                         <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
-                            Here you can buy available policies by simply selecting them and then add to your cart just click on
+                            Here you can buy available licenses by simply selecting them and then add to your cart just click on
                             <strong>Add</strong>
 
                         </p>
@@ -183,7 +138,7 @@
                                      Cart List
                                 </f:facet>
 
-                                <p:column headerText="PolicyName" sortBy="#{entity.policyName}">
+                                <p:column headerText="license " sortBy="#{entity.policyName}">
                                     <h:outputText value="#{entity.policyName}"/>
                                 </p:column>
 
@@ -191,7 +146,7 @@
                                     <h:outputText value="#{entity.policyAmount}"/>
                                 </p:column>
 
-                                <p:column  headerText="Remove Policy" style="width:100px;text-align: center">
+                                <p:column  headerText="Remove License" style="width:100px;text-align: center">
                                     <p:commandButton update="@form:cartListId" id="deletePolicyId"
                                                      icon="fa fa-trash" style="background-color: #ee0000"
                                                      actionListener="#{policyCartMB.onPolicyDetailsSelected(entity)}"
