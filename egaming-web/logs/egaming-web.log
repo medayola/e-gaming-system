@@ -1757,3 +1757,30 @@ password 1,  applicationUser.getPassword() .... $2a$10$d/jStDVW92eFHpgxpLG4secB.
 2017-08-17 20:44:06,105 8081854 [http-nio-8557-exec-5] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
 2017-08-17 20:44:26,269 8102018 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
 2017-08-17 20:44:26,271 8102020 [http-nio-8557-exec-2] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 21:09:46,587 9622336 [http-nio-8557-exec-4] INFO  c.c.e.web.controller.PreAgentRegMB-:139 - *** Initialize New Agent Registration Object ***
+2017-08-17 21:09:46,609 9622358 [http-nio-8557-exec-4] INFO  c.c.e.web.controller.PreAgentRegMB-:147 - *** Selected Agent Registration, Operator with FA fa-umbrella ***
+2017-08-17 21:09:46,660 9622409 [http-nio-8557-exec-4] INFO  c.c.e.web.controller.PreAgentRegMB-:295 - *** Build Dropdown for Bank/CompanyType ***
+2017-08-17 21:15:24,713 9960462 [http-nio-8557-exec-10] INFO  c.c.e.w.c.s.a.WebAppAuthenticationProvider-:41 - 
+*********************************Performing Web Application Authentication  for a@a.com using the AuthenticationProvider
+2017-08-17 21:15:24,714 9960463 [http-nio-8557-exec-10] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:60 - Finding User with the username ...: a@a.com 
+2017-08-17 21:15:24,715 9960464 [http-nio-8557-exec-10] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:118 - Load User with the user name a@a.com
+2017-08-17 21:15:24,723 9960472 [http-nio-8557-exec-10] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:128 - The user with the username a@a.com was found
+2017-08-17 21:15:24,728 9960477 [http-nio-8557-exec-10] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:134 - The AppUserDetail was found for the user with the  username a@a.com
+2017-08-17 21:15:24,728 9960477 [http-nio-8557-exec-10] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:63 - UserDetails user = loadUsersByUsername(userName)
+2017-08-17 21:15:24,741 9960490 [http-nio-8557-exec-10] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:85 - Successful authentication for the user a@a.com
+2017-08-17 21:15:24,742 9960491 [http-nio-8557-exec-10] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:237 -  **************** this is a web request-
+2017-08-17 21:15:24,745 9960494 [http-nio-8557-exec-10] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:256 - applicationUser was found
+2017-08-17 21:15:24,745 9960494 [http-nio-8557-exec-10] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:261 - ...
+password 1,  applicationUser.getPassword() .... $2a$10$d/jStDVW92eFHpgxpLG4secB.wvV3VDgQibrBV7B9BrzrMNdzqihO
+ 
+2017-08-17 21:15:24,855 9960604 [http-nio-8557-exec-10] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:272 - User authentication passed all checks, updating his failedCount to nought
+
+2017-08-17 21:15:24,903 9960652 [http-nio-8557-exec-10] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:327 - It was fun authenticating this user!
+2017-08-17 21:15:24,904 9960653 [http-nio-8557-exec-10] INFO  c.c.egaming.web.controller.LoginMB-:70 - User a@a.com was Successfully Authenticated and is the Group Document and others
+2017-08-17 21:15:24,932 9960681 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 21:15:24,936 9960685 [http-nio-8557-exec-8] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 21:15:28,911 9964660 [http-nio-8557-exec-5] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 21:15:28,930 9964679 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 21:15:28,932 9964681 [http-nio-8557-exec-5] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 21:15:31,845 9967594 [http-nio-8557-exec-1] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 21:15:31,847 9967596 [http-nio-8557-exec-1] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
