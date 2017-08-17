@@ -60,11 +60,11 @@
                                     </div>
                                 </div>
                                 <div class="card ui-g-12 ui-md-9">
-                                    <span style="font-size: medium; display: block">
-                                        #{preAgentRegMB.preAgentRegDto.profileName}
+                                    <span style="font-size: 24px; display: block">
+                                        <strong>#{preAgentRegMB.preAgentRegDto.profileName}</strong>
                                     </span>
-                                    <span style="font-size: medium; display: block">
-                                        #{preAgentRegMB.preAgentRegDto.rcNo}
+                                    <span style="font-size: medium; display: block; color: #00A3EF">
+                                        #{preAgentRegMB.preAgentRegDto.rcNo} :: (<i>Registered Business No.</i>)
                                     </span>
                                 </div>
                             </p:panel>
@@ -77,17 +77,9 @@
                                                      style="width: 100%; margin: 0 auto" >
 
                                             <p:outputLabel value="Business Name" />
-                                            <p:outputLabel value="Contact Person" />
-
-                                            <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.profileName}"
-                                                           style="font-weight: 100"/>
-                                            <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.contactPerson}"
-                                                           style="font-weight: 100"/>
-
-                                            <p:outputLabel value="Business Type" />
                                             <p:outputLabel value="Establishment Year" />
 
-                                            <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.companyTypeName}"
+                                            <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.profileName}"
                                                            style="font-weight: 100"/>
                                             <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.establishmentYear}"
                                                            style="font-weight: 100"/>
@@ -101,17 +93,9 @@
                                                            style="font-weight: 100"/>
 
                                             <p:outputLabel value="# Of Branches" />
-                                            <p:outputLabel value="Total HO Staff" />
+                                            <p:outputLabel value="" />
 
                                             <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.noOfBranches}"
-                                                           style="font-weight: 100"/>
-                                            <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.totalStaffAtHeadOffice}"
-                                                           style="font-weight: 100"/>
-
-                                            <p:outputLabel value="Board Members" />
-                                            <p:outputLabel value=""  />
-
-                                            <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.boardMembers}"
                                                            style="font-weight: 100"/>
 
                                         </p:panelGrid>
@@ -119,33 +103,22 @@
                                 </div>
 
                                 <div class="ui-g-12 ui-md-6 card">
-                                    <p:panel header="Contact/Bank Details" style="overflow: hidden">
+                                    <p:panel header="Contact Details" style="overflow: hidden">
                                         <p:panelGrid columns="2"  styleClass="ui-panelgrid-blank"
                                                      columnClasses="ui-grid-col-6,ui-grid-col-6"
                                                      style="width: 100%; margin: 0 auto" >
-                                            <p:outputLabel value="Website" />
-                                            <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.website}"
-                                                           style="font-weight: 100" />
-
                                             <p:outputLabel value="Business Address" />
                                             <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.address}"
+                                                           style="font-weight: 100"/>
+
+                                            <p:outputLabel value="Business Phone" />
+                                            <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.phoneNumber}"
                                                            style="font-weight: 100"/>
 
                                             <p:outputLabel value="Business Email" />
                                             <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.email}"
                                                            style="font-weight: 100"/>
 
-                                            <p:outputLabel value="Bank" />
-                                            <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.bankName}"
-                                                           style="font-weight: 100" />
-
-                                            <p:outputLabel value="Account Name" />
-                                            <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.accountName}"
-                                                           style="font-weight: 100" />
-
-                                            <p:outputLabel value="Account Number" />
-                                            <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.accntNumber}"
-                                                           style="font-weight: 100" />
                                         </p:panelGrid>
                                     </p:panel>
                                 </div>
@@ -157,7 +130,7 @@
                                              reflow="true"
                                              rowKey="#{entity.id}">
 
-                                    <p:column headerText="Attachment Document" >
+                                    <p:column headerText="Attachmed Document" >
                                         <h:commandLink value="#{entity.name}" type="button" >
                                             <p:ajax listener="#{preAgentRegMB.onViewSelectedFile(entity)}"
                                                     oncomplete="PF('fileViewerDialog').show();"
@@ -172,7 +145,10 @@
                                     </p:column>
 
                                     <p:column headerText="Date">
-                                        <h:outputText value="#{entity.creationDate}" style="width: 100%;"/>
+                                        <h:outputText value="#{entity.creationDate}" style="width: 100%;">
+                                            <f:convertDateTime pattern="MMM, dd yyyy"
+                                                               binding="#{customDateTimeConverter}" />
+                                        </h:outputText>
                                     </p:column>
 
 

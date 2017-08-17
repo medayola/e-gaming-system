@@ -170,6 +170,57 @@ main.main {
     background-repeat: no-repeat;
 }
 
+.main .form_container {
+    display: block;
+    /*background-color: #feb514;*/
+    background-color: rgba(118, 123, 127, 0.62);
+    padding: 25px;
+    color: #ffffff;
+    border-radius: 10px;
+}
+
+.main .form_container h2{
+    line-height: 1.2;
+}
+
+.main .reg_form{}
+.main .reg_form .form-control{
+    border-radius: 5px;
+    border: none;
+    height: 40px;
+    line-height: 40px;
+    background-color: #fff;
+    color: #333;
+}
+.main .reg_form .fs_btn{
+    background: none;
+    border: 1px solid #fff;
+    color: #fff;
+}
+.main .reg_form .fs_btn:hover{
+    background-color: #fff;
+    color: #282828;
+}
+
+mb-15{ margin-bottom: 15px; }
+.mb-20{ margin-bottom: 20px; }
+.mb-25{ margin-bottom: 25px; }
+.mb-30{ margin-bottom: 30px; }
+.mb-35{ margin-bottom: 35px; }
+.mb-40{ margin-bottom: 40px; }
+.mb-45{ margin-bottom: 45px; }
+.mb-50{ margin-bottom: 50px; }
+.fz-28{ font-size: 28px; }
+.fz-24{ font-size: 24px; }
+.fz-22{ font-size: 22px; }
+.fz-20{ font-size: 20px; }
+.fz-18{ font-size: 18px; }
+.text-black{
+    color: #282828;
+}
+.text-white{
+    color: #ffffff;
+}
 
 /* --------------- 1.1 Spacer --------------- */
 
