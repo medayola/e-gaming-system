@@ -8,6 +8,7 @@ import lombok.Builder;
 import lombok.Data;
 
 import javax.persistence.*;
+import java.math.BigDecimal;
 import java.time.ZonedDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -51,8 +52,10 @@ public class PolicyType  implements java.io.Serializable, AbstractEntity<String>
     
     @Column(name="bg_pic")
     private String bgPic;
- 
-    
+
+    @Column(name="application_fee", precision=18)
+    private BigDecimal applicationFee;
+
     @Column(name="status", length=1)
     private Character status;
  

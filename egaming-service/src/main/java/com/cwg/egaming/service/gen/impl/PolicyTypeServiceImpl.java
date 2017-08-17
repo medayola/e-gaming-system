@@ -64,6 +64,7 @@ public class PolicyTypeServiceImpl extends AbstractServiceImpl<PolicyType, Strin
                 	.id(entity.getId())
                 	.logo(entity.getLogo())
                 	.description(entity.getDescription())
+					.applicationFee(entity.getApplicationFee())
                 	.name(entity.getName())
                 	.status(entity.getStatus())
 				.build();
