@@ -390,3 +390,448 @@ password 1,  applicationUser.getPassword() .... $2a$10$d/jStDVW92eFHpgxpLG4secB.
 2017-08-17 17:08:15,421 425014 [http-nio-8557-exec-10] INFO  c.c.egaming.web.controller.LoginMB-:70 - User a@a.com was Successfully Authenticated and is the Group Document and others
 2017-08-17 17:08:15,535 425128 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
 2017-08-17 17:08:15,544 425137 [http-nio-8557-exec-7] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:13:29,651 739244 [Thread-42] INFO  o.s.b.c.e.AnnotationConfigEmbeddedWebApplicationContext-:984 - Closing org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@123ce53: startup date [Thu Aug 17 17:01:12 WAT 2017]; root of context hierarchy
+2017-08-17 17:13:29,658 739251 [Thread-42] INFO  o.s.c.s.DefaultLifecycleProcessor-:358 - Stopping beans in phase 0
+2017-08-17 17:13:29,661 739254 [Thread-42] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:449 - Unregistering JMX-exposed beans on shutdown
+2017-08-17 17:13:29,661 739254 [Thread-42] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:241 - Unregistering JMX-exposed beans
+2017-08-17 17:13:29,662 739255 [Thread-42] INFO  o.s.j.e.a.AnnotationMBeanExporter-:449 - Unregistering JMX-exposed beans on shutdown
+2017-08-17 17:13:29,662 739255 [Thread-42] INFO  o.s.j.e.a.AnnotationMBeanExporter-:241 - Unregistering JMX-exposed beans
+2017-08-17 17:13:29,663 739256 [Thread-42] INFO  o.s.s.c.ThreadPoolTaskExecutor-:203 - Shutting down ExecutorService 'getAsyncExecutor'
+2017-08-17 17:13:29,672 739265 [Thread-42] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean-:548 - Closing JPA EntityManagerFactory for persistence unit 'default'
+2017-08-17 17:13:29,673 739266 [Thread-42] INFO  com.zaxxer.hikari.pool.HikariPool-:204 - HikariPool-1 - Close initiated...
+2017-08-17 17:13:29,677 739270 [Thread-42] INFO  com.zaxxer.hikari.pool.HikariPool-:241 - HikariPool-1 - Closed.
+2017-08-17 17:13:33,628 1366 [restartedMain] INFO  com.cwg.egaming.web.WebAppServer-:48 - Starting WebAppServer on medayola-ThinkPad-T460 with PID 14433 (/home/medayola/IdeaProjects/software-dev_e-gaming/egaming-web/out/production/classes started by medayola in /home/medayola/IdeaProjects/software-dev_e-gaming/egaming-web)
+2017-08-17 17:13:33,632 1370 [restartedMain] INFO  com.cwg.egaming.web.WebAppServer-:597 - The following profiles are active: olamide
+2017-08-17 17:13:33,767 1505 [restartedMain] INFO  o.s.b.c.e.AnnotationConfigEmbeddedWebApplicationContext-:583 - Refreshing org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@30c538ab: startup date [Thu Aug 17 17:13:33 WAT 2017]; root of context hierarchy
+2017-08-17 17:13:33,907 1645 [background-preinit] INFO  o.h.validator.internal.util.Version-:30 - HV000001: Hibernate Validator 5.3.5.Final
+2017-08-17 17:13:35,429 3167 [restartedMain] INFO  o.s.b.f.s.DefaultListableBeanFactory-:828 - Overriding bean definition for bean 'faceletsViewResolver' with a different definition: replacing [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=jsfServletContextInitializer; factoryMethodName=faceletsViewResolver; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [com/cwg/egaming/web/config/JsfServletContextInitializer.class]] with [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=springWebConfig; factoryMethodName=faceletsViewResolver; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [com/cwg/egaming/web/config/SpringWebConfig.class]]
+2017-08-17 17:13:35,430 3168 [restartedMain] INFO  o.s.b.f.s.DefaultListableBeanFactory-:828 - Overriding bean definition for bean 'webAppAuthenticationProvider' with a different definition: replacing [Generic bean: class [com.cwg.egaming.web.config.security.auth.WebAppAuthenticationProvider]; scope=singleton; abstract=false; lazyInit=false; autowireMode=0; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=null; factoryMethodName=null; initMethodName=null; destroyMethodName=null; defined in file [/home/medayola/IdeaProjects/software-dev_e-gaming/egaming-web/out/production/classes/com/cwg/egaming/web/config/security/auth/WebAppAuthenticationProvider.class]] with [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=multiAppSecurityConfiguration.FormLoginWebSecurityConfigurerAdapter; factoryMethodName=webAppAuthenticationProvider; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [com/cwg/egaming/web/config/security/MultiAppSecurityConfiguration$FormLoginWebSecurityConfigurerAdapter.class]]
+2017-08-17 17:13:36,141 3879 [restartedMain] INFO  o.s.b.f.s.DefaultListableBeanFactory-:828 - Overriding bean definition for bean 'simpleControllerHandlerAdapter' with a different definition: replacing [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=springWebConfig; factoryMethodName=simpleControllerHandlerAdapter; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [com/cwg/egaming/web/config/SpringWebConfig.class]] with [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=org.springframework.boot.autoconfigure.web.WebMvcAutoConfiguration$EnableWebMvcConfiguration; factoryMethodName=simpleControllerHandlerAdapter; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [org/springframework/boot/autoconfigure/web/WebMvcAutoConfiguration$EnableWebMvcConfiguration.class]]
+2017-08-17 17:13:36,578 4316 [restartedMain] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor-:155 - JSR-330 'javax.inject.Inject' annotation found and supported for autowiring
+2017-08-17 17:13:37,317 5055 [restartedMain] INFO  o.s.b.c.e.t.TomcatEmbeddedServletContainer-:89 - Tomcat initialized with port(s): 8557 (http)
+2017-08-17 17:13:37,326 5064 [restartedMain] INFO  o.a.catalina.core.StandardService-:179 - Starting service Tomcat
+2017-08-17 17:13:37,326 5064 [restartedMain] INFO  o.a.catalina.core.StandardEngine-:179 - Starting Servlet Engine: Apache Tomcat/9.0.0.M1
+2017-08-17 17:13:37,549 5287 [localhost-startStop-1] INFO  o.apache.jasper.servlet.TldScanner-:179 - At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2017-08-17 17:13:37,558 5296 [localhost-startStop-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]-:179 - Initializing Spring embedded WebApplicationContext
+2017-08-17 17:13:37,558 5296 [localhost-startStop-1] INFO  o.s.web.context.ContextLoader-:276 - Root WebApplicationContext: initialization completed in 3791 ms
+2017-08-17 17:13:37,900 5638 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'metricsFilter' to: [/*]
+2017-08-17 17:13:37,901 5639 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'characterEncodingFilter' to: [/*]
+2017-08-17 17:13:37,901 5639 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'hiddenHttpMethodFilter' to: [/*]
+2017-08-17 17:13:37,901 5639 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'httpPutFormContentFilter' to: [/*]
+2017-08-17 17:13:37,901 5639 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'requestContextFilter' to: [/*]
+2017-08-17 17:13:37,902 5640 [localhost-startStop-1] INFO  o.s.b.w.s.DelegatingFilterProxyRegistrationBean-:258 - Mapping filter: 'springSecurityFilterChain' to: [/*]
+2017-08-17 17:13:37,902 5640 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'PrimeFaces FileUpload Filter' to: [/*]
+2017-08-17 17:13:37,903 5641 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'webRequestLoggingFilter' to: [/*]
+2017-08-17 17:13:37,903 5641 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:271 - Mapping filter: 'rewriteFilter' to urls: [/*]
+2017-08-17 17:13:37,903 5641 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'applicationContextIdFilter' to: [/*]
+2017-08-17 17:13:37,903 5641 [localhost-startStop-1] INFO  o.s.b.w.s.ServletRegistrationBean-:190 - Mapping servlet: 'facesServlet' to [*.xhtml, *.jsf]
+2017-08-17 17:13:37,905 5643 [localhost-startStop-1] INFO  o.s.b.w.s.ServletRegistrationBean-:190 - Mapping servlet: 'dispatcherServlet' to [/]
+2017-08-17 17:13:37,928 5666 [localhost-startStop-1] INFO  j.e.r.webcontainer.jsf.config-:213 - Initializing Mojarra 2.2.13 ( 20160203-1910 unable to get svn info) for context ''
+2017-08-17 17:13:38,254 5992 [localhost-startStop-1] INFO  j.e.r.webcontainer.jsf.application-:130 - JSF1048: PostConstruct/PreDestroy annotations present.  ManagedBeans methods marked with these annotations will have said annotations processed.
+2017-08-17 17:13:39,052 6790 [localhost-startStop-1] INFO  j.e.r.webcontainer.jsf.config-:1123 - Monitoring file:/home/medayola/IdeaProjects/software-dev_e-gaming/egaming-web/src/main/webapp/WEB-INF/faces-config.xml for modifications
+2017-08-17 17:13:39,071 6809 [localhost-startStop-1] INFO  o.p.w.PostConstructApplicationEventListener-:41 - Running on PrimeFaces 6.1
+2017-08-17 17:13:39,072 6810 [localhost-startStop-1] INFO  o.p.e.a.PostConstructApplicationEventListener-:42 - Running on PrimeFaces Extensions 6.0.0
+2017-08-17 17:13:39,127 6865 [localhost-startStop-1] ERROR o.a.c.session.StandardManager-:181 - Exception loading sessions from persistent storage
+java.lang.ClassCastException: java.lang.String cannot be cast to java.io.ObjectStreamClass
+	at java.io.ObjectInputStream.readClassDesc(ObjectInputStream.java:1707)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2000)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.readObject(ObjectInputStream.java:422)
+	at java.util.ArrayList.readObject(ArrayList.java:791)
+	at sun.reflect.GeneratedMethodAccessor48.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at java.io.ObjectStreamClass.invokeReadObject(ObjectStreamClass.java:1058)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:2136)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2027)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.defaultReadFields(ObjectInputStream.java:2245)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:2169)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2027)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.defaultReadFields(ObjectInputStream.java:2245)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:2169)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2027)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.defaultReadFields(ObjectInputStream.java:2245)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:2169)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2027)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.readObject(ObjectInputStream.java:422)
+	at org.apache.catalina.session.StandardSession.doReadObject(StandardSession.java:1627)
+	at org.apache.catalina.session.StandardSession.readObjectData(StandardSession.java:1090)
+	at org.apache.catalina.session.StandardManager.doLoad(StandardManager.java:261)
+	at org.apache.catalina.session.StandardManager.load(StandardManager.java:180)
+	at org.apache.catalina.session.StandardManager.startInternal(StandardManager.java:460)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:155)
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:5214)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:155)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1404)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1394)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:748)
+2017-08-17 17:13:39,130 6868 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - RewriteFilter starting up...
+2017-08-17 17:13:39,142 6880 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [2] org.ocpsoft.rewrite.servlet.spi.RewriteLifecycleListener [org.ocpsoft.rewrite.servlet.impl.DefaultRewriteLifecycleListener<2147483647>, org.ocpsoft.rewrite.servlet.config.lifecycle.JoinRewriteLifecycleListener<2147483647>]
+2017-08-17 17:13:39,142 6880 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.servlet.spi.RequestCycleWrapper [org.ocpsoft.rewrite.servlet.impl.HttpRewriteRequestCycleWrapper<0>]
+2017-08-17 17:13:39,142 6880 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.spi.RewriteProvider [org.ocpsoft.rewrite.servlet.impl.DefaultHttpRewriteProvider<0>]
+2017-08-17 17:13:39,142 6880 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.servlet.spi.RewriteResultHandler [org.ocpsoft.rewrite.servlet.impl.HttpRewriteResultHandler<0>]
+2017-08-17 17:13:39,142 6880 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.servlet.spi.InboundRewriteProducer [org.ocpsoft.rewrite.servlet.impl.HttpInboundRewriteProducer<0>]
+2017-08-17 17:13:39,143 6881 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.servlet.spi.OutboundRewriteProducer [org.ocpsoft.rewrite.servlet.impl.HttpOutboundRewriteProducer<0>]
+2017-08-17 17:13:39,143 6881 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.servlet.spi.ContextListener []
+2017-08-17 17:13:39,144 6882 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.servlet.spi.RequestListener []
+2017-08-17 17:13:39,145 6883 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.servlet.spi.RequestParameterProvider []
+2017-08-17 17:13:39,145 6883 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.el.spi.ExpressionLanguageProvider []
+2017-08-17 17:13:39,146 6884 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.spi.InvocationResultHandler []
+2017-08-17 17:13:39,147 6885 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.common.spi.ServiceEnricher []
+2017-08-17 17:13:39,149 6887 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.spi.ConfigurationCacheProvider [org.ocpsoft.rewrite.servlet.impl.ServletContextConfigurationCacheProvider<0>]
+2017-08-17 17:13:39,151 6889 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [2] org.ocpsoft.rewrite.config.ConfigurationProvider [com.cwg.egaming.web.config.provider.FacesContextRewriteConfigurationProvider<10>, org.ocpsoft.rewrite.annotation.config.AnnotationConfigProvider<100>]
+2017-08-17 17:13:39,153 6891 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.spi.RuleCacheProvider []
+2017-08-17 17:13:39,157 6895 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.spi.GlobalParameterProvider [org.ocpsoft.rewrite.instance.WildcardParameterProvider<0>]
+2017-08-17 17:13:39,176 6914 [localhost-startStop-1] WARN  unknown.jul.logger-:29 - Cannot find classes folder: /WEB-INF/classes/
+2017-08-17 17:13:39,180 6918 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Rewrite 2.0.12.Final initialized.
+2017-08-17 17:13:39,515 7253 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean-:349 - Building JPA container EntityManagerFactory for persistence unit 'default'
+2017-08-17 17:13:39,526 7264 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper-:31 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+2017-08-17 17:13:39,589 7327 [restartedMain] INFO  org.hibernate.Version-:37 - HHH000412: Hibernate Core {5.0.12.Final}
+2017-08-17 17:13:39,590 7328 [restartedMain] INFO  org.hibernate.cfg.Environment-:213 - HHH000206: hibernate.properties not found
+2017-08-17 17:13:39,591 7329 [restartedMain] INFO  org.hibernate.cfg.Environment-:317 - HHH000021: Bytecode provider name : javassist
+2017-08-17 17:13:39,627 7365 [restartedMain] INFO  o.h.annotations.common.Version-:66 - HCANN000001: Hibernate Commons Annotations {5.0.1.Final}
+2017-08-17 17:13:39,722 7460 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource-:93 - HikariPool-1 - Started.
+2017-08-17 17:13:39,912 7650 [restartedMain] INFO  org.hibernate.dialect.Dialect-:156 - HHH000400: Using dialect: org.hibernate.dialect.MySQLInnoDBDialect
+2017-08-17 17:13:39,965 7703 [restartedMain] INFO  o.h.e.b.internal.EnversServiceImpl-:91 - Envers integration enabled? : true
+2017-08-17 17:13:41,016 8754 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean-:379 - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2017-08-17 17:13:41,679 9417 [restartedMain] INFO  o.h.h.i.QueryTranslatorFactoryInitiator-:47 - HHH000397: Using ASTQueryTranslatorFactory
+2017-08-17 17:13:44,309 12047 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/resources/**'], []
+2017-08-17 17:13:44,309 12047 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/bootstrap/**'], []
+2017-08-17 17:13:44,309 12047 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/javax.faces.resource/**'], []
+2017-08-17 17:13:44,309 12047 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='**.ico'], []
+2017-08-17 17:13:44,310 12048 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/**/favicon.ico'], []
+2017-08-17 17:13:44,310 12048 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/css/**'], []
+2017-08-17 17:13:44,310 12048 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/images/**'], []
+2017-08-17 17:13:44,310 12048 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/js/**'], []
+2017-08-17 17:13:44,396 12134 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: org.springframework.security.web.util.matcher.AnyRequestMatcher@1, [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@3c060f0a, org.springframework.security.web.context.SecurityContextPersistenceFilter@285b19bf, org.springframework.security.web.header.HeaderWriterFilter@b8ca31e, org.springframework.security.web.authentication.logout.LogoutFilter@404f79f6, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@395d74cb, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@19b8d75e, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@23b81b74, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@2d16a700, org.springframework.security.web.session.SessionManagementFilter@e4764e9, org.springframework.security.web.access.ExceptionTranslationFilter@554b79e8, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@4ca0fa49]
+2017-08-17 17:13:44,472 12210 [restartedMain] INFO  o.s.w.s.m.m.a.RequestMappingHandlerMapping-:543 - Mapped "{[/error],produces=[text/html]}" onto public org.springframework.web.servlet.ModelAndView org.springframework.boot.autoconfigure.web.BasicErrorController.errorHtml(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)
+2017-08-17 17:13:44,473 12211 [restartedMain] INFO  o.s.w.s.m.m.a.RequestMappingHandlerMapping-:543 - Mapped "{[/error]}" onto public org.springframework.http.ResponseEntity<java.util.Map<java.lang.String, java.lang.Object>> org.springframework.boot.autoconfigure.web.BasicErrorController.error(javax.servlet.http.HttpServletRequest)
+2017-08-17 17:13:44,513 12251 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:349 - Root mapping to handler of type [class org.springframework.web.servlet.mvc.ParameterizableViewController]
+2017-08-17 17:13:44,556 12294 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/resources/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2017-08-17 17:13:44,557 12295 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/webjars/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2017-08-17 17:13:44,557 12295 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2017-08-17 17:13:44,562 12300 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/**] onto handler of type [class org.springframework.web.servlet.resource.DefaultServletHttpRequestHandler]
+2017-08-17 17:13:44,596 12334 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/**/favicon.ico] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2017-08-17 17:13:44,927 12665 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/health || /health.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.HealthMvcEndpoint.invoke(javax.servlet.http.HttpServletRequest,java.security.Principal)
+2017-08-17 17:13:44,928 12666 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/env/{name:.*}],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EnvironmentMvcEndpoint.value(java.lang.String)
+2017-08-17 17:13:44,928 12666 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/env || /env.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:13:44,929 12667 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/mappings || /mappings.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:13:44,930 12668 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/heapdump || /heapdump.json],methods=[GET],produces=[application/octet-stream]}" onto public void org.springframework.boot.actuate.endpoint.mvc.HeapdumpMvcEndpoint.invoke(boolean,javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse) throws java.io.IOException,javax.servlet.ServletException
+2017-08-17 17:13:44,931 12669 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/autoconfig || /autoconfig.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:13:44,931 12669 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/auditevents || /auditevents.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public org.springframework.http.ResponseEntity<?> org.springframework.boot.actuate.endpoint.mvc.AuditEventsMvcEndpoint.findByPrincipalAndAfterAndType(java.lang.String,java.util.Date,java.lang.String)
+2017-08-17 17:13:44,932 12670 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/dump || /dump.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:13:44,933 12671 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/trace || /trace.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:13:44,935 12673 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/info || /info.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:13:44,936 12674 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/configprops || /configprops.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:13:44,937 12675 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/loggers/{name:.*}],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.LoggersMvcEndpoint.get(java.lang.String)
+2017-08-17 17:13:44,938 12676 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/loggers/{name:.*}],methods=[POST],consumes=[application/vnd.spring-boot.actuator.v1+json || application/json],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.LoggersMvcEndpoint.set(java.lang.String,java.util.Map<java.lang.String, java.lang.String>)
+2017-08-17 17:13:44,938 12676 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/loggers || /loggers.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:13:44,938 12676 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/beans || /beans.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:13:44,939 12677 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/metrics/{name:.*}],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.MetricsMvcEndpoint.value(java.lang.String)
+2017-08-17 17:13:44,939 12677 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/metrics || /metrics.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:13:44,975 12713 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: org.springframework.boot.actuate.autoconfigure.ManagementWebSecurityAutoConfiguration$LazyEndpointPathRequestMatcher@3ea51f29, [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@5ff09172, org.springframework.security.web.context.SecurityContextPersistenceFilter@759dc6fd, org.springframework.security.web.header.HeaderWriterFilter@370a5f10, org.springframework.web.filter.CorsFilter@65476b56, org.springframework.security.web.authentication.logout.LogoutFilter@2c8bd3d6, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@12354fc0, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1baa1169, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7e3d2fd3, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@630ec3eb, org.springframework.security.web.session.SessionManagementFilter@30764324, org.springframework.security.web.access.ExceptionTranslationFilter@2f183827, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@6bbd4df8]
+2017-08-17 17:13:44,999 12737 [restartedMain] INFO  o.s.s.c.ThreadPoolTaskExecutor-:165 - Initializing ExecutorService  'getAsyncExecutor'
+2017-08-17 17:13:45,123 12861 [restartedMain] INFO  o.s.w.s.m.m.a.RequestMappingHandlerAdapter-:534 - Looking for @ControllerAdvice: org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@30c538ab: startup date [Thu Aug 17 17:13:33 WAT 2017]; root of context hierarchy
+2017-08-17 17:13:45,552 13290 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer-:58 - LiveReload server is running on port 35729
+2017-08-17 17:13:45,651 13389 [restartedMain] INFO  o.s.j.e.a.AnnotationMBeanExporter-:431 - Registering beans for JMX exposure on startup
+2017-08-17 17:13:45,653 13391 [restartedMain] INFO  o.s.j.e.a.AnnotationMBeanExporter-:916 - Bean with name 'primaryDataSource' has been autodetected for JMX exposure
+2017-08-17 17:13:45,661 13399 [restartedMain] INFO  o.s.j.e.a.AnnotationMBeanExporter-:671 - Located MBean 'primaryDataSource': registering with JMX server as MBean [com.zaxxer.hikari:name=primaryDataSource,type=HikariDataSource]
+2017-08-17 17:13:45,662 13400 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:431 - Registering beans for JMX exposure on startup
+2017-08-17 17:13:45,667 13405 [restartedMain] INFO  o.s.c.s.DefaultLifecycleProcessor-:343 - Starting beans in phase 0
+2017-08-17 17:13:45,669 13407 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'auditEventsEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=auditEventsEndpoint]
+2017-08-17 17:13:45,686 13424 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'requestMappingEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=requestMappingEndpoint]
+2017-08-17 17:13:45,695 13433 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'environmentEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=environmentEndpoint]
+2017-08-17 17:13:45,698 13436 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'healthEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=healthEndpoint]
+2017-08-17 17:13:45,701 13439 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'beansEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=beansEndpoint]
+2017-08-17 17:13:45,703 13441 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'infoEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=infoEndpoint]
+2017-08-17 17:13:45,705 13443 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'loggersEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=loggersEndpoint]
+2017-08-17 17:13:45,710 13448 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'metricsEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=metricsEndpoint]
+2017-08-17 17:13:45,712 13450 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'traceEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=traceEndpoint]
+2017-08-17 17:13:45,715 13453 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'dumpEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=dumpEndpoint]
+2017-08-17 17:13:45,717 13455 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'autoConfigurationReportEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=autoConfigurationReportEndpoint]
+2017-08-17 17:13:45,719 13457 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'configurationPropertiesReportEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=configurationPropertiesReportEndpoint]
+2017-08-17 17:13:45,736 13474 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol-:179 - Initializing ProtocolHandler ["http-nio-8557"]
+2017-08-17 17:13:45,741 13479 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol-:179 - Starting ProtocolHandler [http-nio-8557]
+2017-08-17 17:13:45,761 13499 [restartedMain] INFO  o.s.b.c.e.t.TomcatEmbeddedServletContainer-:201 - Tomcat started on port(s): 8557 (http)
+2017-08-17 17:13:45,769 13507 [restartedMain] INFO  com.cwg.egaming.web.WebAppServer-:57 - Started WebAppServer in 13.017 seconds (JVM running for 14.029)
+2017-08-17 17:13:56,670 24408 [http-nio-8557-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]-:179 - Initializing Spring FrameworkServlet 'dispatcherServlet'
+2017-08-17 17:13:56,670 24408 [http-nio-8557-exec-1] INFO  o.s.web.servlet.DispatcherServlet-:489 - FrameworkServlet 'dispatcherServlet': initialization started
+2017-08-17 17:13:56,690 24428 [http-nio-8557-exec-1] INFO  o.s.web.servlet.DispatcherServlet-:508 - FrameworkServlet 'dispatcherServlet': initialization completed in 20 ms
+2017-08-17 17:14:05,638 33376 [http-nio-8557-exec-7] INFO  c.c.e.w.c.s.a.WebAppAuthenticationProvider-:41 - 
+*********************************Performing Web Application Authentication  for a@a.com using the AuthenticationProvider
+2017-08-17 17:14:05,640 33378 [http-nio-8557-exec-7] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:60 - Finding User with the username ...: a@a.com 
+2017-08-17 17:14:05,641 33379 [http-nio-8557-exec-7] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:118 - Load User with the user name a@a.com
+2017-08-17 17:14:05,761 33499 [http-nio-8557-exec-7] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:128 - The user with the username a@a.com was found
+2017-08-17 17:14:05,768 33506 [http-nio-8557-exec-7] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:134 - The AppUserDetail was found for the user with the  username a@a.com
+2017-08-17 17:14:05,769 33507 [http-nio-8557-exec-7] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:63 - UserDetails user = loadUsersByUsername(userName)
+2017-08-17 17:14:05,795 33533 [http-nio-8557-exec-7] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:85 - Successful authentication for the user a@a.com
+2017-08-17 17:14:05,797 33535 [http-nio-8557-exec-7] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:237 -  **************** this is a web request-
+2017-08-17 17:14:05,802 33540 [http-nio-8557-exec-7] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:256 - applicationUser was found
+2017-08-17 17:14:05,802 33540 [http-nio-8557-exec-7] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:261 - ...
+password 1,  applicationUser.getPassword() .... $2a$10$d/jStDVW92eFHpgxpLG4secB.wvV3VDgQibrBV7B9BrzrMNdzqihO
+ 
+2017-08-17 17:14:05,911 33649 [http-nio-8557-exec-7] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:272 - User authentication passed all checks, updating his failedCount to nought
+
+2017-08-17 17:14:06,072 33810 [http-nio-8557-exec-7] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:327 - It was fun authenticating this user!
+2017-08-17 17:14:06,074 33812 [http-nio-8557-exec-7] INFO  c.c.egaming.web.controller.LoginMB-:70 - User a@a.com was Successfully Authenticated and is the Group Document and others
+2017-08-17 17:14:06,249 33987 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:14:06,257 33995 [http-nio-8557-exec-5] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:14:13,113 40851 [http-nio-8557-exec-8] INFO  c.c.e.w.c.FeeCalculatorStrategyMB-:74 - *** Initializing New FeeCalculator Strategy Object ***
+2017-08-17 17:14:13,114 40852 [http-nio-8557-exec-8] INFO  c.c.e.w.c.FeeCalculatorStrategyMB-:76 - *** Finished Initializing New FeeCalculator Strategy  Object ***
+2017-08-17 17:14:13,115 40853 [http-nio-8557-exec-8] INFO  c.c.e.w.c.FeeCalculatorStrategyMB-:60 - *** Retrieving FeeCalculator Strategies ***
+2017-08-17 17:14:13,116 40854 [http-nio-8557-exec-8] INFO  c.c.e.s.c.i.FeeCalculatorOperationServiceImpl-:115 - *** Retrieving Fee Calculator Strategy (ies) ***
+2017-08-17 17:14:13,134 40872 [http-nio-8557-exec-8] INFO  c.c.e.s.c.i.FeeCalculatorOperationServiceImpl-:117 - *** Finished Retrieving Fee Calculator Strategy (ies) 3 ***
+2017-08-17 17:14:13,138 40876 [http-nio-8557-exec-8] INFO  c.c.e.w.c.FeeCalculatorStrategyMB-:67 - *** Retrieved 3 FeeCalculator Strategies ***
+2017-08-17 17:14:13,231 40969 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:14:13,236 40974 [http-nio-8557-exec-8] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:15:20,295 108033 [Thread-36] INFO  o.s.b.c.e.AnnotationConfigEmbeddedWebApplicationContext-:984 - Closing org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@30c538ab: startup date [Thu Aug 17 17:13:33 WAT 2017]; root of context hierarchy
+2017-08-17 17:15:20,299 108037 [Thread-36] INFO  o.s.c.s.DefaultLifecycleProcessor-:358 - Stopping beans in phase 0
+2017-08-17 17:15:20,304 108042 [Thread-36] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:449 - Unregistering JMX-exposed beans on shutdown
+2017-08-17 17:15:20,305 108043 [Thread-36] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:241 - Unregistering JMX-exposed beans
+2017-08-17 17:15:20,305 108043 [Thread-36] INFO  o.s.j.e.a.AnnotationMBeanExporter-:449 - Unregistering JMX-exposed beans on shutdown
+2017-08-17 17:15:20,305 108043 [Thread-36] INFO  o.s.j.e.a.AnnotationMBeanExporter-:241 - Unregistering JMX-exposed beans
+2017-08-17 17:15:20,306 108044 [Thread-36] INFO  o.s.s.c.ThreadPoolTaskExecutor-:203 - Shutting down ExecutorService 'getAsyncExecutor'
+2017-08-17 17:15:20,315 108053 [Thread-36] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean-:548 - Closing JPA EntityManagerFactory for persistence unit 'default'
+2017-08-17 17:15:20,316 108054 [Thread-36] INFO  com.zaxxer.hikari.pool.HikariPool-:204 - HikariPool-1 - Close initiated...
+2017-08-17 17:15:20,321 108059 [Thread-36] INFO  com.zaxxer.hikari.pool.HikariPool-:241 - HikariPool-1 - Closed.
+2017-08-17 17:25:05,987 1882 [restartedMain] INFO  com.cwg.egaming.web.WebAppServer-:48 - Starting WebAppServer on medayola-ThinkPad-T460 with PID 15948 (/home/medayola/IdeaProjects/software-dev_e-gaming/egaming-web/out/production/classes started by medayola in /home/medayola/IdeaProjects/software-dev_e-gaming/egaming-web)
+2017-08-17 17:25:05,991 1886 [restartedMain] INFO  com.cwg.egaming.web.WebAppServer-:597 - The following profiles are active: olamide
+2017-08-17 17:25:06,090 1985 [restartedMain] INFO  o.s.b.c.e.AnnotationConfigEmbeddedWebApplicationContext-:583 - Refreshing org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@7bd1879b: startup date [Thu Aug 17 17:25:06 WAT 2017]; root of context hierarchy
+2017-08-17 17:25:06,444 2339 [background-preinit] INFO  o.h.validator.internal.util.Version-:30 - HV000001: Hibernate Validator 5.3.5.Final
+2017-08-17 17:25:07,714 3609 [restartedMain] INFO  o.s.b.f.s.DefaultListableBeanFactory-:828 - Overriding bean definition for bean 'faceletsViewResolver' with a different definition: replacing [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=jsfServletContextInitializer; factoryMethodName=faceletsViewResolver; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [com/cwg/egaming/web/config/JsfServletContextInitializer.class]] with [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=springWebConfig; factoryMethodName=faceletsViewResolver; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [com/cwg/egaming/web/config/SpringWebConfig.class]]
+2017-08-17 17:25:07,715 3610 [restartedMain] INFO  o.s.b.f.s.DefaultListableBeanFactory-:828 - Overriding bean definition for bean 'webAppAuthenticationProvider' with a different definition: replacing [Generic bean: class [com.cwg.egaming.web.config.security.auth.WebAppAuthenticationProvider]; scope=singleton; abstract=false; lazyInit=false; autowireMode=0; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=null; factoryMethodName=null; initMethodName=null; destroyMethodName=null; defined in file [/home/medayola/IdeaProjects/software-dev_e-gaming/egaming-web/out/production/classes/com/cwg/egaming/web/config/security/auth/WebAppAuthenticationProvider.class]] with [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=multiAppSecurityConfiguration.FormLoginWebSecurityConfigurerAdapter; factoryMethodName=webAppAuthenticationProvider; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [com/cwg/egaming/web/config/security/MultiAppSecurityConfiguration$FormLoginWebSecurityConfigurerAdapter.class]]
+2017-08-17 17:25:08,484 4379 [restartedMain] INFO  o.s.b.f.s.DefaultListableBeanFactory-:828 - Overriding bean definition for bean 'simpleControllerHandlerAdapter' with a different definition: replacing [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=springWebConfig; factoryMethodName=simpleControllerHandlerAdapter; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [com/cwg/egaming/web/config/SpringWebConfig.class]] with [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=org.springframework.boot.autoconfigure.web.WebMvcAutoConfiguration$EnableWebMvcConfiguration; factoryMethodName=simpleControllerHandlerAdapter; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [org/springframework/boot/autoconfigure/web/WebMvcAutoConfiguration$EnableWebMvcConfiguration.class]]
+2017-08-17 17:25:08,959 4854 [restartedMain] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor-:155 - JSR-330 'javax.inject.Inject' annotation found and supported for autowiring
+2017-08-17 17:25:09,709 5604 [restartedMain] INFO  o.s.b.c.e.t.TomcatEmbeddedServletContainer-:89 - Tomcat initialized with port(s): 8557 (http)
+2017-08-17 17:25:09,718 5613 [restartedMain] INFO  o.a.catalina.core.StandardService-:179 - Starting service Tomcat
+2017-08-17 17:25:09,719 5614 [restartedMain] INFO  o.a.catalina.core.StandardEngine-:179 - Starting Servlet Engine: Apache Tomcat/9.0.0.M1
+2017-08-17 17:25:09,996 5891 [localhost-startStop-1] INFO  o.apache.jasper.servlet.TldScanner-:179 - At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2017-08-17 17:25:10,006 5901 [localhost-startStop-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]-:179 - Initializing Spring embedded WebApplicationContext
+2017-08-17 17:25:10,006 5901 [localhost-startStop-1] INFO  o.s.web.context.ContextLoader-:276 - Root WebApplicationContext: initialization completed in 3916 ms
+2017-08-17 17:25:10,379 6274 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'metricsFilter' to: [/*]
+2017-08-17 17:25:10,380 6275 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'characterEncodingFilter' to: [/*]
+2017-08-17 17:25:10,380 6275 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'hiddenHttpMethodFilter' to: [/*]
+2017-08-17 17:25:10,381 6276 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'httpPutFormContentFilter' to: [/*]
+2017-08-17 17:25:10,381 6276 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'requestContextFilter' to: [/*]
+2017-08-17 17:25:10,382 6277 [localhost-startStop-1] INFO  o.s.b.w.s.DelegatingFilterProxyRegistrationBean-:258 - Mapping filter: 'springSecurityFilterChain' to: [/*]
+2017-08-17 17:25:10,383 6278 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'PrimeFaces FileUpload Filter' to: [/*]
+2017-08-17 17:25:10,383 6278 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'webRequestLoggingFilter' to: [/*]
+2017-08-17 17:25:10,383 6278 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:271 - Mapping filter: 'rewriteFilter' to urls: [/*]
+2017-08-17 17:25:10,383 6278 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'applicationContextIdFilter' to: [/*]
+2017-08-17 17:25:10,384 6279 [localhost-startStop-1] INFO  o.s.b.w.s.ServletRegistrationBean-:190 - Mapping servlet: 'facesServlet' to [*.xhtml, *.jsf]
+2017-08-17 17:25:10,385 6280 [localhost-startStop-1] INFO  o.s.b.w.s.ServletRegistrationBean-:190 - Mapping servlet: 'dispatcherServlet' to [/]
+2017-08-17 17:25:10,412 6307 [localhost-startStop-1] INFO  j.e.r.webcontainer.jsf.config-:213 - Initializing Mojarra 2.2.13 ( 20160203-1910 unable to get svn info) for context ''
+2017-08-17 17:25:10,671 6566 [localhost-startStop-1] INFO  j.e.r.webcontainer.jsf.application-:130 - JSF1048: PostConstruct/PreDestroy annotations present.  ManagedBeans methods marked with these annotations will have said annotations processed.
+2017-08-17 17:25:11,779 7674 [localhost-startStop-1] INFO  j.e.r.webcontainer.jsf.config-:1123 - Monitoring file:/home/medayola/IdeaProjects/software-dev_e-gaming/egaming-web/src/main/webapp/WEB-INF/faces-config.xml for modifications
+2017-08-17 17:25:11,816 7711 [localhost-startStop-1] INFO  o.p.w.PostConstructApplicationEventListener-:41 - Running on PrimeFaces 6.1
+2017-08-17 17:25:11,817 7712 [localhost-startStop-1] INFO  o.p.e.a.PostConstructApplicationEventListener-:42 - Running on PrimeFaces Extensions 6.0.0
+2017-08-17 17:25:11,901 7796 [localhost-startStop-1] ERROR o.a.c.session.StandardManager-:181 - Exception loading sessions from persistent storage
+java.lang.ClassCastException: java.lang.String cannot be cast to java.io.ObjectStreamClass
+	at java.io.ObjectInputStream.readClassDesc(ObjectInputStream.java:1707)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2000)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.readObject(ObjectInputStream.java:422)
+	at java.util.ArrayList.readObject(ArrayList.java:791)
+	at sun.reflect.GeneratedMethodAccessor48.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at java.io.ObjectStreamClass.invokeReadObject(ObjectStreamClass.java:1058)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:2136)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2027)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.defaultReadFields(ObjectInputStream.java:2245)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:2169)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2027)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.defaultReadFields(ObjectInputStream.java:2245)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:2169)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2027)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.defaultReadFields(ObjectInputStream.java:2245)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:2169)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2027)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.readObject(ObjectInputStream.java:422)
+	at org.apache.catalina.session.StandardSession.doReadObject(StandardSession.java:1627)
+	at org.apache.catalina.session.StandardSession.readObjectData(StandardSession.java:1090)
+	at org.apache.catalina.session.StandardManager.doLoad(StandardManager.java:261)
+	at org.apache.catalina.session.StandardManager.load(StandardManager.java:180)
+	at org.apache.catalina.session.StandardManager.startInternal(StandardManager.java:460)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:155)
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:5214)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:155)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1404)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1394)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:748)
+2017-08-17 17:25:11,906 7801 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - RewriteFilter starting up...
+2017-08-17 17:25:11,923 7818 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [2] org.ocpsoft.rewrite.servlet.spi.RewriteLifecycleListener [org.ocpsoft.rewrite.servlet.impl.DefaultRewriteLifecycleListener<2147483647>, org.ocpsoft.rewrite.servlet.config.lifecycle.JoinRewriteLifecycleListener<2147483647>]
+2017-08-17 17:25:11,923 7818 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.servlet.spi.RequestCycleWrapper [org.ocpsoft.rewrite.servlet.impl.HttpRewriteRequestCycleWrapper<0>]
+2017-08-17 17:25:11,924 7819 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.spi.RewriteProvider [org.ocpsoft.rewrite.servlet.impl.DefaultHttpRewriteProvider<0>]
+2017-08-17 17:25:11,924 7819 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.servlet.spi.RewriteResultHandler [org.ocpsoft.rewrite.servlet.impl.HttpRewriteResultHandler<0>]
+2017-08-17 17:25:11,924 7819 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.servlet.spi.InboundRewriteProducer [org.ocpsoft.rewrite.servlet.impl.HttpInboundRewriteProducer<0>]
+2017-08-17 17:25:11,924 7819 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.servlet.spi.OutboundRewriteProducer [org.ocpsoft.rewrite.servlet.impl.HttpOutboundRewriteProducer<0>]
+2017-08-17 17:25:11,925 7820 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.servlet.spi.ContextListener []
+2017-08-17 17:25:11,926 7821 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.servlet.spi.RequestListener []
+2017-08-17 17:25:11,927 7822 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.servlet.spi.RequestParameterProvider []
+2017-08-17 17:25:11,928 7823 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.el.spi.ExpressionLanguageProvider []
+2017-08-17 17:25:11,930 7825 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.spi.InvocationResultHandler []
+2017-08-17 17:25:11,931 7826 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.common.spi.ServiceEnricher []
+2017-08-17 17:25:11,933 7828 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.spi.ConfigurationCacheProvider [org.ocpsoft.rewrite.servlet.impl.ServletContextConfigurationCacheProvider<0>]
+2017-08-17 17:25:11,936 7831 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [2] org.ocpsoft.rewrite.config.ConfigurationProvider [com.cwg.egaming.web.config.provider.FacesContextRewriteConfigurationProvider<10>, org.ocpsoft.rewrite.annotation.config.AnnotationConfigProvider<100>]
+2017-08-17 17:25:11,940 7835 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.spi.RuleCacheProvider []
+2017-08-17 17:25:11,946 7841 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.spi.GlobalParameterProvider [org.ocpsoft.rewrite.instance.WildcardParameterProvider<0>]
+2017-08-17 17:25:11,974 7869 [localhost-startStop-1] WARN  unknown.jul.logger-:29 - Cannot find classes folder: /WEB-INF/classes/
+2017-08-17 17:25:11,979 7874 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Rewrite 2.0.12.Final initialized.
+2017-08-17 17:25:12,383 8278 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean-:349 - Building JPA container EntityManagerFactory for persistence unit 'default'
+2017-08-17 17:25:12,394 8289 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper-:31 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+2017-08-17 17:25:12,460 8355 [restartedMain] INFO  org.hibernate.Version-:37 - HHH000412: Hibernate Core {5.0.12.Final}
+2017-08-17 17:25:12,462 8357 [restartedMain] INFO  org.hibernate.cfg.Environment-:213 - HHH000206: hibernate.properties not found
+2017-08-17 17:25:12,463 8358 [restartedMain] INFO  org.hibernate.cfg.Environment-:317 - HHH000021: Bytecode provider name : javassist
+2017-08-17 17:25:12,501 8396 [restartedMain] INFO  o.h.annotations.common.Version-:66 - HCANN000001: Hibernate Commons Annotations {5.0.1.Final}
+2017-08-17 17:25:12,604 8499 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource-:93 - HikariPool-1 - Started.
+2017-08-17 17:25:12,889 8784 [restartedMain] INFO  org.hibernate.dialect.Dialect-:156 - HHH000400: Using dialect: org.hibernate.dialect.MySQLInnoDBDialect
+2017-08-17 17:25:12,940 8835 [restartedMain] INFO  o.h.e.b.internal.EnversServiceImpl-:91 - Envers integration enabled? : true
+2017-08-17 17:25:13,929 9824 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean-:379 - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2017-08-17 17:25:14,630 10525 [restartedMain] INFO  o.h.h.i.QueryTranslatorFactoryInitiator-:47 - HHH000397: Using ASTQueryTranslatorFactory
+2017-08-17 17:25:17,446 13341 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/resources/**'], []
+2017-08-17 17:25:17,446 13341 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/bootstrap/**'], []
+2017-08-17 17:25:17,446 13341 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/javax.faces.resource/**'], []
+2017-08-17 17:25:17,446 13341 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='**.ico'], []
+2017-08-17 17:25:17,446 13341 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/**/favicon.ico'], []
+2017-08-17 17:25:17,447 13342 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/css/**'], []
+2017-08-17 17:25:17,447 13342 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/images/**'], []
+2017-08-17 17:25:17,447 13342 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/js/**'], []
+2017-08-17 17:25:17,535 13430 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: org.springframework.security.web.util.matcher.AnyRequestMatcher@1, [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@2de7a2de, org.springframework.security.web.context.SecurityContextPersistenceFilter@7e10534d, org.springframework.security.web.header.HeaderWriterFilter@37ec46, org.springframework.security.web.authentication.logout.LogoutFilter@187c129a, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@7b010478, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@32c06f9f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7469acd1, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4a97d7af, org.springframework.security.web.session.SessionManagementFilter@1233891e, org.springframework.security.web.access.ExceptionTranslationFilter@7501bbb8, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@45f7a346]
+2017-08-17 17:25:17,616 13511 [restartedMain] INFO  o.s.w.s.m.m.a.RequestMappingHandlerMapping-:543 - Mapped "{[/error],produces=[text/html]}" onto public org.springframework.web.servlet.ModelAndView org.springframework.boot.autoconfigure.web.BasicErrorController.errorHtml(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)
+2017-08-17 17:25:17,618 13513 [restartedMain] INFO  o.s.w.s.m.m.a.RequestMappingHandlerMapping-:543 - Mapped "{[/error]}" onto public org.springframework.http.ResponseEntity<java.util.Map<java.lang.String, java.lang.Object>> org.springframework.boot.autoconfigure.web.BasicErrorController.error(javax.servlet.http.HttpServletRequest)
+2017-08-17 17:25:17,667 13562 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:349 - Root mapping to handler of type [class org.springframework.web.servlet.mvc.ParameterizableViewController]
+2017-08-17 17:25:17,706 13601 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/resources/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2017-08-17 17:25:17,707 13602 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/webjars/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2017-08-17 17:25:17,707 13602 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2017-08-17 17:25:17,712 13607 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/**] onto handler of type [class org.springframework.web.servlet.resource.DefaultServletHttpRequestHandler]
+2017-08-17 17:25:17,745 13640 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/**/favicon.ico] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2017-08-17 17:25:18,079 13974 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/auditevents || /auditevents.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public org.springframework.http.ResponseEntity<?> org.springframework.boot.actuate.endpoint.mvc.AuditEventsMvcEndpoint.findByPrincipalAndAfterAndType(java.lang.String,java.util.Date,java.lang.String)
+2017-08-17 17:25:18,080 13975 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/metrics/{name:.*}],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.MetricsMvcEndpoint.value(java.lang.String)
+2017-08-17 17:25:18,080 13975 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/metrics || /metrics.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:25:18,081 13976 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/env/{name:.*}],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EnvironmentMvcEndpoint.value(java.lang.String)
+2017-08-17 17:25:18,081 13976 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/env || /env.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:25:18,082 13977 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/heapdump || /heapdump.json],methods=[GET],produces=[application/octet-stream]}" onto public void org.springframework.boot.actuate.endpoint.mvc.HeapdumpMvcEndpoint.invoke(boolean,javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse) throws java.io.IOException,javax.servlet.ServletException
+2017-08-17 17:25:18,083 13978 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/mappings || /mappings.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:25:18,084 13979 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/info || /info.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:25:18,085 13980 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/dump || /dump.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:25:18,087 13982 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/loggers/{name:.*}],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.LoggersMvcEndpoint.get(java.lang.String)
+2017-08-17 17:25:18,088 13983 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/loggers/{name:.*}],methods=[POST],consumes=[application/vnd.spring-boot.actuator.v1+json || application/json],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.LoggersMvcEndpoint.set(java.lang.String,java.util.Map<java.lang.String, java.lang.String>)
+2017-08-17 17:25:18,088 13983 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/loggers || /loggers.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:25:18,089 13984 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/beans || /beans.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:25:18,089 13984 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/trace || /trace.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:25:18,090 13985 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/autoconfig || /autoconfig.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:25:18,090 13985 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/health || /health.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.HealthMvcEndpoint.invoke(javax.servlet.http.HttpServletRequest,java.security.Principal)
+2017-08-17 17:25:18,091 13986 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/configprops || /configprops.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 17:25:18,142 14037 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: org.springframework.boot.actuate.autoconfigure.ManagementWebSecurityAutoConfiguration$LazyEndpointPathRequestMatcher@2f22c840, [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7e8932e6, org.springframework.security.web.context.SecurityContextPersistenceFilter@5acee524, org.springframework.security.web.header.HeaderWriterFilter@7e1dc311, org.springframework.web.filter.CorsFilter@299eebea, org.springframework.security.web.authentication.logout.LogoutFilter@46fc0e13, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@c54f696, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@a428f26, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@1ad7c034, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@3a347de6, org.springframework.security.web.session.SessionManagementFilter@6b409d69, org.springframework.security.web.access.ExceptionTranslationFilter@4cb38de6, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@31dc752e]
+2017-08-17 17:25:18,168 14063 [restartedMain] INFO  o.s.s.c.ThreadPoolTaskExecutor-:165 - Initializing ExecutorService  'getAsyncExecutor'
+2017-08-17 17:25:18,295 14190 [restartedMain] INFO  o.s.w.s.m.m.a.RequestMappingHandlerAdapter-:534 - Looking for @ControllerAdvice: org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@7bd1879b: startup date [Thu Aug 17 17:25:06 WAT 2017]; root of context hierarchy
+2017-08-17 17:25:18,737 14632 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer-:58 - LiveReload server is running on port 35729
+2017-08-17 17:25:18,836 14731 [restartedMain] INFO  o.s.j.e.a.AnnotationMBeanExporter-:431 - Registering beans for JMX exposure on startup
+2017-08-17 17:25:18,838 14733 [restartedMain] INFO  o.s.j.e.a.AnnotationMBeanExporter-:916 - Bean with name 'primaryDataSource' has been autodetected for JMX exposure
+2017-08-17 17:25:18,846 14741 [restartedMain] INFO  o.s.j.e.a.AnnotationMBeanExporter-:671 - Located MBean 'primaryDataSource': registering with JMX server as MBean [com.zaxxer.hikari:name=primaryDataSource,type=HikariDataSource]
+2017-08-17 17:25:18,847 14742 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:431 - Registering beans for JMX exposure on startup
+2017-08-17 17:25:18,852 14747 [restartedMain] INFO  o.s.c.s.DefaultLifecycleProcessor-:343 - Starting beans in phase 0
+2017-08-17 17:25:18,855 14750 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'auditEventsEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=auditEventsEndpoint]
+2017-08-17 17:25:18,870 14765 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'requestMappingEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=requestMappingEndpoint]
+2017-08-17 17:25:18,879 14774 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'environmentEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=environmentEndpoint]
+2017-08-17 17:25:18,882 14777 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'healthEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=healthEndpoint]
+2017-08-17 17:25:18,885 14780 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'beansEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=beansEndpoint]
+2017-08-17 17:25:18,887 14782 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'infoEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=infoEndpoint]
+2017-08-17 17:25:18,891 14786 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'loggersEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=loggersEndpoint]
+2017-08-17 17:25:18,897 14792 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'metricsEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=metricsEndpoint]
+2017-08-17 17:25:18,900 14795 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'traceEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=traceEndpoint]
+2017-08-17 17:25:18,903 14798 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'dumpEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=dumpEndpoint]
+2017-08-17 17:25:18,907 14802 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'autoConfigurationReportEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=autoConfigurationReportEndpoint]
+2017-08-17 17:25:18,910 14805 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'configurationPropertiesReportEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=configurationPropertiesReportEndpoint]
+2017-08-17 17:25:18,932 14827 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol-:179 - Initializing ProtocolHandler ["http-nio-8557"]
+2017-08-17 17:25:18,938 14833 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol-:179 - Starting ProtocolHandler [http-nio-8557]
+2017-08-17 17:25:18,971 14866 [restartedMain] INFO  o.s.b.c.e.t.TomcatEmbeddedServletContainer-:201 - Tomcat started on port(s): 8557 (http)
+2017-08-17 17:25:18,981 14876 [restartedMain] INFO  com.cwg.egaming.web.WebAppServer-:57 - Started WebAppServer in 14.281 seconds (JVM running for 15.354)
+2017-08-17 17:25:22,818 18713 [http-nio-8557-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]-:179 - Initializing Spring FrameworkServlet 'dispatcherServlet'
+2017-08-17 17:25:22,818 18713 [http-nio-8557-exec-1] INFO  o.s.web.servlet.DispatcherServlet-:489 - FrameworkServlet 'dispatcherServlet': initialization started
+2017-08-17 17:25:22,840 18735 [http-nio-8557-exec-1] INFO  o.s.web.servlet.DispatcherServlet-:508 - FrameworkServlet 'dispatcherServlet': initialization completed in 22 ms
+2017-08-17 17:25:27,783 23678 [http-nio-8557-exec-3] INFO  c.c.e.w.c.s.a.WebAppAuthenticationProvider-:41 - 
+*********************************Performing Web Application Authentication  for a@a.com using the AuthenticationProvider
+2017-08-17 17:25:27,785 23680 [http-nio-8557-exec-3] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:60 - Finding User with the username ...: a@a.com 
+2017-08-17 17:25:27,785 23680 [http-nio-8557-exec-3] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:118 - Load User with the user name a@a.com
+2017-08-17 17:25:27,930 23825 [http-nio-8557-exec-3] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:128 - The user with the username a@a.com was found
+2017-08-17 17:25:27,936 23831 [http-nio-8557-exec-3] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:134 - The AppUserDetail was found for the user with the  username a@a.com
+2017-08-17 17:25:27,937 23832 [http-nio-8557-exec-3] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:63 - UserDetails user = loadUsersByUsername(userName)
+2017-08-17 17:25:27,958 23853 [http-nio-8557-exec-3] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:85 - Successful authentication for the user a@a.com
+2017-08-17 17:25:27,982 23877 [http-nio-8557-exec-3] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:237 -  **************** this is a web request-
+2017-08-17 17:25:27,986 23881 [http-nio-8557-exec-3] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:256 - applicationUser was found
+2017-08-17 17:25:27,987 23882 [http-nio-8557-exec-3] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:261 - ...
+password 1,  applicationUser.getPassword() .... $2a$10$d/jStDVW92eFHpgxpLG4secB.wvV3VDgQibrBV7B9BrzrMNdzqihO
+ 
+2017-08-17 17:25:28,108 24003 [http-nio-8557-exec-3] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:272 - User authentication passed all checks, updating his failedCount to nought
+
+2017-08-17 17:25:28,339 24234 [http-nio-8557-exec-3] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:327 - It was fun authenticating this user!
+2017-08-17 17:25:28,339 24234 [http-nio-8557-exec-3] INFO  c.c.egaming.web.controller.LoginMB-:70 - User a@a.com was Successfully Authenticated and is the Group Document and others
+2017-08-17 17:25:28,540 24435 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:25:28,549 24444 [http-nio-8557-exec-2] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:25:34,641 30536 [http-nio-8557-exec-8] INFO  c.c.e.web.controller.CompanyTypeMB-:92 - Created New State  Object
+2017-08-17 17:25:34,641 30536 [http-nio-8557-exec-8] INFO  c.c.e.web.controller.CompanyTypeMB-:200 - *** Build Dropdown for Agent Type ***
+2017-08-17 17:25:34,642 30537 [http-nio-8557-exec-8] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:465 - *** Retrieving Agent Type(s) ***
+2017-08-17 17:25:34,668 30563 [http-nio-8557-exec-8] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:467 - *** Finished Retrieving Agent Type(s) 3 ***
+2017-08-17 17:25:34,791 30686 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:25:34,795 30690 [http-nio-8557-exec-8] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:35:16,994 612889 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/app/setting/company/welcome.xhtml.
+2017-08-17 17:35:16,996 612891 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/app/setting/company/welcome.xhtml.
+2017-08-17 17:35:16,997 612892 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/app/setting/company/welcome.xhtml.
+2017-08-17 17:35:16,998 612893 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/app/setting/company/welcome.xhtml.
+2017-08-17 17:35:16,999 612894 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/app/setting/company/welcome.xhtml.
+2017-08-17 17:35:20,117 616012 [http-nio-8557-exec-7] INFO  c.c.e.web.controller.CompanyTypeMB-:92 - Created New State  Object
+2017-08-17 17:35:20,118 616013 [http-nio-8557-exec-7] INFO  c.c.e.web.controller.CompanyTypeMB-:200 - *** Build Dropdown for Agent Type ***
+2017-08-17 17:35:20,119 616014 [http-nio-8557-exec-7] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:465 - *** Retrieving Agent Type(s) ***
+2017-08-17 17:35:20,122 616017 [http-nio-8557-exec-7] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:467 - *** Finished Retrieving Agent Type(s) 3 ***
+2017-08-17 17:35:20,158 616053 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:35:20,163 616058 [http-nio-8557-exec-7] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:35:37,007 632902 [http-nio-8557-exec-6] INFO  c.c.e.w.c.s.a.WebAppAuthenticationProvider-:41 - 
+*********************************Performing Web Application Authentication  for a@a.com using the AuthenticationProvider
+2017-08-17 17:35:37,007 632902 [http-nio-8557-exec-6] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:60 - Finding User with the username ...: a@a.com 
+2017-08-17 17:35:37,009 632904 [http-nio-8557-exec-6] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:118 - Load User with the user name a@a.com
+2017-08-17 17:35:37,016 632911 [http-nio-8557-exec-6] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:128 - The user with the username a@a.com was found
+2017-08-17 17:35:37,022 632917 [http-nio-8557-exec-6] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:134 - The AppUserDetail was found for the user with the  username a@a.com
+2017-08-17 17:35:37,022 632917 [http-nio-8557-exec-6] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:63 - UserDetails user = loadUsersByUsername(userName)
+2017-08-17 17:35:37,041 632936 [http-nio-8557-exec-6] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:85 - Successful authentication for the user a@a.com
+2017-08-17 17:35:37,042 632937 [http-nio-8557-exec-6] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:237 -  **************** this is a web request-
+2017-08-17 17:35:37,047 632942 [http-nio-8557-exec-6] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:256 - applicationUser was found
+2017-08-17 17:35:37,047 632942 [http-nio-8557-exec-6] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:261 - ...
+password 1,  applicationUser.getPassword() .... $2a$10$d/jStDVW92eFHpgxpLG4secB.wvV3VDgQibrBV7B9BrzrMNdzqihO
+ 
+2017-08-17 17:35:37,158 633053 [http-nio-8557-exec-6] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:272 - User authentication passed all checks, updating his failedCount to nought
+
+2017-08-17 17:35:37,208 633103 [http-nio-8557-exec-6] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:327 - It was fun authenticating this user!
+2017-08-17 17:35:37,209 633104 [http-nio-8557-exec-6] INFO  c.c.egaming.web.controller.LoginMB-:70 - User a@a.com was Successfully Authenticated and is the Group Document and others
+2017-08-17 17:35:37,281 633176 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:35:37,284 633179 [http-nio-8557-exec-5] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:37:28,870 744765 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:37:28,874 744769 [http-nio-8557-exec-10] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:37:33,648 749543 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:37:33,651 749546 [http-nio-8557-exec-2] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:37:53,959 769854 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:37:53,962 769857 [http-nio-8557-exec-6] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:38:01,401 777296 [http-nio-8557-exec-4] INFO  c.c.e.web.controller.AgentTypeMB-:82 - Initializing New Agent Type Object
+2017-08-17 17:38:01,403 777298 [http-nio-8557-exec-4] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:465 - *** Retrieving Agent Type(s) ***
+2017-08-17 17:38:01,405 777300 [http-nio-8557-exec-4] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:467 - *** Finished Retrieving Agent Type(s) 3 ***
+2017-08-17 17:38:01,430 777325 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 17:38:01,434 777329 [http-nio-8557-exec-4] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***

@@ -12,7 +12,7 @@
                 <h:form id="menu-form">
                     <pa:menu widgetVar="me">
 
-                        <p:menuitem id="om_dashboard" value="Dashboard" icon="fa fa-fw fa-home" actionListener="#{navigationMB.redirectToHome('welcome')}" ajax="false"/>
+                        <p:menuitem id="om_dashboard" value="Dashboard" icon="fa fa-fw fa-home" actionListener="#{navigationMB.redirectToHome('/welcome')}" ajax="false"/>
 
                         <p:submenu id="um_customization2" label="Agent Management" icon="fa fa-fw fa-user"
                                    rendered="#{(p:ifAllGranted('ROLE_MANAGE_AGENT'))}">
