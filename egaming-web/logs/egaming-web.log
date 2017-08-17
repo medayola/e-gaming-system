@@ -909,3 +909,851 @@ password 1,  applicationUser.getPassword() .... $2a$10$d/jStDVW92eFHpgxpLG4secB.
 2017-08-17 17:56:38,973 1894868 [http-nio-8557-exec-5] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
 2017-08-17 17:56:38,992 1894887 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
 2017-08-17 17:56:38,995 1894890 [http-nio-8557-exec-5] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 17:58:06,876 1982771 [Thread-36] INFO  o.s.b.c.e.AnnotationConfigEmbeddedWebApplicationContext-:984 - Closing org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@7bd1879b: startup date [Thu Aug 17 17:25:06 WAT 2017]; root of context hierarchy
+2017-08-17 17:58:06,880 1982775 [Thread-36] INFO  o.s.c.s.DefaultLifecycleProcessor-:358 - Stopping beans in phase 0
+2017-08-17 17:58:06,886 1982781 [Thread-36] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:449 - Unregistering JMX-exposed beans on shutdown
+2017-08-17 17:58:06,886 1982781 [Thread-36] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:241 - Unregistering JMX-exposed beans
+2017-08-17 17:58:06,887 1982782 [Thread-36] INFO  o.s.j.e.a.AnnotationMBeanExporter-:449 - Unregistering JMX-exposed beans on shutdown
+2017-08-17 17:58:06,888 1982783 [Thread-36] INFO  o.s.j.e.a.AnnotationMBeanExporter-:241 - Unregistering JMX-exposed beans
+2017-08-17 17:58:06,888 1982783 [Thread-36] INFO  o.s.s.c.ThreadPoolTaskExecutor-:203 - Shutting down ExecutorService 'getAsyncExecutor'
+2017-08-17 17:58:06,899 1982794 [Thread-36] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean-:548 - Closing JPA EntityManagerFactory for persistence unit 'default'
+2017-08-17 17:58:06,900 1982795 [Thread-36] INFO  com.zaxxer.hikari.pool.HikariPool-:204 - HikariPool-1 - Close initiated...
+2017-08-17 17:58:06,904 1982799 [Thread-36] INFO  com.zaxxer.hikari.pool.HikariPool-:241 - HikariPool-1 - Closed.
+2017-08-17 18:29:26,220 1969 [restartedMain] INFO  com.cwg.egaming.web.WebAppServer-:48 - Starting WebAppServer on medayola-ThinkPad-T460 with PID 18289 (/home/medayola/IdeaProjects/software-dev_e-gaming/egaming-web/out/production/classes started by medayola in /home/medayola/IdeaProjects/software-dev_e-gaming/egaming-web)
+2017-08-17 18:29:26,223 1972 [restartedMain] INFO  com.cwg.egaming.web.WebAppServer-:597 - The following profiles are active: olamide
+2017-08-17 18:29:26,473 2222 [restartedMain] INFO  o.s.b.c.e.AnnotationConfigEmbeddedWebApplicationContext-:583 - Refreshing org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@30c538ab: startup date [Thu Aug 17 18:29:26 WAT 2017]; root of context hierarchy
+2017-08-17 18:29:26,866 2615 [background-preinit] INFO  o.h.validator.internal.util.Version-:30 - HV000001: Hibernate Validator 5.3.5.Final
+2017-08-17 18:29:28,596 4345 [restartedMain] INFO  o.s.b.f.s.DefaultListableBeanFactory-:828 - Overriding bean definition for bean 'faceletsViewResolver' with a different definition: replacing [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=jsfServletContextInitializer; factoryMethodName=faceletsViewResolver; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [com/cwg/egaming/web/config/JsfServletContextInitializer.class]] with [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=springWebConfig; factoryMethodName=faceletsViewResolver; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [com/cwg/egaming/web/config/SpringWebConfig.class]]
+2017-08-17 18:29:28,597 4346 [restartedMain] INFO  o.s.b.f.s.DefaultListableBeanFactory-:828 - Overriding bean definition for bean 'webAppAuthenticationProvider' with a different definition: replacing [Generic bean: class [com.cwg.egaming.web.config.security.auth.WebAppAuthenticationProvider]; scope=singleton; abstract=false; lazyInit=false; autowireMode=0; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=null; factoryMethodName=null; initMethodName=null; destroyMethodName=null; defined in file [/home/medayola/IdeaProjects/software-dev_e-gaming/egaming-web/out/production/classes/com/cwg/egaming/web/config/security/auth/WebAppAuthenticationProvider.class]] with [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=multiAppSecurityConfiguration.FormLoginWebSecurityConfigurerAdapter; factoryMethodName=webAppAuthenticationProvider; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [com/cwg/egaming/web/config/security/MultiAppSecurityConfiguration$FormLoginWebSecurityConfigurerAdapter.class]]
+2017-08-17 18:29:29,375 5124 [restartedMain] INFO  o.s.b.f.s.DefaultListableBeanFactory-:828 - Overriding bean definition for bean 'simpleControllerHandlerAdapter' with a different definition: replacing [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=springWebConfig; factoryMethodName=simpleControllerHandlerAdapter; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [com/cwg/egaming/web/config/SpringWebConfig.class]] with [Root bean: class [null]; scope=; abstract=false; lazyInit=false; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=org.springframework.boot.autoconfigure.web.WebMvcAutoConfiguration$EnableWebMvcConfiguration; factoryMethodName=simpleControllerHandlerAdapter; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [org/springframework/boot/autoconfigure/web/WebMvcAutoConfiguration$EnableWebMvcConfiguration.class]]
+2017-08-17 18:29:29,881 5630 [restartedMain] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor-:155 - JSR-330 'javax.inject.Inject' annotation found and supported for autowiring
+2017-08-17 18:29:30,740 6489 [restartedMain] INFO  o.s.b.c.e.t.TomcatEmbeddedServletContainer-:89 - Tomcat initialized with port(s): 8557 (http)
+2017-08-17 18:29:30,763 6512 [restartedMain] INFO  o.a.catalina.core.StandardService-:179 - Starting service Tomcat
+2017-08-17 18:29:30,764 6513 [restartedMain] INFO  o.a.catalina.core.StandardEngine-:179 - Starting Servlet Engine: Apache Tomcat/9.0.0.M1
+2017-08-17 18:29:31,058 6807 [localhost-startStop-1] INFO  o.apache.jasper.servlet.TldScanner-:179 - At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2017-08-17 18:29:31,094 6843 [localhost-startStop-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]-:179 - Initializing Spring embedded WebApplicationContext
+2017-08-17 18:29:31,095 6844 [localhost-startStop-1] INFO  o.s.web.context.ContextLoader-:276 - Root WebApplicationContext: initialization completed in 4622 ms
+2017-08-17 18:29:31,597 7346 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'metricsFilter' to: [/*]
+2017-08-17 18:29:31,598 7347 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'characterEncodingFilter' to: [/*]
+2017-08-17 18:29:31,598 7347 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'hiddenHttpMethodFilter' to: [/*]
+2017-08-17 18:29:31,598 7347 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'httpPutFormContentFilter' to: [/*]
+2017-08-17 18:29:31,599 7348 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'requestContextFilter' to: [/*]
+2017-08-17 18:29:31,600 7349 [localhost-startStop-1] INFO  o.s.b.w.s.DelegatingFilterProxyRegistrationBean-:258 - Mapping filter: 'springSecurityFilterChain' to: [/*]
+2017-08-17 18:29:31,600 7349 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'PrimeFaces FileUpload Filter' to: [/*]
+2017-08-17 18:29:31,601 7350 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'webRequestLoggingFilter' to: [/*]
+2017-08-17 18:29:31,601 7350 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:271 - Mapping filter: 'rewriteFilter' to urls: [/*]
+2017-08-17 18:29:31,601 7350 [localhost-startStop-1] INFO  o.s.b.w.s.FilterRegistrationBean-:258 - Mapping filter: 'applicationContextIdFilter' to: [/*]
+2017-08-17 18:29:31,602 7351 [localhost-startStop-1] INFO  o.s.b.w.s.ServletRegistrationBean-:190 - Mapping servlet: 'facesServlet' to [*.xhtml, *.jsf]
+2017-08-17 18:29:31,603 7352 [localhost-startStop-1] INFO  o.s.b.w.s.ServletRegistrationBean-:190 - Mapping servlet: 'dispatcherServlet' to [/]
+2017-08-17 18:29:31,638 7387 [localhost-startStop-1] INFO  j.e.r.webcontainer.jsf.config-:213 - Initializing Mojarra 2.2.13 ( 20160203-1910 unable to get svn info) for context ''
+2017-08-17 18:29:32,024 7773 [localhost-startStop-1] INFO  j.e.r.webcontainer.jsf.application-:130 - JSF1048: PostConstruct/PreDestroy annotations present.  ManagedBeans methods marked with these annotations will have said annotations processed.
+2017-08-17 18:29:33,103 8852 [localhost-startStop-1] INFO  j.e.r.webcontainer.jsf.config-:1123 - Monitoring file:/home/medayola/IdeaProjects/software-dev_e-gaming/egaming-web/src/main/webapp/WEB-INF/faces-config.xml for modifications
+2017-08-17 18:29:33,145 8894 [localhost-startStop-1] INFO  o.p.w.PostConstructApplicationEventListener-:41 - Running on PrimeFaces 6.1
+2017-08-17 18:29:33,146 8895 [localhost-startStop-1] INFO  o.p.e.a.PostConstructApplicationEventListener-:42 - Running on PrimeFaces Extensions 6.0.0
+2017-08-17 18:29:33,192 8941 [localhost-startStop-1] ERROR o.a.c.session.StandardManager-:181 - Exception loading sessions from persistent storage
+java.lang.ClassCastException: java.lang.String cannot be cast to java.io.ObjectStreamClass
+	at java.io.ObjectInputStream.readClassDesc(ObjectInputStream.java:1707)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2000)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.readObject(ObjectInputStream.java:422)
+	at java.util.ArrayList.readObject(ArrayList.java:791)
+	at sun.reflect.GeneratedMethodAccessor56.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at java.io.ObjectStreamClass.invokeReadObject(ObjectStreamClass.java:1058)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:2136)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2027)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.defaultReadFields(ObjectInputStream.java:2245)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:2169)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2027)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.defaultReadFields(ObjectInputStream.java:2245)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:2169)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2027)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.defaultReadFields(ObjectInputStream.java:2245)
+	at java.io.ObjectInputStream.readSerialData(ObjectInputStream.java:2169)
+	at java.io.ObjectInputStream.readOrdinaryObject(ObjectInputStream.java:2027)
+	at java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1535)
+	at java.io.ObjectInputStream.readObject(ObjectInputStream.java:422)
+	at org.apache.catalina.session.StandardSession.doReadObject(StandardSession.java:1627)
+	at org.apache.catalina.session.StandardSession.readObjectData(StandardSession.java:1090)
+	at org.apache.catalina.session.StandardManager.doLoad(StandardManager.java:261)
+	at org.apache.catalina.session.StandardManager.load(StandardManager.java:180)
+	at org.apache.catalina.session.StandardManager.startInternal(StandardManager.java:460)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:155)
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:5214)
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:155)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1404)
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1394)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at java.lang.Thread.run(Thread.java:748)
+2017-08-17 18:29:33,197 8946 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - RewriteFilter starting up...
+2017-08-17 18:29:33,224 8973 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [2] org.ocpsoft.rewrite.servlet.spi.RewriteLifecycleListener [org.ocpsoft.rewrite.servlet.impl.DefaultRewriteLifecycleListener<2147483647>, org.ocpsoft.rewrite.servlet.config.lifecycle.JoinRewriteLifecycleListener<2147483647>]
+2017-08-17 18:29:33,225 8974 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.servlet.spi.RequestCycleWrapper [org.ocpsoft.rewrite.servlet.impl.HttpRewriteRequestCycleWrapper<0>]
+2017-08-17 18:29:33,225 8974 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.spi.RewriteProvider [org.ocpsoft.rewrite.servlet.impl.DefaultHttpRewriteProvider<0>]
+2017-08-17 18:29:33,225 8974 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.servlet.spi.RewriteResultHandler [org.ocpsoft.rewrite.servlet.impl.HttpRewriteResultHandler<0>]
+2017-08-17 18:29:33,225 8974 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.servlet.spi.InboundRewriteProducer [org.ocpsoft.rewrite.servlet.impl.HttpInboundRewriteProducer<0>]
+2017-08-17 18:29:33,225 8974 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.servlet.spi.OutboundRewriteProducer [org.ocpsoft.rewrite.servlet.impl.HttpOutboundRewriteProducer<0>]
+2017-08-17 18:29:33,226 8975 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.servlet.spi.ContextListener []
+2017-08-17 18:29:33,227 8976 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.servlet.spi.RequestListener []
+2017-08-17 18:29:33,228 8977 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.servlet.spi.RequestParameterProvider []
+2017-08-17 18:29:33,229 8978 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.el.spi.ExpressionLanguageProvider []
+2017-08-17 18:29:33,230 8979 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.spi.InvocationResultHandler []
+2017-08-17 18:29:33,230 8979 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.common.spi.ServiceEnricher []
+2017-08-17 18:29:33,232 8981 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.spi.ConfigurationCacheProvider [org.ocpsoft.rewrite.servlet.impl.ServletContextConfigurationCacheProvider<0>]
+2017-08-17 18:29:33,234 8983 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [2] org.ocpsoft.rewrite.config.ConfigurationProvider [org.ocpsoft.rewrite.annotation.config.AnnotationConfigProvider<100>, com.cwg.egaming.web.config.provider.FacesContextRewriteConfigurationProvider<10>]
+2017-08-17 18:29:33,237 8986 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [0] org.ocpsoft.rewrite.spi.RuleCacheProvider []
+2017-08-17 18:29:33,242 8991 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Loaded [1] org.ocpsoft.rewrite.spi.GlobalParameterProvider [org.ocpsoft.rewrite.instance.WildcardParameterProvider<0>]
+2017-08-17 18:29:33,265 9014 [localhost-startStop-1] WARN  unknown.jul.logger-:29 - Cannot find classes folder: /WEB-INF/classes/
+2017-08-17 18:29:33,269 9018 [localhost-startStop-1] INFO  unknown.jul.logger-:29 - Rewrite 2.0.12.Final initialized.
+2017-08-17 18:29:33,712 9461 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean-:349 - Building JPA container EntityManagerFactory for persistence unit 'default'
+2017-08-17 18:29:33,758 9507 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper-:31 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+2017-08-17 18:29:33,850 9599 [restartedMain] INFO  org.hibernate.Version-:37 - HHH000412: Hibernate Core {5.0.12.Final}
+2017-08-17 18:29:33,852 9601 [restartedMain] INFO  org.hibernate.cfg.Environment-:213 - HHH000206: hibernate.properties not found
+2017-08-17 18:29:33,853 9602 [restartedMain] INFO  org.hibernate.cfg.Environment-:317 - HHH000021: Bytecode provider name : javassist
+2017-08-17 18:29:33,948 9697 [restartedMain] INFO  o.h.annotations.common.Version-:66 - HCANN000001: Hibernate Commons Annotations {5.0.1.Final}
+2017-08-17 18:29:34,069 9818 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource-:93 - HikariPool-1 - Started.
+2017-08-17 18:29:34,345 10094 [restartedMain] INFO  org.hibernate.dialect.Dialect-:156 - HHH000400: Using dialect: org.hibernate.dialect.MySQLInnoDBDialect
+2017-08-17 18:29:34,626 10375 [restartedMain] INFO  o.h.e.b.internal.EnversServiceImpl-:91 - Envers integration enabled? : true
+2017-08-17 18:29:35,843 11592 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean-:379 - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2017-08-17 18:29:36,534 12283 [restartedMain] INFO  o.h.h.i.QueryTranslatorFactoryInitiator-:47 - HHH000397: Using ASTQueryTranslatorFactory
+2017-08-17 18:29:39,519 15268 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/resources/**'], []
+2017-08-17 18:29:39,519 15268 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/bootstrap/**'], []
+2017-08-17 18:29:39,520 15269 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/javax.faces.resource/**'], []
+2017-08-17 18:29:39,520 15269 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='**.ico'], []
+2017-08-17 18:29:39,520 15269 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/**/favicon.ico'], []
+2017-08-17 18:29:39,520 15269 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/css/**'], []
+2017-08-17 18:29:39,520 15269 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/images/**'], []
+2017-08-17 18:29:39,520 15269 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: Ant [pattern='/js/**'], []
+2017-08-17 18:29:39,611 15360 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: org.springframework.security.web.util.matcher.AnyRequestMatcher@1, [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@6a45ed6a, org.springframework.security.web.context.SecurityContextPersistenceFilter@229813be, org.springframework.security.web.header.HeaderWriterFilter@660e6cb8, org.springframework.security.web.authentication.logout.LogoutFilter@143ddf0e, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@53844908, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@125843ef, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@646d9335, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@2f183827, org.springframework.security.web.session.SessionManagementFilter@23b81b74, org.springframework.security.web.access.ExceptionTranslationFilter@2c0b54ea, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@796513c5]
+2017-08-17 18:29:39,687 15436 [restartedMain] INFO  o.s.w.s.m.m.a.RequestMappingHandlerMapping-:543 - Mapped "{[/error],produces=[text/html]}" onto public org.springframework.web.servlet.ModelAndView org.springframework.boot.autoconfigure.web.BasicErrorController.errorHtml(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)
+2017-08-17 18:29:39,689 15438 [restartedMain] INFO  o.s.w.s.m.m.a.RequestMappingHandlerMapping-:543 - Mapped "{[/error]}" onto public org.springframework.http.ResponseEntity<java.util.Map<java.lang.String, java.lang.Object>> org.springframework.boot.autoconfigure.web.BasicErrorController.error(javax.servlet.http.HttpServletRequest)
+2017-08-17 18:29:39,731 15480 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:349 - Root mapping to handler of type [class org.springframework.web.servlet.mvc.ParameterizableViewController]
+2017-08-17 18:29:39,788 15537 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/resources/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2017-08-17 18:29:39,789 15538 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/webjars/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2017-08-17 18:29:39,789 15538 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2017-08-17 18:29:39,794 15543 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/**] onto handler of type [class org.springframework.web.servlet.resource.DefaultServletHttpRequestHandler]
+2017-08-17 18:29:39,831 15580 [restartedMain] INFO  o.s.w.s.h.SimpleUrlHandlerMapping-:362 - Mapped URL path [/**/favicon.ico] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2017-08-17 18:29:40,173 15922 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/mappings || /mappings.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 18:29:40,174 15923 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/info || /info.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 18:29:40,175 15924 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/dump || /dump.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 18:29:40,176 15925 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/metrics/{name:.*}],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.MetricsMvcEndpoint.value(java.lang.String)
+2017-08-17 18:29:40,176 15925 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/metrics || /metrics.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 18:29:40,177 15926 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/trace || /trace.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 18:29:40,177 15926 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/configprops || /configprops.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 18:29:40,178 15927 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/heapdump || /heapdump.json],methods=[GET],produces=[application/octet-stream]}" onto public void org.springframework.boot.actuate.endpoint.mvc.HeapdumpMvcEndpoint.invoke(boolean,javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse) throws java.io.IOException,javax.servlet.ServletException
+2017-08-17 18:29:40,180 15929 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/autoconfig || /autoconfig.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 18:29:40,181 15930 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/beans || /beans.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 18:29:40,182 15931 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/health || /health.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.HealthMvcEndpoint.invoke(javax.servlet.http.HttpServletRequest,java.security.Principal)
+2017-08-17 18:29:40,183 15932 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/loggers/{name:.*}],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.LoggersMvcEndpoint.get(java.lang.String)
+2017-08-17 18:29:40,184 15933 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/loggers/{name:.*}],methods=[POST],consumes=[application/vnd.spring-boot.actuator.v1+json || application/json],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.LoggersMvcEndpoint.set(java.lang.String,java.util.Map<java.lang.String, java.lang.String>)
+2017-08-17 18:29:40,184 15933 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/loggers || /loggers.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 18:29:40,185 15934 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/env/{name:.*}],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EnvironmentMvcEndpoint.value(java.lang.String)
+2017-08-17 18:29:40,185 15934 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/env || /env.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public java.lang.Object org.springframework.boot.actuate.endpoint.mvc.EndpointMvcAdapter.invoke()
+2017-08-17 18:29:40,186 15935 [restartedMain] INFO  o.s.b.a.e.m.EndpointHandlerMapping-:543 - Mapped "{[/auditevents || /auditevents.json],methods=[GET],produces=[application/vnd.spring-boot.actuator.v1+json || application/json]}" onto public org.springframework.http.ResponseEntity<?> org.springframework.boot.actuate.endpoint.mvc.AuditEventsMvcEndpoint.findByPrincipalAndAfterAndType(java.lang.String,java.util.Date,java.lang.String)
+2017-08-17 18:29:40,222 15971 [restartedMain] INFO  o.s.s.w.DefaultSecurityFilterChain-:43 - Creating filter chain: org.springframework.boot.actuate.autoconfigure.ManagementWebSecurityAutoConfiguration$LazyEndpointPathRequestMatcher@e9417e7, [org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@314d58b1, org.springframework.security.web.context.SecurityContextPersistenceFilter@216c786, org.springframework.security.web.header.HeaderWriterFilter@4aeed7ff, org.springframework.web.filter.CorsFilter@28048066, org.springframework.security.web.authentication.logout.LogoutFilter@9d3446f, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@1f6cedcf, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@3a65d34b, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@688bad7, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6340eb57, org.springframework.security.web.session.SessionManagementFilter@3c5888b, org.springframework.security.web.access.ExceptionTranslationFilter@12354fc0, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@1f827b64]
+2017-08-17 18:29:40,246 15995 [restartedMain] INFO  o.s.s.c.ThreadPoolTaskExecutor-:165 - Initializing ExecutorService  'getAsyncExecutor'
+2017-08-17 18:29:40,376 16125 [restartedMain] INFO  o.s.w.s.m.m.a.RequestMappingHandlerAdapter-:534 - Looking for @ControllerAdvice: org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext@30c538ab: startup date [Thu Aug 17 18:29:26 WAT 2017]; root of context hierarchy
+2017-08-17 18:29:40,849 16598 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer-:58 - LiveReload server is running on port 35729
+2017-08-17 18:29:40,951 16700 [restartedMain] INFO  o.s.j.e.a.AnnotationMBeanExporter-:431 - Registering beans for JMX exposure on startup
+2017-08-17 18:29:40,953 16702 [restartedMain] INFO  o.s.j.e.a.AnnotationMBeanExporter-:916 - Bean with name 'primaryDataSource' has been autodetected for JMX exposure
+2017-08-17 18:29:40,962 16711 [restartedMain] INFO  o.s.j.e.a.AnnotationMBeanExporter-:671 - Located MBean 'primaryDataSource': registering with JMX server as MBean [com.zaxxer.hikari:name=primaryDataSource,type=HikariDataSource]
+2017-08-17 18:29:40,962 16711 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:431 - Registering beans for JMX exposure on startup
+2017-08-17 18:29:40,968 16717 [restartedMain] INFO  o.s.c.s.DefaultLifecycleProcessor-:343 - Starting beans in phase 0
+2017-08-17 18:29:40,970 16719 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'auditEventsEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=auditEventsEndpoint]
+2017-08-17 18:29:41,074 16823 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'requestMappingEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=requestMappingEndpoint]
+2017-08-17 18:29:41,088 16837 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'environmentEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=environmentEndpoint]
+2017-08-17 18:29:41,094 16843 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'healthEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=healthEndpoint]
+2017-08-17 18:29:41,099 16848 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'beansEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=beansEndpoint]
+2017-08-17 18:29:41,106 16855 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'infoEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=infoEndpoint]
+2017-08-17 18:29:41,110 16859 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'loggersEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=loggersEndpoint]
+2017-08-17 18:29:41,119 16868 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'metricsEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=metricsEndpoint]
+2017-08-17 18:29:41,123 16872 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'traceEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=traceEndpoint]
+2017-08-17 18:29:41,127 16876 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'dumpEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=dumpEndpoint]
+2017-08-17 18:29:41,134 16883 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'autoConfigurationReportEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=autoConfigurationReportEndpoint]
+2017-08-17 18:29:41,138 16887 [restartedMain] INFO  o.s.b.a.e.jmx.EndpointMBeanExporter-:678 - Located managed bean 'configurationPropertiesReportEndpoint': registering with JMX server as MBean [org.springframework.boot:type=Endpoint,name=configurationPropertiesReportEndpoint]
+2017-08-17 18:29:41,173 16922 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol-:179 - Initializing ProtocolHandler ["http-nio-8557"]
+2017-08-17 18:29:41,185 16934 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol-:179 - Starting ProtocolHandler [http-nio-8557]
+2017-08-17 18:29:41,208 16957 [restartedMain] INFO  o.s.b.c.e.t.TomcatEmbeddedServletContainer-:201 - Tomcat started on port(s): 8557 (http)
+2017-08-17 18:29:41,219 16968 [restartedMain] INFO  com.cwg.egaming.web.WebAppServer-:57 - Started WebAppServer in 15.898 seconds (JVM running for 17.649)
+2017-08-17 18:29:53,123 28872 [http-nio-8557-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/]-:179 - Initializing Spring FrameworkServlet 'dispatcherServlet'
+2017-08-17 18:29:53,123 28872 [http-nio-8557-exec-1] INFO  o.s.web.servlet.DispatcherServlet-:489 - FrameworkServlet 'dispatcherServlet': initialization started
+2017-08-17 18:29:53,143 28892 [http-nio-8557-exec-1] INFO  o.s.web.servlet.DispatcherServlet-:508 - FrameworkServlet 'dispatcherServlet': initialization completed in 20 ms
+2017-08-17 18:30:02,528 38277 [http-nio-8557-exec-9] INFO  c.c.e.w.c.s.a.WebAppAuthenticationProvider-:41 - 
+*********************************Performing Web Application Authentication  for a@a.com using the AuthenticationProvider
+2017-08-17 18:30:02,529 38278 [http-nio-8557-exec-9] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:60 - Finding User with the username ...: a@a.com 
+2017-08-17 18:30:02,532 38281 [http-nio-8557-exec-9] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:118 - Load User with the user name a@a.com
+2017-08-17 18:30:02,785 38534 [http-nio-8557-exec-9] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:128 - The user with the username a@a.com was found
+2017-08-17 18:30:02,793 38542 [http-nio-8557-exec-9] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:134 - The AppUserDetail was found for the user with the  username a@a.com
+2017-08-17 18:30:02,794 38543 [http-nio-8557-exec-9] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:63 - UserDetails user = loadUsersByUsername(userName)
+2017-08-17 18:30:02,825 38574 [http-nio-8557-exec-9] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:85 - Successful authentication for the user a@a.com
+2017-08-17 18:30:02,828 38577 [http-nio-8557-exec-9] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:237 -  **************** this is a web request-
+2017-08-17 18:30:02,834 38583 [http-nio-8557-exec-9] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:256 - applicationUser was found
+2017-08-17 18:30:02,835 38584 [http-nio-8557-exec-9] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:261 - ...
+password 1,  applicationUser.getPassword() .... $2a$10$d/jStDVW92eFHpgxpLG4secB.wvV3VDgQibrBV7B9BrzrMNdzqihO
+ 
+2017-08-17 18:30:02,944 38693 [http-nio-8557-exec-9] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:272 - User authentication passed all checks, updating his failedCount to nought
+
+2017-08-17 18:30:03,039 38788 [http-nio-8557-exec-9] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:327 - It was fun authenticating this user!
+2017-08-17 18:30:03,040 38789 [http-nio-8557-exec-9] INFO  c.c.egaming.web.controller.LoginMB-:70 - User a@a.com was Successfully Authenticated and is the Group Document and others
+2017-08-17 18:30:03,189 38938 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:30:03,197 38946 [http-nio-8557-exec-5] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:30:03,609 39358 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/app/favicon.ico.xhtml.
+2017-08-17 18:30:03,611 39360 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/app/favicon.ico.xhtml.
+2017-08-17 18:30:03,612 39361 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/app/favicon.ico.xhtml.
+2017-08-17 18:30:03,614 39363 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/app/favicon.ico.xhtml.
+2017-08-17 18:30:03,616 39365 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/app/favicon.ico.xhtml.
+2017-08-17 18:30:22,841 58590 [http-nio-8557-exec-5] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 18:30:23,035 58784 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:30:23,038 58787 [http-nio-8557-exec-5] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:31:09,726 105475 [http-nio-8557-exec-8] INFO  c.c.e.w.c.SettlementSchemeMB-:79 - *** Initializing Settlement Scheme Object ***
+2017-08-17 18:31:09,727 105476 [http-nio-8557-exec-8] INFO  c.c.e.w.c.SettlementSchemeMB-:81 - *** Settlement Scheme Initialized ***
+2017-08-17 18:31:09,728 105477 [http-nio-8557-exec-8] INFO  c.c.e.w.c.SettlementSchemeMB-:274 - *** Build Dropdown for Settlement Strategy ***
+2017-08-17 18:31:09,730 105479 [http-nio-8557-exec-8] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:110 - *** Retrieving Strategy (ies) ***
+2017-08-17 18:31:09,735 105484 [http-nio-8557-exec-8] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:112 - *** Finished Retrieving Strategy (ies) 2 ***
+2017-08-17 18:31:09,737 105486 [http-nio-8557-exec-8] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:382 - *** Retrieving Settlement Scheme(s) ***
+2017-08-17 18:31:09,744 105493 [http-nio-8557-exec-8] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:384 - *** Finished Retrieving Settlement Scheme(s) 1 ***
+2017-08-17 18:31:09,801 105550 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:31:09,805 105554 [http-nio-8557-exec-8] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:31:09,829 105578 [http-nio-8557-exec-8] ERROR j.e.r.webcontainer.jsf.application-:1235 - Error Rendering View[/WEB-INF/faces-views/app/setting/settlement/scheme.xhtml]
+javax.faces.FacesException: Cannot find component for subexpression "groupPanelId" from component with id "settlementSchemeForm" in full expression "@form:groupPanelId" referenced from "permID:0:j_idt55".
+	at org.primefaces.expression.SearchExpressionFacade.resolveClientIdsByExpressionChain(SearchExpressionFacade.java:666)
+	at org.primefaces.expression.SearchExpressionFacade.resolveClientIds(SearchExpressionFacade.java:192)
+	at org.primefaces.util.AjaxRequestBuilder.addExpressions(AjaxRequestBuilder.java:93)
+	at org.primefaces.util.AjaxRequestBuilder.update(AjaxRequestBuilder.java:86)
+	at org.primefaces.behavior.ajax.AjaxBehaviorRenderer.getScript(AjaxBehaviorRenderer.java:85)
+	at javax.faces.component.behavior.ClientBehaviorBase.getScript(ClientBehaviorBase.java:103)
+	at com.sun.faces.renderkit.RenderKitUtils.getSingleBehaviorHandler(RenderKitUtils.java:1723)
+	at com.sun.faces.renderkit.RenderKitUtils.renderHandler(RenderKitUtils.java:1816)
+	at com.sun.faces.renderkit.RenderKitUtils.renderOnclick(RenderKitUtils.java:452)
+	at com.sun.faces.renderkit.html_basic.CommandLinkRenderer.renderAsActive(CommandLinkRenderer.java:231)
+	at com.sun.faces.renderkit.html_basic.CommandLinkRenderer.encodeBegin(CommandLinkRenderer.java:125)
+	at javax.faces.component.UIComponentBase.encodeBegin(UIComponentBase.java:869)
+	at org.primefaces.renderkit.CoreRenderer.renderChild(CoreRenderer.java:82)
+	at org.primefaces.renderkit.CoreRenderer.renderChildren(CoreRenderer.java:72)
+	at org.primefaces.component.column.ColumnRenderer.encodeEnd(ColumnRenderer.java:54)
+	at javax.faces.component.UIComponentBase.encodeEnd(UIComponentBase.java:924)
+	at javax.faces.component.UIComponent.encodeAll(UIComponent.java:1863)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeCell(DataTableRenderer.java:1229)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeRow(DataTableRenderer.java:1177)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeRows(DataTableRenderer.java:1081)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeTbody(DataTableRenderer.java:1017)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeTbody(DataTableRenderer.java:970)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeRegularTable(DataTableRenderer.java:363)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeMarkup(DataTableRenderer.java:325)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeEnd(DataTableRenderer.java:92)
+	at javax.faces.component.UIComponentBase.encodeEnd(UIComponentBase.java:924)
+	at javax.faces.component.UIComponent.encodeAll(UIComponent.java:1863)
+	at javax.faces.render.Renderer.encodeChildren(Renderer.java:176)
+	at javax.faces.component.UIComponentBase.encodeChildren(UIComponentBase.java:894)
+	at javax.faces.component.UIComponent.encodeAll(UIComponent.java:1856)
+	at javax.faces.component.UIComponent.encodeAll(UIComponent.java:1859)
+	at javax.faces.component.UIComponent.encodeAll(UIComponent.java:1859)
+	at com.sun.faces.application.view.FaceletViewHandlingStrategy.renderView(FaceletViewHandlingStrategy.java:458)
+	at com.sun.faces.application.view.MultiViewHandler.renderView(MultiViewHandler.java:134)
+	at javax.faces.application.ViewHandlerWrapper.renderView(ViewHandlerWrapper.java:337)
+	at javax.faces.application.ViewHandlerWrapper.renderView(ViewHandlerWrapper.java:337)
+	at javax.faces.application.ViewHandlerWrapper.renderView(ViewHandlerWrapper.java:337)
+	at com.sun.faces.lifecycle.RenderResponsePhase.execute(RenderResponsePhase.java:120)
+	at com.sun.faces.lifecycle.Phase.doPhase(Phase.java:101)
+	at com.sun.faces.lifecycle.LifecycleImpl.render(LifecycleImpl.java:219)
+	at javax.faces.webapp.FacesServlet.service(FacesServlet.java:647)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:269)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.boot.web.filter.ApplicationContextHeaderFilter.doFilterInternal(ApplicationContextHeaderFilter.java:55)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.ocpsoft.rewrite.servlet.RewriteFilter.doFilter(RewriteFilter.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.primefaces.webapp.filter.FileUploadFilter.doFilter(FileUploadFilter.java:78)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:317)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:116)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:91)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:114)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:84)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:111)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:170)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:200)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:82)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:214)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:185)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:346)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:262)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.apache.catalina.core.ApplicationDispatcher.invoke(ApplicationDispatcher.java:719)
+	at org.apache.catalina.core.ApplicationDispatcher.processRequest(ApplicationDispatcher.java:465)
+	at org.apache.catalina.core.ApplicationDispatcher.doForward(ApplicationDispatcher.java:390)
+	at org.apache.catalina.core.ApplicationDispatcher.forward(ApplicationDispatcher.java:317)
+	at org.ocpsoft.rewrite.servlet.impl.HttpRewriteResultHandler.handleResult(HttpRewriteResultHandler.java:41)
+	at org.ocpsoft.rewrite.servlet.RewriteFilter.rewrite(RewriteFilter.java:268)
+	at org.ocpsoft.rewrite.servlet.RewriteFilter.doFilter(RewriteFilter.java:188)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.boot.actuate.trace.WebRequestTraceFilter.doFilterInternal(WebRequestTraceFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.primefaces.webapp.filter.FileUploadFilter.doFilter(FileUploadFilter.java:78)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:317)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:127)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:91)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:114)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:137)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:111)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:170)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:200)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:64)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:105)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:56)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:214)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:177)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:346)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:262)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:99)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.HttpPutFormContentFilter.doFilterInternal(HttpPutFormContentFilter.java:105)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.HiddenHttpMethodFilter.doFilterInternal(HiddenHttpMethodFilter.java:81)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:197)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.boot.actuate.autoconfigure.MetricsFilter.doFilterInternal(MetricsFilter.java:106)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:199)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:105)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:506)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:140)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:79)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:87)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:361)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:1080)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:75)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:757)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.run(NioEndpoint.java:1515)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.lang.Thread.run(Thread.java:748)
+2017-08-17 18:31:09,947 105696 [http-nio-8557-exec-8] ERROR j.e.r.webcontainer.jsf.context-:316 - JSF1073: javax.faces.FacesException caught during processing of RENDER_RESPONSE 6 : UIComponent-ClientId=, Message=Cannot find component for subexpression "groupPanelId" from component with id "settlementSchemeForm" in full expression "@form:groupPanelId" referenced from "permID:0:j_idt55".
+2017-08-17 18:31:09,947 105696 [http-nio-8557-exec-8] ERROR j.e.r.webcontainer.jsf.context-:323 - Cannot find component for subexpression "groupPanelId" from component with id "settlementSchemeForm" in full expression "@form:groupPanelId" referenced from "permID:0:j_idt55".
+javax.faces.FacesException: Cannot find component for subexpression "groupPanelId" from component with id "settlementSchemeForm" in full expression "@form:groupPanelId" referenced from "permID:0:j_idt55".
+	at org.primefaces.expression.SearchExpressionFacade.resolveClientIdsByExpressionChain(SearchExpressionFacade.java:666)
+	at org.primefaces.expression.SearchExpressionFacade.resolveClientIds(SearchExpressionFacade.java:192)
+	at org.primefaces.util.AjaxRequestBuilder.addExpressions(AjaxRequestBuilder.java:93)
+	at org.primefaces.util.AjaxRequestBuilder.update(AjaxRequestBuilder.java:86)
+	at org.primefaces.behavior.ajax.AjaxBehaviorRenderer.getScript(AjaxBehaviorRenderer.java:85)
+	at javax.faces.component.behavior.ClientBehaviorBase.getScript(ClientBehaviorBase.java:103)
+	at com.sun.faces.renderkit.RenderKitUtils.getSingleBehaviorHandler(RenderKitUtils.java:1723)
+	at com.sun.faces.renderkit.RenderKitUtils.renderHandler(RenderKitUtils.java:1816)
+	at com.sun.faces.renderkit.RenderKitUtils.renderOnclick(RenderKitUtils.java:452)
+	at com.sun.faces.renderkit.html_basic.CommandLinkRenderer.renderAsActive(CommandLinkRenderer.java:231)
+	at com.sun.faces.renderkit.html_basic.CommandLinkRenderer.encodeBegin(CommandLinkRenderer.java:125)
+	at javax.faces.component.UIComponentBase.encodeBegin(UIComponentBase.java:869)
+	at org.primefaces.renderkit.CoreRenderer.renderChild(CoreRenderer.java:82)
+	at org.primefaces.renderkit.CoreRenderer.renderChildren(CoreRenderer.java:72)
+	at org.primefaces.component.column.ColumnRenderer.encodeEnd(ColumnRenderer.java:54)
+	at javax.faces.component.UIComponentBase.encodeEnd(UIComponentBase.java:924)
+	at javax.faces.component.UIComponent.encodeAll(UIComponent.java:1863)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeCell(DataTableRenderer.java:1229)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeRow(DataTableRenderer.java:1177)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeRows(DataTableRenderer.java:1081)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeTbody(DataTableRenderer.java:1017)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeTbody(DataTableRenderer.java:970)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeRegularTable(DataTableRenderer.java:363)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeMarkup(DataTableRenderer.java:325)
+	at org.primefaces.component.datatable.DataTableRenderer.encodeEnd(DataTableRenderer.java:92)
+	at javax.faces.component.UIComponentBase.encodeEnd(UIComponentBase.java:924)
+	at javax.faces.component.UIComponent.encodeAll(UIComponent.java:1863)
+	at javax.faces.render.Renderer.encodeChildren(Renderer.java:176)
+	at javax.faces.component.UIComponentBase.encodeChildren(UIComponentBase.java:894)
+	at javax.faces.component.UIComponent.encodeAll(UIComponent.java:1856)
+	at javax.faces.component.UIComponent.encodeAll(UIComponent.java:1859)
+	at javax.faces.component.UIComponent.encodeAll(UIComponent.java:1859)
+	at com.sun.faces.application.view.FaceletViewHandlingStrategy.renderView(FaceletViewHandlingStrategy.java:458)
+	at com.sun.faces.application.view.MultiViewHandler.renderView(MultiViewHandler.java:134)
+	at javax.faces.application.ViewHandlerWrapper.renderView(ViewHandlerWrapper.java:337)
+	at javax.faces.application.ViewHandlerWrapper.renderView(ViewHandlerWrapper.java:337)
+	at javax.faces.application.ViewHandlerWrapper.renderView(ViewHandlerWrapper.java:337)
+	at com.sun.faces.lifecycle.RenderResponsePhase.execute(RenderResponsePhase.java:120)
+	at com.sun.faces.lifecycle.Phase.doPhase(Phase.java:101)
+	at com.sun.faces.lifecycle.LifecycleImpl.render(LifecycleImpl.java:219)
+	at javax.faces.webapp.FacesServlet.service(FacesServlet.java:647)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:269)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.boot.web.filter.ApplicationContextHeaderFilter.doFilterInternal(ApplicationContextHeaderFilter.java:55)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.ocpsoft.rewrite.servlet.RewriteFilter.doFilter(RewriteFilter.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.primefaces.webapp.filter.FileUploadFilter.doFilter(FileUploadFilter.java:78)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:317)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:116)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:91)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:114)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:84)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:111)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:170)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:200)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:82)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:214)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:185)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:346)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:262)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.apache.catalina.core.ApplicationDispatcher.invoke(ApplicationDispatcher.java:719)
+	at org.apache.catalina.core.ApplicationDispatcher.processRequest(ApplicationDispatcher.java:465)
+	at org.apache.catalina.core.ApplicationDispatcher.doForward(ApplicationDispatcher.java:390)
+	at org.apache.catalina.core.ApplicationDispatcher.forward(ApplicationDispatcher.java:317)
+	at org.ocpsoft.rewrite.servlet.impl.HttpRewriteResultHandler.handleResult(HttpRewriteResultHandler.java:41)
+	at org.ocpsoft.rewrite.servlet.RewriteFilter.rewrite(RewriteFilter.java:268)
+	at org.ocpsoft.rewrite.servlet.RewriteFilter.doFilter(RewriteFilter.java:188)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.boot.actuate.trace.WebRequestTraceFilter.doFilterInternal(WebRequestTraceFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.primefaces.webapp.filter.FileUploadFilter.doFilter(FileUploadFilter.java:78)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:317)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:127)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:91)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:114)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:137)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:111)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:170)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:200)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:64)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:105)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:56)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:214)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:177)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:346)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:262)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:99)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.HttpPutFormContentFilter.doFilterInternal(HttpPutFormContentFilter.java:105)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.HiddenHttpMethodFilter.doFilterInternal(HiddenHttpMethodFilter.java:81)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:197)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.springframework.boot.actuate.autoconfigure.MetricsFilter.doFilterInternal(MetricsFilter.java:106)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:217)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:184)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:199)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:105)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:506)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:140)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:79)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:87)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:361)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:1080)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:75)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:757)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.run(NioEndpoint.java:1515)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.lang.Thread.run(Thread.java:748)
+2017-08-17 18:33:15,099 230848 [http-nio-8557-exec-6] INFO  c.c.e.w.c.SettlementSchemeMB-:79 - *** Initializing Settlement Scheme Object ***
+2017-08-17 18:33:15,101 230850 [http-nio-8557-exec-6] INFO  c.c.e.w.c.SettlementSchemeMB-:81 - *** Settlement Scheme Initialized ***
+2017-08-17 18:33:15,102 230851 [http-nio-8557-exec-6] INFO  c.c.e.w.c.SettlementSchemeMB-:274 - *** Build Dropdown for Settlement Strategy ***
+2017-08-17 18:33:15,102 230851 [http-nio-8557-exec-6] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:110 - *** Retrieving Strategy (ies) ***
+2017-08-17 18:33:15,105 230854 [http-nio-8557-exec-6] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:112 - *** Finished Retrieving Strategy (ies) 2 ***
+2017-08-17 18:33:15,108 230857 [http-nio-8557-exec-6] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:382 - *** Retrieving Settlement Scheme(s) ***
+2017-08-17 18:33:15,110 230859 [http-nio-8557-exec-6] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:384 - *** Finished Retrieving Settlement Scheme(s) 1 ***
+2017-08-17 18:33:15,142 230891 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:33:15,145 230894 [http-nio-8557-exec-6] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:33:28,429 244178 [http-nio-8557-exec-2] INFO  c.c.e.w.c.SettlementSchemeMB-:99 - *** Initializing Beneficiary Settlement Scheme Object ***
+2017-08-17 18:33:28,430 244179 [http-nio-8557-exec-2] INFO  c.c.e.w.c.SettlementSchemeMB-:101 - *** Beneficiary Settlement Scheme Initialized ***
+***Initializing Beneficiary Settlement Scheme List ***
+2017-08-17 18:33:28,430 244179 [http-nio-8557-exec-2] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:508 - *** Retrieving Beneficiary Settlement Scheme(s) ***
+2017-08-17 18:33:28,511 244260 [http-nio-8557-exec-2] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:511 - *** Finished Retrieving Beneficiary Settlement Schemes) {} ***
+2017-08-17 18:33:37,133 252882 [http-nio-8557-exec-6] INFO  c.c.e.w.c.SettlementSchemeMB-:207 - *** Editing Settlement Scheme with name Premium from Occupier Liability ***
+2017-08-17 18:35:20,895 356644 [http-nio-8557-exec-3] INFO  c.c.e.w.c.SettlementSchemeMB-:139 - *** Updating Settlement Scheme ***
+2017-08-17 18:35:20,925 356674 [http-nio-8557-exec-3] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:357 - ***** About Updating Settlement Scheme Details ******
+2017-08-17 18:35:21,057 356806 [http-nio-8557-exec-3] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:364 - *** Finished Updating Settlement Scheme Details ***
+2017-08-17 18:35:21,068 356817 [http-nio-8557-exec-3] INFO  c.c.e.w.c.SettlementSchemeMB-:79 - *** Initializing Settlement Scheme Object ***
+2017-08-17 18:35:21,070 356819 [http-nio-8557-exec-3] INFO  c.c.e.w.c.SettlementSchemeMB-:81 - *** Settlement Scheme Initialized ***
+2017-08-17 18:35:21,072 356821 [http-nio-8557-exec-3] INFO  c.c.e.w.c.SettlementSchemeMB-:274 - *** Build Dropdown for Settlement Strategy ***
+2017-08-17 18:35:21,073 356822 [http-nio-8557-exec-3] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:110 - *** Retrieving Strategy (ies) ***
+2017-08-17 18:35:21,081 356830 [http-nio-8557-exec-3] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:112 - *** Finished Retrieving Strategy (ies) 2 ***
+2017-08-17 18:35:35,874 371623 [http-nio-8557-exec-1] INFO  c.c.e.w.c.SettlementSchemeMB-:99 - *** Initializing Beneficiary Settlement Scheme Object ***
+2017-08-17 18:35:35,875 371624 [http-nio-8557-exec-1] INFO  c.c.e.w.c.SettlementSchemeMB-:101 - *** Beneficiary Settlement Scheme Initialized ***
+***Initializing Beneficiary Settlement Scheme List ***
+2017-08-17 18:35:35,876 371625 [http-nio-8557-exec-1] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:508 - *** Retrieving Beneficiary Settlement Scheme(s) ***
+2017-08-17 18:35:35,879 371628 [http-nio-8557-exec-1] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:511 - *** Finished Retrieving Beneficiary Settlement Schemes) {} ***
+2017-08-17 18:35:36,998 372747 [http-nio-8557-exec-5] INFO  c.c.e.w.c.SettlementSchemeMB-:99 - *** Initializing Beneficiary Settlement Scheme Object ***
+2017-08-17 18:35:37,000 372749 [http-nio-8557-exec-5] INFO  c.c.e.w.c.SettlementSchemeMB-:101 - *** Beneficiary Settlement Scheme Initialized ***
+***Initializing Beneficiary Settlement Scheme List ***
+2017-08-17 18:35:37,002 372751 [http-nio-8557-exec-5] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:508 - *** Retrieving Beneficiary Settlement Scheme(s) ***
+2017-08-17 18:35:37,009 372758 [http-nio-8557-exec-5] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:511 - *** Finished Retrieving Beneficiary Settlement Schemes) {} ***
+2017-08-17 18:36:00,361 396110 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:36:00,364 396113 [http-nio-8557-exec-7] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:36:17,494 413243 [http-nio-8557-exec-2] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:77 - *** Evaluating Agent with Status ***
+2017-08-17 18:36:17,495 413244 [http-nio-8557-exec-2] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:80 - *** Evaluated Agent with Status PENDING ***
+2017-08-17 18:36:17,531 413280 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:36:17,536 413285 [http-nio-8557-exec-2] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:36:24,798 420547 [http-nio-8557-exec-1] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:77 - *** Evaluating Agent with Status ***
+2017-08-17 18:36:24,800 420549 [http-nio-8557-exec-1] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:80 - *** Evaluated Agent with Status REVIEWED ***
+2017-08-17 18:36:24,822 420571 [http-nio-8557-exec-1] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:36:24,826 420575 [http-nio-8557-exec-1] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:36:38,497 434246 [http-nio-8557-exec-3] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 18:36:38,523 434272 [http-nio-8557-exec-3] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:36:38,526 434275 [http-nio-8557-exec-3] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:36:47,425 443174 [http-nio-8557-exec-10] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 18:36:47,451 443200 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:36:47,454 443203 [http-nio-8557-exec-10] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:36:56,821 452570 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:36:56,824 452573 [http-nio-8557-exec-4] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:37:09,738 465487 [http-nio-8557-exec-6] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 18:37:09,758 465507 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:37:09,760 465509 [http-nio-8557-exec-6] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:37:23,750 479499 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/plugins.css, from library, vanilla-layout.
+2017-08-17 18:37:23,752 479501 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/main.css, from library, vanilla-layout.
+2017-08-17 18:37:23,754 479503 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/responsive.css, from library, vanilla-layout.
+2017-08-17 18:37:23,756 479505 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/menu.css, from library, vanilla-layout.
+2017-08-17 18:37:23,758 479507 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/styles.css, from library, vanilla-layout.
+2017-08-17 18:37:23,771 479520 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:37:23,806 479555 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, js/script.js, from library, vanilla-layout.
+2017-08-17 18:37:23,823 479572 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,825 479574 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,826 479575 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,828 479577 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,829 479578 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,876 479625 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,877 479626 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,878 479627 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,880 479629 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,888 479637 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,900 479649 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,901 479650 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,903 479652 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,904 479653 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:23,906 479655 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:24,059 479808 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:24,061 479810 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:24,067 479816 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:24,068 479817 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:24,070 479819 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,849 498598 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/plugins.css, from library, vanilla-layout.
+2017-08-17 18:37:42,850 498599 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/main.css, from library, vanilla-layout.
+2017-08-17 18:37:42,852 498601 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/responsive.css, from library, vanilla-layout.
+2017-08-17 18:37:42,854 498603 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/menu.css, from library, vanilla-layout.
+2017-08-17 18:37:42,856 498605 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/styles.css, from library, vanilla-layout.
+2017-08-17 18:37:42,868 498617 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:37:42,882 498631 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, js/script.js, from library, vanilla-layout.
+2017-08-17 18:37:42,900 498649 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,901 498650 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,904 498653 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,917 498666 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,923 498672 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,973 498722 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,976 498725 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,977 498726 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,978 498727 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,979 498728 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,985 498734 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,986 498735 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,988 498737 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,989 498738 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:42,991 498740 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:43,099 498848 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:43,099 498848 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:43,100 498849 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:43,101 498850 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:37:43,102 498851 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,698 626447 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/plugins.css, from library, vanilla-layout.
+2017-08-17 18:39:50,703 626452 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/main.css, from library, vanilla-layout.
+2017-08-17 18:39:50,705 626454 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/responsive.css, from library, vanilla-layout.
+2017-08-17 18:39:50,707 626456 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/menu.css, from library, vanilla-layout.
+2017-08-17 18:39:50,709 626458 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, css/styles.css, from library, vanilla-layout.
+2017-08-17 18:39:50,722 626471 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:39:50,734 626483 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, js/script.js, from library, vanilla-layout.
+2017-08-17 18:39:50,750 626499 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,751 626500 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,753 626502 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,760 626509 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,761 626510 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,811 626560 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,813 626562 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,814 626563 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,817 626566 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,819 626568 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,827 626576 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,828 626577 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,829 626578 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,831 626580 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,832 626581 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,942 626691 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,943 626692 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,944 626693 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,945 626694 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:39:50,946 626695 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:40:34,041 669790 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:40:34,057 669806 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, js/script.js, from library, vanilla-layout.
+2017-08-17 18:40:34,124 669873 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:40:34,125 669874 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:40:34,127 669876 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:40:34,128 669877 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:40:34,129 669878 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:40:34,226 669975 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:40:34,227 669976 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:40:34,228 669977 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:40:34,228 669977 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:40:34,229 669978 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:41:12,904 708653 [http-nio-8557-exec-3] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:41:12,916 708665 [http-nio-8557-exec-3] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, js/script.js, from library, vanilla-layout.
+2017-08-17 18:41:12,976 708725 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:41:12,977 708726 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:41:12,978 708727 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:41:12,980 708729 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:41:12,982 708731 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:41:13,083 708832 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:41:13,084 708833 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:41:13,085 708834 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:41:13,086 708835 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:41:13,087 708836 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:42:26,047 781796 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:42:26,058 781807 [http-nio-8557-exec-4] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, js/script.js, from library, vanilla-layout.
+2017-08-17 18:42:26,134 781883 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:42:26,135 781884 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:42:26,136 781885 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:42:26,137 781886 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:42:26,138 781887 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:42:26,235 781984 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:42:26,236 781985 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:42:26,236 781985 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:42:26,237 781986 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:42:26,238 781987 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:01,969 817718 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:43:01,987 817736 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, js/script.js, from library, vanilla-layout.
+2017-08-17 18:43:02,053 817802 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:02,054 817803 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:02,056 817805 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:02,058 817807 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:02,060 817809 [http-nio-8557-exec-7] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:02,155 817904 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:02,156 817905 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:02,156 817905 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:02,157 817906 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:02,158 817907 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:46,027 861776 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:43:46,039 861788 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, js/script.js, from library, vanilla-layout.
+2017-08-17 18:43:46,098 861847 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:46,099 861848 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:46,100 861849 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:46,100 861849 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:46,101 861850 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:46,214 861963 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:46,215 861964 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:46,216 861965 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:46,217 861966 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:46,219 861968 [http-nio-8557-exec-8] WARN  j.e.r.webcontainer.jsf.application-:537 - JSF1064: Unable to find or serve resource, /WEB-INF/faces-views/public/RES_NOT_FOUND.xhtml.
+2017-08-17 18:43:47,341 863090 [http-nio-8557-exec-2] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 18:43:47,369 863118 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:43:47,371 863120 [http-nio-8557-exec-2] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:44:12,983 888732 [http-nio-8557-exec-5] INFO  c.c.e.w.c.SettlementSchemeMB-:79 - *** Initializing Settlement Scheme Object ***
+2017-08-17 18:44:12,984 888733 [http-nio-8557-exec-5] INFO  c.c.e.w.c.SettlementSchemeMB-:81 - *** Settlement Scheme Initialized ***
+2017-08-17 18:44:12,984 888733 [http-nio-8557-exec-5] INFO  c.c.e.w.c.SettlementSchemeMB-:274 - *** Build Dropdown for Settlement Strategy ***
+2017-08-17 18:44:12,985 888734 [http-nio-8557-exec-5] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:110 - *** Retrieving Strategy (ies) ***
+2017-08-17 18:44:12,989 888738 [http-nio-8557-exec-5] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:112 - *** Finished Retrieving Strategy (ies) 2 ***
+2017-08-17 18:44:12,992 888741 [http-nio-8557-exec-5] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:382 - *** Retrieving Settlement Scheme(s) ***
+2017-08-17 18:44:12,997 888746 [http-nio-8557-exec-5] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:384 - *** Finished Retrieving Settlement Scheme(s) 1 ***
+2017-08-17 18:44:13,016 888765 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:44:13,018 888767 [http-nio-8557-exec-5] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:44:21,348 897097 [http-nio-8557-exec-3] INFO  c.c.e.w.c.BeneficiaryTypeMB-:77 - *** Initializing New Beneficiary Type Object ***
+2017-08-17 18:44:21,349 897098 [http-nio-8557-exec-3] INFO  c.c.e.w.c.BeneficiaryTypeMB-:79 - *** Finished Initializing New Beneficiary Type Object***
+2017-08-17 18:44:21,350 897099 [http-nio-8557-exec-3] INFO  c.c.e.w.c.BeneficiaryTypeMB-:63 - *** Retrieving Beneficiary Types ***
+2017-08-17 18:44:21,350 897099 [http-nio-8557-exec-3] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:291 - *** Retrieving Beneficiary Type(s) ***
+2017-08-17 18:44:21,356 897105 [http-nio-8557-exec-3] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:293 - *** Finished Retrieving Beneficiary Type(s) 2 ***
+2017-08-17 18:44:21,360 897109 [http-nio-8557-exec-3] INFO  c.c.e.w.c.BeneficiaryTypeMB-:70 - *** Retrieved 2 beneficiary types ***
+2017-08-17 18:44:21,379 897128 [http-nio-8557-exec-3] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:44:21,382 897131 [http-nio-8557-exec-3] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:44:28,806 904555 [http-nio-8557-exec-5] INFO  c.c.e.w.c.SettlementStrategyMB-:75 - *** Initializing New Settlement Strategy Object ***
+2017-08-17 18:44:28,806 904555 [http-nio-8557-exec-5] INFO  c.c.e.w.c.SettlementStrategyMB-:77 - *** Finished Initializing New Settlement Strategy  Object ***
+2017-08-17 18:44:28,807 904556 [http-nio-8557-exec-5] INFO  c.c.e.w.c.SettlementStrategyMB-:61 - *** Retrieving Settlement Strategies ***
+2017-08-17 18:44:28,807 904556 [http-nio-8557-exec-5] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:110 - *** Retrieving Strategy (ies) ***
+2017-08-17 18:44:28,809 904558 [http-nio-8557-exec-5] INFO  c.c.e.s.c.i.PayeeSharingFormulaOperationServiceImpl-:112 - *** Finished Retrieving Strategy (ies) 2 ***
+2017-08-17 18:44:28,810 904559 [http-nio-8557-exec-5] INFO  c.c.e.w.c.SettlementStrategyMB-:68 - *** Retrieved 2 Settlement Strategies ***
+2017-08-17 18:44:28,828 904577 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:44:28,831 904580 [http-nio-8557-exec-5] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:44:34,872 910621 [http-nio-8557-exec-9] INFO  c.c.e.web.controller.AppUserTypeMB-:89 - *** App User Type Created ***
+2017-08-17 18:44:34,913 910662 [http-nio-8557-exec-9] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:44:34,916 910665 [http-nio-8557-exec-9] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:45:08,182 943931 [http-nio-8557-exec-3] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:77 - *** Evaluating Agent with Status ***
+2017-08-17 18:45:08,183 943932 [http-nio-8557-exec-3] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:80 - *** Evaluated Agent with Status APPROVED ***
+2017-08-17 18:45:08,277 944026 [http-nio-8557-exec-3] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:45:08,280 944029 [http-nio-8557-exec-3] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 18:45:12,080 947829 [http-nio-8557-exec-10] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:77 - *** Evaluating Agent with Status ***
+2017-08-17 18:45:12,081 947830 [http-nio-8557-exec-10] INFO  c.c.e.s.c.i.AgentOperationServiceImpl-:80 - *** Evaluated Agent with Status DECLINED ***
+2017-08-17 18:45:12,108 947857 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 18:45:12,111 947860 [http-nio-8557-exec-10] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 20:43:28,645 8044394 [http-nio-8557-exec-2] INFO  c.c.e.w.c.s.a.WebAppAuthenticationProvider-:41 - 
+*********************************Performing Web Application Authentication  for a@a.com using the AuthenticationProvider
+2017-08-17 20:43:28,646 8044395 [http-nio-8557-exec-2] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:60 - Finding User with the username ...: a@a.com 
+2017-08-17 20:43:28,647 8044396 [http-nio-8557-exec-2] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:118 - Load User with the user name a@a.com
+2017-08-17 20:43:28,656 8044405 [http-nio-8557-exec-2] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:128 - The user with the username a@a.com was found
+2017-08-17 20:43:28,660 8044409 [http-nio-8557-exec-2] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:134 - The AppUserDetail was found for the user with the  username a@a.com
+2017-08-17 20:43:28,661 8044410 [http-nio-8557-exec-2] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:63 - UserDetails user = loadUsersByUsername(userName)
+2017-08-17 20:43:28,674 8044423 [http-nio-8557-exec-2] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:85 - Successful authentication for the user a@a.com
+2017-08-17 20:43:28,674 8044423 [http-nio-8557-exec-2] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:237 -  **************** this is a web request-
+2017-08-17 20:43:28,681 8044430 [http-nio-8557-exec-2] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:256 - applicationUser was found
+2017-08-17 20:43:28,681 8044430 [http-nio-8557-exec-2] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:261 - ...
+password 1,  applicationUser.getPassword() .... $2a$10$d/jStDVW92eFHpgxpLG4secB.wvV3VDgQibrBV7B9BrzrMNdzqihO
+ 
+2017-08-17 20:43:28,794 8044543 [http-nio-8557-exec-2] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:272 - User authentication passed all checks, updating his failedCount to nought
+
+2017-08-17 20:43:28,853 8044602 [http-nio-8557-exec-2] INFO  c.c.e.s.c.s.a.CustomUserDetailsService-:327 - It was fun authenticating this user!
+2017-08-17 20:43:28,855 8044604 [http-nio-8557-exec-2] INFO  c.c.egaming.web.controller.LoginMB-:70 - User a@a.com was Successfully Authenticated and is the Group Document and others
+2017-08-17 20:43:28,938 8044687 [http-nio-8557-exec-3] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 20:43:28,943 8044692 [http-nio-8557-exec-3] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 20:43:42,118 8057867 [http-nio-8557-exec-6] INFO  c.c.e.web.controller.PolicyTypeMB-:86 - *** Policy Type Object Created ***
+2017-08-17 20:43:42,137 8057886 [http-nio-8557-exec-6] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 20:43:42,139 8057888 [http-nio-8557-exec-6] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 20:43:51,089 8066838 [http-nio-8557-exec-10] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 20:43:51,092 8066841 [http-nio-8557-exec-10] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 20:44:06,085 8081834 [http-nio-8557-exec-5] INFO  c.c.e.web.controller.AppUserTypeMB-:89 - *** App User Type Created ***
+2017-08-17 20:44:06,103 8081852 [http-nio-8557-exec-5] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 20:44:06,105 8081854 [http-nio-8557-exec-5] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
+2017-08-17 20:44:26,269 8102018 [http-nio-8557-exec-2] WARN  j.e.r.webcontainer.jsf.application-:528 - JSF1064: Unable to find or serve resource, img/favicon.png, from library, vanilla-layout.
+2017-08-17 20:44:26,271 8102020 [http-nio-8557-exec-2] INFO  c.c.e.w.controller.NotificationsMB-:28 - *** Notifications for ***
