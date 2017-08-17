@@ -136,7 +136,7 @@ spring:
   profiles: olamide
   datasource:
     url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
-    username: olamide
+    username: root
     password: test1234
 # Captcha KEYS
 captcha:
