@@ -113,7 +113,7 @@
                     </div>
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
-                        <p:panel id="newPanel" header="Add/Edit Policy  Type"
+                        <p:panel id="newPanel" header="Add/Edit  License"
                                  rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
                             <div class="card card-w-title half_box">
 
@@ -133,11 +133,19 @@
                                                      requiredMessage="Please enter the Policy Label"
                                                      style="margin-bottom:5px;"/>
 
+                                    <p:outputLabel value="Application Fee:" for="acSimple1" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple1" value="#{policyTypeMB.policyType.applicationFee}"
+                                                 placeholder="i.e.5000"
+                                                 required="true"
+                                                 requiredMessage="Please enter the application fee"
+                                                 style="margin-bottom:5px;"/>
+
+
                                 </p:panelGrid>
 
                                 <div  class="pull-right">
                                     <p:commandButton id="addBtnId" actionListener="#{policyTypeMB.saveNewEntity}"
-                                                     value="Add Policy Type"
+                                                     value="Add license"
                                                      icon="fa fa-plus"
                                                      disabled="#{not (p:ifAllGranted('ROLE_CREATE_POLICY_TYPE'))}"
                                                      update="@form:permID @form:newPanel"

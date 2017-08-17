@@ -102,6 +102,13 @@
                                                      requiredMessage="Please enter the Policy Label"
                                                      style="margin-bottom:5px;"/>
 
+                                        <p:outputLabel value="Application Fee:" for="acSimple1" style="font-weight: bold"/>
+                                        <p:inputText id="acSimple1" value="#{policyTypeMB.policyType.applicationFee}"
+                                                     placeholder="i.e.  5000"
+                                                     required="true"
+                                                     requiredMessage="Please enter the application fee"
+                                                     style="margin-bottom:5px;"/>
+
                                 </p:panelGrid>
                                     <div  class="pull-left">
                                     <p:commandButton id="addBtnId" actionListener="#{policyTypeMB.saveNewEntity}"
