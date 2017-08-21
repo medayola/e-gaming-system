@@ -93,6 +93,7 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
         PolicyType newPolicyType = PolicyType.builder()
                 .name(policyTypeDto.getName())
                 .description(policyTypeDto.getDescription())
+                .applicationFee(policyTypeDto.getApplicationFee())
                 .status(AppConstant.NEW_ENTITY)
                 .build();
 
@@ -120,6 +121,7 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
         PolicyType pt = policyTypeService.dto2Entity(policyTypeDto);
         pt.setName(policyTypeDto.getName());
         pt.setDescription(policyTypeDto.getDescription());
+        pt.setApplicationFee(policyTypeDto.getApplicationFee());
         policyTypeDto.setStatus(AppConstant.SEEN_ENTITY);
 
         try {
