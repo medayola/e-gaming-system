@@ -14,7 +14,7 @@
 
                         <p:menuitem id="om_dashboard" value="Dashboard" icon="fa fa-fw fa-home" actionListener="#{navigationMB.redirectToHome('/welcome')}" ajax="false"/>
 
-                        <p:submenu id="um_customization2" label="Agent Management" icon="fa fa-fw fa-user"
+                        <p:submenu id="um_customization2" label="Operator Management" icon="fa fa-fw fa-user"
                                    rendered="#{(p:ifAllGranted('ROLE_MANAGE_AGENT'))}">
                             <p:menuitem id="menu1" value="Pending Review" icon="fa fa-pencil-square-o"
                                         rendered="#{(p:ifAllGranted('ROLE_MANAGE_PENDING_AGENT_APPLICATION'))}"
@@ -22,7 +22,7 @@
                             <p:menuitem id="menu2" value="Pending Approval" icon="fa fa-pencil-square-o"
                                         rendered="#{(p:ifAllGranted('ROLE_MANAGE_REVIEW_AGENT_APPLICATION'))}"
                                         actionListener="#{navigationMB.redirectToPage('agent/registered/list?rt=FINAL_REVIEW')}" ajax="false"/>
-                            <p:menuitem id="menu3" value="Manage Agent" icon="fa fa-fw fa-users"
+                            <p:menuitem id="menu3" value="Manage Operator" icon="fa fa-fw fa-users"
                                         rendered="false"
                                         actionListener="#{navigationMB.redirectToPage('agent/register/list')}" ajax="false"/>
                         </p:submenu>

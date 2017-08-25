@@ -179,7 +179,7 @@
                     </div>
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
-                        <p:panel id="newPanel-1" header="Available Policy">
+                        <p:panel id="newPanel-1" header="Available license">
 
                             <div class="card card-w-title half_box">
 
@@ -194,10 +194,10 @@
                                         <p:ajax event="rowSelect"   update=":datalist:cartButton" listener="#{policyCartMB.enableButton}"/>
 
                                         <f:facet name="header">
-                                            Buy Policy
+                                            Apply for License
                                         </f:facet>
 
-                                        <p:column headerText="Policy Type" sortBy="#{entity.name}">
+                                        <p:column headerText="License" sortBy="#{entity.name}">
                                             <h:outputText value="#{entity.name}"/>
                                         </p:column>
 
@@ -220,7 +220,7 @@
                                 </p:panelGrid>
 
                                 <p:dialog id="addToCartId" modal="true" widgetVar="addToCart"
-                                          header="Policy Details " draggable="false"
+                                          header="license Details " draggable="false"
                                           width="650"
                                           height="470"
                                           styleClass="fadeInDown animated"

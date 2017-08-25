@@ -46,7 +46,7 @@
                         <div style="width: 100%" class="clearfix">
                             <h1 style="float: left"><i class="fa fa-bank"></i>License</h1>
                             <div class="pull-right search-item clearfix" style="width: 20%">
-                                <p:inputText placeholder="Filter by Bank Code"
+                                <p:inputText placeholder="Filter"
                                              value="#{userDataMB.searchEntry}">
                                     <p:ajax listener="#{userDataMB.filterList}" update="datalist"
                                             event="keyup" />
@@ -78,7 +78,7 @@
                                     User Policy List
                                 </f:facet>
 
-                                <p:column headerText="policy Name" sortBy="#{entity.policyName}">
+                                <p:column headerText="License" sortBy="#{entity.policyName}">
                                     <h:outputText value="#{entity.policyName}"/>
                                 </p:column>
 
