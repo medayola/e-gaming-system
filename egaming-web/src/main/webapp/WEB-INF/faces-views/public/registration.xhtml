@@ -75,7 +75,7 @@
                                 <div class="top-info">
                                     <div class="call">
                                         <h3> CALL US </h3>
-                                        <p> +2348141381197 </p>
+                                        <p> +2347038502918 </p>
                                     </div>
                                     <div class="email">
                                         <h3> EMAIL US </h3>
@@ -108,7 +108,7 @@
                                     <li> <a href="#"> Enugu Gaming Laws</a> </li>
                                     <li> <a href="#"> Rules &amp; Regulations for Betting </a> </li>
                                     <li> <a href="#"> Rules &amp; Regulations for Promotions</a> </li>
-                                    <li> <a href="#"> Rules &amp; Regulations for Operators / Agents </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Proprietors / Agents </a> </li>
                                 </ul>
                             </li>
                             <li class="dropdown"><a href="#" data-toggle="dropdown"> Register
@@ -271,7 +271,7 @@
                                                                          required="true"
                                                                          placeholder="* Nature of Business"
                                                                          style="width: 100%; height: 100%;"
-                                                                         requiredMessage="Please Select an Proprietor">
+                                                                         requiredMessage="Please Select a Proprietor">
                                                             <f:selectItem itemLabel="Select Proprietor" itemValue=""/>
                                                             <f:selectItems value="#{preAgentRegMB.companyTypeMap}"/>
                                                             <f:ajax event="change" update="companyTypeId"
@@ -283,6 +283,8 @@
                                                                  layout="grid"
                                                                  style="width: 100%; margin: 0 auto"
                                                                  rendered="#{preAgentRegMB.preAgentRegDto!=null}">
+
+
                                                         <p:outputLabel value="Company Logo" />
                                                         <p:outputLabel value="" />
 
@@ -394,6 +396,49 @@
                                                 </p:panelGrid>
                                             </p:panel>
                                         </p:tab>
+                                        <p:tab title="Application" >
+                                            <p:panel id="appFormId"  header="Application for Licence Issuance" style="margin-top: 1%; height: 100px">
+
+                                                <p:panelGrid id="display3" columns="2"  styleClass="ui-panelgrid-blank"
+                                                             columnClasses="ui-grid-col-6,ui-grid-col-6"
+                                                             rendered="#{preAgentRegMB.preAgentRegDto!=null}" >
+                                                    <p:outputLabel value="Select Application  #{(preAgentRegMB.preAgentRegId eq '8F794BCC_339F')?'' : ''}"
+                                                                   for="categoryId" />
+
+                                                    <p:selectOneMenu id="categoryId"
+                                                                     value="#{preAgentRegMB.policyId}"
+                                                                     required="true"
+                                                                     placeholder="* categoryId"
+                                                                     style="width: 100%;"
+                                                                     requiredMessage="Select Application">
+                                                        <f:selectItem itemLabel="Select" itemValue=""/>
+                                                        <f:selectItems value="#{preAgentRegMB.policyTypeMap}"/>
+                                                        <p:ajax event="change" update="categoryId amtId"
+                                                                listener="#{preAgentRegMB.onPolicyTypeSelected}"/>
+                                                    </p:selectOneMenu>
+
+
+
+
+                                                </p:panelGrid>
+
+                                                <div>
+                                                    <p:outputPanel  id="amtId">
+                                                        <p:outputLabel value="Amount:"/>
+                                                        <p:spacer/><p:spacer/><p:spacer/>
+                                                        <p:outputLabel value="#{preAgentRegMB.policyType.applicationFee}" >
+                                                            <f:convertNumber pattern="#,###,###" />
+                                                        </p:outputLabel>
+                                                    </p:outputPanel>
+                                                </div>
+
+
+
+                                            </p:panel>
+
+
+
+                                        </p:tab>
                                         <p:tab title="Attachment" rendered="#{not empty preAgentRegMB.customAttachmentDtoList}">
                                             <p:panel id="attachmentId" header="Requirement" >
                                                 <p style="margin: 2% 0px ">
@@ -451,6 +496,7 @@
 
                                             </p:panel>
                                         </p:tab>
+
                                         <p:tab title="Confirmation">
                                             <p style="margin: 2% 0px ">
                                                 Please review and confirm the information you are about to submit.
@@ -555,22 +601,67 @@
                                                             </p:dataTable>
                                                         </p:panel>
                                                     </div>
+                                                    <div class="ui-g-12 ui-md-6 card">
+                                                        <p:panel header="Payment Details">
+                                                            <p:panelGrid columns="2"  styleClass="ui-panelgrid-blank"
+                                                                         columnClasses="ui-grid-col-6,ui-grid-col-6"
+                                                                         style="width: 100%; margin: 0 auto" >
+
+                                                                <p:outputLabel value="Application For Issuance" />
+                                                                <p:outputLabel value="#{preAgentRegMB.policyType.name}"
+                                                                               style="font-weight: 100" />
+
+                                                                <p:outputLabel value="Amount" />
+                                                                <p:outputLabel value="#{preAgentRegMB.policyType.applicationFee}"
+                                                                               style="font-weight: 100"/>
+
+
+                                                            </p:panelGrid>
+                                                        </p:panel>
+                                                    </div>
                                                 </div>
                                             </div>
 
                                             <div class="pull-right">
-
                                                 <p:commandButton id="createAgentId" value=" Submit "
                                                                  actionListener="#{preAgentRegMB.saveNewEntity}"
                                                                  process="@form"
-                                                                 style="margin-bottom:10px;" >
+                                                                 style="margin-bottom:10px;"
+                                                                 oncomplete="PF('selectPaymentDialog1').show()">
 
                                                     <p:confirm header="Registration Confirm "
                                                                message="Are you sure you want to register?" icon="fa fa-warning" />
+
                                                 </p:commandButton>
 
                                             </div>
                                         </p:tab>
+                                        <!--<p:tab title="Payment">-->
+                                            <!--<p style="margin: 2% 0px ">-->
+                                                <!--Application Fee of <strong>2000</strong> Naira-->
+                                            <!--</p>-->
+
+
+
+                                            <!--<h:form id="initLoginId"-->
+                                                    <!--prependId="false"-->
+                                                    <!--styleClass="form-horizontal reg_form mb-20">-->
+                                                <!--<p:outputPanel id="testId1">-->
+                                                    <!--<p:commandButton value="Pay" id="payButton"-->
+                                                                     <!--update="addPayScr2"-->
+                                                                     <!--actionListener="#{preAgentRegMB.initNewLogin}"-->
+                                                                     <!--oncomplete="PF('selectPaymentDialog1').show()"-->
+                                                                     <!--process="@this"-->
+                                                    <!--/>-->
+                                                <!--</p:outputPanel>-->
+                                            <!--</h:form>-->
+
+                                            <!--<ui:include src="payment-dialog1.xhtml"/>-->
+
+
+
+
+                                        <!--</p:tab>-->
                                     </p:wizard>
 
 

@@ -262,7 +262,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
 
     @Override
     public Optional<PaymentOptionDto> createPaymentOption(Optional<PaymentOptionDto> paymentOptionDto, CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
-        if(!paymentOptionDto.isPresent() || paymentOptionDto.get().getId() == null)
+        if(!paymentOptionDto.isPresent() )
             throw new ModelAlreadyExistException("", "Invalid Option was selected!");
 
         LOGGER.info("trying to fetch the payment Option:{}"+ paymentOptionDto.get().getId());

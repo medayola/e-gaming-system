@@ -39,6 +39,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
     @Autowired private AgentTypeService agentTypeService;
     @Autowired private BankService bankService;
     @Autowired private CompanyTypeService companyTypeService;
+    @Autowired private PolicyTypeService policyTypeService;
 
     @Value("${fa.icon}")
     private String fontAwesomeIcon;
@@ -125,6 +126,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
         preAgentReg.setPhoneNumber(preAgentRegDto.getPhoneNumber());
         preAgentReg.setAddress(preAgentRegDto.getAddress());
         preAgentReg.setBank(bank);
+       // preAgentReg.setPolicyType(policyTypeService.findByID(preAgentRegDto.getPolicyId()));
         preAgentReg.setAccntNumber(preAgentRegDto.getAccntNumber());
         preAgentReg.setAccountName(preAgentRegDto.getAccountName());
         preAgentReg.setBvn(preAgentRegDto.getBvn());
@@ -239,6 +241,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
                 .phoneNumber(preAgentRegDto.getPhoneNumber())
                 .address(preAgentRegDto.getAddress())
                 .bank(bankService.findByID(preAgentRegDto.getBankId()))
+           //     .policyType(processPolicyType(preAgentRegDto))
                 .accntNumber(preAgentRegDto.getAccntNumber())
                 .accountName(preAgentRegDto.getAccountName())
                 .bvn(preAgentRegDto.getBvn())
@@ -515,6 +518,26 @@ public class AgentOperationServiceImpl implements AgentOperationService {
             LOGGER.error("Error Creating New Operator Type {}",e.getLocalizedMessage());
         }
     }
+
+//    private PolicyType processPolicyType(PreAgentRegDto agentRegDto) {
+//        if(agentRegDto.getPolicyId() == null || agentRegDto.getPolicyId().isEmpty()) {
+//            createPolicyType(agentRegDto);
+//            return null;
+//        }
+//        return policyTypeService.findByID(agentRegDto.getPolicyId());
+//    }
+//
+//    private void createPolicyType(PreAgentRegDto agentRegDto) {
+//        PolicyType ct = PolicyType.builder()
+//                .name(agentRegDto.getPolicyName())
+//                .applicationFee(agentRegDto.getApplicationFee())
+//                .build();
+//        try { policyTypeService.saveNew(ct, null); } catch (Exception e) {
+//            LOGGER.error("Error Creating New Operator Type {}",e.getLocalizedMessage());
+//        }
+//    }
+//
+
 
 
 }

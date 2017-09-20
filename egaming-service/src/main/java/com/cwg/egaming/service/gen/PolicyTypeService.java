@@ -19,15 +19,16 @@ import java.util.Collection;
 @Transactional
 public interface PolicyTypeService extends AbstractService<PolicyType, String> {
 
-	 PolicyTypeRepository getRepository();
 
-	 PolicyType getNewWithDefaults();
+	PolicyTypeRepository getRepository();
 
-	 PolicyTypeDto entity2DTO(PolicyType entity);
+	PolicyType getNewWithDefaults();
 
-	 Collection<PolicyTypeDto> entities2DTOs(Collection<PolicyType> entities);
+	PolicyTypeDto entity2DTO(PolicyType entity);
 
-	 PolicyType dto2Entity(PolicyTypeDto dto);
+	Collection<PolicyTypeDto> entities2DTOs(Collection<PolicyType> entities);
 
-     Collection<PolicyType> dtos2Entities(Collection<PolicyTypeDto> dtos);
+	PolicyType dto2Entity(PolicyTypeDto dto);
+
+	Collection<PolicyType> dtos2Entities(Collection<PolicyTypeDto> dtos);
 } 

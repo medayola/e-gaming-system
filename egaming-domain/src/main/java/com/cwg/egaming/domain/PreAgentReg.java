@@ -36,6 +36,7 @@ public class PreAgentReg  implements java.io.Serializable, AbstractEntity<String
     @Version
     @Column(name="version", nullable=false)
     private long version;
+
  
     @ManyToOne(fetch=FetchType.LAZY)    
     @JoinColumn(name="status_id")
@@ -44,8 +45,12 @@ public class PreAgentReg  implements java.io.Serializable, AbstractEntity<String
     @ManyToOne(fetch=FetchType.LAZY)    
     @JoinColumn(name="bank_id")
     private Bank bank;
- 
-    
+
+//    @ManyToOne(fetch=FetchType.LAZY)
+//    @JoinColumn(name="policy_id")
+//    private PolicyType policyType;
+
+
     @Column(name="profile_name")
     private String profileName;
 
@@ -61,6 +66,8 @@ public class PreAgentReg  implements java.io.Serializable, AbstractEntity<String
     
     @Column(name="staff_strength")
     private String staffStrength;
+
+
  
     
     @Column(name="registered_capital", precision=18)

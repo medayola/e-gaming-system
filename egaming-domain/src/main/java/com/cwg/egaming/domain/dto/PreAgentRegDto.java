@@ -30,6 +30,9 @@ public class PreAgentRegDto implements java.io.Serializable {
 	 private  String rcNo;
 	 private  String staffStrength;
      private  String bankId;
+//     private  String policyName;
+//     private String policyId;
+//     private BigDecimal applicationFee;
 	 private  String id;
      private  String agentRegStatusId;
 	 private  Long noOfBranches;
@@ -56,6 +59,8 @@ public class PreAgentRegDto implements java.io.Serializable {
 	 private  String bankName;
 	 private  String bankCode;
 
+
+
 	public PreAgentRegDto(){}
 
 	@Override
@@ -65,9 +70,12 @@ public class PreAgentRegDto implements java.io.Serializable {
 			", rcNo= " + rcNo + 
 			", staffStrength= " + staffStrength + 
             ", bankId= " + bankId + 
-			", id= " + id + 
-            ", agentRegStatusId= " + agentRegStatusId + 
-			", noOfBranches= " + noOfBranches + 
+			", id= " + id +
+//				", policyId = " + policyId +
+//				", policyName = " + policyName +
+//				", applicationFee = " + applicationFee +
+				", agentRegStatusId= " + agentRegStatusId +
+			", noOfBranches= " + noOfBranches +
 			", phoneNumber= " + phoneNumber + 
 			", website= " + website + 
 			", registeredCapital= " + registeredCapital + 

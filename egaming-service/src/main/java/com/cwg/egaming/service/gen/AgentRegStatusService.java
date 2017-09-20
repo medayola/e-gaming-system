@@ -19,15 +19,15 @@ import java.util.Collection;
 @Transactional
 public interface AgentRegStatusService extends AbstractService<AgentRegStatus, String> {
 
-	 AgentRegStatusRepository getRepository();
+	AgentRegStatusRepository getRepository();
 
-	 AgentRegStatus getNewWithDefaults();
+	AgentRegStatus getNewWithDefaults();
 
-	 AgentRegStatusDto entity2DTO(AgentRegStatus entity);
+	AgentRegStatusDto entity2DTO(AgentRegStatus entity);
 
-	 Collection<AgentRegStatusDto> entities2DTOs(Collection<AgentRegStatus> entities);
+	Collection<AgentRegStatusDto> entities2DTOs(Collection<AgentRegStatus> entities);
 
-	 AgentRegStatus dto2Entity(AgentRegStatusDto dto);
+	AgentRegStatus dto2Entity(AgentRegStatusDto dto);
 
-     Collection<AgentRegStatus> dtos2Entities(Collection<AgentRegStatusDto> dtos);
+	Collection<AgentRegStatus> dtos2Entities(Collection<AgentRegStatusDto> dtos);
 } 

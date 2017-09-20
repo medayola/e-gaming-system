@@ -36,8 +36,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     private  static final String CUSTOM_ENTITY_URL = "/app/setting/policy/type?id=";
     private static final String POLICY_URL = "/policy/buyPolicy";
 
-    @Autowired
-    PolicyOperationService policyTypeService;
+    @Autowired PolicyOperationService policyTypeService;
 
     @Getter@Setter private PolicyTypeDto policyType;
     @Getter@Setter private PolicyTypeDto selectedPolicyType;

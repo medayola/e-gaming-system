@@ -32,7 +32,7 @@ import java.util.*;
 public class PaymentOptionMB extends BaseBackingBean implements Serializable {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PaymentOptionMB.class);
-    private static final String ENTITY_URL = "/app/setting/payment/payment-option";
+    private static final String ENTITY_URL = "/app/setting/payment/option";
 
     @Autowired
     PaymentOptionService paymentOptionService;
@@ -105,7 +105,7 @@ public class PaymentOptionMB extends BaseBackingBean implements Serializable {
                                 getCurrentAppUserDto());
                 if (entity.isPresent()) {
                     addInfoMessage("The New Payment Option Details was Successfully saved!");
-                    redirectToPage("strategy");
+                    redirectToPage("option");
                 } else addErrorMessage("Error Creating new Payment Option!");
             } catch (ModelAlreadyExistException maee) {
                 maee.printStackTrace();
@@ -125,7 +125,7 @@ public class PaymentOptionMB extends BaseBackingBean implements Serializable {
                                 getCurrentAppUserDto());
                 if (entity != null) {
                     addInfoMessage("The PaymentOption Details was Successfully Updated!");
-                    redirectToPage("paymentOption");
+                    redirectToPage("option");
                 }
 
             } catch (Exception e) {

@@ -142,7 +142,7 @@
                                     <h:outputText value="#{entity.policyName}"/>
                                 </p:column>
 
-                                <p:column headerText="Premium" sortBy="#{entity.policyAmount}">
+                                <p:column headerText="Amount" sortBy="#{entity.policyAmount}">
                                     <h:outputText value="#{entity.policyAmount}"/>
                                 </p:column>
 
@@ -161,7 +161,9 @@
 
                         </div>
 
-                        <h:form id="initLoginId" prependId="false" styleClass="form-horizontal reg_form mb-20">
+                        <h:form id="initLoginId"
+                                prependId="false"
+                                styleClass="form-horizontal reg_form mb-20">
                             <p:outputPanel id="testId">
                                 <p:commandButton value="Checkout" id="checkButton"
                                                  rendered="#{not empty policyCartMB.policyCart}"

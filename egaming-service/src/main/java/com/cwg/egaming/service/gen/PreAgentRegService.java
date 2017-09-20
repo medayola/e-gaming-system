@@ -35,6 +35,8 @@ public interface PreAgentRegService extends AbstractService<PreAgentReg, String>
 
     PreAgentReg saveNew(PreAgentReg preAgentReg);
 
+
+
     Optional<List<PreAgentRegDto>> retrieveAgentByCompanyType(String companyTypeId);
 
 } 
