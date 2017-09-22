@@ -107,7 +107,8 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
            try {
                Optional<Map<String, List<FormField>>> objectMap = paymentOperationService
                        .processPaymentViaPaymentProcessor(customerProductDetailsDto,
-                               selectedPaymentOptionDto, getCurrentAppUserDto());
+                               selectedPaymentOptionDto, getCurrentAppUserDTO());
+               LOGGER.info(" am here {} ", getCurrentAppUserDTO());
                if(!objectMap.isPresent()) {
                    addErrorMessage("The Selected Payment Processing Channel could not compete the transaction");
                    return;

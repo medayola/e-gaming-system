@@ -45,6 +45,8 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
         List<PolicyTypeDto> policyTypeDtos =
                 (List<PolicyTypeDto>) policyTypeService.entities2DTOs(policyTypeList);
 
+        LOGGER.info(" policy type  ");
+
         return Optional.of(policyTypeDtos);
     }
 

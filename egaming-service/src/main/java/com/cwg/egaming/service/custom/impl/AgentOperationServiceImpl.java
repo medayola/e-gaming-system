@@ -361,6 +361,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
 
         if(bankList.isEmpty())
             return new ArrayList<>();
+        LOGGER.info("retrieve all bank ");
 
         return (List<BankDto>) bankService.entities2DTOs(bankList);
     }
@@ -374,7 +375,10 @@ public class AgentOperationServiceImpl implements AgentOperationService {
         if(companyTypeList.isEmpty())
             return new ArrayList<>();
 
+        LOGGER.info(" fetching all company ");
+
         return (List<CompanyTypeDto>) companyTypeService.entities2DTOs(companyTypeList);
+
     }
 
     @Override

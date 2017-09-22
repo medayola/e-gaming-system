@@ -1,5 +1,6 @@
 package com.cwg.egaming.web.controller;
 
+import com.cwg.egaming.domain.dto.ApplicationFormDto;
 import com.cwg.egaming.domain.dto.CartDto;
 import com.cwg.egaming.domain.dto.PolicyTypeDto;
 import com.cwg.egaming.domain.dto.SignInDto;
@@ -73,6 +74,8 @@ public class PolicyCartMB extends BaseBackingBean implements Serializable{
     @Getter@Setter private boolean  readOnlyFlag = true;
     @Getter@Setter private String policyCartCode;
     @Getter@Setter private SignInDto signInDto;
+    @Getter@Setter private ApplicationFormDto applicationFormDto;
+
 
     private String groupName;
     @Getter@Setter private boolean authenticated = false;
@@ -184,6 +187,38 @@ public class PolicyCartMB extends BaseBackingBean implements Serializable{
             }
         }
 
+    }
+
+    public void makePayment(){
+        try {
+            if(applicationFormDto != null) {
+                CustomerDetailDto customerDetailDto = CustomerDetailDto.builder()
+                        .customerId(getCurrentAppUserDto().getCurrentUserId())
+                        .customerName(getCurrentAppUserDto().getFirstname()+" "+getCurrentAppUserDto().getLastname())
+                        .customerPhone(getCurrentAppUserDto().getAppUser().getAppUserDetail().getPhoneNumber())
+                        .customerEmail((getCurrentAppUserDto().getAppUser() != null)?getCurrentAppUserDto().getAppUser().getEmail():"")
+                        .build();
+
+                ProductDetailDto productDetailDto = ProductDetailDto.builder()
+                        .productId(applicationFormDto.getId())
+                        .productCode(applicationFormDto.getReferenceCode())
+                        .productDescription(applicationFormDto.getDocumentTypeName())
+                        .productName(applicationFormDto.getDocumentTypeName())
+                        .productPrice(applicationFormDto.getAmount())
+                        .build();
+
+                CustomerProductDetailsDto cpdd = CustomerProductDetailsDto.builder()
+                        .customerDetails(customerDetailDto)
+                        .productDetails(productDetailDto)
+                        .build();
+
+                addToSession(applicationFormDto.getId(), cpdd);
+                redirect("/pay/option?cref="+applicationFormDto.getId()); // Encode and encrypt the form id
+            }
+            LOGGER.info("Application Form Id: {}", applicationFormDto);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     /*************************************************
