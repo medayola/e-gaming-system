@@ -27,70 +27,70 @@ import java.util.stream.Collectors;
 @Transactional
 public class PolicyTypeServiceImpl extends AbstractServiceImpl<PolicyType, String> implements PolicyTypeService {
 
-		private static final Logger LOGGER = LoggerFactory.getLogger(PolicyTypeServiceImpl.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(PolicyTypeServiceImpl.class);
 
-	    @Autowired
-	    private PolicyTypeRepository repository;
-	
-	    public PolicyTypeServiceImpl() {
-	        super(PolicyType.class);
-	    }
-	
-	
-	    @Override
-	    public PolicyTypeRepository getRepository() {
-	        return repository;
-	    }
-	
-	    public PolicyType findByIDWithRef(String id) {
-	        return repository.findOne(id);
-	    }
-	
-	    /******************************
-	     * Queries and special methods ***************
-	     **************************************************************************/
-	    @Override
-	    public PolicyType getNewWithDefaults() {
-	        return new PolicyType();
-	    }
+	@Autowired
+	private PolicyTypeRepository repository;
 
-		@Override
-		public PolicyTypeDto entity2DTO(PolicyType entity) {
+	public PolicyTypeServiceImpl() {
+		super(PolicyType.class);
+	}
 
-			PolicyTypeDto dto
-			= PolicyTypeDto
-			.builder()
-                	.bgPic(entity.getBgPic())
-                	.id(entity.getId())
-                	.logo(entity.getLogo())
-                	.description(entity.getDescription())
-					.applicationFee(entity.getApplicationFee())
-                	.name(entity.getName())
-                	.status(entity.getStatus())
+
+	@Override
+	public PolicyTypeRepository getRepository() {
+		return repository;
+	}
+
+	public PolicyType findByIDWithRef(String id) {
+		return repository.findOne(id);
+	}
+
+	/******************************
+	 * Queries and special methods ***************
+	 **************************************************************************/
+	@Override
+	public PolicyType getNewWithDefaults() {
+		return new PolicyType();
+	}
+
+	@Override
+	public PolicyTypeDto entity2DTO(PolicyType entity) {
+
+		PolicyTypeDto dto
+				= PolicyTypeDto
+				.builder()
+				.documentCycleId(entity.getDocumentCycle().getId())
+				.id(entity.getId())
+				.bgPic(entity.getBgPic())
+				.description(entity.getDescription())
+				.name(entity.getName())
+				.logo(entity.getLogo())
+				.status(entity.getStatus())
 				.build();
-			return dto;
+		return dto;
 
-		}
+	}
 
 
-		@Override
-		public Collection<PolicyTypeDto> entities2DTOs(Collection<PolicyType> entities) {
-			Collection<PolicyTypeDto> dtos =
-			entities.stream().map(this::entity2DTO).collect(Collectors.toCollection(ArrayList::new));
-			return dtos;
-        }
+	@Override
+	public Collection<PolicyTypeDto> entities2DTOs(Collection<PolicyType> entities) {
+		Collection<PolicyTypeDto> dtos =
+				entities.stream().map(this::entity2DTO).collect(Collectors.toCollection(ArrayList::new));
+		return dtos;
+	}
 
-        @Override
-        public PolicyType dto2Entity(PolicyTypeDto dto) {
-			PolicyType one = repository.findOne(dto.getId());
-        	return one;
-        }
+	@Override
+	public PolicyType dto2Entity(PolicyTypeDto dto) {
+		PolicyType one = repository.findOne(dto.getId());
+		return one;
+	}
 
-        @Override
-        public Collection<PolicyType> dtos2Entities(Collection<PolicyTypeDto> dtos) {
-            Collection<PolicyType> entities =
-            dtos.stream().map(this::dto2Entity).collect(Collectors.toList());
-            return entities;
-		}
+	@Override
+	public Collection<PolicyType> dtos2Entities(Collection<PolicyTypeDto> dtos) {
+		Collection<PolicyType> entities =
+				dtos.stream().map(this::dto2Entity).collect(Collectors.toList());
+		return entities;
+	}
 
-} 
+}

@@ -21,31 +21,34 @@ import java.math.BigDecimal;
 public class PolicyTypeDto implements java.io.Serializable {
 
 	private static final long serialVersionUID = 6026849258123878380L;
-    /**
-     * The fields below are extracted
-     * from the PolicyType Entity
-	*/
-	 private  String logo;
-	 private  Character status;
-	 private  String bgPic;
-	 private  String name;
-	 private  String description;
-	 private BigDecimal applicationFee;
-	 private  String id;
+	/**
+	 * The fields below are extracted
+	 * from the PolicyType Entity
+	 */
+	private  String logo;
+	private  Character status;
+	private  String bgPic;
+	private  String name;
+	private  String id;
+	private  String documentCycleId;
+	private  String description;
+	private BigDecimal applicationFee;
 
 	public PolicyTypeDto(){}
 
 	@Override
 	public String toString() {
-		return "PolicyTypeDto{" + 
-			" logo= " + logo + 
-			", status= " + status + 
-			", bgPic= " + bgPic + 
-			", name= " + name + 
-			", description= " + description + 
-			", id= " + id + 
-		"}";
+		return "PolicyTypeDto{" +
+				" logo= " + logo +
+				", status= " + status +
+				", bgPic= " + bgPic +
+				", name= " + name +
+				", id= " + id +
+				", applicationFee= " + applicationFee +
+				", documentCycleId= " + documentCycleId +
+				", description= " + description +
+				"}";
 	}
 
-		
+
 } 

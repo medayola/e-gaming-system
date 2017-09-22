@@ -27,58 +27,62 @@ import java.util.Set;
 @AllArgsConstructor
 public class PolicyType  implements java.io.Serializable, AbstractEntity<String> {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-     @Id 
+    @Id
     @Column(name="id", unique=true, nullable=false, length=40)
     private String id;
- 
+
     @Version
     @Column(name="version", nullable=false)
     private long version;
- 
-    
+
+    @ManyToOne(fetch=FetchType.LAZY)
+    @JoinColumn(name="document_cycle_id")
+    private DocumentCycle documentCycle;
+
     @Column(name="name")
     private String name;
- 
-    
+
+
     @Column(name="description")
     private String description;
- 
-    
+
+    @Column(name="application_fee")
+    private BigDecimal applicationFee;
+
+
     @Column(name="logo")
     private String logo;
- 
-    
+
+
     @Column(name="bg_pic")
     private String bgPic;
 
-    @Column(name="application_fee", precision=18)
-    private BigDecimal applicationFee;
 
     @Column(name="status", length=1)
     private Character status;
- 
-    
+
+
     @Column(name="checksum")
     private String checksum;
- 
-    
+
+
     @Column(name="created_by", length=40)
     private String createdBy;
- 
-    
+
+
     @Column(name="last_modified_by", length=40)
     private String lastModifiedBy;
- 
-    
+
+
     @Column(name="created_date", nullable=false, length=19)
     private ZonedDateTime createdDate;
- 
-    
+
+
     @Column(name="last_modified_date", length=19)
     private ZonedDateTime lastModifiedDate;
- 
+
     @OneToMany(fetch=FetchType.LAZY, mappedBy="policyType")
     private Set<Attachment> attachments = new HashSet<Attachment>(0);
 
@@ -89,79 +93,82 @@ public class PolicyType  implements java.io.Serializable, AbstractEntity<String>
     private Set<FeeCalculatorRule> feeCalculatorRules = new HashSet<FeeCalculatorRule>(0);
 
     @OneToMany(fetch=FetchType.LAZY, mappedBy="policyType")
+    private Set<ApplicationForm> applicationForms = new HashSet<ApplicationForm>(0);
+
+    @OneToMany(fetch=FetchType.LAZY, mappedBy="policyType")
+    private Set<Document> documents = new HashSet<Document>(0);
+
+    @OneToMany(fetch=FetchType.LAZY, mappedBy="policyType")
     private Set<FormElementDefinition> formElementDefinitions = new HashSet<FormElementDefinition>(0);
 
 
     public PolicyType() {
     }
 
+    /**
+     * to String
+     */
+    @Override
+    public String toString() {
+        return "[id = " + id
+                + ", createdBy = " + createdBy
+                + ", createdDate = " + createdDate
+                + "]";
+    }
 
 
-
-	/**
-	 * to String
-	 */
-	@Override
-	public String toString() {
-		return "[id = " + id
-			+ ", createdBy = " + createdBy
-			+ ", createdDate = " + createdDate
-			+ "]";
-	}
-
-
-	
-	@Transient
-	public String getPk() {
-		return id;
-	}
-
-	@Transient
-	public boolean isIdSet() {
-		return id != null && !id.isEmpty() ;
-	}
-	
-	public void setPk(String id) {
-		this.id = id;
-	}
-	
 
     @Transient
-	private boolean selected;
+    public String getPk() {
+        return id;
+    }
 
-	public boolean isSelected() {
-		return selected;
-	}
+    @Transient
+    public boolean isIdSet() {
+        return id != null && !id.isEmpty() ;
+    }
 
-	public void setSelected(boolean selected) {
-		this.selected = selected;
-	}
+    public void setPk(String id) {
+        this.id = id;
+    }
 
-	@Transient
-	public String getIde() {
-		String idd = (id == null) ? "" : id;
-    	String ide = EncDec.INSTANCE.encryptAndEncode(idd);
-		return ide;
-	}
+
+    @Transient
+    private boolean selected;
+
+    public boolean isSelected() {
+        return selected;
+    }
+
+    public void setSelected(boolean selected) {
+        this.selected = selected;
+    }
+
+    @Transient
+    public String getIde() {
+        String idd = (id == null) ? "" : id;
+        String ide = EncDec.INSTANCE.encryptAndEncode(idd);
+        return ide;
+    }
 
 
     /**
-    * This is called as an event before the persist
-    * action is called by the entity manager
-    */
+     * This is called as an event before the persist
+     * action is called by the entity manager
+     */
     @PrePersist
     public void beforeEntityIsSaved() {
-		setCreatedDate(ZonedDateTime.now());
-		id = ID.generateUUIDString();
+        setCreatedDate(ZonedDateTime.now());
+        id = ID.generateUUIDString();
     }
 
     /**
-    * This is called as an event before the update of merge
-    * action is called by the entity manager
-    */
+     * This is called as an event before the update of merge
+     * action is called by the entity manager
+     */
     @PreUpdate
     public void beforeEntityUpdated() {
-    	setLastModifiedDate(ZonedDateTime.now());
+        setLastModifiedDate(ZonedDateTime.now());
     }
 }
 

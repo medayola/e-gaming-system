@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://java.sun.com/jsp/jstl/core"
+      xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+
+
+
+
+<ui:composition>
+    <!--<p:dialog id="paymentId1"  header="Payment Summary" styleClass="hero_section editBG hero8"  width="600" height="400"-->
+              <!--src="#{resource['vanilla-layout:img/hero/banner3.jpg']}" widgetVar="paymentDlg1"  resizable="false">-->
+
+        <!--<p:dataTable id="cartListSummaryId" var="entity"-->
+                     <!--reflow="true"-->
+                     <!--paginatorPosition="bottom"-->
+                     <!--paginator="true" rows="10">-->
+
+            <!--<f:facet name="header">-->
+                <!--Cart Summary List-->
+            <!--</f:facet>-->
+
+            <!--<p:column headerText="Payment For" >-->
+                <!--<h:outputText value="Registration"/>-->
+            <!--</p:column>-->
+
+            <!--<p:column headerText="Price" >-->
+                <!--<h:outputText value="2000"/>-->
+            <!--</p:column>-->
+
+        <!--</p:dataTable>-->
+
+        <!--<h:form id="paymentFormId1" prependId="false" styleClass="form-horizontal reg_form mb-20">-->
+        <!--<p:outputPanel>-->
+        <!--<p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank" columnClasses="ui-grid-col-4,ui-grid-col-8"  >-->
+            <!--<p:outputLabel value="Total Payment" />-->
+            <!--<h:outputText  value="2000"/>-->
+
+            <!--<p:commandButton id="btnPaymentId1" value="Make Payment"-->
+                             <!--oncomplete="PF('selectPaymentDialog1').show()"-->
+                             <!--icon="fa fa-card"-->
+                             <!--process="@this"-->
+                             <!--update="paymentFormId1"-->
+                             <!--style="width: auto"-->
+
+                             <!--/>-->
+        <!--</p:panelGrid>-->
+        <!--</p:outputPanel>-->
+        <!--</h:form>-->
+
+    <!--</p:dialog>-->
+
+    <!--<p:dialog id="addPayScr1" modal="true" widgetVar="selectPaymentDialog1"-->
+    <!--header="Select a Payment " draggable="false"-->
+    <!--width="600"-->
+    <!--height="470"-->
+    <!--styleClass="fadeInDown animated"-->
+    <!--closable="true" resizable="false">-->
+
+
+    <!--</p:dialog>-->
+
+    <p:dialog id="addPayScr2" modal="true" widgetVar="selectPaymentDialog1"
+              header="Select a Payment " draggable="false"
+              width="600"
+              height="470"
+              styleClass="fadeInDown animated"
+              closable="true" resizable="false">
+        <div class="ui-g">
+            <div class="ui-g-12">
+                <div class="header24 customDivider" style="margin-bottom: 5px; padding-bottom: 5px; overflow: hidden;">
+                            <span style="float: left">
+                                <strong>Select A Payment Type</strong>
+                            </span>
+                </div>
+
+                <ui:repeat value="#{agentWalletMB.paymentTypes}" var="entity">
+                    <div class="ui-g-3 fadeInLeft animated shadow"
+                         style="text-align: center; margin: 7px;">
+
+                        <p:commandLink
+                                actionListener="#{paymentMB
+                                .processPaymentViaPaymentProcessor(agentWalletMB.selectedAgentWalletDto,
+                                agentWalletMB.paymentMethod,entity.name)}">
+                            <i class="#{entity.faIcon}" style="font-size: 6em; display: block"
+                               aria-hidden="true"></i>
+                            <strong>#{entity.description}</strong>
+                        </p:commandLink>
+                    </div>
+                </ui:repeat>
+
+            </div>
+            <div style="width: 100%; clear: both;">
+                <h:graphicImage id="idPaymentOptionsLogo"
+                                value="/resources/images/remita-payment-logo-horizonal.png"
+                                styleClass="img-responsive"
+                                style="width: 100%;"/>
+
+            </div>
+        </div>
+
+    </p:dialog>
+</ui:composition>
+</html>

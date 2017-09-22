@@ -19,15 +19,16 @@ import java.util.Collection;
 @Transactional
 public interface AgentTypeService extends AbstractService<AgentType, String> {
 
-	 AgentTypeRepository getRepository();
+	AgentTypeRepository getRepository();
 
-	 AgentType getNewWithDefaults();
+	AgentType getNewWithDefaults();
 
-	 AgentTypeDto entity2DTO(AgentType entity);
+	AgentTypeDto entity2DTO(AgentType entity);
 
-	 Collection<AgentTypeDto> entities2DTOs(Collection<AgentType> entities);
+	Collection<AgentTypeDto> entities2DTOs(Collection<AgentType> entities);
 
-	 AgentType dto2Entity(AgentTypeDto dto);
+	AgentType dto2Entity(AgentTypeDto dto);
 
-     Collection<AgentType> dtos2Entities(Collection<AgentTypeDto> dtos);
+	Collection<AgentType> dtos2Entities(Collection<AgentTypeDto> dtos);
+
 } 
