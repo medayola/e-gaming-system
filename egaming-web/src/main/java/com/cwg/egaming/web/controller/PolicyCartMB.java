@@ -352,7 +352,7 @@ public class PolicyCartMB extends BaseBackingBean implements Serializable{
                         .build();
 
                 addToSession(cartDto.get().getId(), cpdd);
-                redirect("/pay/option?cref="+cartDto.get().getId());
+                redirect("/pay/option2?cref="+cartDto.get().getId());
             }
             LOGGER.info("cartDto: {}", cartDto.get());
         } catch (InvalidCartContentException e) {

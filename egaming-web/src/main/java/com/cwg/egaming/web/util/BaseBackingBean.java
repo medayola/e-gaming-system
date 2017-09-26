@@ -9,6 +9,7 @@ import javax.faces.application.FacesMessage;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
@@ -201,6 +202,11 @@ public class BaseBackingBean {
 
 		String action = (String) params.get(param);
 		return action;
+	}
+
+	protected String getCurrentSession(){
+		return ((HttpSession)(FacesContext.getCurrentInstance()
+		.getExternalContext().getSession(false))).getId();
 	}
 
 	public void addToSession(String key, Object value) {

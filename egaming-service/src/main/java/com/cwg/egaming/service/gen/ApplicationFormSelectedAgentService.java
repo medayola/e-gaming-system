@@ -19,6 +19,8 @@ import java.util.Collection;
 @Transactional
 public interface ApplicationFormSelectedAgentService extends AbstractService<ApplicationFormSelectedAgent, String> {
 
+
+
 	 ApplicationFormSelectedAgentRepository getRepository();
 
 	 ApplicationFormSelectedAgent getNewWithDefaults();
