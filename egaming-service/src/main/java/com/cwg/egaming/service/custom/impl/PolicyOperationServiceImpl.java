@@ -8,6 +8,7 @@ import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.PolicyOperationService;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.exception.UserNotFoundException;
+import com.cwg.egaming.service.gen.DocumentCycleService;
 import com.cwg.egaming.service.gen.FormElementDefinitionService;
 import com.cwg.egaming.service.gen.PolicyTypeService;
 import org.slf4j.Logger;
@@ -29,10 +30,9 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
 
     private  static  final Logger LOGGER = LoggerFactory.getLogger(PolicyOperationServiceImpl.class);
 
-    @Autowired
-    private PolicyTypeService policyTypeService;
-    @Autowired
-    private FormElementDefinitionService formElementDefinitionService;
+    @Autowired private PolicyTypeService policyTypeService;
+    @Autowired private FormElementDefinitionService formElementDefinitionService;
+    @Autowired private DocumentCycleService documentCycleService;
 
     @Override
     public Optional<List<PolicyTypeDto>> retrieveAllPolicyType() {
@@ -44,6 +44,8 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
         // CONVERT ENTITIES To DTO
         List<PolicyTypeDto> policyTypeDtos =
                 (List<PolicyTypeDto>) policyTypeService.entities2DTOs(policyTypeList);
+
+        LOGGER.info(" policy type  ");
 
         return Optional.of(policyTypeDtos);
     }
@@ -94,6 +96,7 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
                 .name(policyTypeDto.getName())
                 .description(policyTypeDto.getDescription())
                 .applicationFee(policyTypeDto.getApplicationFee())
+                .documentCycle(documentCycleService.findByID(policyTypeDto.getDocumentCycleId()))
                 .status(AppConstant.NEW_ENTITY)
                 .build();
 
@@ -121,6 +124,7 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
         PolicyType pt = policyTypeService.dto2Entity(policyTypeDto);
         pt.setName(policyTypeDto.getName());
         pt.setDescription(policyTypeDto.getDescription());
+        pt.setDocumentCycle(documentCycleService.findByID(policyTypeDto.getDocumentCycleId()));
         pt.setApplicationFee(policyTypeDto.getApplicationFee());
         policyTypeDto.setStatus(AppConstant.SEEN_ENTITY);
 

@@ -107,13 +107,14 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
            try {
                Optional<Map<String, List<FormField>>> objectMap = paymentOperationService
                        .processPaymentViaPaymentProcessor(customerProductDetailsDto,
-                               selectedPaymentOptionDto, getCurrentAppUserDto());
+                               selectedPaymentOptionDto, getCurrentAppUserDTO());
+               //LOGGER.info(" am here {} ", getCurrentAppUserDTO());
                if(!objectMap.isPresent()) {
-                   addErrorMessage("The Selected Payment Processing Channel could not compete the transaction");
+                   addErrorMessage("The Selected Payment Processing Channel could not complete the transaction");
                    return;
                }
                LOGGER.info("Found objectMap {}", objectMap);
-               addToSession(getCurrentAppUserDto().getCustomSessionId(), objectMap);
+               addToSession(getCurrentSession(), objectMap);
                redirect(PUBLIC_PAYMENT_PROCESSOR);
            } catch (InvalidPaymentProcessorException e) {
                e.printStackTrace();
@@ -155,7 +156,7 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
 
     public void computeProcessorRequestForViewAction() {
         Optional<Map<String, List<FormField>>> fields =
-                (Optional<Map<String, List<FormField>>>) getFromSession(getCurrentAppUserDto().getCustomSessionId());
+                (Optional<Map<String, List<FormField>>>) getFromSession(getCurrentSession());
 
         field = fields.isPresent()?fields.get():new HashMap<>();
 

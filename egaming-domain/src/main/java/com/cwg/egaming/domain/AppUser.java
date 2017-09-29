@@ -20,47 +20,47 @@ import java.util.Set;
  */
 
 @Entity
-@Table(name="app_user" 
-, uniqueConstraints = @UniqueConstraint(columnNames="email")) 
+@Table(name="app_user"
+        , uniqueConstraints = @UniqueConstraint(columnNames="email"))
 @Data
 @Builder
 @AllArgsConstructor
 public class AppUser  implements java.io.Serializable, AbstractEntity<String> {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     @Id
     @Column(name="id", unique=true, nullable=false, length=40)
     private String id;
- 
+
     @Version
     @Column(name="version")
     private Long version;
- 
-    
+
+
     @Column(name="email", unique=true, nullable=false)
     private String email;
- 
-    
+
+
     @Column(name="password", nullable=false)
     private String password;
- 
-    
+
+
     @Column(name="managed_by", length=40)
     private String managedBy;
 
     @Column(name="status", length=1)
     private Character status;
- 
-    
+
+
     @Column(name="checksum")
     private String checksum;
- 
-    
+
+
     @Column(name="created_by", nullable=false, length=40)
     private String createdBy;
- 
-    
+
+
     @Column(name="last_modified_by", length=40)
     private String lastModifiedBy;
 
@@ -75,10 +75,16 @@ public class AppUser  implements java.io.Serializable, AbstractEntity<String> {
 
     @OneToMany(fetch=FetchType.LAZY, mappedBy="appUser")
     private Set<AppUserPermission> appUserPermissions = new HashSet<AppUserPermission>(0);
- 
+
     @OneToOne(fetch=FetchType.LAZY, mappedBy="appUser")
     private AppUserDetail appUserDetail;
- 
+
+    @OneToOne(fetch=FetchType.LAZY, mappedBy="appUser")
+    private DocumentHolder documentHolder;
+
+    @OneToOne(fetch=FetchType.LAZY, mappedBy="appUser")
+    private Address address;
+
     @OneToMany(fetch=FetchType.LAZY, mappedBy="appUser")
     private Set<AppGroupUser> appGroupUsers = new HashSet<AppGroupUser>(0);
 
@@ -86,53 +92,51 @@ public class AppUser  implements java.io.Serializable, AbstractEntity<String> {
     }
 
 
+    /**
+     * to String
+     */
+    @Override
+    public String toString() {
+        return "[id = " + id
+                + ", createdBy = " + createdBy
+                + ", createdDate = " + createdDate
+                + "]";
+    }
 
 
-	/**
-	 * to String
-	 */
-	@Override
-	public String toString() {
-		return "[id = " + id
-			+ ", createdBy = " + createdBy
-			+ ", createdDate = " + createdDate
-			+ "]";
-	}
-
-
-	
-	@Transient
-	public String getPk() {
-		return id;
-	}
-
-	@Transient
-	public boolean isIdSet() {
-		return id != null && !id.isEmpty() ;
-	}
-	
-	public void setPk(String id) {
-		this.id = id;
-	}
-	
 
     @Transient
-	private boolean selected;
+    public String getPk() {
+        return id;
+    }
 
-	public boolean isSelected() {
-		return selected;
-	}
+    @Transient
+    public boolean isIdSet() {
+        return id != null && !id.isEmpty() ;
+    }
 
-	public void setSelected(boolean selected) {
-		this.selected = selected;
-	}
+    public void setPk(String id) {
+        this.id = id;
+    }
 
-	@Transient
-	public String getIde() {
-		String idd = (id == null) ? "" : id;
-    	String ide = EncDec.INSTANCE.encryptAndEncode(idd);
-		return ide;
-	}
+
+    @Transient
+    private boolean selected;
+
+    public boolean isSelected() {
+        return selected;
+    }
+
+    public void setSelected(boolean selected) {
+        this.selected = selected;
+    }
+
+    @Transient
+    public String getIde() {
+        String idd = (id == null) ? "" : id;
+        String ide = EncDec.INSTANCE.encryptAndEncode(idd);
+        return ide;
+    }
 
     /**
      * This is called as an event before the persist

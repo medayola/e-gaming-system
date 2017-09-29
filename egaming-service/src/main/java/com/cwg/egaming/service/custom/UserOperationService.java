@@ -3,6 +3,7 @@ package com.cwg.egaming.service.custom;
 import com.cwg.egaming.domain.AppGroup;
 import com.cwg.egaming.domain.AppGroupRole;
 import com.cwg.egaming.domain.AppRole;
+import com.cwg.egaming.domain.AppUser;
 import com.cwg.egaming.domain.dto.AppGroupDto;
 import com.cwg.egaming.domain.dto.AppUserDto;
 import com.cwg.egaming.domain.dto.AppUserTypeDto;
@@ -29,6 +30,9 @@ public interface UserOperationService {
 
     Optional<CustomUserDto> modifyUser(CustomUserDto customUserDto, CurrentAppUserDto currentAppUserDto)
             throws UserNotFoundException;
+
+    Optional<AppUser> createQuickUser(CustomUserDto customUserDto, CurrentAppUserDto currentAppUserDto)
+            throws ModelAlreadyExistException;
 
     Optional<CustomUserDto> retrieveOneAppUser(CustomUserDto customUserDto);
 

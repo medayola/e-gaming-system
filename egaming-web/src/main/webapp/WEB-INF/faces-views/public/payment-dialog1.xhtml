@@ -16,22 +16,24 @@
     <!--<p:dialog id="paymentId1"  header="Payment Summary" styleClass="hero_section editBG hero8"  width="600" height="400"-->
               <!--src="#{resource['vanilla-layout:img/hero/banner3.jpg']}" widgetVar="paymentDlg1"  resizable="false">-->
 
-        <!--<p:dataTable id="cartListSummaryId" var="entity"-->
-                     <!--reflow="true"-->
-                     <!--paginatorPosition="bottom"-->
-                     <!--paginator="true" rows="10">-->
+    <!--<p:dataTable id="cartListSummaryId" var="entity" value="#{policyCartMB.policyCart}"-->
+                 <!--selection="#{policyCartMB.selectedPolicyDetails}"-->
+                 <!--reflow="true"-->
+                 <!--rowKey="#{entity.selectedPolicyId}"-->
+                 <!--paginatorPosition="bottom"-->
+                 <!--paginator="true" rows="10">-->
 
             <!--<f:facet name="header">-->
                 <!--Cart Summary List-->
             <!--</f:facet>-->
 
-            <!--<p:column headerText="Payment For" >-->
-                <!--<h:outputText value="Registration"/>-->
-            <!--</p:column>-->
+    <!--<p:column headerText="License" sortBy="#{entity.policyName}">-->
+        <!--<h:outputText value="#{entity.policyName}"/>-->
+    <!--</p:column>-->
 
-            <!--<p:column headerText="Price" >-->
-                <!--<h:outputText value="2000"/>-->
-            <!--</p:column>-->
+    <!--<p:column headerText="Price" sortBy="#{entity.policyAmount}">-->
+        <!--<h:outputText value="#{entity.policyAmount}"/>-->
+    <!--</p:column>-->
 
         <!--</p:dataTable>-->
 
@@ -39,7 +41,7 @@
         <!--<p:outputPanel>-->
         <!--<p:panelGrid columns="2" layout="grid" styleClass="ui-panelgrid-blank" columnClasses="ui-grid-col-4,ui-grid-col-8"  >-->
             <!--<p:outputLabel value="Total Payment" />-->
-            <!--<h:outputText  value="2000"/>-->
+            <!--<h:outputText  value="#{policyCartMB.totalPayment}"/>-->
 
             <!--<p:commandButton id="btnPaymentId1" value="Make Payment"-->
                              <!--oncomplete="PF('selectPaymentDialog1').show()"-->
@@ -55,15 +57,7 @@
 
     <!--</p:dialog>-->
 
-    <!--<p:dialog id="addPayScr1" modal="true" widgetVar="selectPaymentDialog1"-->
-    <!--header="Select a Payment " draggable="false"-->
-    <!--width="600"-->
-    <!--height="470"-->
-    <!--styleClass="fadeInDown animated"-->
-    <!--closable="true" resizable="false">-->
 
-
-    <!--</p:dialog>-->
 
     <p:dialog id="addPayScr2" modal="true" widgetVar="selectPaymentDialog1"
               header="Select a Payment " draggable="false"

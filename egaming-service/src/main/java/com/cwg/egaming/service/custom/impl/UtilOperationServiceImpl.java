@@ -42,7 +42,7 @@ public class UtilOperationServiceImpl implements UtilOperationService {
     }
 
     @Override
-    public boolean verifyEntityExistence(String searchValue, AppConstant.EntityType entity)
+    public Optional<AppUser> verifyEntityExistence(String searchValue, AppConstant.EntityType entity)
             throws ModelAlreadyExistException {
         if(searchValue == null || entity == null)
             throw new ModelAlreadyExistException("searchValue","No Search Value/Type");
@@ -51,21 +51,22 @@ public class UtilOperationServiceImpl implements UtilOperationService {
         switch (entity) {
             case USER_EMAIL: {
                 Optional<AppUser> userOptional = appUserService.getRepository().findByEmail(searchValue);
-                return userOptional.isPresent();
+                return userOptional;
             }
             case USER_PHONE: {
                 Optional<AppUser> userOptional = appUserService.getRepository().findByPhoneNumber(searchValue);
-                return userOptional.isPresent();
+                return userOptional;
             }
             case USER_EMAIL_OR_PHONE: {
                 Optional<AppUser> userOptional = appUserService.getRepository().findByEmailOrPhoneNumber(searchValue);
-                return userOptional.isPresent();
+                return userOptional;
             }
 
         }
 
-        return false;
+        return Optional.empty();
     }
+
 
     @Override
     public List<FormGroup> generateFormGroupObjectFromJson(String jsonString) {

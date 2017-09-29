@@ -165,17 +165,16 @@
                                 prependId="false"
                                 styleClass="form-horizontal reg_form mb-20">
                             <p:outputPanel id="testId">
-                                <p:commandButton value="Checkout" id="checkButton"
+                                <p:commandButton value="Pay" id="checkButton"
                                                  rendered="#{not empty policyCartMB.policyCart}"
                                                  update="paymentId"
-                                                 actionListener="#{policyCartMB.initNewLogin}"
-                                                 oncomplete="PF('loginDlg').show()"
+                                                 actionListener="#{policyCartMB.onPolicyTypeDtoSelected(entity)}"
+                                                 oncomplete="PF('paymentDlg').show()"
                                                  process="@this"
                                 />
                             </p:outputPanel>
                         </h:form>
-                        <ui:include src="Signin-dialog.xhtml"/>
-                        <ui:include src="Signup-dialog.xhtml"/>
+
                         <ui:include src="payment-dialog.xhtml"/>
 
                     </div>
@@ -232,7 +231,7 @@
 
                                     <div style="width: 100%; border-top: solid thin #999999; overflow: hidden; clear: both">
                                         <div style=" margin: 1% 1% 0 1%;" class="pull-right">
-                                            <p:commandButton id="editTaxpayerId" value=" Add To Cart "
+                                            <p:commandButton id="editTaxpayerId" value=" Submit "
                                                              icon="fa fa-shopping-bag"
                                                              actionListener="#{policyCartMB.addToCart('addToCart')}"
                                                              process="@form:addToCartId"

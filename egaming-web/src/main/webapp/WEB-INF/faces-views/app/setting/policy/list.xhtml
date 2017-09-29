@@ -121,16 +121,16 @@
                                              layout="grid">
                                     <p:outputLabel value="License Name:" for="acSimple" style="font-weight: bold"/>
                                     <p:inputText id="acSimple" value="#{policyTypeMB.policyType.name}"
-                                                 placeholder="i.e. Occupier's Liability Insurance"
+                                                 placeholder="i.e. Proprietor Pool License"
                                                  required="true"
-                                                 requiredMessage="Please enter the Policy  Name"
+                                                 requiredMessage="Please enter the License  Name"
                                                  style="margin-bottom:5px;"/>
 
                                     <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
                                     <p:inputTextarea id="dd" value="#{policyTypeMB.policyType.description}"
-                                                     rows="3" placeholder="Create a Policy Label"
+                                                     rows="3" placeholder="Create a License Label"
                                                      required="true"
-                                                     requiredMessage="Please enter the Policy Label"
+                                                     requiredMessage="Please enter the License Label"
                                                      style="margin-bottom:5px;"/>
 
                                     <p:outputLabel value="Application Fee:" for="acSimple1" style="font-weight: bold"/>
@@ -139,6 +139,18 @@
                                                  required="true"
                                                  requiredMessage="Please enter the application fee"
                                                  style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="License Cycle:" for="policyCycleId" style="font-weight: bold"/>
+                                    <p:selectOneMenu id="policyCycleId"
+                                                     value="#{policyTypeMB.policyType.documentCycleId}"
+                                                     required="true"
+                                                     placeholder="* License Cycle"
+                                                     style="width: 100%;"
+                                                     requiredMessage="Please Select License Cycle">
+                                        <f:selectItem itemLabel="Select License Cycle" itemValue=""/>
+                                        <f:selectItems value="#{policyTypeMB.documentCycleTypeMap}"/>
+                                        <f:ajax event="change" update="policyCycleId" />
+                                    </p:selectOneMenu>
 
 
                                 </p:panelGrid>

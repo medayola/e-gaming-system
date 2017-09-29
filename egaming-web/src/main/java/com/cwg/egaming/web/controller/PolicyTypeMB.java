@@ -1,8 +1,10 @@
 package com.cwg.egaming.web.controller;
 
 
+import com.cwg.egaming.domain.dto.DocumentCycleDto;
 import com.cwg.egaming.domain.dto.PolicyTypeDto;
 import com.cwg.egaming.domain.util.EncDec;
+import com.cwg.egaming.service.custom.DocumentOperationService;
 import com.cwg.egaming.service.custom.PolicyOperationService;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
@@ -16,9 +18,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 
 /**
@@ -37,6 +37,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     private static final String POLICY_URL = "/policy/buyPolicy";
 
     @Autowired PolicyOperationService policyTypeService;
+    @Autowired DocumentOperationService documentOperationService;
 
     @Getter@Setter private PolicyTypeDto policyType;
     @Getter@Setter private PolicyTypeDto selectedPolicyType;
@@ -44,6 +45,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private String  policyTypeId;
     @Getter@Setter private boolean newAndEditBtn = true;
     @Getter@Setter private String searchEntry;
+    @Getter@Setter private Map<String, Object> documentCycleTypeMap;
     @Getter@Setter private boolean  readOnlyFlag = true;
 
     /************************************************
@@ -84,6 +86,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
         if (policyTypeService != null){
             LOGGER.info("*** Policy Type Object Created ***");
             this.policyType = PolicyTypeDto.builder().build();
+            buildDropdown();
         }
     }
 
@@ -206,5 +209,17 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
 
         Optional<List<PolicyTypeDto>> aPolicyTypeDto = policyTypeService.searchForPolicyType(searchEntry);
         this.policyTypeList = aPolicyTypeDto.get();
+    }
+
+    private void buildDropdown() {
+        LOGGER.info("*** Build Dropdown for Policy Type Method ***");
+        documentCycleTypeMap = new HashMap<>();
+
+        // Retrieve a list of the bankType
+        Optional<List<DocumentCycleDto>> documentCycleDtoList = documentOperationService.retrieveAllDocumentCycle();
+
+        for (DocumentCycleDto bt : documentCycleDtoList.get())
+            documentCycleTypeMap.put(bt.getName(), bt.getId());
+
     }
 }

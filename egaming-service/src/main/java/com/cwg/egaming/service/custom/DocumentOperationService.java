@@ -1,11 +1,15 @@
 package com.cwg.egaming.service.custom;
 
 import com.cwg.egaming.domain.UploadedDocument;
-import com.cwg.egaming.domain.dto.AttachmentDto;
-import com.cwg.egaming.domain.dto.SystemAttachmentDto;
-import com.cwg.egaming.domain.dto.UploadedDocumentDto;
+import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
+import com.cwg.egaming.service.dto.CustomApplicationDto;
 import com.cwg.egaming.service.dto.CustomAttachmentDto;
+import com.cwg.egaming.service.dto.CustomUserDto;
+import com.cwg.egaming.service.dto.FormGroup;
+import com.cwg.egaming.service.dto.DocumentSearchResultDto;
+import com.cwg.egaming.service.exception.InvalidCartContentException;
+import com.cwg.egaming.service.exception.InvalidDocumentDetailsException;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.exception.UserNotFoundException;
 
@@ -68,4 +72,88 @@ public interface DocumentOperationService {
 
     boolean validateAttachedDocument(List<CustomAttachmentDto> customAttachmentDtos);
 
+
+    /*****************************************************************************************************************/
+    /******************************************   IMPLEMENTING DOCUMENTS CYCLE METHODS *************************************************/
+    /*****************************************************************************************************************/
+    Optional<List<DocumentCycleDto>> searchForDocumentCycle(String searchValue);
+
+    Optional<DocumentCycleDto> createNewDocumentCycle(DocumentCycleDto documentCycleDto, CurrentAppUserDto currentAppUserDto)
+            throws ModelAlreadyExistException;
+
+    Optional<DocumentCycleDto> modifyDocumentCycleDto(DocumentCycleDto  appUserTypeDto , CurrentAppUserDto currentAppUserDto)
+            throws UserNotFoundException;
+
+    Optional<DocumentCycleDto> deleteDocumentCycle(DocumentCycleDto documentCycleDto)
+            throws UserNotFoundException;
+
+    Optional<List<DocumentCycleDto>> retrieveAllDocumentCycle();
+
+    Optional<DocumentCycleDto> retrieveDocumentCycleById(String documentId);
+    /*********************************************************************************************
+     * Application Form Services
+     ********************************************************************************************/
+    Optional<List<ApplicationFormDto>> getAllApplicationForms();
+
+    Optional<List<ApplicationFormDto>> getApplicationFormsByStatus(String statusId);
+
+    Optional<List<CustomApplicationDto>> getAllCustomApplicationForms();
+
+    Optional<List<CustomApplicationDto>> getCustomApplicationFormsByStatus(String statusId);
+
+    Optional<List<ApplicationFormDto>> getApplicationForms(String refCode, String status);
+
+    Optional<ApplicationFormDto> getApplicationForm(String applicationId);
+
+    Optional<CustomApplicationDto> getApplicationFormById(String applicationId);
+
+    Optional<ApplicationFormDto> saveApplicationForm(Optional<CartDto> cartDto,
+                                                     CurrentAppUserDto currentAppUserDto)
+            throws InvalidCartContentException;
+
+    Optional<ApplicationFormDto> saveApplicationForm(Optional<ApplicationFormDto> applicationFormDto,
+                                                     Optional<List<FormGroup>> formGroups,
+                                                     CurrentAppUserDto currentAppUserDto)
+            throws InvalidCartContentException;
+
+    Optional<ApplicationFormDto> saveApplicationForm(Optional<ApplicationFormDto> applicationFormDto,
+                                                     Optional<PreAgentRegDto> preAgentRegDto,
+                                                     Optional<List<FormGroup>> formGroups,
+                                                     CurrentAppUserDto currentAppUserDto)
+            throws InvalidCartContentException;
+
+
+    Optional<ApplicationFormDto> saveApplicationForm(Optional<ApplicationFormDto> applicationFormDto,
+                                                     Optional<PreAgentRegDto> preAgentRegDto,
+                                                     Optional<CustomUserDto> customUserDto,
+                                                     Optional<List<FormGroup>> formGroups,
+                                                     CurrentAppUserDto currentAppUserDto)
+            throws InvalidCartContentException;
+
+
+
+
+    Optional<ApplicationFormDto> updateApplicationForm(Optional<ApplicationFormDto> applicationFormDto,
+                                                       Optional<List<FormGroup>> formGroups,
+                                                       CurrentAppUserDto currentAppUserDto)
+            throws InvalidCartContentException;
+
+
+
+
+    Optional<ApplicationFormDto> saveApplicationForms(Optional<List<ApplicationFormDto>> applicationFormDto,
+                                                      CurrentAppUserDto currentAppUserDto)
+            throws InvalidCartContentException;
+
+    /********************************************************************************************
+     * Issued Document Services
+     *******************************************************************************************/
+    Optional<List<DocumentDto>> retrieveDocumentByHolder(String holderId);
+
+    Optional<DocumentDto> createDocument(Optional<ApplicationFormDto> applicationFormDto,
+                                         CurrentAppUserDto currentAppUserDto) throws InvalidDocumentDetailsException;
+
+    Optional<DocumentDto> retrieveDocumentByAppFormId(String transactionId);
+
+    Optional<DocumentSearchResultDto> retrieveDocumentByDocumentNumber(String searchEntry);
 }

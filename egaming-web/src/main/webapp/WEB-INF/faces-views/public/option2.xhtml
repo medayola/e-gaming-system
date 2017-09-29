@@ -1,0 +1,140 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Payment Method</ui:define>
+
+    <ui:define name="viewname">Payment Method</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewParam name="cref" value="#{paymentMB.cartCode}" required="false"/>
+            <f:viewAction action="#{paymentMB.initPaymentProcessor}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <h:outputStylesheet name="css/bootstrap.min.css" library="vanilla-layout" />
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+            .custom_header {
+                width: 100%;
+                position: relative !important;
+                z-index: 999;
+            }
+
+            .custom_h3 {
+                font-size: 24px;
+                color: #333333;
+                line-height: 1.5;
+                text-align: center;
+                display: block;
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+        <div style="width: 80%; margin: 0 auto">
+            <h:form id="beneficiaryTypeForm" prependId="false" >
+                <div class="ui-fluid">
+                    <div class="ui-g">
+                        <!-- LEFT PANE -->
+                        <div class="card ui-g-12 ui-md-12" style="overflow: hidden;">
+                            <div style="width: 100%; border-bottom: solid 1px rgba(153,153,153,0.37)" class="clearfix">
+                                <h2 style="float: left; ">Payment Method</h2>
+                            </div>
+                            <div>
+
+                                <span class="custom_h3">
+
+                                    <h:outputText value="#{paymentMB.customerProductDetailsDto.customerDetails.customerName}"/>
+                                </span>
+                                <span class="custom_h3">
+                                    Payment for
+                                    <h:outputText value="#{paymentMB.customerProductDetailsDto.productDetails.productName}" />
+                                    (<span style="color: #007030">
+                                        ₦ <h:outputText value="#{paymentMB.customerProductDetailsDto.productDetails.productPrice}">
+                                            <f:convertNumber pattern="#,###.00" />
+                                        </h:outputText>
+                                    </span>)
+                                </span>
+                            </div>
+                            <div style="width: 100%; padding: 5px; border-top: solid 1px rgba(200,200,200,0.37)">Select Payment Method</div>
+                            <div style="width: 100%;">
+
+                                <ui:repeat prependId="false" id="paymentTypeList"
+                                           var="payment" value="#{paymentMB.paymentMethodListDto}">
+                                    <div class="panel panel-default fadeInRight animated">
+                                        <div class="panel-heading">
+                                            <h4 class="panel-title">
+                                                <a data-toggle="collapse" href="##{payment.id}">
+                                                    <div style="padding:20px; overflow: hidden">
+                                                        <h5 class="panel-title">
+                                                            #{payment.name} - #{payment.description}
+                                                        </h5>
+                                                    </div>
+                                                </a>
+                                            </h4>
+                                        </div>
+                                        <div id="#{payment.id}" class="panel-collapse collapse">
+                                            <div class="panel-body">
+                                                #{paymentMB.onPaymentMethodSelected(payment)}
+                                                <ui:repeat value="#{paymentMB.paymentOptionDtoList}" var="entity">
+                                                    <div class="ui-g-3 ui-md-3 shadow"
+                                                         style="margin: 7px;">
+                                                        <p:commandLink style="text-align: center; text-decoration: none"
+                                                                       actionListener="#{paymentMB.onPaymentOptionSelected(entity)}">
+                                                            <i class="#{entity.faIcon}" style="font-size: 4em;"
+                                                               aria-hidden="true">
+                                                                <span style="display: block; font-size: 0.4em">
+                                                                    #{entity.name}
+                                                                </span>
+                                                            </i>
+                                                        </p:commandLink>
+                                                    </div>
+                                                </ui:repeat>
+                                            </div>
+                                            <div class="panel-footer" style="overflow: hidden">
+                                                <h:graphicImage id="idPaymentOptionsLogo2"
+                                                                value="/resources/images/remita-payment-logo-horizonal.png"
+                                                                styleClass="img-responsive pull-right"
+                                                                style="width: 20%; height: 10%"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ui:repeat>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <h:outputScript name="js/bootstrap.min.js" library="vanilla-layout" />
+
+            </h:form>
+        </div>
+
+    </ui:define>
+
+</ui:composition>

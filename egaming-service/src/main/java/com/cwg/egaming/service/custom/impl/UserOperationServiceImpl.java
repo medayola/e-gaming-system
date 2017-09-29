@@ -39,29 +39,19 @@ public class UserOperationServiceImpl implements UserOperationService {
 
     private  static  final Logger LOGGER = LoggerFactory.getLogger(UserOperationServiceImpl.class);
 
-    @Autowired
-    AppUserService appUserService;
-    @Autowired
-    AppUserTypeService appUserTypeService;
-    @Autowired
-    AppUserDetailService appUserDetailService;
-    @Autowired
-    AppGroupService appGroupService;
-    @Autowired
-    AppGroupUserService appGroupUserService;
-    @Autowired
-    AppGroupRoleService appGroupRoleService;
-    @Autowired
-    AppRoleService appRoleService;
-    @Autowired
-    AppUserPermissionService appUserPermissionService;
-    @Autowired
-    PasswordEncoder passwordEncoder;
-    @Autowired
-    UtilOperationService utilOperationService;
 
-    @Autowired
-    NotificationService notificationService;
+
+    @Autowired AppUserService appUserService;
+    @Autowired AppUserTypeService appUserTypeService;
+    @Autowired AppUserDetailService appUserDetailService;
+    @Autowired AppGroupService appGroupService;
+    @Autowired AppGroupUserService appGroupUserService;
+    @Autowired AppGroupRoleService appGroupRoleService;
+    @Autowired AppRoleService appRoleService;
+    @Autowired AppUserPermissionService appUserPermissionService;
+    @Autowired PasswordEncoder passwordEncoder;
+    @Autowired UtilOperationService utilOperationService;
+    @Autowired NotificationService notificationService;
 
     @Value("${default.profile.picture}")
     private String defaultProfilePicture;
@@ -79,9 +69,9 @@ public class UserOperationServiceImpl implements UserOperationService {
             LOGGER.debug("Error: User Service or the UserDto is unavailable at this time");
             return Optional.empty();
         }
+        Optional<AppUser> User = utilOperationService.verifyEntityExistence(customUserDto.getAppUser().getEmail(), AppConstant.EntityType.USER_EMAIL);
 
-        if(utilOperationService.verifyEntityExistence(
-                customUserDto.getAppUser().getEmail(), AppConstant.EntityType.USER_EMAIL))
+        if(User.isPresent())
             throw new ModelAlreadyExistException("AppUser Email", "User With this EMAIL already exist");
 
         try {
@@ -130,6 +120,41 @@ public class UserOperationServiceImpl implements UserOperationService {
 
         return Optional.empty();
     }
+
+
+    @Override
+    public Optional<AppUser> createQuickUser(CustomUserDto customUserDto, CurrentAppUserDto currentAppUserDto)
+            throws ModelAlreadyExistException {
+        if(customUserDto == null) return Optional.empty();
+
+        String searchValue = (customUserDto.getAppUser().getEmail() != null
+                && !customUserDto.getAppUser().getEmail().isEmpty())?customUserDto.getAppUser().getEmail():
+                customUserDto.getAppUserDetail().getPhoneNumber();
+        // Check for the user existence
+        Optional<AppUser> appUser = utilOperationService.verifyEntityExistence(searchValue, AppConstant.EntityType.USER_EMAIL_OR_PHONE);
+
+        if(appUser.isPresent()) return appUser;
+
+        Optional<CustomUserDto> customUserDto1;
+        try {
+            // Create a new user
+            AppUserType aut = appUserTypeService.findByID(AppConstant.UserType.DEFAULT_USER);
+            AppGroup ag = appGroupService.findByID(AppConstant.Group.DEFAULT);
+            List<AppGroup> appGroups = new ArrayList<>();
+            appGroups.add(ag);
+            //
+            customUserDto.setSelectedAppUserType(appUserTypeService.entity2DTO(aut));
+            customUserDto.setSelectedAppGroupList((List<AppGroupDto>) appGroupService.entities2DTOs(appGroups));
+
+            customUserDto1 = createNewUser(customUserDto, currentAppUserDto);
+        }catch (Exception ex) {
+            LOGGER.error("Error creating quick user {}", ex.getLocalizedMessage());
+            return Optional.empty();
+        }
+        return customUserDto1.isPresent()?Optional.of(appUserService.dto2Entity(customUserDto1.get().getAppUser()))
+                :Optional.empty();
+    }
+
 
     @Override
     public Optional<CustomUserDto> modifyUser(CustomUserDto customUserDto,

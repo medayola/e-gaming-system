@@ -1,8 +1,11 @@
 package com.cwg.egaming.repository;
 
 
+import com.cwg.egaming.domain.ApplicationForm;
 import com.cwg.egaming.domain.ApplicationFormSelectedAgent;
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
 
 
 /**
@@ -12,4 +15,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
  * 
  */
 public interface ApplicationFormSelectedAgentRepository extends JpaRepository<ApplicationFormSelectedAgent, String> {
+
+    Optional<ApplicationFormSelectedAgent> findByApplicationForm(ApplicationForm applicationForm);
+
 } 
