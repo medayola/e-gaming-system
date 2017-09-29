@@ -117,7 +117,7 @@ captcha:
   private:
     key: 6Ldh1ywUAAAAACrhhdXCAkxEgjaeCIihXEfM1pFG
   public:
-    key: 6Ldh1ywUAAAAAIQYGZ55UmioVfC0NfhHxrVtkNg1
+    key: 6Ldh1ywUAAAAAIQYGZ55UmioVfC0NfhHxrVtkNg1:
 ---
 spring:
   profiles: staging
