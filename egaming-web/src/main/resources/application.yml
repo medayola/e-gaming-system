@@ -58,7 +58,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: development
+    active: staging
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -117,7 +117,7 @@ captcha:
   private:
     key: 6Ldh1ywUAAAAACrhhdXCAkxEgjaeCIihXEfM1pFG
   public:
-    key: 6Ldh1ywUAAAAAIQYGZ55UmioVfC0NfhHxrVtkNg1:
+    key: 6Ldh1ywUAAAAAIQYGZ55UmioVfC0NfhHxrVtkNg1
 ---
 spring:
   profiles: staging
