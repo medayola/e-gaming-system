@@ -1,6 +1,7 @@
 package com.cwg.egaming.web.util;
 
 
+import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import org.primefaces.context.RequestContext;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -234,6 +235,14 @@ public class BaseBackingBean {
 		return FacesContext.getCurrentInstance()
 				.getExternalContext()
 				.getRealPath(location);
+	}
+
+	protected String encryptAndEncodeItem(String item) {
+		return EncDec.INSTANCE.encryptAndEncode(item);
+	}
+
+	protected String decryptAndDecodeItem(String item) {
+		return EncDec.INSTANCE.decodeAndDecrypt(item);
 	}
 
 	protected CurrentAppUserDto getCurrentAppUserDto() {
