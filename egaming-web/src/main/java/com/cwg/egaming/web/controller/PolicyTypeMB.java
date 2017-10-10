@@ -222,4 +222,8 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
             documentCycleTypeMap.put(bt.getName(), bt.getId());
 
     }
+
+    public String encodeId(String id) {
+        return encryptAndEncodeItem(id);
+    }
 }

@@ -159,6 +159,12 @@
                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
                                     actionListener="#{navigationMB.redirectToPage('setting/attachment/list')}" ajax="false" />
 
+                        <p:menuitem id="om_news" value="Manage News" icon="fa fa-fw fa-paperclip"
+                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                    onclick="window.open('http://localhost/news/manage','_new')" ajax="false" />
+
+
+
                          <p:menuitem id="om_company_type" value="Manage Bank" icon="fa fa-fw fa-bank"
                                      rendered="false"
 

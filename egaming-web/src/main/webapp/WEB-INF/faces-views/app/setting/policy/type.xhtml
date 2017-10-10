@@ -51,11 +51,29 @@
                             </h1>
                             <div class="ui-g-2">#{policyTypeMB.policyType.logo}</div>
                             <div class="ui-g-10"><h1>#{policyTypeMB.policyType.name}</h1></div>
+                           #{fileOperationManagerMB.onUploadDocumentType(policyTypeMB.policyType)}
                         </div>
 
                         <div class="card ui-g-12" >
+                            <p:commandButton value="Download Template"
+                                             actionListener="#{fileOperationManagerMB.downloadFile(policyTypeMB.policyType)}"
+                                             onclick="PrimeFaces.monitorDownload(start, stop);"
+                                             update="@form" >
+                                <p:fileDownload value="#{fileOperationManagerMB.streamedFile}" />
+                            </p:commandButton>
+
+                            <p:fileUpload fileUploadListener="#{fileOperationManagerMB.uploadFile}"
+                                          mode="advanced"
+                                          dragDropSupport="false"
+                                          multiple="true" sizeLimit="400000" fileLimit="1"
+                                          allowTypes="/(\.|\/)(xls|xlsx)$/" style="width:100%"
+                                          update="@form">
+
+                            </p:fileUpload>
 
                         </div>
+
+
                     </div>
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-3 chat">
@@ -133,6 +151,15 @@
 
                 </div>
             </div>
+            <script>
+                function start() {
+                    PF('downloadDialog').show();
+                }
+
+                function stop() {
+                    PF('downloadDialog').hide();
+                }
+            </script>
         </h:form>
 
     </ui:define>
