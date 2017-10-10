@@ -1,6 +1,13 @@
 package com.cwg.egaming.service.custom;
 
+import com.cwg.egaming.domain.FormData;
+import com.cwg.egaming.domain.dto.FormDataDto;
+import com.cwg.egaming.domain.dto.PolicyTypeDto;
+import com.cwg.egaming.service.exception.DataUploadException;
+
+import java.io.IOException;
 import java.io.InputStream;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -53,4 +60,10 @@ public interface FileUploadManagerService {
 	Optional<String> saveUploadedFile(final InputStream inputStream, final String rootPath,
                                       final String name, final String fileExt) throws Exception;
 
+	Optional<String> generateDownloadbleDocument(final PolicyTypeDto policyTypedto, final String filePath);
+
+
+	Optional<List<FormDataDto>> uploadBatchDocument(final PolicyTypeDto policyTypedto,
+													final InputStream inputStream,
+													final String filePath) throws IOException, DataUploadException;
 }
