@@ -124,7 +124,9 @@
                                                  placeholder="i.e. Proprietor Pool License"
                                                  required="true"
                                                  requiredMessage="Please enter the License  Name"
-                                                 style="margin-bottom:5px;"/>
+                                                 style="margin-bottom:5px;">
+                                        <p:ajax event="blur" update="acSimple" />
+                                    </p:inputText>
 
                                     <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
                                     <p:inputTextarea id="dd" value="#{policyTypeMB.policyType.description}"
@@ -152,9 +154,18 @@
                                         <f:ajax event="change" update="policyCycleId" />
                                     </p:selectOneMenu>
 
+                                    <p:outputLabel value="Document Picture" style="font-weight: bold"/>
+                                    <a  href="#">
+                                        <h:graphicImage id="idCompanyLogo"
+                                                        value="/resources/files/#{policyTypeMB.policyType.bgPic}"
+                                                        styleClass="img-responsive"
+                                                        style="width: 50px; height: 50px; border-radius: 100%; border: solid thin #eeeeee"
+                                                        onclick="PF('dlg4').show()" />
+                                    </a>
 
                                 </p:panelGrid>
 
+                                <div style="border-bottom: solid thin #CCCCCC; height: 1px; width: 100%; margin-bottom: 1%"></div>
                                 <div  class="pull-right">
                                     <p:commandButton id="addBtnId" actionListener="#{policyTypeMB.saveNewEntity}"
                                                      value="Add license"
@@ -180,6 +191,23 @@
 
                 </div>
             </div>
+            <p:dialog header="Image/Logo Upload"
+                      widgetVar="dlg4" id="idItems_dlg3"
+                      modal="true" height="165" width="375">
+                <h:form>
+                    <div class="ui-g-12">
+                        <div>
+                            <p:fileUpload
+                                    fileUploadListener="#{policyTypeMB.uploadImage}"
+                                    update="idCompanyLogo"
+                                    mode="advanced" dragDropSupport="true" auto="true" oncomplete="PF('dlg4').hide()"
+                                    sizeLimit="204800" allowTypes="/(\.|\/)(gif|jpe?g|png)$/" />
+                        </div>
+                        <div class="help-block" align="center">Allow GIF or JPEG or PNG. <br />Maximum File Size: 200 KB</div>
+
+                    </div>
+                </h:form>
+            </p:dialog>
         </h:form>
 
     </ui:define>

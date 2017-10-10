@@ -5,15 +5,19 @@ import com.cwg.egaming.domain.dto.DocumentCycleDto;
 import com.cwg.egaming.domain.dto.PolicyTypeDto;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.DocumentOperationService;
+import com.cwg.egaming.service.custom.FileUploadManagerService;
 import com.cwg.egaming.service.custom.PolicyOperationService;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
 import lombok.Setter;
+import org.primefaces.event.FileUploadEvent;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.event.UnselectEvent;
+import org.primefaces.model.UploadedFile;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
@@ -38,6 +42,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
 
     @Autowired PolicyOperationService policyTypeService;
     @Autowired DocumentOperationService documentOperationService;
+    @Autowired private FileUploadManagerService fileUploadManagerService;
 
     @Getter@Setter private PolicyTypeDto policyType;
     @Getter@Setter private PolicyTypeDto selectedPolicyType;
@@ -47,6 +52,13 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private String searchEntry;
     @Getter@Setter private Map<String, Object> documentCycleTypeMap;
     @Getter@Setter private boolean  readOnlyFlag = true;
+    @Getter private String companyLogo;
+
+    @Value("${default.document.type.logo}")
+    private String defaultDocumentTypeLogo;
+
+    @Value("${document.type.image.path}")
+    private String companyLogoPath;
 
     /************************************************
     * Programmatic Page Flow Implementation
@@ -86,6 +98,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
         if (policyTypeService != null){
             LOGGER.info("*** Policy Type Object Created ***");
             this.policyType = PolicyTypeDto.builder().build();
+            this.policyType.setBgPic(defaultDocumentTypeLogo);
             buildDropdown();
         }
     }
@@ -226,4 +239,40 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     public String encodeId(String id) {
         return encryptAndEncodeItem(id);
     }
+
+    public void uploadImage(FileUploadEvent event) {
+        LOGGER.info("*****************************************************************************************");
+        UploadedFile file = event.getFile();
+
+        if (file != null) {
+            LOGGER.info("Start Policy Logo Uploading...");
+            int index = file.getFileName().lastIndexOf('.');
+            String path = getWebAppFilePath(companyLogoPath);
+
+            if(policyType.getName() == null) {
+                addErrorMessage("Please Enter the Document Type Name!");
+                return;
+            }
+            String logoFileName = policyType.getName().replace(" ", "");
+
+            try {
+                Optional<String> imageFileName = fileUploadManagerService.saveSelectedImageFile(file.getInputstream(),
+                        path, logoFileName, file.getFileName().substring(index));
+
+                if (imageFileName.isPresent()) {
+                    addInfoMessage("The Selected Logo " + file.getFileName() + " was successfully uploaded.");
+                    this.policyType.setBgPic(imageFileName.get());
+                    companyLogo = imageFileName.get();
+
+                } else
+                    addInfoMessage("The File " + file.getFileName() + "could not be uploaded.");
+
+            } catch (Exception ioe) {
+                ioe.printStackTrace();
+            }
+            LOGGER.info("Finished Uploading...");
+        }
+
+    }
+
 }
