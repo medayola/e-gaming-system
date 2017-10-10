@@ -58,7 +58,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: leToya
+    active: staging
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -128,9 +128,9 @@ spring:
 # Captcha KEYS
 captcha:
   private:
-    key: 6LfsdSMUAAAAABGbRuFX1LniV1DFLtSUAyTZidwW
+    key: 6LdQTDIUAAAAAP9EFRfdMDg-SFt1OfaXa2aKGzIu
   public:
-    key: 6LfsdSMUAAAAANP5ca9GmOwPi_YBwppYHcqo-fHd
+    key: 6LdQTDIUAAAAACZjlvD8Oie48b0lTHbLU8mdyB8I
 ---
 spring:
   profiles: olamide
