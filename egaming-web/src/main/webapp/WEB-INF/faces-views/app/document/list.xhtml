@@ -1,0 +1,192 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">License</ui:define>
+    n
+    <ui:define name="viewname">License</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{applicationFormMB.initNew}"/>
+            <f:viewAction action="#{applicationFormMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="policyTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="card ui-g-12 ui-md-12" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-lock"></i> Registration Type Upload/Download Template</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by Registration Type"
+                                             value="#{applicationFormMB.searchEntry}">
+                                    <p:ajax listener="#{applicationFormMB.filterList}" update="permID"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
+                            You can perform a number of activities on the available document types
+                            <strong>Registration Type</strong>:<br />
+                            <br />
+                            <br /> 1. Click on <span class="fa fa-cloud-download" ></span>   to <strong>Download</strong> a Registration Type
+                            <br /> 2. Click on <span class="fa fa-cloud-upload"></span>   to <strong>Upload</strong> a Registration Type
+
+                        </p>
+
+                        <div class="chat" style="margin-bottom: 2%">
+                            <p:outputPanel id="basePanel" autoUpdate="true">
+                                <p:panel header="Uploaded Record for :: #{applicationFormMB.policyTypeDto.name}"
+                                         closable="true"
+                                         style="margin:0 auto; width: 60%; font-size: larger"
+                                         rendered="#{fileOperationManagerMB.formDataList.size() gt 0 and not empty applicationFormMB.policyTypeDto.name}" >
+                                    <div>
+                                        There are a total of
+                                        <span style="font-weight: bolder; color: #EC3333">
+                                            #{fileOperationManagerMB.formDataList.size()} record(s)
+                                        </span>
+                                        to be submitted
+                                    </div>
+                                    <div style="margin: 1% 0; padding-top: 1%; border-top: solid thin #CECECE; overflow: hidden; width: 100%">
+                                        <div  class="pull-right">
+                                            <p:commandButton id="addBtnId"
+                                                             actionListener="#{applicationFormMB.onSubmitFormData(fileOperationManagerMB.formDataList)}"
+                                                             value=" Submit "
+                                                             icon="fa fa-money"
+                                                             update="@form"
+                                                             disabled="#{fileOperationManagerMB.formDataList.size() le 0}"
+                                                             style="margin-bottom:10px; height: 35px; background: #FE9933"/>
+
+                                        </div>
+                                    </div>
+
+                                </p:panel>
+                            </p:outputPanel>
+                        </div>
+
+                        <div class="chat">
+                            <p:dataTable id="permID" var="entity"
+                                         value="#{applicationFormMB.policyTypeDtoList}"
+                                         selection="#{applicationFormMB.selectedPolicyTypeDto}"
+                                         reflow="true"
+                                         rowKey="#{entity.id}"
+                                         paginatorPosition="bottom"
+                                         paginator="true" rows="10">
+
+                                <f:facet name="header">
+                                    Registration Type List
+                                </f:facet>
+
+                                <p:column headerText="Registration Type" sortBy="#{entity.name}">
+                                    <h:outputText value="#{entity.name}" />
+                                </p:column>
+
+                                <p:column headerText="Label" sortBy="#{entity.description}">
+                                    <h:outputText value="#{entity.description}"/>
+                                </p:column>
+
+                                <p:column headerText="Download Template" width="10%">
+                                    <p:commandLink ajax="false"
+                                                   actionListener="#{fileOperationManagerMB.downloadFile(entity)}"
+                                                   onclick="PrimeFaces.monitorDownload(start, stop);">
+                                        <i class="fa fa-download" aria-hidden="true"></i> Download
+                                        <p:fileDownload value="#{fileOperationManagerMB.streamedFile}" />
+                                    </p:commandLink>
+                                </p:column>
+
+                                <p:column headerText="Upload" width="10%">
+                                    <p:commandLink type="button"
+                                                   actionListener="#{applicationFormMB.onUploadPolicyTypeDtoSelected(entity)}"
+                                                   disabled="#{not p:ifAllGranted('ROLE_MODIFY_POLICY_TYPE')}"
+                                                    update="uploadActionPanel">
+                                        <i class="fa fa-upload" style="margin: 0 5%;"></i> Upload
+                                        <p:ajax listener="#{fileOperationManagerMB.onUploadDocumentType(entity)}"
+                                                event="click"
+                                                oncomplete="PF('uploadOp').show('#{component.clientId}')"
+                                                update="@form"/>
+                                    </p:commandLink>
+                                </p:column>
+
+                            </p:dataTable>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            <div style="visibility: hidden;">
+
+                <p:dialog modal="true" widgetVar="downloadDialog" header="Status" draggable="false" closable="false"
+                          resizable="false">
+                    <!--<p:graphicImage name="/images/pdf.png" />-->
+                </p:dialog>
+            </div>
+            <script>
+                function start() {
+                    PF('downloadDialog').show();
+                }
+
+                function stop() {
+                    PF('downloadDialog').hide();
+                }
+            </script>
+
+            <p:overlayPanel widgetVar="uploadOp" showEffect="fade" hideEffect="fade"
+                            dismissable="false" showCloseIcon="true">
+                <p:outputPanel id="uploadActionPanel" style="text-align:center;">
+                    Upload File for: <strong>
+                    #{applicationFormMB.policyTypeDto.name}
+                </strong>
+
+                    <p:fileUpload fileUploadListener="#{fileOperationManagerMB.uploadFile}"
+                                  mode="advanced"
+                                  dragDropSupport="false"
+                                  multiple="false"
+                                  sizeLimit="400000"
+                                  fileLimit="1"
+                                  allowTypes="/(\.|\/)(xls|xlsx)$/"
+                                  style="width:100%"
+                                  update="@form basePanel"
+                                  oncomplete="PF('uploadOp').hide();">
+
+                    </p:fileUpload>
+
+                </p:outputPanel>
+            </p:overlayPanel>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

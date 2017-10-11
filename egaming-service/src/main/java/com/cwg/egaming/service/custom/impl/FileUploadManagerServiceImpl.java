@@ -376,6 +376,7 @@ public class FileUploadManagerServiceImpl implements FileUploadManagerService {
 					.formReferenceNumber(entries.getKey().toString())
 					.build());
 		}
+		LOGGER.info("*** Total FormData to be created {}***", formDataList.size());
 
 		return (formDataList != null && !formDataList.isEmpty())?Optional.of(formDataList):Optional.empty();
 	}
@@ -385,7 +386,7 @@ public class FileUploadManagerServiceImpl implements FileUploadManagerService {
 	}
 
 	private Map<String, Object> generateFormData(String path, int index) throws Exception {
-
+		LOGGER.info(" generateFormData: {}\nIndex {}", path, index);
 		FileInputStream fileInputStream = new FileInputStream(path);
 
 		List<String> headerList = new ArrayList<>();
@@ -432,6 +433,7 @@ public class FileUploadManagerServiceImpl implements FileUploadManagerService {
 			String nameValueString = "{";
 			String separator = "";
 
+
 			//Iterating over each cell (column wise)  for a particular row.
 			while(cellIterator.hasNext()) {
 				Cell cell = cellIterator.next();
@@ -461,9 +463,9 @@ public class FileUploadManagerServiceImpl implements FileUploadManagerService {
 		fileInputStream.close();
 		//workbook.close();
 
-		/*for(Map.Entry<String, Object> entry : dynamicFormMap.entrySet()) {
+		for(Map.Entry<String, Object> entry : dynamicFormMap.entrySet()) {
 			LOGGER.info(entry.getKey() + "::" + entry.getValue());
-		}*/
+		}
 
 		return dynamicFormMap;
 	}

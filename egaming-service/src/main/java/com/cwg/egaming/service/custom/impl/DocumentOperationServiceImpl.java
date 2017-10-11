@@ -865,6 +865,66 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
             return Optional.empty();
         }
 
+    @Override
+    public Optional<ApplicationFormDto> saveApplicationForm(Optional<ApplicationFormDto> applicationFormDto,
+                                                            List<FormDataDto> formData,
+                                                            CurrentAppUserDto currentAppUserDto) throws InvalidCartContentException {
+        if(!applicationFormDto.isPresent() || !Optional.ofNullable(formData).isPresent()
+                || Optional.ofNullable(formData).get().isEmpty())
+            throw new InvalidCartContentException("No Content");
+
+        // 1. Retrieve the Form Element Definition for the selected policy type
+        Optional<FormElementDefinition> elementDefinition = formElementDefinitionService.getRepository()
+                .findByPolicyType_Id(applicationFormDto.get().getPolicyTypeId());
+
+        Optional<AgentRegStatus> agentRegStatus = agentRegStatusService.getRepository()
+                .findAgentRegStatusByStatusCodeEquals(AppConstant.RegistrationStatus.PENDING);
+        String applicationStatus = agentRegStatus.get().getId();
+        LOGGER.info("*** PENDING APPLICATION STATUS {}", applicationStatus);
+
+        // Do a check for existing user
+        Optional<AppUser> appUser = Optional.ofNullable(currentAppUserDto.getAppUser());
+        if(!appUser.isPresent()) return Optional.empty();
+
+        // Create an application list object to deal with batch submission
+        List<ApplicationForm> applicationFormList = new ArrayList<>();
+        FormElementDefinition fed = formElementDefinitionService.findByID(formData.get(0).getFormElementDefinitionId());
+
+        formData.forEach(fm -> {
+            FormData form_data = FormData.builder()
+                    .formDataEntry(fm.getFormDataEntry())
+                    .formElementDefinition(fed)
+                    .formReferenceNumber(fm.getFormReferenceNumber())
+                    .build();
+            // 2. Save the Form entry
+            FormData formData1 = saveFormData(form_data, currentAppUserDto);
+            // Collect the Application Form and link to Form Data
+            applicationFormList.add(ApplicationForm.builder()
+                    .documentTypeName(applicationFormDto.get().getDocumentTypeName())
+                    .amount(applicationFormDto.get().getAmount())
+                    .applicationStatusId(applicationStatus)
+                    .documentHolder(getDocumentHolder(appUser, currentAppUserDto))
+                    .formData(formData1)
+                    .policyType(policyTypeService.findByID(applicationFormDto.get().getPolicyTypeId()))
+                    .referenceCode(applicationFormDto.get().getReferenceCode().substring(0,8))
+                    .build());
+        });
+
+        // 4. Save the application form
+        try {
+            List<ApplicationForm> applicationForm1 = applicationFormService.saveNew(applicationFormList, currentAppUserDto);
+
+            if(applicationForm1 != null && !applicationForm1.isEmpty())
+                return Optional.of(applicationFormService.entity2DTO(applicationForm1.get(0)));
+
+        } catch (Exception e) {
+            LOGGER.error("*** Saving the application form  along with selected Agent failed: {}", e.getLocalizedMessage());
+            throw new InvalidCartContentException("Could not Save the Cart Details");
+        }
+
+        return Optional.empty();
+    }
+
         private DocumentHolder getDocumentHolder(Optional<AppUser> appUser, CurrentAppUserDto currentAppUserDto) {
             // Check is DocumentHolder exist
             DocumentHolder holder = documentHolderService.findByID(appUser.get().getId());

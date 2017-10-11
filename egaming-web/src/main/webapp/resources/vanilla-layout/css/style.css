@@ -2467,7 +2467,7 @@ textarea.form-control-custom {
 }
 
 .ui-inputfield {
-    display: block !important;
+    /*display: block !important;*/
     width: 100% !important;
     background: #ffffff !important;
     color: #555 !important;

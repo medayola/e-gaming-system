@@ -16,6 +16,7 @@ import org.primefaces.model.UploadedFile;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
@@ -42,6 +43,9 @@ public class FileOperationManagerMB extends BaseBackingBean implements Serializa
     @Setter@Getter private UploadedFile file;
     @Setter@Getter private PolicyTypeDto policyTypeDto;
     @Setter@Getter private List<FormDataDto> formDataList;
+
+    @Value("${file.upload.temp.path}")
+    private String fileUploadTemPath;
 
     public void downloadFile(PolicyTypeDto policyTypeDto) {
         LOGGER.info("You Have selected the Document {}", policyTypeDto.getName());
@@ -74,7 +78,10 @@ public class FileOperationManagerMB extends BaseBackingBean implements Serializa
     public void uploadFile(FileUploadEvent event) {
         file = event.getFile();
 
-        String path = getWebAppFilePath("/");
+        String path = new StringBuffer(getWebAppFilePath("/"))
+                .append(fileUploadTemPath.substring(1))
+                .append("/")
+                .toString();
 
         LOGGER.info("****** Path {} == {} ***********", path, policyTypeDto.getName());
 
@@ -86,6 +93,8 @@ public class FileOperationManagerMB extends BaseBackingBean implements Serializa
                 Optional<List<FormDataDto>> listOptional = fileUploadManagerService.uploadBatchDocument(policyTypeDto, is,
                         new StringBuffer(path).append(file.getFileName()).toString());
 
+                LOGGER.info("*************** Built {} User Entry (ies) **************",
+                        listOptional.isPresent()?listOptional.get().size():"No Content for");
                 if(!listOptional.isPresent() || listOptional.get().isEmpty()) return;
 
                 formDataList = listOptional.get();
@@ -95,6 +104,7 @@ public class FileOperationManagerMB extends BaseBackingBean implements Serializa
 
             }catch(DataUploadException due) {
                 addErrorMessage(due.getMessage());
+                LOGGER.error("Upload Error: {}", due.getMessage());
             }catch(IOException ioe) {
                 ioe.printStackTrace();
             }catch(Exception ioe) {
@@ -102,7 +112,8 @@ public class FileOperationManagerMB extends BaseBackingBean implements Serializa
             }
             LOGGER.info(": Finished Uploading...");
             // Cleanup the temp file created
-            (new File(path+"/"+file.getFileName())).delete();
+            (new File(path+file.getFileName())).delete();
+
         }
     }
 

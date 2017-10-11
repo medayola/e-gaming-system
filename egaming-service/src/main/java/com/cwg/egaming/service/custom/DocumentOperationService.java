@@ -1,13 +1,10 @@
 package com.cwg.egaming.service.custom;
 
+import com.cwg.egaming.domain.FormData;
 import com.cwg.egaming.domain.UploadedDocument;
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
-import com.cwg.egaming.service.dto.CustomApplicationDto;
-import com.cwg.egaming.service.dto.CustomAttachmentDto;
-import com.cwg.egaming.service.dto.CustomUserDto;
-import com.cwg.egaming.service.dto.FormGroup;
-import com.cwg.egaming.service.dto.DocumentSearchResultDto;
+import com.cwg.egaming.service.dto.*;
 import com.cwg.egaming.service.exception.InvalidCartContentException;
 import com.cwg.egaming.service.exception.InvalidDocumentDetailsException;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
@@ -129,6 +126,13 @@ public interface DocumentOperationService {
                                                      Optional<List<FormGroup>> formGroups,
                                                      CurrentAppUserDto currentAppUserDto)
             throws InvalidCartContentException;
+
+    Optional<ApplicationFormDto> saveApplicationForm(Optional<ApplicationFormDto> applicationFormDto,
+                                                     List<FormDataDto> formData,
+                                                     CurrentAppUserDto currentAppUserDto)
+            throws InvalidCartContentException;
+
+
 
 
 
