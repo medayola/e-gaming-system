@@ -41,10 +41,6 @@ public class PolicyType  implements java.io.Serializable, AbstractEntity<String>
     @JoinColumn(name="document_cycle_id")
     private DocumentCycle documentCycle;
 
-    @ManyToOne(fetch=FetchType.LAZY)
-    @JoinColumn(name="policy_id")
-    private Policy Policy;
-
     @Column(name="name")
     private String name;
 
