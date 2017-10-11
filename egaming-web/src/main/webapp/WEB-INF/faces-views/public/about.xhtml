@@ -33,6 +33,17 @@
     <h:outputStylesheet name="css/style.css" library="vanilla-layout" />
 
 </h:head>
+<f:view>
+    <f:metadata>
+        <f:viewParam name="t" value="#{preAgentRegMB.preAgentRegId}" required="false"/>
+        <f:viewParam name="t" value="#{policyCartMB.policyTypeId}" required="false"/>
+        <f:viewAction action="#{preAgentRegMB.initNew}"/>
+        <f:viewAction action="#{policyTypeMB.initList}" />
+        <f:viewAction action="#{policyCartMB.initApplicationForm}" />
+    </f:metadata>
+</f:view>
+
+
 
 <h:body styleClass="homepage">
     <!-- Preloader -->
@@ -88,7 +99,7 @@
                 <nav id="navbar" class="collapse navbar-collapse main-menu">
                     <div class="container">
                         <ul class="main-menu">
-                            <li class="active"> <a href="/"> Home </a></li>
+                            <li class="active"> <a href="/ss/index"> Home </a></li>
                             <li><a href="/ss/about"> About</a></li>
                             <li><a href="/ss/profile"> Organization Profile </a></li>
                             <li class="dropdown"><a href="#" data-toggle="dropdown"> Legislation
@@ -103,17 +114,17 @@
                             <li class="dropdown"><a href="#" data-toggle="dropdown"> Register
                                 <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
                                 <ul>
-                                    <li> <a href="/ss/registration?t=8BA8785B_848D"> Proprietor</a> </li>
-                                    <li> <a href="/ss/registration?t=8F794BCC_339F"> Agent</a> </li>
+                                    <ui:repeat value="#{policyTypeMB.policyTypeList}" var="entity">
+                                        <li> <a href="/ss/registration?t=#{policyTypeMB.encodeId(entity.id)}"> #{entity.name}</a> </li>
+                                    </ui:repeat>
                                 </ul>
                             </li>
                             <li><a href="http://104.237.155.165/news/"> NEWS </a> </li>
-                            <!--<li><a href="/account/signup"> SIGN UP </a> </li>-->
+                            <!--<li><a href="http://localhost/news/"> NEWS </a> </li>-->
                             <li><a href="#"> CAREERS </a> </li>
-
-                            <li><a href="/ss/contact"> CONTACT </a> </li>
-                            <li><a href="/account/sign-in"> LOGIN </a> </li>
-
+                            <!--<li><a href="/account/signup"> SIGN UP </a> </li>-->
+                            <li><a href="/ss/contact"> CONTACT</a> </li>
+                            <li><a href="/account/sign-in"> LOGIN</a> </li>
                         </ul>
                     </div>
                 </nav>

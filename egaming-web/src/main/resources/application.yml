@@ -34,7 +34,7 @@ file.upload.path: /resources/files
 file.upload.temp.path: /resources/temp
 default.profile.picture: avatar_default1.png
 default.company.logo: default_company_logo.png
-default.document.type.logo: policy_cover.jpeg
+default.document.type.logo: gameuploadlogo.png
 document.type.image.path: /resources/files
 filename.length: 45
 
@@ -60,7 +60,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: development
+    active: leToya
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -117,9 +117,9 @@ spring:
 # Captcha KEYS
 captcha:
   private:
-    key: 6Ldh1ywUAAAAACrhhdXCAkxEgjaeCIihXEfM1pFG
+    key: 6Lf-vyUUAAAAAOfOmu657c8cwO3_NNR3jY9oYuP3
   public:
-    key: 6Ldh1ywUAAAAAIQYGZ55UmioVfC0NfhHxrVtkNg1
+    key: 6Lf-vyUUAAAAALJ21KECVAJKgeuq17iVZsuEa28V
 ---
 spring:
   profiles: staging
@@ -130,9 +130,9 @@ spring:
 # Captcha KEYS
 captcha:
   private:
-    key: 6LdjoDIUAAAAAPXVsWeq9mEPTnvHWL6FKs2lq7IL
+    key: 6LdQTDIUAAAAAP9EFRfdMDg-SFt1OfaXa2aKGzIu
   public:
-    key: 6LdjoDIUAAAAAPm1JRUypGtkr2LHo41H0OyUvRPh
+    key: 6LdQTDIUAAAAACZjlvD8Oie48b0lTHbLU8mdyB8I
 ---
 spring:
   profiles: olamide
