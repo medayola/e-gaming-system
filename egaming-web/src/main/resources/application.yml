@@ -34,6 +34,8 @@ file.upload.path: /resources/files
 file.upload.temp.path: /resources/temp
 default.profile.picture: avatar_default1.png
 default.company.logo: default_company_logo.png
+default.document.type.logo: policy_cover.jpeg
+document.type.image.path: /resources/files
 filename.length: 45
 
 # temp Settings -- Would be moved to the DB

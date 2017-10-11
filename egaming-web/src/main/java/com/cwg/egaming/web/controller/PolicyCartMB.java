@@ -129,16 +129,8 @@ public class PolicyCartMB extends BaseBackingBean implements Serializable{
         }
     }
 
-    public void initEdit(){
-        if (policyTypeService != null){
-
-            Optional<PolicyTypeDto> policyTypeDto = policyTypeService.retrievePolicyTypeById(
-                    EncDec.INSTANCE.decodeAndDecrypt(policyTypeId));
-
-            this.policyType  = (policyTypeDto.isPresent())?
-                    policyTypeDto.get()
-                    :PolicyTypeDto.builder().build();
-        }
+    public void initApplicationForm() {
+        initForm(decryptAndDecodeItem(policyTypeId));
     }
 
     /********************************************

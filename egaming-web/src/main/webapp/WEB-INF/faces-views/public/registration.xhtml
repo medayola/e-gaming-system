@@ -5,7 +5,8 @@
       xmlns:ui="http://java.sun.com/jsf/facelets"
       xmlns:p="http://primefaces.org/ui"
       xmlns:c="http://java.sun.com/jsp/jstl/core"
-      xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+      xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+      xmlns:pe="http://primefaces.org/ui/extensions">
 
 <h:head>
 
@@ -42,8 +43,10 @@
 <f:view>
     <f:metadata>
         <f:viewParam name="t" value="#{preAgentRegMB.preAgentRegId}" required="false"/>
+        <f:viewParam name="t" value="#{policyCartMB.policyTypeId}" required="false"/>
         <f:viewAction action="#{preAgentRegMB.initNew}"/>
         <f:viewAction action="#{policyTypeMB.initList}" />
+        <f:viewAction action="#{policyCartMB.initApplicationForm}" />
     </f:metadata>
 </f:view>
 
@@ -154,7 +157,7 @@
                                     <p:growl id="growl" autoUpdate="true" showDetail="false" sticky="false" />
                                     <p:wizard style="width: 100%">
                                         <p:spacer/><p:spacer/><p:spacer/><p:spacer/>
-                                        <p:tab  title="Corporate Details">
+                                        <p:tab  title="Corporate Details" >
                                             <p:messages id="agentRegId" showDetail="false" />
                                             <p style="margin: 2% 0px ">
                                                 Register your details by providing some information about your
@@ -314,7 +317,7 @@
                                                 <p:captcha label="Captcha" requiredMessage="Please click on the box to revalidate your entry"/>
                                             </p:panel>
                                         </p:tab>
-                                        <p:tab title="Address">
+                                        <p:tab title="Address" >
                                             <p:panel id="contactId" header="Contact Details" >
                                                 <p style="margin: 2% 0px ">
                                                     Enter your contact details and <i>Click Next</i> to proceed.<br />
@@ -399,43 +402,327 @@
                                                 </p:panelGrid>
                                             </p:panel>
                                         </p:tab>
-                                        <p:tab title="Application" >
-                                            <p:panel id="appFormId"  header="Application for Licence Issuance" style="margin-top: 1%; height: 100px">
-
-                                                <p:panelGrid id="display3" columns="2"  styleClass="ui-panelgrid-blank"
-                                                             columnClasses="ui-grid-col-6,ui-grid-col-6"
-                                                             rendered="#{preAgentRegMB.preAgentRegDto!=null}" >
-                                                    <p:outputLabel value="Select Application  #{(preAgentRegMB.preAgentRegId eq '8F794BCC_339F')?'' : ''}"
-                                                                   for="categoryId" />
-
-                                                    <p:selectOneMenu id="categoryId"
-                                                                     value="#{preAgentRegMB.policyId}"
-                                                                     required="true"
-                                                                     placeholder="* categoryId"
-                                                                     style="width: 100%;"
-                                                                     requiredMessage="Select Application">
-                                                        <f:selectItem itemLabel="Select" itemValue=""/>
-                                                        <f:selectItems value="#{preAgentRegMB.policyTypeMap}"/>
-                                                        <p:ajax event="change" update="categoryId amtId"
-                                                                listener="#{preAgentRegMB.onPolicyTypeSelected}"/>
-                                                    </p:selectOneMenu>
-
-
-
-
-                                                </p:panelGrid>
-
-                                                <div>
-                                                    <p:outputPanel  id="amtId">
-                                                        <p:outputLabel value="Amount:"/>
-                                                        <p:spacer/><p:spacer/><p:spacer/>
-                                                        <p:outputLabel value="#{preAgentRegMB.policyType.applicationFee}" >
-                                                            <f:convertNumber pattern="#,###,###" />
-                                                        </p:outputLabel>
-                                                    </p:outputPanel>
+                                        <p:tab title="Application Form" >
+                                            <p:panel id="appFormId"  header="Application Form" style="margin-top: 1%; overflow: hidden">
+                                                <div class="ui-g-12" style="border-bottom: solid 1px #cccccc">
+                                                    <h1>
+                                                        <span style="display: inline-block; width: auto;">
+                                                            <h:graphicImage
+                                                                value="/resources/files/#{policyCartMB.customFormDto.policyTypeDto.bgPic}"
+                                                                styleClass="img-responsive"
+                                                                style="width: 50px; height: 50px;" />
+                                                        </span>
+                                                        <span style="vertical-align: text-top; padding-left: 10px">
+                                                            #{policyCartMB.customFormDto.policyTypeDto.name}
+                                                        </span>
+                                                    </h1>
                                                 </div>
 
+                                                <!--Base Panel Container-->
+                                                <div class="ui-g-12">
+                                                    <p:outputPanel id="baseContainer" autoUpdate="true">
+                                                        <!--Form Rendering Panel Container -->
+                                                        <p:panelGrid id="formPanel" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                                                     layout="grid">
+                                                            <p:repeat id="panelRep" value="#{policyCartMB.formGroupList}" var="panel">
+                                                                <!-- Form Rendering Section -->
+                                                                <p:panel id="p" header="#{panel.headerTitle}"
+                                                                         style="width: 100%; margin-bottom:10px; overflow: hidden">
 
+                                                                    <!--Dynamic Form Rendering Section -->
+                                                                    <pe:dynaForm id="frm" value="#{panel.model}" var="data"
+                                                                                 style="width: 100%; overflow: hidden"
+                                                                                 styleClass="form-group">
+
+                                                                        <!-- Form Control for text box -->
+                                                                        <pe:dynaFormControl type="input" for="txt" >
+                                                                            <div style="width: 100%; overflow: hidden;">
+                                                                                <div class="ui-label-md-12">
+                                                            <span style="color: #CC0000">
+                                                                <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                            </span>
+                                                                                    #{data.label}
+                                                                                </div>
+
+                                                                                <div class="ui-field-md-12">
+                                                                                    <p:inputText id="txt" value="#{data.value}"
+                                                                                                 placeholder="#{data.hints}"
+                                                                                                 required="#{data.required}"
+                                                                                                 requiredMessage="Please Fill in the #{data.label}"
+                                                                                                 styleClass="form-control-custom"/>
+                                                                                    <p:message id="txtId" for="txt" />
+                                                                                </div>
+                                                                            </div>
+                                                                        </pe:dynaFormControl>
+
+                                                                        <!-- Form Control for calendar -->
+                                                                        <pe:dynaFormControl type="calendar" for="cal"
+                                                                                            styleClass="calendar">
+                                                                            <div style="width: 100%; overflow: hidden;">
+
+                                                                                <div class="ui-label-md-12">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                                                    #{data.label}
+                                                                                </div>
+
+                                                                                <div class="ui-field-md-2">
+                                                                                    <p:calendar id="cal" value="#{data.value}"
+                                                                                                placeholder="#{data.hints}" readonly="true"
+                                                                                                required="#{data.required}"
+                                                                                                requiredMessage="Please Select a #{data.label}"
+                                                                                                effect="fold"
+                                                                                    />
+                                                                                    <p:message id="calId" for="cal" />
+                                                                                </div>
+                                                                            </div>
+                                                                        </pe:dynaFormControl>
+
+                                                                        <!-- Form Control for text area -->
+                                                                        <pe:dynaFormControl type="textarea" for="txtarea"
+                                                                                            styleClass="textarea">
+                                                                            <div style="width: 100%; overflow: hidden;">
+
+                                                                                <div class="ui-label-md-12">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                                                    #{data.label}
+                                                                                </div>
+
+                                                                                <div class="ui-field-md-12">
+                                                                                    <p:inputTextarea id="txtarea" value="#{data.value}"
+                                                                                                     placeholder="#{data.hints}"
+                                                                                                     required="#{data.required}"
+                                                                                                     requiredMessage="Please Fill in the #{data.label}"
+                                                                                                     styleClass="form-control-custom"
+                                                                                                     autoResize="false" />
+                                                                                    <p:message id="txtareaId" for="txtarea" />
+                                                                                </div>
+                                                                            </div>
+                                                                        </pe:dynaFormControl>
+
+                                                                        <!-- Form Control for rating -->
+                                                                        <pe:dynaFormControl type="rating" for="rat"
+                                                                                            styleClass="rating">
+                                                                            <div style="width: 100%; overflow: hidden;">
+
+                                                                                <div class="ui-label-md-12">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                                                    #{data.label}
+                                                                                </div>
+
+                                                                                <div class="ui-field-md-12">
+                                                                                    <p:rating id="rat" value="#{data.value}"
+                                                                                              required="#{data.required}"
+                                                                                              styleClass="form-control"
+                                                                                              requiredMessage="Select a #{data.label}" />
+                                                                                    <p:message id="ratd" for="rat" />
+                                                                                </div>
+                                                                            </div>
+                                                                        </pe:dynaFormControl>
+
+                                                                        <!-- Form Control for Drop Down -->
+                                                                        <pe:dynaFormControl type="select" for="sel"
+                                                                                            styleClass="form-group">
+                                                                            <div style="width: 100%; overflow: hidden;">
+
+
+                                                                                <div class="ui-label-md-12">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                                                    #{data.label}
+                                                                                </div>
+
+                                                                                <div class="ui-field-md-12">
+                                                                                    <p:selectOneMenu id="sel" value="#{data.value}"
+                                                                                                     required="#{data.required}"
+                                                                                                     requiredMessage="Please Select #{data.label}">
+                                                                                        <f:selectItem itemLabel="Select One" itemValue="" />
+                                                                                        <f:selectItems value="#{data.selectItemList}"/>
+                                                                                    </p:selectOneMenu>
+                                                                                    <p:message id="selId" for="sel" />
+                                                                                </div>
+                                                                            </div>
+                                                                        </pe:dynaFormControl>
+
+                                                                        <!-- Form Control for text box mobile -->
+                                                                        <pe:dynaFormControl type="mobile" for="mob"
+                                                                                            styleClass="form-group">
+                                                                            <div style="width: 100%; overflow: hidden;">
+                                                                                <div class="ui-label-md-12">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                                                    #{data.label}
+                                                                                </div>
+
+                                                                                <div class="ui-field-md-12">
+                                                                                    <p:inputText id="mob" value="#{data.value}"
+                                                                                                 required="#{data.required}"
+                                                                                                 validatorMessage="Please Enter a Vaild Phone/Mobile Number!"
+                                                                                                 requiredMessage="Please Enter a/an #{data.label}"
+                                                                                                 styleClass="form-control-custom"
+                                                                                                 placeholder="#{data.hints}">
+                                                                                        <!-- <f:validateRegex
+                                                                                            pattern="((^[0])?[7-9][0-1][1-9]\d{3}\d{4})|(\d{2}\d{3}\d{4})" /> -->
+                                                                                    </p:inputText>
+                                                                                    <p:message id="mobId" for="mob" />
+                                                                                </div>
+                                                                            </div>
+                                                                        </pe:dynaFormControl>
+
+                                                                        <!-- Form Control for Email -->
+                                                                        <pe:dynaFormControl type="email" for="email"
+                                                                                            styleClass="form-group">
+                                                                            <div style="width: 100%; overflow: hidden;">
+                                                                                <div class="ui-label-md-12">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                                                    #{data.label}
+                                                                                </div>
+
+                                                                                <div class="ui-field-md-12">
+                                                                                    <p:inputText id="fc-email" value="#{data.value}"
+                                                                                                 required="#{data.required}"
+                                                                                                 validatorMessage="Invalid Email Address!"
+                                                                                                 requiredMessage="Please Enter your #{data.label}"
+                                                                                                 styleClass="form-control-custom"
+                                                                                                 placeholder="#{data.hints}">
+                                                                                        <f:validateRegex pattern="(^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$)|(^\s*$)" />
+                                                                                    </p:inputText>
+                                                                                    <p:message id="emailId" for="fc-email" />
+                                                                                </div>
+                                                                            </div>
+                                                                        </pe:dynaFormControl>
+
+                                                                        <!-- Form Control for input number text box -->
+                                                                        <pe:dynaFormControl type="numeric" for="numtxt" styleClass="form-group">
+                                                                            <div style="width: 100%; overflow: hidden;">
+
+                                                                                <div class="ui-label-md-12">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                                                    #{data.label}
+                                                                                </div>
+
+                                                                                <div class="ui-field-md-12">
+                                                                                    <p:inputNumber id="numtxt" value="#{data.value}"
+                                                                                                   required="#{data.required}"
+                                                                                                   validatorMessage="Please enter Numbers Only"
+                                                                                                   thousandSeparator=","
+                                                                                                   decimalPlaces="0"
+                                                                                                   requiredMessage="Please Enter a/an #{data.label}"
+                                                                                                   placeholder="#{data.hints}" />
+                                                                                    <p:message id="numtxtId" for="numtxt" />
+                                                                                </div>
+                                                                            </div>
+
+                                                                        </pe:dynaFormControl>
+
+                                                                        <!-- Form Control for currency box -->
+                                                                        <pe:dynaFormControl type="currency" for="money"
+                                                                                            styleClass="form-group">
+                                                                            <div style="width: 100%; overflow: hidden;">
+
+
+                                                                                <div class="ui-label-md-12">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                                                    #{data.label}
+                                                                                </div>
+
+                                                                                <div class="ui-field-md-12">
+                                                                                    <p:inputNumber id="money" value="#{data.value}"
+                                                                                                   required="#{data.required}"
+                                                                                                   validatorMessage="Please enter Numbers Only"
+                                                                                                   requiredMessage="Please Enter a/an #{data.label}"
+                                                                                                   symbol="&#8358; " symbolPosition="p"
+                                                                                                   decimalSeparator="." thousandSeparator=","
+                                                                                                   decimalPlaces="2"
+                                                                                                   placeholder="#{data.hints}" />
+                                                                                    <p:message id="moneyId" for="money" />
+                                                                                </div>
+                                                                            </div>
+                                                                        </pe:dynaFormControl>
+
+                                                                        <!-- Form Control for Radio buttons list -->
+                                                                        <pe:dynaFormControl type="radiobtn" for="rad" styleClass="form-group">
+                                                                            <div style="width: 100%; overflow: hidden;">
+
+
+                                                                                <div class="ui-label-md-12">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                                                    #{data.label}
+                                                                                </div>
+
+                                                                                <div class="ui-field-md-12">
+                                                                                    <h:selectOneRadio id="rad" value="#{data.value}"
+                                                                                                      required="#{data.required}"
+                                                                                                      requiredMessage="Please Select a/an #{data.label}"
+                                                                                                      style="margin-left: 5px; width: 25px; height: 25px;">
+                                                                                        <f:selectItems value="#{data.radioSelectItemList}" />
+                                                                                    </h:selectOneRadio>
+                                                                                    <p:message id="radId" for="rad" />
+                                                                                </div>
+                                                                            </div>
+                                                                        </pe:dynaFormControl>
+
+                                                                        <!-- Form Control for yes/no -->
+                                                                        <pe:dynaFormControl type="yesno" for="yesn" styleClass="form-group">
+                                                                            <div style="width: 100%; overflow: hidden;">
+
+
+                                                                                <div class="ui-label-md-12">
+                                                                <span style="color: #CC0000">
+                                                                    <h:outputLabel value="#{(data.required)?'*':''}"/>
+                                                                </span>
+                                                                                    #{data.label}
+                                                                                </div>
+
+                                                                                <div class="ui-field-md-12">
+                                                                                    <p:inputSwitch id="yesn" value="#{data.value}"
+                                                                                                   onLabel="Yes"
+                                                                                                   offLabel="No"
+                                                                                                   style="width: 25px; height: 25px;"
+                                                                                                   placeholder="#{data.hints}"/>
+                                                                                </div>
+                                                                            </div>
+                                                                        </pe:dynaFormControl>
+
+                                                                        <!-- Form Control for label -->
+                                                                        <pe:dynaFormControl type="label" for="labeltxt" styleClass="form-group">
+                                                                            <div style="width: 100%; overflow: hidden;">
+
+                                                                                <div class="ui-label-md-3">
+                                                                                    #{data.label}
+                                                                                </div>
+
+                                                                                <div class="ui-field-md-6">
+                                                                                    <p:outputLabel id="labeltxt" value="#{data.hints}"
+                                                                                                   style="width: 25px; height: 25px; font-weight: bold"
+                                                                                                   placeholder="#{data.hints}"/>
+                                                                                </div>
+                                                                            </div>
+                                                                        </pe:dynaFormControl>
+
+                                                                    </pe:dynaForm>
+
+                                                                </p:panel>
+                                                            </p:repeat>
+                                                        </p:panelGrid>
+
+                                                    </p:outputPanel>
+                                                </div>
 
                                             </p:panel>
 

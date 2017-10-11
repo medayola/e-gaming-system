@@ -97,6 +97,7 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
                 .description(policyTypeDto.getDescription())
                 .applicationFee(policyTypeDto.getApplicationFee())
                 .documentCycle(documentCycleService.findByID(policyTypeDto.getDocumentCycleId()))
+                .bgPic(policyTypeDto.getBgPic())
                 .status(AppConstant.NEW_ENTITY)
                 .build();
 
@@ -126,6 +127,7 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
         pt.setDescription(policyTypeDto.getDescription());
         pt.setDocumentCycle(documentCycleService.findByID(policyTypeDto.getDocumentCycleId()));
         pt.setApplicationFee(policyTypeDto.getApplicationFee());
+        pt.setBgPic(policyTypeDto.getBgPic());
         policyTypeDto.setStatus(AppConstant.SEEN_ENTITY);
 
         try {

@@ -110,9 +110,9 @@
              <pa:tab icon="fa fa-sliders" title="Settings">
                  <h:form id="form-settingId">
                      <pa:menu widgetVar="setting">
-                        <p:submenu id="om_policy_mgmt" label="License Management" icon="fa fa-fw fa-umbrella"
+                        <p:submenu id="om_policy_mgmt" label="Document Management" icon="fa fa-fw fa-umbrella"
                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
-                             <p:menuitem id="om_policy_type" value="Manage License Type" icon="fa fa-fw fa-columns"
+                             <p:menuitem id="om_policy_type" value="Document Type" icon="fa fa-fw fa-columns"
                                          actionListener="#{navigationMB.redirectToPage('setting/policy/list')}"
                                          rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
                                          ajax="false" />

@@ -5,9 +5,9 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/template/template.xhtml">
 
-    <ui:define name="title">Document Type</ui:define>
+    <ui:define name="title">License</ui:define>
     n
-    <ui:define name="viewname">Document Type</ui:define>
+    <ui:define name="viewname">License</ui:define>
 
     <f:view>
         <f:metadata>
@@ -46,9 +46,9 @@
                     <!-- LEFT PANE -->
                     <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
                         <div style="width: 100%" class="clearfix">
-                            <h1 style="float: left"><i class="fa fa-lock"></i> Document Type </h1>
+                            <h1 style="float: left"><i class="fa fa-lock"></i> License</h1>
                             <div class="pull-right search-item clearfix" style="width: 30%">
-                                <p:inputText placeholder="Filter by Document Type"
+                                <p:inputText placeholder="Filter by LicenseName"
                                              value="#{policyTypeMB.searchEntry}">
                                     <p:ajax listener="#{policyTypeMB.filterList}" update="permID"
                                             event="keyup" />
@@ -57,15 +57,15 @@
                         </div>
 
                         <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
-                            You can perform a number of activities on a created Document Type by simply clicking on the
-                            <strong>Document Type</strong>:<br />
+                            You can perform a number of activities on a created License by simply clicking on the
+                            <strong>License</strong>:<br />
                             <br />
-                            <i>Click on a Document Type i.e. <strong>Abc</strong> </i>
-                            to open the Document Type Customization Screen.
-                            <br /> 1. <strong>View</strong> the available Document Type(s)
-                            <br />2. Click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing Document Type
-                            <br />  3. Click on <span class="fa fa-trash"></span>   to <strong>Delete</strong> existing Document Type
-                            <br /> 4. Click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new Document Type
+                            <i>Click on a License Name i.e. <strong>Abc</strong> </i>
+                            to open the License Customization Screen.
+                            <br /> 1. <strong>View</strong> the available License(ies)
+                            <br />2. Click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing License type
+                            <br />  3. Click on <span class="fa fa-trash"></span>   to <strong>Delete</strong> existing License type
+                            <br /> 4. Click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new License type
 
                         </p>
 
@@ -79,10 +79,10 @@
                                          paginator="true" rows="10">
 
                                 <f:facet name="header">
-                                    Document Type List
+                                    LicenseList
                                 </f:facet>
 
-                                <p:column headerText="Document Type" sortBy="#{entity.name}">
+                                <p:column headerText="License" sortBy="#{entity.name}">
                                     <h:commandLink type="button" >
                                         #{entity.name}
                                         <p:ajax listener="#{policyTypeMB.onPolicyTypeSelected(entity,'/app/setting/policy/type?id=')}"
@@ -113,24 +113,26 @@
                     </div>
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
-                        <p:panel id="newPanel" header="Add/Edit  Document Type"
+                        <p:panel id="newPanel" header="Add/Edit  License"
                                  rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
                             <div class="card card-w-title half_box">
 
                                 <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
                                              layout="grid">
-                                    <p:outputLabel value="Document Type:" for="acSimple" style="font-weight: bold"/>
+                                    <p:outputLabel value="License Name:" for="acSimple" style="font-weight: bold"/>
                                     <p:inputText id="acSimple" value="#{policyTypeMB.policyType.name}"
-                                                 placeholder="i.e. Proprietor Pool Document"
+                                                 placeholder="i.e. Proprietor Pool License"
                                                  required="true"
-                                                 requiredMessage="Please enter the Document Type"
-                                                 style="margin-bottom:5px;"/>
+                                                 requiredMessage="Please enter the License  Name"
+                                                 style="margin-bottom:5px;">
+                                        <p:ajax event="blur" update="acSimple" />
+                                    </p:inputText>
 
                                     <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
                                     <p:inputTextarea id="dd" value="#{policyTypeMB.policyType.description}"
-                                                     rows="3" placeholder="Create a Document Type"
+                                                     rows="3" placeholder="Create a License Label"
                                                      required="true"
-                                                     requiredMessage="Please enter the Document Type"
+                                                     requiredMessage="Please enter the License Label"
                                                      style="margin-bottom:5px;"/>
 
                                     <p:outputLabel value="Application Fee:" for="acSimple1" style="font-weight: bold"/>
@@ -140,24 +142,33 @@
                                                  requiredMessage="Please enter the application fee"
                                                  style="margin-bottom:5px;"/>
 
-                                    <p:outputLabel value="Document Cycle:" for="policyCycleId" style="font-weight: bold"/>
+                                    <p:outputLabel value="License Cycle:" for="policyCycleId" style="font-weight: bold"/>
                                     <p:selectOneMenu id="policyCycleId"
                                                      value="#{policyTypeMB.policyType.documentCycleId}"
                                                      required="true"
-                                                     placeholder="* Document Cycle"
+                                                     placeholder="* License Cycle"
                                                      style="width: 100%;"
-                                                     requiredMessage="Please Select Document Cycle">
-                                        <f:selectItem itemLabel="Select Document Cycle" itemValue=""/>
+                                                     requiredMessage="Please Select License Cycle">
+                                        <f:selectItem itemLabel="Select License Cycle" itemValue=""/>
                                         <f:selectItems value="#{policyTypeMB.documentCycleTypeMap}"/>
                                         <f:ajax event="change" update="policyCycleId" />
                                     </p:selectOneMenu>
 
+                                    <p:outputLabel value="Document Picture" style="font-weight: bold"/>
+                                    <a  href="#">
+                                        <h:graphicImage id="idCompanyLogo"
+                                                        value="/resources/files/#{policyTypeMB.policyType.bgPic}"
+                                                        styleClass="img-responsive"
+                                                        style="width: 50px; height: 50px; border-radius: 100%; border: solid thin #eeeeee"
+                                                        onclick="PF('dlg4').show()" />
+                                    </a>
 
                                 </p:panelGrid>
 
+                                <div style="border-bottom: solid thin #CCCCCC; height: 1px; width: 100%; margin-bottom: 1%"></div>
                                 <div  class="pull-right">
                                     <p:commandButton id="addBtnId" actionListener="#{policyTypeMB.saveNewEntity}"
-                                                     value="Add Document Type"
+                                                     value="Add license"
                                                      icon="fa fa-plus"
                                                      disabled="#{not (p:ifAllGranted('ROLE_CREATE_POLICY_TYPE'))}"
                                                      update="@form:permID @form:newPanel"
@@ -180,6 +191,23 @@
 
                 </div>
             </div>
+            <p:dialog header="Image/Logo Upload"
+                      widgetVar="dlg4" id="idItems_dlg3"
+                      modal="true" height="165" width="375">
+                <h:form>
+                    <div class="ui-g-12">
+                        <div>
+                            <p:fileUpload
+                                    fileUploadListener="#{policyTypeMB.uploadImage}"
+                                    update="idCompanyLogo"
+                                    mode="advanced" dragDropSupport="true" auto="true" oncomplete="PF('dlg4').hide()"
+                                    sizeLimit="204800" allowTypes="/(\.|\/)(gif|jpe?g|png)$/" />
+                        </div>
+                        <div class="help-block" align="center">Allow GIF or JPEG or PNG. <br />Maximum File Size: 200 KB</div>
+
+                    </div>
+                </h:form>
+            </p:dialog>
         </h:form>
 
     </ui:define>
