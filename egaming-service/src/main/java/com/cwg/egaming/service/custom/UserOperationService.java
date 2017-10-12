@@ -36,6 +36,8 @@ public interface UserOperationService {
 
     Optional<CustomUserDto> retrieveOneAppUser(CustomUserDto customUserDto);
 
+    Optional<CustomUserDto> retrieveOneAppUserByEmailOrPhone(String uniqueId);
+
     Optional<List<CustomUserDto>> retrieveAllAppUser();
 
     Optional<CustomUserDto> retrieveAppUserByActivationToken(String token) throws InvalidTokenException;

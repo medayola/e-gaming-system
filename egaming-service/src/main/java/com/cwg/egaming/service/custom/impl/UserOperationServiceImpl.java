@@ -224,6 +224,27 @@ public class UserOperationServiceImpl implements UserOperationService {
     }
 
     @Override
+    public Optional<CustomUserDto> retrieveOneAppUserByEmailOrPhone(String uniqueId) {
+        if(uniqueId == null || uniqueId.isEmpty()) return Optional.empty();
+
+        Optional<AppUser> appUser;
+
+        try {
+            appUser = utilOperationService.verifyEntityExistence(uniqueId, AppConstant.EntityType.USER_EMAIL_OR_PHONE);
+        } catch (ModelAlreadyExistException e) {
+            LOGGER.error("*** Could not verify User supplied details ***");
+            return Optional.empty();
+        }
+
+        if(!appUser.isPresent()) return Optional.empty();
+
+        // BUILD CUSTOM USER DTO
+        CustomUserDto userDto = convertToCustomUserDto(appUser.get());
+
+        return Optional.of(userDto);
+    }
+
+    @Override
     public Optional<List<CustomUserDto>> retrieveAllAppUser() {
 
         List<AppUser> appUserList = appUserService.findAll();
