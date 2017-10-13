@@ -117,6 +117,11 @@ public interface AppConstant {
         String DEFAULT_COMPANY_TYPE = "";
     }
 
+    interface DocumentTypeAccess {
+        boolean PUBLIC_ACCESS_VIEW = true;
+        boolean PRIVATE_ACCESS_VIEW = false;
+    }
+
     interface RegexType {
         // The R represent what is to be replaced
         String FILE_UPLOAD_ALLOW_TYPES = "/(\\.|\\/)(R)$/";

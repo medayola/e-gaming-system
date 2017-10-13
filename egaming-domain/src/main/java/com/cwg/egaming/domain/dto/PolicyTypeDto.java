@@ -33,6 +33,7 @@ public class PolicyTypeDto implements java.io.Serializable {
 	private  String documentCycleId;
 	private  String description;
 	private BigDecimal applicationFee;
+	private boolean publicVisibility;
 
 	public PolicyTypeDto(){}
 
@@ -45,6 +46,7 @@ public class PolicyTypeDto implements java.io.Serializable {
 				", name= " + name +
 				", id= " + id +
 				", applicationFee= " + applicationFee +
+				", publicVisibility= " + publicVisibility +
 				", documentCycleId= " + documentCycleId +
 				", description= " + description +
 				"}";

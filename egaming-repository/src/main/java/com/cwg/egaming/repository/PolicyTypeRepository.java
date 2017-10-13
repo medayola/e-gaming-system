@@ -18,4 +18,8 @@ public interface PolicyTypeRepository extends JpaRepository<PolicyType, String> 
     @Query("select a from PolicyType a " +
             "where a.name like concat('%',?1,'%')")
     List<PolicyType> searchForEntityList(final String queryValue);
+
+    List<PolicyType> findByPublicVisibility(boolean isVisible);
+
+
 } 

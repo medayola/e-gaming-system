@@ -45,9 +45,16 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
         List<PolicyTypeDto> policyTypeDtos =
                 (List<PolicyTypeDto>) policyTypeService.entities2DTOs(policyTypeList);
 
-        LOGGER.info(" policy type  ");
-
         return Optional.of(policyTypeDtos);
+    }
+
+    @Override
+    public Optional<List<PolicyTypeDto>> retrieveAllPolicyTypeByVisibility(boolean visibility) {
+
+        List<PolicyType> policyTypeList = policyTypeService.getRepository().findByPublicVisibility(visibility);
+
+        return (!policyTypeList.isEmpty())?Optional.of
+                ((List<PolicyTypeDto>) policyTypeService.entities2DTOs(policyTypeList)):Optional.empty();
     }
 
     @Override
@@ -98,6 +105,7 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
                 .applicationFee(policyTypeDto.getApplicationFee())
                 .documentCycle(documentCycleService.findByID(policyTypeDto.getDocumentCycleId()))
                 .bgPic(policyTypeDto.getBgPic())
+                .publicVisibility(policyTypeDto.isPublicVisibility())
                 .status(AppConstant.NEW_ENTITY)
                 .build();
 
@@ -128,6 +136,7 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
         pt.setDocumentCycle(documentCycleService.findByID(policyTypeDto.getDocumentCycleId()));
         pt.setApplicationFee(policyTypeDto.getApplicationFee());
         pt.setBgPic(policyTypeDto.getBgPic());
+        pt.setPublicVisibility(policyTypeDto.isPublicVisibility());
         policyTypeDto.setStatus(AppConstant.SEEN_ENTITY);
 
         try {
