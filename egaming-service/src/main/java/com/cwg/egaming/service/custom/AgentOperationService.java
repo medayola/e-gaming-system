@@ -85,4 +85,6 @@ public interface AgentOperationService {
             throws ModelNotFoundException;
 
     Optional<List<AgentTypeDto>>searchAgentType(String searchValue);
+
+    Optional<PreAgentRegDto> retrieveOneAgentByEmailOrPhone(String email);
 }

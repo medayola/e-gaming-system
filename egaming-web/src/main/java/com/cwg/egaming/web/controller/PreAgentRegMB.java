@@ -154,10 +154,15 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                         = userOperationService.retrieveOneAppUserByEmailOrPhone(appUserDto.getEmail());
                 customUserDto = customUserDto1.isPresent()?customUserDto1.get():CustomUserDto.builder().build();
 
+                Optional<PreAgentRegDto> preAgentRegDtoOptional
+                        = agentOperationService.retrieveOneAgentByEmailOrPhone(appUserDto.getEmail());
+
                 LOGGER.info("*** Initialize New Agent Registration Object ***");
-                this.preAgentRegDto = PreAgentRegDto.builder()
+                this.preAgentRegDto = (preAgentRegDtoOptional.isPresent())?preAgentRegDtoOptional.get():
+                        PreAgentRegDto.builder()
                         .companyLogo(defaultCompanyLogo)
                         .bankId(getDefaultBank())
+                        .email(appUserDto.getEmail())
                         .build();
 
                 boardMembers = new ArrayList<>();

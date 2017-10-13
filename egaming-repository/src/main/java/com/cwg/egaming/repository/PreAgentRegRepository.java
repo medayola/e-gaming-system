@@ -29,6 +29,8 @@ public interface PreAgentRegRepository extends JpaRepository<PreAgentReg, String
 
     Optional<List<PreAgentReg>>  findPreAgentRegByAgentRegStatus(AgentRegStatus agentRegStatus);
 
+    Optional<PreAgentReg>  findPreAgentRegByEmail(String searchEntry);
+
     Optional<List<PreAgentReg>>  findPreAgentRegByCompanyTypeId(String companyType);
 
 

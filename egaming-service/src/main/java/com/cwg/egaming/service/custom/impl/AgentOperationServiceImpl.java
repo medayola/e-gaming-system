@@ -290,40 +290,53 @@ public class AgentOperationServiceImpl implements AgentOperationService {
                 agentRegStatusService.dto2Entity(agentRegStatus.get())
                 :null;
 
-        DateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-        String  establishmentYear = (sdf.format(preAgentRegDto.getSelectedDate())).substring(0,4);
+        // Check if the Agent is registered by email
+        Optional<PreAgentReg> regOptional = preAgentRegService
+                .getRepository()
+                .findPreAgentRegByEmail(preAgentRegDto.getEmail());
 
-        // Build the Agent Registration Dto Details to the entity
-        PreAgentReg preAgentReg = PreAgentReg.builder()
-                .profileName(preAgentRegDto.getProfileName())
-                .contactPerson(preAgentRegDto.getContactPerson())
-                .companyType(processCompanyType(preAgentRegDto))
-                .establishmentYear(establishmentYear)
-                .noOfBranches(preAgentRegDto.getNoOfBranches())
-                .totalStaffAtHeadOffice(preAgentRegDto.getTotalStaffAtHeadOffice())
-                .staffStrength(preAgentRegDto.getStaffStrength())
-                .boardMembers(preAgentRegDto.getBoardMembers())
-                .rcNo(preAgentRegDto.getRcNo())
-                .registeredCapital(preAgentRegDto.getRegisteredCapital())
-                .website(preAgentRegDto.getWebsite())
-                .email(preAgentRegDto.getEmail())
-                .phoneNumber(preAgentRegDto.getPhoneNumber())
-                .address(preAgentRegDto.getAddress())
-                .bank(bankService.findByID(preAgentRegDto.getBankId()))
-                //     .policyType(processPolicyType(preAgentRegDto))
-                .accntNumber(preAgentRegDto.getAccntNumber())
-                .accountName(preAgentRegDto.getAccountName())
-                .bvn(preAgentRegDto.getBvn())
-                .agentRegStatus(regStatus)
-                .companyLogo(preAgentRegDto.getCompanyLogo())
-                .status(AppConstant.NEW_ENTITY)
-                .build();
+        PreAgentReg preAgentReg = null, savedPreAgentReg = null;
+
+        if(!regOptional.isPresent()) {
+            DateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+            String establishmentYear = (sdf.format(preAgentRegDto.getSelectedDate())).substring(0, 4);
+
+            // Build the Agent Registration Dto Details to the entity
+            preAgentReg = PreAgentReg.builder()
+                    .profileName(preAgentRegDto.getProfileName())
+                    .contactPerson(preAgentRegDto.getContactPerson())
+                    .companyType(processCompanyType(preAgentRegDto))
+                    .establishmentYear(establishmentYear)
+                    .noOfBranches(preAgentRegDto.getNoOfBranches())
+                    .totalStaffAtHeadOffice(preAgentRegDto.getTotalStaffAtHeadOffice())
+                    .staffStrength(preAgentRegDto.getStaffStrength())
+                    .boardMembers(preAgentRegDto.getBoardMembers())
+                    .rcNo(preAgentRegDto.getRcNo())
+                    .registeredCapital(preAgentRegDto.getRegisteredCapital())
+                    .website(preAgentRegDto.getWebsite())
+                    .email(preAgentRegDto.getEmail())
+                    .phoneNumber(preAgentRegDto.getPhoneNumber())
+                    .address(preAgentRegDto.getAddress())
+                    .bank(bankService.findByID(preAgentRegDto.getBankId()))
+                    //     .policyType(processPolicyType(preAgentRegDto))
+                    .accntNumber(preAgentRegDto.getAccntNumber())
+                    .accountName(preAgentRegDto.getAccountName())
+                    .bvn(preAgentRegDto.getBvn())
+                    .agentRegStatus(regStatus)
+                    .companyLogo(preAgentRegDto.getCompanyLogo())
+                    .status(AppConstant.NEW_ENTITY)
+                    .build();
+        }
 
         try {
-            LOGGER.info("*** About Saving the new Agent Details for {} ***",preAgentReg.getProfileName());
-            PreAgentReg savedPreAgentReg = preAgentRegService.saveNew(preAgentReg, currentAppUserDto);
-            LOGGER.info("*** Finished Saving the new Agent Details ***");
-
+            if(regOptional.isPresent()) {
+                LOGGER.info("*** About Retrieving Agent Details for {} ***", regOptional.get().getProfileName());
+                savedPreAgentReg = preAgentRegService.findByID(regOptional.get().getId());
+            }else {
+                LOGGER.info("*** About Saving the new Agent Details for {} ***", preAgentReg.getProfileName());
+                savedPreAgentReg = preAgentRegService.saveNew(preAgentReg, currentAppUserDto);
+                LOGGER.info("*** Finished Saving the new Agent Details ***");
+            }
             if(Optional.ofNullable(savedPreAgentReg).isPresent()) {
                 Optional<UploadedDocument> uploadedDocument = null;
                 if( customAttachmentDtoList != null && !customAttachmentDtoList.isEmpty()
@@ -582,6 +595,18 @@ public class AgentOperationServiceImpl implements AgentOperationService {
 
         return (agentTypeList.isEmpty())?Optional.empty():
                 Optional.of((List<AgentTypeDto>) agentTypeService.entities2DTOs(agentTypeList));
+    }
+
+    @Override
+    public Optional<PreAgentRegDto> retrieveOneAgentByEmailOrPhone(String email) {
+        if(!Optional.ofNullable(email).isPresent()) return Optional.empty();
+
+        LOGGER.info("*** Retrieving Agent Details By Email ***");
+        Optional<PreAgentReg> preAgentReg = preAgentRegService.getRepository().findPreAgentRegByEmail(email);
+        LOGGER.info("*** Finished Agent Details by Email ***");
+
+        return (!preAgentReg.isPresent()? Optional.empty():
+                Optional.of(preAgentRegService.entity2DTO(preAgentReg.get())));
     }
 
     /***********************************************************************/
