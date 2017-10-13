@@ -62,6 +62,7 @@ public class PolicyTypeServiceImpl extends AbstractServiceImpl<PolicyType, Strin
 				.builder()
 				.documentCycleId(entity.getDocumentCycle().getId())
 				.applicationFee(entity.getApplicationFee())
+				.publicVisibility(entity.isPublicVisibility())
 				.id(entity.getId())
 				.bgPic(entity.getBgPic())
 				.description(entity.getDescription())

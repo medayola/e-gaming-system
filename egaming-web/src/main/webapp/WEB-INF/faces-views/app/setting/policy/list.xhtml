@@ -118,6 +118,7 @@
                             <div class="card card-w-title half_box">
 
                                 <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             style="border-bottom: solid thin #CECECE;"
                                              layout="grid">
                                     <p:outputLabel value="Document Type:" for="acSimple" style="font-weight: bold"/>
                                     <p:inputText id="acSimple" value="#{policyTypeMB.policyType.name}"
@@ -138,11 +139,23 @@
                                                      style="margin-bottom:5px;"/>
 
                                     <p:outputLabel value="Application Fee:" for="acSimple1" style="font-weight: bold"/>
-                                    <p:inputText id="acSimple1" value="#{policyTypeMB.policyType.applicationFee}"
-                                                 placeholder="i.e.5000"
-                                                 required="true"
-                                                 requiredMessage="Please enter the application fee"
-                                                 style="margin-bottom:5px;"/>
+                                    <p:inputNumber id="acSimple1" value="#{policyTypeMB.policyType.applicationFee}"
+                                                   required="true"
+                                                   validatorMessage="Please enter Numbers Only"
+                                                   requiredMessage="Please enter the application fee"
+                                                   symbol="&#8358; " symbolPosition="p"
+                                                   decimalSeparator="." thousandSeparator=","
+                                                   decimalPlaces="2"
+                                                   placeholder="i.e.5000"
+                                                   style="margin-bottom:5px;" />
+
+                                    <p:panelGrid columns="2" styleClass="form-group ui-panelgrid-blank"  layout="grid">
+                                        <p:outputLabel value="Public Access:" for="acSimple1" style="font-weight: bold"/>
+                                        <p:inputSwitch id="yesnId" value="#{policyTypeMB.policyType.publicVisibility}"
+                                                       onLabel="Yes"
+                                                       offLabel="No"
+                                                       style="width: 25px; height: 25px;"/>
+                                    </p:panelGrid>
 
                                     <p:outputLabel value="Document Cycle:" for="policyCycleId" style="font-weight: bold"/>
                                     <p:selectOneMenu id="policyCycleId"
@@ -167,7 +180,7 @@
 
                                 </p:panelGrid>
 
-                                <div  class="pull-right">
+                                <div  class="pull-right" style="margin-top: 1%">
                                     <p:commandButton id="addBtnId" actionListener="#{policyTypeMB.saveNewEntity}"
                                                      value="Add Document Type"
                                                      icon="fa fa-plus"

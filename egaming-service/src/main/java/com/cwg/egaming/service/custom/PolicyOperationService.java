@@ -17,6 +17,8 @@ public interface PolicyOperationService {
 
     Optional<List<PolicyTypeDto>> retrieveAllPolicyType();
 
+    Optional<List<PolicyTypeDto>> retrieveAllPolicyTypeByVisibility(boolean visibility);
+
     Optional<PolicyTypeDto> retrievePolicyTypeById(String policyTypeId);
 
     Optional<List<PolicyTypeDto>> searchForPolicyType(String searchValue);

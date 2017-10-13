@@ -3,6 +3,7 @@ package com.cwg.egaming.web.controller;
 
 import com.cwg.egaming.domain.dto.DocumentCycleDto;
 import com.cwg.egaming.domain.dto.PolicyTypeDto;
+import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.DocumentOperationService;
 import com.cwg.egaming.service.custom.FileUploadManagerService;
@@ -87,6 +88,18 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     public void initList(){
         if(policyTypeService != null) {
             Optional<List<PolicyTypeDto>> listOptional = policyTypeService.retrieveAllPolicyType();
+
+            this.policyTypeList = (listOptional.isPresent())?
+                    listOptional.get()
+                    :new ArrayList<>();
+        }
+    }
+
+    public void initPublicList(){
+        if(policyTypeService != null) {
+            Optional<List<PolicyTypeDto>> listOptional
+                    = policyTypeService.retrieveAllPolicyTypeByVisibility(
+                            AppConstant.DocumentTypeAccess.PUBLIC_ACCESS_VIEW);
 
             this.policyTypeList = (listOptional.isPresent())?
                     listOptional.get()

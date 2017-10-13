@@ -51,6 +51,8 @@ public class PolicyType  implements java.io.Serializable, AbstractEntity<String>
     @Column(name="application_fee")
     private BigDecimal applicationFee;
 
+    @Column(name="public_visibility")
+    private boolean publicVisibility;
 
     @Column(name="logo")
     private String logo;
