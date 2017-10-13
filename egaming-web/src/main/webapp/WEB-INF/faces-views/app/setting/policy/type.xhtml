@@ -5,9 +5,9 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/template/template.xhtml">
 
-    <ui:define name="title">LicenseCustomization</ui:define>
+    <ui:define name="title">Document Type Customization</ui:define>
     n
-    <ui:define name="viewname">LicenseCustomization</ui:define>
+    <ui:define name="viewname">Document Type Customization</ui:define>
 
     <f:view>
         <f:metadata>
@@ -86,18 +86,18 @@
                                 <div class="chat card-w-title half_box">
                                     <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
                                              layout="grid">
-                                    <p:outputLabel value="LicenseName:" for="acSimple" style="font-weight: bold"/>
+                                    <p:outputLabel value="Document Type:" for="acSimple" style="font-weight: bold"/>
                                     <p:inputText id="acSimple" value="#{policyTypeMB.policyType.name}"
-                                                 placeholder="i.e. Occupier's Liability Insurance"
+                                                 placeholder="i.e. Proprietor Pool"
                                                  required="true"
-                                                 requiredMessage="Please enter the Policy  Name"
+                                                 requiredMessage="Please enter the Document Type"
                                                  style="margin-bottom:5px;"/>
 
                                     <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
                                     <p:inputTextarea id="dd" value="#{policyTypeMB.policyType.description}"
-                                                     rows="3" placeholder="Create a Policy Label"
+                                                     rows="3" placeholder="Create a Document Label"
                                                      required="true"
-                                                     requiredMessage="Please enter the Policy Label"
+                                                     requiredMessage="Please enter the Document Label"
                                                      style="margin-bottom:5px;"/>
 
                                         <p:outputLabel value="Application Fee:" for="acSimple1" style="font-weight: bold"/>
@@ -110,7 +110,7 @@
                                 </p:panelGrid>
                                     <div  class="pull-left">
                                     <p:commandButton id="addBtnId" actionListener="#{policyTypeMB.saveNewEntity}"
-                                                     value="Add License Type"
+                                                     value="Add Document Type"
                                                      icon="fa fa-plus"
                                                      disabled="#{not (p:ifAllGranted('ROLE_CREATE_POLICY_TYPE'))}"
                                                      rendered="#{policyTypeMB.newAndEditBtn}"
