@@ -3,6 +3,7 @@ package com.cwg.egaming.service.custom;
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.dto.CustomAttachmentDto;
+import com.cwg.egaming.service.dto.FormGroup;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.exception.ModelNotFoundException;
 
@@ -33,9 +34,18 @@ public interface AgentOperationService {
 
     Optional<List<PreAgentRegDto>> searchForAgentRegDtoByProfileName(String profileName);
 
-    PreAgentRegDto registerNewAgent(String filePath, PreAgentRegDto preAgentRegDto,
+    Optional<PreAgentRegDto> registerNewAgent(String filePath, PreAgentRegDto preAgentRegDto,
                                     List<CustomAttachmentDto> customAttachmentDtoList,
                                     CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException;
+
+    Optional<PreAgentRegDto> registerNewAgent(String filePath,
+                                              PreAgentRegDto preAgentRegDto,
+                                              List<FormGroup> formGroupList,
+                                              List<CustomAttachmentDto> customAttachmentDtoList,
+                                              PolicyTypeDto policyTypeDto,
+                                              CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException;
+
+
 
     String[] getStakeholderType(String stakeholderId);
 

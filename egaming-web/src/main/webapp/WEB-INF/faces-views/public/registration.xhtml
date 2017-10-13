@@ -44,7 +44,7 @@
     <f:metadata>
         <f:viewParam name="t" value="#{preAgentRegMB.preAgentRegId}" required="false"/>
         <f:viewParam name="t" value="#{policyCartMB.policyTypeId}" required="false"/>
-        <f:viewAction action="#{preAgentRegMB.initNew}"/>
+        <f:viewAction action="#{preAgentRegMB.initReg}"/>
         <f:viewAction action="#{policyTypeMB.initList}" />
         <f:viewAction action="#{policyCartMB.initApplicationForm}" />
     </f:metadata>
@@ -154,19 +154,70 @@
                                         </h1>
                                     </div>
 
+                                    <div class="ui-g-12" style="overflow: hidden">
+                                        <p:outputPanel >
+                                            <div class="ui-g-6" style="border: solid thin #CECECE; border-radius: 4px; padding: 15px">
+                                                <div style="float: left; width: 30%">
+                                                    <h:graphicImage value="/resources/images/logo.png"
+                                                                    styleClass="img-responsive"
+                                                                    style="width: 75px; height: 75px; border-radius: 5px; border-color: #CECECE"/>
+                                                </div>
+                                                <div style="float: left; margin-left: 1%; width: 68%;">
+                                                    Enter your email<br /><br />
+                                                    <p:inputText id="regEmail"
+                                                                 placeholder="Please enter your email"
+                                                                 required="true"
+                                                                 requiredMessage="Please enter your email"
+                                                                 value="#{preAgentRegMB.appUserDto.email}" />
+                                                    <br />
+                                                    <p:commandButton value=" Send "
+                                                                     styleClass="pull-right"
+                                                                     style="background: #EE9933"
+                                                                     update="applicantTypeId  msg1"
+                                                                     process="@this regEmail"
+                                                                     actionListener="#{preAgentRegMB.initNew}" />
+                                                </div>
+                                            </div>
+
+                                            <div class="ui-g-5" style="border: solid thin #CECECE; border-radius: 4px; margin-left: 2%; padding: 15px">
+                                                Please select the applicant type you would prefer
+                                                <br />
+                                                <br />
+                                                <p:selectOneMenu id="applicantTypeId"
+                                                                 value="#{preAgentRegMB.agentTypeId}"
+                                                                 required="true"
+                                                                 style="width: 100%; height: 100%;"
+                                                                 requiredMessage="Please Select an Applicant Type">
+                                                    <f:selectItem itemLabel="Select Applicant Type" itemValue=""/>
+                                                    <f:selectItems value="#{preAgentRegMB.agentTypeMap}"/>
+                                                    <p:ajax event="change" update="applicantTypeId pageFlowId"
+                                                            listener="#{preAgentRegMB.onAgentTypeselected}"/>
+                                                </p:selectOneMenu>
+                                                <br />
+                                                <br />
+                                                <span style="color: #FE3030; display: block">
+                                                    <h:outputLabel id="msg1"
+                                                                   value="#{preAgentRegMB.agentTypeMap.size() gt 0?'Please select Applicant Type from the box above':''}" />
+                                                </span>
+                                            </div>
+                                        </p:outputPanel>
+
+                                    </div>
+
                                     <p:growl id="growl" autoUpdate="true" showDetail="false" sticky="false" />
-                                    <p:wizard style="width: 100%">
+                                    <p:outputPanel id="pageFlowId"  style="clear: both; margin-top: 1%">
+                                        <p:wizard style="width: 100%" rendered="#{not empty preAgentRegMB.agentTypeDto.name and not empty preAgentRegMB.appUserDto.email}">
                                         <p:spacer/><p:spacer/><p:spacer/><p:spacer/>
                                         <p:tab  title="Corporate Details" >
                                             <p:messages id="agentRegId" showDetail="false" />
                                             <p style="margin: 2% 0px ">
-                                                Register your details by providing some information about your
-                                                registered company. If you already have being profiled and approved by the
-                                                state and have an account, please <a href="/account/sign-in">log in instead.</a>
+                                                Enter your details by providing some information about yourself or your
+                                                registered company. If you already have an account, please
+                                                <a href="/account/sign-in">log in instead.</a>
                                             </p>
                                             <p:panel id="createAgentPanel" header="Corporate Profile">
                                                 <p style="margin: 2% 0px ">
-                                                    Enter your company information and <i>Click Next</i> to proceed.<br />
+                                                    Enter your information and <i>Click Next</i> to proceed.<br />
                                                     <strong>Note:</strong> Fields mark * are mandatory.
                                                 </p>
                                                 <div class="ui-fluid">
@@ -175,9 +226,10 @@
                                                                  layout="grid"
                                                                  style="width: 100%; margin: 0 auto"
                                                                  rendered="#{preAgentRegMB.preAgentRegDto!=null}" >
-                                                        <p:outputLabel value="Registered Business Name #{(preAgentRegMB.preAgentRegId eq '8F794BCC_339F')?'/ Full Name':''}"
+
+                                                        <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'Registered Business Name':'Full Name'}"
                                                                        for="profileName" />
-                                                        <p:outputLabel value="RC Number #{(preAgentRegMB.preAgentRegId eq '8F794BCC_339F')?'/ Agent NO ':''}"
+                                                        <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'RC Number':'Agent NO'}"
                                                                        for="rcNo" />
 
                                                         <p:inputText id="profileName" size="40"
@@ -206,7 +258,7 @@
                                                                  columnClasses="ui-grid-col-6,ui-grid-col-6"
                                                                  layout="grid"
                                                                  style="width: 100%; margin: 0 auto"
-                                                                 rendered="#{preAgentRegMB.preAgentRegDto!=null and preAgentRegMB.preAgentRegId ne '8F794BCC_339F'}">
+                                                                 rendered="#{preAgentRegMB.preAgentRegDto!=null and preAgentRegMB.agentTypeDto.name eq 'Proprietor'}">
 
                                                         <p:outputLabel value="Establishment Year" for="establishmentYear" />
                                                         <p:outputLabel value="Staff Strength" for="staffStrength" />
@@ -234,8 +286,8 @@
                                                             <p:tooltip id="toolTipFocus4" for="staffStrength" showEvent="focus" hideEvent="blur" />
                                                         </p:inputText>
 
-                                                        <p:outputLabel value="No Of Branches" for="noOfBranches" />
-                                                        <p:outputLabel value="Registered Capital" for="registeredCapital" />
+                                                        <p:outputLabel value="No Of Branches" for="noOfBranches" rendered="false"/>
+                                                        <p:outputLabel value="Registered Capital" for="registeredCapital" rendered="false" />
 
                                                         <p:inputText id="noOfBranches" size="40"
                                                                      style="width: 100%;"
@@ -244,6 +296,7 @@
                                                                      title="Number of Branches the Company hase.g. 10"
                                                                      requiredMessage="No Of branches is required"
                                                                      value="#{preAgentRegMB.preAgentRegDto.noOfBranches}"
+                                                                     rendered="false"
                                                                      validatorMessage="Number of Branches cannot be more than 10,000 ">
 
                                                             <f:validateLongRange minimum="1" maximum="10000" />
@@ -257,6 +310,7 @@
                                                                      required="true"
                                                                      title="Shared Capital e.g. 350000.00"
                                                                      requiredMessage="Registered Capital is required"
+                                                                     rendered="false"
                                                                      value="#{preAgentRegMB.preAgentRegDto.registeredCapital}" >
                                                             <p:ajax event="blur" update="registeredCapital" />
                                                             <p:tooltip id="toolTipFocus7" for="registeredCapital" showEvent="focus" hideEvent="blur" />
@@ -267,7 +321,7 @@
                                                                  columnClasses="ui-grid-col-6,ui-grid-col-6"
                                                                  layout="grid"
                                                                  style="width: 100%; margin: 0 auto"
-                                                                 rendered="#{preAgentRegMB.preAgentRegDto!=null and (preAgentRegMB.preAgentRegId eq '8F794BCC_339F')}">
+                                                                 rendered="#{preAgentRegMB.preAgentRegDto!=null and (preAgentRegMB.agentTypeDto.name ne 'Proprietor')}">
                                                         <p:outputLabel value="" />
                                                         <p:outputLabel value="Proprietor" for="companyTypeId" />
 
@@ -291,7 +345,7 @@
                                                                  rendered="#{preAgentRegMB.preAgentRegDto!=null}">
 
 
-                                                        <p:outputLabel value="Company Logo" />
+                                                        <p:outputLabel value="#{preAgentRegMB.agentTypeDto.name eq 'Proprietor'?'Company':'Agent'} Logo" />
                                                         <p:outputLabel value="" />
 
                                                         <div style="width: 100%; background: #fefefe;" align="center">
@@ -353,7 +407,7 @@
                                                     </p:inputText>
 
                                                     <p:outputLabel value="Website" for="website" />
-                                                    <p:inputText id="website" size="40" placeholder="www.abcbusiness.com"
+                                                    <p:inputText id="website" size="40" placeholder="www.abc-business.com"
                                                                  value="#{preAgentRegMB.preAgentRegDto.website}"  />
                                                 </p:panelGrid>
                                             </p:panel>
@@ -796,14 +850,14 @@
                                             </p>
                                             <div class="ui-fluid">
                                                 <div class="ui-g">
-                                                    <div class="card ui-g-12 ui-md-12" style="overflow: hidden;">
+                                                    <div class="card ui-g-12 ui-md-12" style="overflow: hidden; border-bottom: solid thin #CECECE">
                                                         <p:panel header="Corporate Profile">
                                                             <p:panelGrid columns="2"  styleClass="ui-panelgrid-blank"
                                                                          columnClasses="ui-grid-col-6,ui-grid-col-6"
                                                                          style="width: 100%; margin: 0 auto" >
 
-                                                                <p:outputLabel value="Business Logo" />
-                                                                <p:outputLabel value="Business Name" />
+                                                                <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'Business':'Agent'} Logo" />
+                                                                <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'Business':'Full'} Name" />
 
                                                                 <p:outputPanel style="width: 100%; background: #fefefe;" align="center">
                                                                     <h:graphicImage value="/resources/images/logo/#{preAgentRegMB.preAgentRegDto.companyLogo}"
@@ -814,38 +868,43 @@
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.profileName}"
                                                                                style="font-weight: 100"/>
 
-                                                                <p:outputLabel value="Rc Number" />
-                                                                <p:outputLabel value="Registered Capital" />
+                                                                <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'Rc Number':'Agent No.'}" />
+                                                                <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'Establishment Year':''}"/>
 
 
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.rcNo}"
                                                                                style="font-weight: 100"/>
-                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.registeredCapital}"
-                                                                               style="font-weight: 100">
-                                                                    <f:convertNumber pattern="###,###.00" />
-                                                                </p:outputLabel>
-
-                                                                <p:outputLabel value="Establishment Year" />
-                                                                <p:outputLabel value="Staff Strength" />
-
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.selectedDate}"
+                                                                               rendered="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')}"
                                                                                style="font-weight: 100">
                                                                     <f:convertDateTime pattern="YYYY" />
                                                                 </p:outputLabel>
+
+                                                                <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'Staff Strength':''}" />
+                                                                <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name ne 'Proprietor')?'Business Type':''}" />
+
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.staffStrength}"
                                                                                style="font-weight: 100"
+                                                                               rendered="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')}"
                                                                 >
                                                                     <f:convertNumber pattern="###,###.00" />
                                                                 </p:outputLabel>
+                                                                <p:outputLabel value="#{preAgentRegMB.companyTypeId}"
+                                                                               rendered="#{(preAgentRegMB.agentTypeDto.name ne 'Proprietor')}"
+                                                                               style="font-weight: 100"/>
 
-                                                                <p:outputLabel value="No Of Branches" />
-                                                                <p:outputLabel value="Business Type" />
+
+
+                                                                <p:outputLabel value="No Of Branches" rendered="false" />
+                                                                <p:outputLabel value="Registered Capital" rendered="false" />
 
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.noOfBranches}"
+                                                                               rendered="false"
                                                                                style="font-weight: 100"/>
-                                                                <p:outputLabel value="#{preAgentRegMB.companyTypeId}"
-                                                                               style="font-weight: 100"/>
-
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.registeredCapital}"
+                                                                               style="font-weight: 100" rendered="false">
+                                                                    <f:convertNumber pattern="###,###.00" />
+                                                                </p:outputLabel>
 
                                                             </p:panelGrid>
                                                         </p:panel>
@@ -874,9 +933,17 @@
 
                                                             </p:panelGrid>
                                                         </p:panel>
+                                                        <br />
+                                                        <p:commandLink type="button"
+                                                                       value="See application details >>"
+                                                                       style="margin: 1% 0"
+                                                                       update="showForm"
+                                                                       actionListener="#{preAgentRegMB.onTottleShowAppForm}"
+                                                                        />
+
                                                     </div>
-                                                    <div class="ui-g-12 ui-md-6 card">
-                                                        <p:panel header="Attachment" style="padding: 0px;">
+                                                    <div class="ui-g-12 ui-md-6 card" style="display: none;">
+                                                        <p:panel header="Attachment" style="padding: 0px;" rendered="false">
                                                             <p:dataTable var="entity"
                                                                          value="#{preAgentRegMB.customAttachmentDtoList}"
                                                                          reflow="true"
@@ -891,8 +958,8 @@
                                                             </p:dataTable>
                                                         </p:panel>
                                                     </div>
-                                                    <div class="ui-g-12 ui-md-6 card">
-                                                        <p:panel header="Payment Details">
+                                                    <div class="ui-g-12 ui-md-6 card" style="display: none">
+                                                        <p:panel header="Payment Details" rendered="false">
                                                             <p:panelGrid columns="2"  styleClass="ui-panelgrid-blank"
                                                                          columnClasses="ui-grid-col-6,ui-grid-col-6"
                                                                          style="width: 100%; margin: 0 auto" >
@@ -905,55 +972,250 @@
                                                                 <p:outputLabel value="#{preAgentRegMB.policyType.applicationFee}"
                                                                                style="font-weight: 100"/>
 
-
                                                             </p:panelGrid>
                                                         </p:panel>
                                                     </div>
+
+                                                    <div class="ui-g-12 ui-md-12 card">
+                                                        <div style="margin: 0 auto; width: 80%; border-radius: 4px; border: solid thin #CECECE; padding: 10px">
+                                                            <img src="/resources/images/pay.jpeg" width="50" height="50" />
+                                                            This Application,
+                                                            <strong>#{policyCartMB.customFormDto.policyTypeDto.name}</strong>,
+                                                             #{(policyCartMB.customFormDto.policyTypeDto.applicationFee gt 0)?'Requires Payment of':'Requires No Payment'}
+                                                            #{policyCartMB.customFormDto.policyTypeDto.applicationFee gt 0? policyCartMB.customFormDto.policyTypeDto.applicationFee : ''}
+                                                        </div>
+                                                    </div>
+
+                                                    <p:outputPanel id="showForm" styleClass="ui-g-12 ui-md-12 card">
+                                                        <div
+                                                             style="overflow: hidden; border-top: solid thin #CECECE; display: #{preAgentRegMB.formShown?'display':'none'}">
+                                                            <p:outputPanel autoUpdate="true">
+                                                                <!--Form Rendering Panel Container -->
+                                                                <p:panelGrid columns="1" styleClass="form-group ui-panelgrid-blank"
+                                                                             layout="grid">
+                                                                    <p:repeat value="#{policyCartMB.formGroupList}" var="panel">
+                                                                        <!-- Form Rendering Section -->
+                                                                        <p:panel header="#{panel.headerTitle}"
+                                                                                 style="width: 100%; margin-bottom:10px; overflow: hidden">
+
+                                                                            <!--Dynamic Form Rendering Section -->
+                                                                            <pe:dynaForm value="#{panel.model}" var="data"
+                                                                                         style="width: 100%; overflow: hidden"
+                                                                                         styleClass="form-group">
+
+                                                                                <!-- Form Control for text box -->
+                                                                                <pe:dynaFormControl type="input" for="txt" >
+                                                                                    <div style="width: 100%; overflow: hidden;">
+                                                                                        <div class="ui-label-md-12" style="margin-bottom: 1%">
+                                                                                            #{data.label}
+                                                                                        </div>
+
+                                                                                        <div class="ui-field-md-12">
+                                                                                            <p:outputLabel value="#{data.value}"
+                                                                                                         styleClass="form-control-custom"/>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </pe:dynaFormControl>
+
+                                                                                <!-- Form Control for calendar -->
+                                                                                <pe:dynaFormControl type="calendar" for="cal"
+                                                                                                    styleClass="calendar">
+                                                                                    <div style="width: 100%; overflow: hidden;">
+
+                                                                                        <div class="ui-label-md-12" style="margin-bottom: 1%">
+                                                                                            #{data.label}
+                                                                                        </div>
+
+                                                                                        <div class="ui-field-md-2">
+                                                                                            <p:outputLabel value="#{data.value}" styleClass="form-control-custom"/>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </pe:dynaFormControl>
+
+                                                                                <!-- Form Control for text area -->
+                                                                                <pe:dynaFormControl type="textarea" for="txtarea"
+                                                                                                    styleClass="textarea">
+                                                                                    <div style="width: 100%; overflow: hidden;">
+
+                                                                                        <div class="ui-label-md-12" style="margin-bottom: 1%">
+                                                                                            #{data.label}
+                                                                                        </div>
+
+                                                                                        <div class="ui-field-md-12">
+                                                                                            <p:outputLabel  value="#{data.value}" styleClass="form-control-custom"/>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </pe:dynaFormControl>
+
+                                                                                <!-- Form Control for rating -->
+                                                                                <pe:dynaFormControl type="rating" for="rat"
+                                                                                                    styleClass="rating">
+                                                                                    <div style="width: 100%; overflow: hidden;">
+
+                                                                                        <div class="ui-label-md-12" style="margin-bottom: 1%">
+                                                                                            #{data.label}
+                                                                                        </div>
+
+                                                                                        <div class="ui-field-md-12">
+                                                                                            <p:outputLabel value="#{data.value}" styleClass="form-control-custom"/>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </pe:dynaFormControl>
+
+                                                                                <!-- Form Control for Drop Down -->
+                                                                                <pe:dynaFormControl type="select" for="sel"
+                                                                                                    styleClass="form-group">
+                                                                                    <div style="width: 100%; overflow: hidden;">
+
+
+                                                                                        <div class="ui-label-md-12" style="margin-bottom: 1%">
+                                                                                            #{data.label}
+                                                                                        </div>
+
+                                                                                        <div class="ui-field-md-12">
+                                                                                            <p:outputLabel value="#{data.value}" styleClass="form-control-custom"/>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </pe:dynaFormControl>
+
+                                                                                <!-- Form Control for text box mobile -->
+                                                                                <pe:dynaFormControl type="mobile" for="mob"
+                                                                                                    styleClass="form-group">
+                                                                                    <div style="width: 100%; overflow: hidden;">
+                                                                                        <div class="ui-label-md-12" style="margin-bottom: 1%">
+                                                                                            #{data.label}
+                                                                                        </div>
+
+                                                                                        <div class="ui-field-md-12">
+                                                                                            <p:outputLabel value="#{data.value}" styleClass="form-control-custom"/>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </pe:dynaFormControl>
+
+                                                                                <!-- Form Control for Email -->
+                                                                                <pe:dynaFormControl type="email" for="email"
+                                                                                                    styleClass="form-group">
+                                                                                    <div style="width: 100%; overflow: hidden;">
+                                                                                        <div class="ui-label-md-12" style="margin-bottom: 1%">
+                                                                                            #{data.label}
+                                                                                        </div>
+
+                                                                                        <div class="ui-field-md-12">
+                                                                                            <p:outputLabel value="#{data.value}" styleClass="form-control-custom"/>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </pe:dynaFormControl>
+
+                                                                                <!-- Form Control for input number text box -->
+                                                                                <pe:dynaFormControl type="numeric" for="numtxt" styleClass="form-group">
+                                                                                    <div style="width: 100%; overflow: hidden;">
+
+                                                                                        <div class="ui-label-md-12" style="margin-bottom: 1%">
+                                                                                            #{data.label}
+                                                                                        </div>
+
+                                                                                        <div class="ui-field-md-12">
+                                                                                            <p:outputLabel value="#{data.value}" styleClass="form-control-custom">
+                                                                                                <f:convertNumber pattern="#,###.##" />
+                                                                                            </p:outputLabel>
+                                                                                        </div>
+                                                                                    </div>
+
+                                                                                </pe:dynaFormControl>
+
+                                                                                <!-- Form Control for currency box -->
+                                                                                <pe:dynaFormControl type="currency" for="money"
+                                                                                                    styleClass="form-group">
+                                                                                    <div style="width: 100%; overflow: hidden;">
+
+
+                                                                                        <div class="ui-label-md-12" style="margin-bottom: 1%">
+                                                                                            #{data.label}
+                                                                                        </div>
+
+                                                                                        <div class="ui-field-md-12">
+                                                                                            <p:outputLabel value="#{data.value}" styleClass="form-control-custom">
+                                                                                                <f:convertNumber pattern="#,###.##" />
+                                                                                            </p:outputLabel>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </pe:dynaFormControl>
+
+                                                                                <!-- Form Control for Radio buttons list -->
+                                                                                <pe:dynaFormControl type="radiobtn" for="rad" styleClass="form-group">
+                                                                                    <div style="width: 100%; overflow: hidden;">
+
+
+                                                                                        <div class="ui-label-md-12" style="margin-bottom: 1%">
+                                                                                            #{data.label}
+                                                                                        </div>
+
+                                                                                        <div class="ui-field-md-12">
+                                                                                            <h:outputLabel value="#{data.value}" styleClass="form-control-custom"/>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </pe:dynaFormControl>
+
+                                                                                <!-- Form Control for yes/no -->
+                                                                                <pe:dynaFormControl type="yesno" for="yesn" styleClass="form-group">
+                                                                                    <div style="width: 100%; overflow: hidden;">
+
+
+                                                                                        <div class="ui-label-md-12" style="margin-bottom: 1%">
+                                                                                            #{data.label}
+                                                                                        </div>
+
+                                                                                        <div class="ui-field-md-12">
+                                                                                            <p:outputLabel value="#{data.value?'Yes':'No'}" styleClass="form-control-custom"/>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </pe:dynaFormControl>
+
+                                                                                <!-- Form Control for label -->
+                                                                                <pe:dynaFormControl type="label" for="labeltxt" styleClass="form-group">
+                                                                                    <div style="width: 100%; overflow: hidden;">
+
+                                                                                        <div class="ui-label-md-3" style="margin-bottom: 1%">
+                                                                                            #{data.label}
+                                                                                        </div>
+
+                                                                                        <div class="ui-field-md-6">
+                                                                                            <p:outputLabel value="#{data.hints}"
+                                                                                                           style="width: 25px; height: 25px; font-weight: bold"
+                                                                                                           placeholder="#{data.hints}"/>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </pe:dynaFormControl>
+
+                                                                            </pe:dynaForm>
+
+                                                                        </p:panel>
+                                                                    </p:repeat>
+                                                                </p:panelGrid>
+
+                                                            </p:outputPanel>
+                                                        </div>
+                                                    </p:outputPanel>
                                                 </div>
                                             </div>
 
                                             <div class="pull-right">
                                                 <p:commandButton id="createAgentId" value=" Submit "
-                                                                 actionListener="#{preAgentRegMB.saveNewEntity}"
+                                                                 actionListener="#{preAgentRegMB.saveNewEntity(policyCartMB.formGroupList, policyCartMB.customFormDto.policyTypeDto)}"
                                                                  process="@form"
                                                                  style="margin-bottom:10px;"
                                                                  oncomplete="PF('selectPaymentDialog1').show()">
 
                                                     <p:confirm header="Registration Confirm "
-                                                               message="Are you sure you want to register?" icon="fa fa-warning" />
+                                                               message="Are you sure you want to submit" icon="fa fa-warning" />
 
                                                 </p:commandButton>
 
                                             </div>
                                         </p:tab>
-                                        <!--<p:tab title="Payment">-->
-                                        <!--<p style="margin: 2% 0px ">-->
-                                        <!--Application Fee of <strong>2000</strong> Naira-->
-                                        <!--</p>-->
 
-
-
-                                        <!--<h:form id="initLoginId"-->
-                                        <!--prependId="false"-->
-                                        <!--styleClass="form-horizontal reg_form mb-20">-->
-                                        <!--<p:outputPanel id="testId1">-->
-                                        <!--<p:commandButton value="Pay" id="payButton"-->
-                                        <!--update="addPayScr2"-->
-                                        <!--actionListener="#{preAgentRegMB.initNewLogin}"-->
-                                        <!--oncomplete="PF('selectPaymentDialog1').show()"-->
-                                        <!--process="@this"-->
-                                        <!--/>-->
-                                        <!--</p:outputPanel>-->
-                                        <!--</h:form>-->
-
-                                        <!--<ui:include src="payment-dialog1.xhtml"/>-->
-
-
-
-
-                                        <!--</p:tab>-->
                                     </p:wizard>
-
+                                    </p:outputPanel>
 
 
                                     <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" width="300">

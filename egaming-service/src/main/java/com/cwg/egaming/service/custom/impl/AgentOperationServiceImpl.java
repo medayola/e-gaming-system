@@ -7,6 +7,7 @@ import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.AgentOperationService;
 import com.cwg.egaming.service.custom.DocumentOperationService;
 import com.cwg.egaming.service.dto.CustomAttachmentDto;
+import com.cwg.egaming.service.dto.FormGroup;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.exception.ModelNotFoundException;
 import com.cwg.egaming.service.gen.*;
@@ -19,10 +20,7 @@ import org.springframework.stereotype.Service;
 import javax.transaction.Transactional;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 /**
  * Created by Abiodun.Ayeola on 5/26/2017.
@@ -206,7 +204,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
 
 
     @Override
-    public PreAgentRegDto registerNewAgent(String filePath, PreAgentRegDto preAgentRegDto,
+    public Optional<PreAgentRegDto> registerNewAgent(String filePath, PreAgentRegDto preAgentRegDto,
                                                 List<CustomAttachmentDto> customAttachmentDtoList,
                                                 CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
 
@@ -222,7 +220,6 @@ public class AgentOperationServiceImpl implements AgentOperationService {
 
         DateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         String  establishmentYear = (sdf.format(preAgentRegDto.getSelectedDate())).substring(0,4);
-
 
         // Build the Agent Registration Dto Details to the entity
         PreAgentReg preAgentReg = PreAgentReg.builder()
@@ -263,14 +260,101 @@ public class AgentOperationServiceImpl implements AgentOperationService {
                                     customAttachmentDtoList, currentAppUserDto);
                 }
 
-                return preAgentRegService.entity2DTO(savedPreAgentReg);
+                return Optional.of(preAgentRegService.entity2DTO(savedPreAgentReg));
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
 
+        return Optional.empty();
+    }
 
-        return null;
+    @Override
+    public Optional<PreAgentRegDto> registerNewAgent(String filePath,
+                                                     PreAgentRegDto preAgentRegDto,
+                                                     List<FormGroup> formGroupList,
+                                                     List<CustomAttachmentDto> customAttachmentDtoList,
+                                                     PolicyTypeDto policyTypeDto,
+                                                     CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
+        LOGGER.info(" *** Validating Agent Registration Parameters \nFilePath: {}\nAgent Details: {}" +
+                "\nForm Details: {}\nDocument Type: {}",filePath, preAgentRegDto,
+                Optional.ofNullable(formGroupList).get(), policyTypeDto);
+
+        if(!Optional.ofNullable(preAgentRegDto).isPresent() || !Optional.ofNullable(formGroupList).isPresent()
+                || formGroupList.isEmpty() || !Optional.ofNullable(policyTypeDto).isPresent()) return Optional.empty();
+
+        Optional<AgentRegStatusDto> agentRegStatus =
+                getAgentRegistrationStatus(AppConstant.RegistrationStatus.PENDING);
+
+        AgentRegStatus regStatus = (agentRegStatus.isPresent())?
+                agentRegStatusService.dto2Entity(agentRegStatus.get())
+                :null;
+
+        DateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        String  establishmentYear = (sdf.format(preAgentRegDto.getSelectedDate())).substring(0,4);
+
+        // Build the Agent Registration Dto Details to the entity
+        PreAgentReg preAgentReg = PreAgentReg.builder()
+                .profileName(preAgentRegDto.getProfileName())
+                .contactPerson(preAgentRegDto.getContactPerson())
+                .companyType(processCompanyType(preAgentRegDto))
+                .establishmentYear(establishmentYear)
+                .noOfBranches(preAgentRegDto.getNoOfBranches())
+                .totalStaffAtHeadOffice(preAgentRegDto.getTotalStaffAtHeadOffice())
+                .staffStrength(preAgentRegDto.getStaffStrength())
+                .boardMembers(preAgentRegDto.getBoardMembers())
+                .rcNo(preAgentRegDto.getRcNo())
+                .registeredCapital(preAgentRegDto.getRegisteredCapital())
+                .website(preAgentRegDto.getWebsite())
+                .email(preAgentRegDto.getEmail())
+                .phoneNumber(preAgentRegDto.getPhoneNumber())
+                .address(preAgentRegDto.getAddress())
+                .bank(bankService.findByID(preAgentRegDto.getBankId()))
+                //     .policyType(processPolicyType(preAgentRegDto))
+                .accntNumber(preAgentRegDto.getAccntNumber())
+                .accountName(preAgentRegDto.getAccountName())
+                .bvn(preAgentRegDto.getBvn())
+                .agentRegStatus(regStatus)
+                .companyLogo(preAgentRegDto.getCompanyLogo())
+                .status(AppConstant.NEW_ENTITY)
+                .build();
+
+        try {
+            LOGGER.info("*** About Saving the new Agent Details for {} ***",preAgentReg.getProfileName());
+            PreAgentReg savedPreAgentReg = preAgentRegService.saveNew(preAgentReg, currentAppUserDto);
+            LOGGER.info("*** Finished Saving the new Agent Details ***");
+
+            if(Optional.ofNullable(savedPreAgentReg).isPresent()) {
+                Optional<UploadedDocument> uploadedDocument = null;
+                if( customAttachmentDtoList != null && !customAttachmentDtoList.isEmpty()
+                        && Optional.ofNullable(filePath).isPresent()) {
+                    uploadedDocument = documentOperationService
+                            .saveUploadedDocument(savedPreAgentReg.getId(), filePath,
+                                    customAttachmentDtoList, currentAppUserDto);
+                }
+
+                ApplicationFormDto applicationFormDto = ApplicationFormDto.builder()
+                        .documentTypeName(policyTypeDto.getName())
+                        .applicationStatusId(agentRegStatus.get().getId())
+                        .referenceCode(UUID.randomUUID().toString().substring(0,8))
+                        .amount(policyTypeDto.getApplicationFee())
+                        .policyTypeId(policyTypeDto.getId())
+                        .build();
+
+                //Save the associated application form
+                Optional<ApplicationFormDto> applicationFormDto1 = documentOperationService.saveApplicationForm(Optional.of(applicationFormDto),
+                        Optional.of(preAgentRegService.entity2DTO(savedPreAgentReg)),
+                        Optional.of(formGroupList),
+                        currentAppUserDto);
+
+                return (applicationFormDto1.isPresent())?Optional.of(preAgentRegService.entity2DTO(savedPreAgentReg))
+                        :Optional.of(preAgentRegService.entity2DTO(savedPreAgentReg));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return Optional.empty();
     }
 
     @Override

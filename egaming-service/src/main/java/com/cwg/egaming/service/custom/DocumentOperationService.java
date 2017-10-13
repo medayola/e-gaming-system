@@ -1,6 +1,5 @@
 package com.cwg.egaming.service.custom;
 
-import com.cwg.egaming.domain.FormData;
 import com.cwg.egaming.domain.UploadedDocument;
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
@@ -131,10 +130,6 @@ public interface DocumentOperationService {
                                                      List<FormDataDto> formData,
                                                      CurrentAppUserDto currentAppUserDto)
             throws InvalidCartContentException;
-
-
-
-
 
 
     Optional<ApplicationFormDto> updateApplicationForm(Optional<ApplicationFormDto> applicationFormDto,
