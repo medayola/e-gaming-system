@@ -976,6 +976,16 @@
                                                         </p:panel>
                                                     </div>
 
+                                                    <div class="ui-g-12 ui-md-12 card">
+                                                        <div style="margin: 0 auto; width: 80%; border-radius: 4px; border: solid thin #CECECE; padding: 10px">
+                                                            <img src="/resources/images/pay.jpeg" width="50" height="50" />
+                                                            This Application,
+                                                            <strong>#{policyCartMB.customFormDto.policyTypeDto.name}</strong>,
+                                                             #{(policyCartMB.customFormDto.policyTypeDto.applicationFee gt 0)?'Requires Payment of':'Requires No Payment'}
+                                                            #{policyCartMB.customFormDto.policyTypeDto.applicationFee gt 0? policyCartMB.customFormDto.policyTypeDto.applicationFee : ''}
+                                                        </div>
+                                                    </div>
+
                                                     <p:outputPanel id="showForm" styleClass="ui-g-12 ui-md-12 card">
                                                         <div
                                                              style="overflow: hidden; border-top: solid thin #CECECE; display: #{preAgentRegMB.formShown?'display':'none'}">
@@ -1191,13 +1201,13 @@
 
                                             <div class="pull-right">
                                                 <p:commandButton id="createAgentId" value=" Submit "
-                                                                 actionListener="#{preAgentRegMB.saveNewEntity}"
+                                                                 actionListener="#{preAgentRegMB.saveNewEntity(policyCartMB.formGroupList, policyCartMB.customFormDto.policyTypeDto)}"
                                                                  process="@form"
                                                                  style="margin-bottom:10px;"
                                                                  oncomplete="PF('selectPaymentDialog1').show()">
 
                                                     <p:confirm header="Registration Confirm "
-                                                               message="Are you sure you want to register?" icon="fa fa-warning" />
+                                                               message="Are you sure you want to submit" icon="fa fa-warning" />
 
                                                 </p:commandButton>
 

@@ -73,7 +73,6 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private AppUserDto appUserDto;
     @Getter@Setter private CustomUserDto customUserDto;
 
-
     @Getter@Setter private Map<String, Object> bankDtoMap;
     @Getter@Setter private Map<String, Object> companyTypeMap;
     @Getter@Setter private Map<String, Object> agentTypeMap;
@@ -265,17 +264,17 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
         }
     }
 
-    public void saveNewEntity() {
+    public void saveNewEntity(List<FormGroup> formGroupList, PolicyTypeDto policyTypeDto1) {
         if (agentOperationService != null && documentOperationService != null &&
                 this.preAgentRegDto != null) {
 
-           /* try {
+            try {
+                policyType = policyTypeDto1;
+                LOGGER.info("*** Selected Application Type {} ***", policyType);
 
-                LOGGER.info("policy type id {} ", policyId);
-
-                if (preAgentRegDto.getSelectedDate() == null)
-                    preAgentRegDto.setSelectedDate( new Date());
+                if (preAgentRegDto.getSelectedDate() == null) preAgentRegDto.setSelectedDate( new Date());
                 LOGGER.info(" EstablishmentYear {}", preAgentRegDto.getSelectedDate());
+
                 if (boardMembers != null) {
                     LOGGER.info(" Board Members {}", boardMembers);
                     preAgentRegDto.setBoardMembers(agentOperationService.convertListToString(boardMembers));
@@ -288,37 +287,73 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                 }
 
                 LOGGER.info("*** About Registering the Agent {} *** ", preAgentRegDto.getProfileName());
-                PreAgentRegDto entity = agentOperationService.registerNewAgent(this.filePath, preAgentRegDto,
+                Optional<PreAgentRegDto> entity = agentOperationService.registerNewAgent(this.filePath, preAgentRegDto,
+                        formGroupList,
+                        customAttachmentDtoList,
+                        policyType,
+                        getCurrentAppUserDTO());
+                LOGGER.info("*** Finished Registering the Agent {} ***", preAgentRegDto.getProfileName()
+                        + entity.isPresent());
+
+                if (entity.isPresent()) {
+                    addInfoMessage("The New " + agentTypeDto.getName() + " Details (" +
+                            entity.get().getProfileName() + ") was Successfully registered!");
+
+                    if(policyType.getApplicationFee().longValue() >= 0L) initiatePayment(entity.get(), policyType);
+                    else redirect(SELF_ENTITY_URL + "?t="+ encryptAndEncodeItem(policyType.getId()) );
+
+                }else addErrorMessage("We're sorry Your details cannot be submitted at this time");
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+           LOGGER.info("Will finish this this night!");
+        }
+    }
+
+    /*public void saveNewEntity() {
+        if (agentOperationService != null && documentOperationService != null &&
+                this.preAgentRegDto != null) {
+
+            try {
+
+                if (preAgentRegDto.getSelectedDate() == null) preAgentRegDto.setSelectedDate( new Date());
+                LOGGER.info(" EstablishmentYear {}", preAgentRegDto.getSelectedDate());
+
+                if (boardMembers != null) {
+                    LOGGER.info(" Board Members {}", boardMembers);
+                    preAgentRegDto.setBoardMembers(agentOperationService.convertListToString(boardMembers));
+                }
+
+                // Validate attached document
+                if (!documentOperationService.validateAttachedDocument(customAttachmentDtoList)) {
+                    addErrorMessage("Please Attach the missing file(s)!");
+                    return;
+                }
+
+                LOGGER.info("*** About Registering the Agent {} *** ", preAgentRegDto.getProfileName());
+                Optional<PreAgentRegDto> entity = agentOperationService.registerNewAgent(this.filePath, preAgentRegDto,
                         customAttachmentDtoList, getCurrentAppUserDTO());
                 LOGGER.info("*** Finished Registering the Agent {} ***", preAgentRegDto.getProfileName());
 
-                if (entity != null) {
-                    addInfoMessage("The New " + agentTypeDto.getName() + " Details was Successfully registered!");
+                if (entity.isPresent()) {
+                    addInfoMessage("The New " + agentTypeDto.getName() + " Details (" +
+                            entity.get().getProfileName() + ") was Successfully registered!");
 
-//                    LOGGER.info("Agent Type Id {} ", agentTypeId);
-                    Optional<AgentTypeDto> agentTypeDto= agentOperationService.retrieveOneAgentType(agentTypeId);
-
-                    LOGGER.info(" pre agent id {} ", preAgentRegId);
-
-                    LOGGER.info(" Application Fee {} ", policyType.getApplicationFee());
-
-                    LOGGER.info(" Policy Name {} ", policyType.getName());
-
-                    //if(!agentTypeDto.isPresent()) redirect(SELF_ENTITY_URL + "?t="+ preAgentRegId );
-                     initiatePayment(entity, policyType);
+                    if(policyType.getApplicationFee().longValue() >= 0L) initiatePayment(entity.get(), policyType);
+                    else redirect(SELF_ENTITY_URL + "?t="+ encryptAndEncodeItem(policyType.getId()) );
 
                 }
 
             } catch (Exception e) {
                 e.printStackTrace();
-            }*/
+            }
            LOGGER.info("Will finish this this night!");
         }
     }
 
+    */
     private void initiatePayment(PreAgentRegDto entity, PolicyTypeDto policyType) {
-        LOGGER.info(" about initiating payment {} ", policyType.getApplicationFee());
-        LOGGER.info(" Entity Pre Agent DTO {} ", entity);
 
         CustomerDetailDto customerDetailDto= CustomerDetailDto.builder()
                 .customerId(entity.getId())
@@ -329,9 +364,9 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
 
         ProductDetailDto productDetailDto= ProductDetailDto.builder()
                 .productId(entity.getId())
-                .productCode("Pre Agent Registration")
-                .productDescription("Pre Agent Registration")
-                .productName("EGaming")
+                .productCode(policyType.getId().substring(0, 11))
+                .productDescription(policyType.getDescription())
+                .productName(policyType.getName())
                 .productPrice(policyType.getApplicationFee())
                 .build();
 
@@ -339,8 +374,6 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                 .customerDetails(customerDetailDto)
                 .productDetails(productDetailDto)
                 .build();
-
-        LOGGER.info(" Customer Product Detail dto {} ", customerProductDetailsDto);
 
         addToSession(entity.getId(),customerProductDetailsDto);
         redirect("/pay/option2?cref="+entity.getId());
