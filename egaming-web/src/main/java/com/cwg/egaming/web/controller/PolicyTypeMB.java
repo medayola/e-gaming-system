@@ -188,6 +188,10 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
 
     }
 
+    public void saveWorkflow() {
+
+    }
+
     /*************************************************
     * Event Handlers
     * @param event
@@ -254,7 +258,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     }
 
     public void onRowReorder(ReorderEvent event) {
-        LOGGER.info("Row ReOrdered");
+        LOGGER.info("Row ReOrdered {}", this.selectedWorkflowTypeDtoList);
     }
 
     public void filterList() {

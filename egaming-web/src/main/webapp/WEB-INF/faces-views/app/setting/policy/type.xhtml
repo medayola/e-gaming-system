@@ -58,6 +58,7 @@
                                 <i class="fa fa-dashboard"></i> Workflow
                             </h1>
                             <div class="ui-g-12">
+                                <p:outputPanel id="wrkflowPanel" >
                                 <p:dataTable id="wrkflowId"
                                              var="entity"
                                              value="#{policyTypeMB.selectedWorkflowTypeDtoList}"
@@ -74,12 +75,30 @@
                                                 <span class="fa fa-trash" ></span>
                                                 <p:ajax listener="#{policyTypeMB.onDeleteSelectedWorkflowType(entity)}"
                                                         event="click"
-                                                        update="wrkflowId"/>
+                                                        update="wrkflowId addWrkFlwId"/>
                                             </h:commandLink>
                                         </span>
                                     </p:column>
                                 </p:dataTable>
 
+                                <div  class="pull-right" style="margin-top:10px;">
+                                    <p:commandButton id="addWrkFlwId" actionListener="#{policyTypeMB.saveNewEntity}"
+                                                     value="Save Workflow"
+                                                     icon="fa fa-plus"
+                                                     disabled="#{empty policyTypeMB.selectedWorkflowTypeDtoList}"
+                                                     style="margin-bottom:10px;"/>
+
+                                    <p:commandButton id="updateBtnId"
+                                                     actionListener="#{policyTypeMB.saveNewEntity}"
+                                                     value="Save Update"
+                                                     icon="fa fa-pencil"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_EDIT_GROUP'))}"
+                                                     rendered="#{not appGroupMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+
+                                </div>
+                                </p:outputPanel>
                             </div>
                         </div>
 
@@ -131,7 +150,7 @@
                                         <ui:repeat value="#{policyTypeMB.workflowTypeDtoList}" var="entity">
                                             <p:commandButton actionListener="#{policyTypeMB.onSelectWorkflowType(entity)}"
                                                              value="#{entity.label}"
-                                                             update="wrkflowId"
+                                                             update="wrkflowPanel"
                                                              icon="fa fa-plus"
                                                              style="margin-bottom:2px;"/>
                                         </ui:repeat>
