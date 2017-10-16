@@ -5,9 +5,9 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/template/template.xhtml">
 
-    <ui:define name="title">Policy Cycle Details</ui:define>
+    <ui:define name="title">Document Cycle Details</ui:define>
 
-    <ui:define name="viewname">Policy Cycle Details</ui:define>
+    <ui:define name="viewname">Document Cycle Details</ui:define>
 
     <f:view>
         <f:metadata>
@@ -46,9 +46,9 @@
                     <!-- LEFT PANE -->
                     <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
                         <div style="width: 100%" class="clearfix">
-                            <h1 style="float: left"><i class="fa fa-history"></i> Policy Cycle  Details</h1>
+                            <h1 style="float: left"><i class="fa fa-history"></i> Document Cycle  Details</h1>
                             <div class="pull-right search-item clearfix" style="width: 30%">
-                                <p:inputText placeholder="Filter by Policy Duration"
+                                <p:inputText placeholder="Filter by Document Duration"
                                              value="#{documentCycleMB.searchEntry}">
                                     <p:ajax listener="#{documentCycleMB.filterList}" update="permID"
                                             event="keyup" />
@@ -57,13 +57,13 @@
                         </div>
 
                         <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
-                            This page allows you to manage the details required from each bank for easy identification.<br />
+                            This page allows you to manage the details of each document cycle.<br />
                             <br />
                             On this Page you can:
-                            <br /> 1.<strong>View</strong> available bank information
-                            <br />2. click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing bank information
-                            <br />  3. click on <span class="fa fa-trash"></span>   to <strong>Delete</strong> existing bank information
-                            <br /> 4. click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new bank information
+                            <br /> 1.<strong>View</strong> available document cycle(s)
+                            <br />2. click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing document cycle
+                            <br />  3. click on <span class="fa fa-trash"></span>   to <strong>Delete</strong> existing document cycle
+                            <br /> 4. click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new document cycle
 
                         </p>
 
@@ -77,10 +77,10 @@
                                          paginator="true" rows="10">
 
                                 <f:facet name="header">
-                                    Policy Cycle List
+                                    Document Cycle List
                                 </f:facet>
 
-                                <p:column headerText="Policy Cycle Name" sortBy="#{entity.name}">
+                                <p:column headerText="Document Cycle Name" sortBy="#{entity.name}">
                                     <h:outputText value="#{entity.name}"/>
                                 </p:column>
 
@@ -110,13 +110,13 @@
                     </div>
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
-                        <p:panel id="newPanel" header="Add/Edit Policy Cycle Details"
+                        <p:panel id="newPanel" header="Add/Edit Document Cycle Details"
                                  rendered="#{(p:ifAllGranted('ROLE_SETTING_GENERAL'))}">
                             <div class="card card-w-title half_box">
 
                                 <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
                                              layout="grid">
-                                    <p:outputLabel value="Policy Cycle Name:" for="policyCycleName" style="font-weight: bold"/>
+                                    <p:outputLabel value="Document Cycle Name:" for="policyCycleName" style="font-weight: bold"/>
                                     <p:inputText id="policyCycleName" value="#{documentCycleMB.documentCycleDto.name}"
                                                  placeholder="* Document Cycle Name. i.e Annual"
                                                  required="true" requiredMessage="Please enter the Cycle name"/>
@@ -130,13 +130,13 @@
                                     <p:outputLabel value=" Description:" for="description" style="font-weight: bold"/>
                                     <p:inputText id="description" value="#{documentCycleMB.documentCycleDto.description}"
                                                  placeholder="* Description. "
-                                                 required="true" requiredMessage="Please enter the Policy Cycle description"/>
+                                                 required="true" requiredMessage="Please enter the description"/>
 
                                 </p:panelGrid>
 
                                 <div  class="pull-right">
                                     <p:commandButton id="addBtnId" actionListener="#{documentCycleMB.saveNewEntity}"
-                                                     value="Add Policy Cycle"
+                                                     value="Add Document Cycle"
                                                      icon="fa fa-plus"
                                                      disabled="#{not (p:ifAllGranted('ROLE_SETTING_GENERAL'))}"
                                                      update="@form:permID @form:newPanel"

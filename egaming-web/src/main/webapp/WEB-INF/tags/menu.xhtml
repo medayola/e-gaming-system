@@ -139,10 +139,12 @@
                                          ajax="false" />
                              <p:menuitem id="om_payment_method" value="Payment Method" icon="fa fa-fw fa-bank"
                                          rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
-                                         actionListener="#{navigationMB.redirectToPage('setting/payment/method')}" ajax="false" />
+                                         actionListener="#{navigationMB.redirectToPage('setting/payment/method')}"
+                                         ajax="false" />
                              <p:menuitem id="om_payment_Option" value="Payment Options" icon="fa fa-fw fa-calculator"
                                          rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
-                                         actionListener="#{navigationMB.redirectToPage('setting/payment/option')}" ajax="false" />
+                                         actionListener="#{navigationMB.redirectToPage('setting/payment/option')}"
+                                         ajax="false" />
 
                          </p:submenu>
 
@@ -159,7 +161,7 @@
                                          actionListener="#{navigationMB.redirectToPage('setting/settlement/strategy')}" ajax="false" />
                         </p:submenu>
 
-                         <p:menuitem id="om_policy_cycle" value="Manage Policy Cycle" icon="fa fa-fw fa-history"
+                         <p:menuitem id="om_policy_cycle" value="Document Cycle" icon="fa fa-fw fa-history"
                                      rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
                                      actionListener="#{navigationMB.redirectToPage('setting/documentCycle/list')}" ajax="false" />
 
