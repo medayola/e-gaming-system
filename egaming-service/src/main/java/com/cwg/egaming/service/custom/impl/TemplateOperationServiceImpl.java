@@ -1,8 +1,10 @@
 package com.cwg.egaming.service.custom.impl;
 
+import com.cwg.egaming.domain.FormData;
 import com.cwg.egaming.domain.FormElementDefinition;
 import com.cwg.egaming.domain.FormElementTemplate;
 import com.cwg.egaming.domain.FormFieldType;
+import com.cwg.egaming.domain.dto.FormDataDto;
 import com.cwg.egaming.domain.dto.FormElementDefinitionDto;
 import com.cwg.egaming.domain.dto.FormElementTemplateDto;
 import com.cwg.egaming.domain.dto.FormFieldTypeDto;
@@ -105,6 +107,15 @@ public class TemplateOperationServiceImpl implements TemplateOperationService {
     @Override
     public Optional<List<CustomFormDto>> getFormData(String formElementDefinitionId) {
         return null;
+    }
+
+    @Override
+    public Optional<FormDataDto> getFormDataById(String formId) {
+        if (formId == null || formId.isEmpty()) return Optional.empty();
+        LOGGER.info("*** Fetching the Form Details using Form Id. ****");
+        // Fetch the Form Details
+        FormData formData = formDataService.findByID(formId);
+        return (formData != null)? Optional.of(formDataService.entity2DTO(formData)):Optional.empty();
     }
 
     @Override

@@ -66,6 +66,13 @@ public interface AppConstant {
         String WALLET = "2317AB314ADA4643AC3846E73EC5D77F";
     }
 
+    interface ActivityType {
+        String PAYMENT = "533BCA523F6E4C7AA409E60AC7CD8474";
+        String REVIEW = "692BB853C3A74E42B22B1905C9806A46";
+        String APPROVE = "6EEC17803CEA493AB4A057EAB71EF362";
+        String ISSUANCE = "DF3E26533C6E4281B81784FAA6606F74";
+    }
+
     interface PaymentMethod {
         String REMITA = "14EB22783A8A4820925CB047F39ABA6E";
     }
@@ -179,6 +186,7 @@ public interface AppConstant {
         NEW_POLICY,
         POLICY_NOTIFICATION_BEFORE_EXPIRY,
         POLICY_NOTIFICATION_AFTER_EXPIRY,
+        APPROVED_POLICY_PAYMENT
 
     }
 

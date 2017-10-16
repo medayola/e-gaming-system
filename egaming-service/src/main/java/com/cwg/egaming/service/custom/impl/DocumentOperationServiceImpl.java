@@ -65,8 +65,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
         UtilOperationService utilOperationService;
         @Autowired ApplicationFormSelectedAgentService selectedAgentService;
         @Autowired CartLineItemService cartLineItemService;
-        @Autowired
-        UserOperationService userOperationService;
+        @Autowired UserOperationService userOperationService;
 
         private List<ApplicationForm> applicationForms;
 
@@ -628,7 +627,16 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                     Optional.of(convertToCustomApplicationDto(applicationFormList)):Optional.empty();
         }
 
-        private String getAgentRegStatus(String statusId) {
+    @Override
+    public Optional<CustomApplicationDto> getCustomApplicationFormByReference(String refNumber) {
+        if(refNumber == null) return Optional.empty();
+        Optional<ApplicationForm> applicationForm = applicationFormService.getRepository().findByReferenceCode(refNumber);
+
+        return (applicationForm.isPresent())?
+                Optional.of(convertToCustomApplicationDto(applicationForm.get())):Optional.empty();
+    }
+
+    private String getAgentRegStatus(String statusId) {
             if(statusId == null) return "";
 
             Optional<AgentRegStatus> agentRegStatus = agentRegStatusService.getRepository()
@@ -925,8 +933,27 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
         return Optional.empty();
     }
 
-        private DocumentHolder getDocumentHolder(Optional<AppUser> appUser, CurrentAppUserDto currentAppUserDto) {
-            // Check is DocumentHolder exist
+    @Override
+    public Optional<DocumentHolder> createOrRetrieveDocumentHolder(Optional<CustomUserDto> customUserDto, CurrentAppUserDto currentAppUserDto) {
+        if(!customUserDto.isPresent()) return Optional.empty();
+
+        // Get AppUser
+        Optional<AppUser> appUser = null;
+        try {
+            appUser = utilOperationService.verifyEntityExistence(
+                    customUserDto.get().getAppUser().getId(),
+                    AppConstant.EntityType.AGENT);
+        } catch (ModelAlreadyExistException e) {
+            e.printStackTrace();
+            Optional.empty();
+        }
+
+        DocumentHolder documentHolder = getDocumentHolder(appUser, currentAppUserDto);
+        return Optional.ofNullable(documentHolder);
+    }
+
+    private DocumentHolder getDocumentHolder(Optional<AppUser> appUser, CurrentAppUserDto currentAppUserDto) {
+            // Check if DocumentHolder exist
             DocumentHolder holder = documentHolderService.findByID(appUser.get().getId());
             if(holder != null) return holder;
             holder = DocumentHolder.builder().id(appUser.get().getId()).appUser(appUser.get()).build();

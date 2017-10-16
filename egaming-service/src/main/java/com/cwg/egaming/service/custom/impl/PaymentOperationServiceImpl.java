@@ -623,6 +623,16 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     }
 
     @Override
+    public boolean checkPaymentExistenceByInvoiceId(String applicationFormId, String paymentStatus) {
+        if(applicationFormId == null) return true;
+
+        Optional<Payment> payment = paymentService.getRepository()
+                .findByPaymentInvoice_BillTransactionRefAndPaymentInvoice_PaymentStatus_Id(
+                        applicationFormId,paymentStatus);
+        return (payment.isPresent());
+    }
+
+    @Override
     public Optional<PaymentInvoiceDto> getPaymentInvoiceByUserId(String userId) {
         PaymentInvoice invoice = paymentInvoiceService.fetchPaymentInvoiceByUserId(userId);
         if (invoice == null)

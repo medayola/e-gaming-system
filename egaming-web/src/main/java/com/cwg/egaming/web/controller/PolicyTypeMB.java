@@ -3,15 +3,18 @@ package com.cwg.egaming.web.controller;
 
 import com.cwg.egaming.domain.dto.DocumentCycleDto;
 import com.cwg.egaming.domain.dto.PolicyTypeDto;
+import com.cwg.egaming.domain.dto.WorkflowTypeDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.DocumentOperationService;
 import com.cwg.egaming.service.custom.FileUploadManagerService;
 import com.cwg.egaming.service.custom.PolicyOperationService;
+import com.cwg.egaming.service.custom.WorkflowOperationService;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
 import lombok.Setter;
 import org.primefaces.event.FileUploadEvent;
+import org.primefaces.event.ReorderEvent;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.event.UnselectEvent;
 import org.primefaces.model.UploadedFile;
@@ -43,12 +46,16 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
 
     @Autowired PolicyOperationService policyTypeService;
     @Autowired DocumentOperationService documentOperationService;
+    @Autowired WorkflowOperationService workflowOperationService;
     @Autowired private FileUploadManagerService fileUploadManagerService;
 
     @Getter@Setter private PolicyTypeDto policyType;
     @Getter@Setter private PolicyTypeDto selectedPolicyType;
     @Getter@Setter private List<PolicyTypeDto> policyTypeList;
     @Getter@Setter private String  policyTypeId;
+    @Getter@Setter private WorkflowTypeDto workflowTypeDto;
+    @Getter@Setter private List<WorkflowTypeDto> workflowTypeDtoList;
+    @Getter@Setter private List<WorkflowTypeDto> selectedWorkflowTypeDtoList;
     @Getter@Setter private boolean newAndEditBtn = true;
     @Getter@Setter private String searchEntry;
     @Getter@Setter private Map<String, Object> documentCycleTypeMap;
@@ -122,9 +129,14 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
              Optional<PolicyTypeDto> policyTypeDto = policyTypeService.retrievePolicyTypeById(
                     EncDec.INSTANCE.decodeAndDecrypt(policyTypeId));
 
+             Optional<List<WorkflowTypeDto>> workflowTypeDto1 = workflowOperationService.getAllWorkFlowType();
+
             this.policyType  = (policyTypeDto.isPresent())?
                     policyTypeDto.get()
                     :PolicyTypeDto.builder().build();
+
+            this.workflowTypeDtoList = (workflowTypeDto1.isPresent() && !workflowTypeDto1.get().isEmpty())?
+                    workflowTypeDto1.get():new ArrayList<>();
         }
     }
 
@@ -176,6 +188,10 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
 
     }
 
+    public void saveWorkflow() {
+
+    }
+
     /*************************************************
     * Event Handlers
     * @param event
@@ -224,6 +240,25 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
         this.selectedPolicyType = entity;
         this.selectedPolicyType.setName(entity.getName() != null?entity.getName():"");
         LOGGER.info(" I Got It Here {}",selectedPolicyType);
+    }
+
+
+    public void onSelectWorkflowType(WorkflowTypeDto workflowTypeDto) {
+        LOGGER.info("WorkflowType Selected {}", workflowTypeDto.getName());
+        if(!Optional.ofNullable(this.selectedWorkflowTypeDtoList).isPresent())
+            this.selectedWorkflowTypeDtoList = new ArrayList<>();
+
+        this.selectedWorkflowTypeDtoList.add(workflowTypeDto);
+    }
+
+    public void onDeleteSelectedWorkflowType(WorkflowTypeDto workflowTypeDto) {
+        LOGGER.info("Removing WorkflowType Selected {}", workflowTypeDto.getName());
+
+        this.selectedWorkflowTypeDtoList.remove(workflowTypeDto);
+    }
+
+    public void onRowReorder(ReorderEvent event) {
+        LOGGER.info("Row ReOrdered {}", this.selectedWorkflowTypeDtoList);
     }
 
     public void filterList() {

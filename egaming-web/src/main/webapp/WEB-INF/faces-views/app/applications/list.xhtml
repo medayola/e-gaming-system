@@ -1,0 +1,128 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Pending Application</ui:define>
+
+    <ui:define name="viewname">Pending Application</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewParam name="rt" value="#{applicationFormMB.reviewType}"/>
+            <f:viewAction action="#{applicationFormMB.initReviewalList}"/>
+        </f:metadata>
+    </f:view>
+
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+    </ui:define>
+
+    <ui:define name="content">
+        <h:form id="appGroupForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_AGENT')}">
+            <div class="ui-g">
+                <div class="ui-g-12">
+                    <div class="card" style="overflow: hidden;">
+
+                        <div style="width: 100%; margin-bottom: 1%; overflow: hidden;">
+                            <h1 style="float: left"><i class="fa fa-edit"></i> Pending Application Review</h1>
+                            <div class="pull-right search-item " style="width: 40%">
+                                <p:inputText placeholder="Filter by Application Title" styleClass="pull-right"
+                                             style="width: 50%"
+                                             value="#{applicationFormMB.searchEntry}">
+                                    <p:ajax listener="#{applicationFormMB.filterList}" update="usersListId"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
+                            You can view the list of pending application i.e. yet to be <strong>reviewed</strong>
+                            <br />
+                            <br />1. Click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing policy type
+                            <br />  2. Click on <span class="fa fa-trash"></span>   to <strong>Delete</strong> existing policy type
+                            <br /> 3. Click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new policy type
+
+                        </p>
+
+                        <p:toolbar>
+                            <f:facet name="left">
+                                <span style="font-size: 18px; font-weight: bold;">Pending Application List</span>
+                            </f:facet>
+                        </p:toolbar>
+                        <!-- End of Toolbar -->
+
+                        <p:dataTable id="usersListId" var="entity" value="#{applicationFormMB.customApplicationDtoList}" reflow="true"
+                                     selection="#{applicationFormMB.selectedCustomApplicationDto}"
+                                     rowKey="#{entity.id}" paginator="true"
+                                     paginatorPosition="bottom"
+                                     rows="10"
+                                     rendered="#{p:ifAllGranted('ROLE_LIST_AGENT')}"
+                                     style="margin-bottom:0">
+
+
+                            <p:column headerText="Policy Type" sortBy="#{entity.applicationFormDto.documentTypeName}">
+                                <h:outputText value="#{entity.applicationFormDto.documentTypeName}"/>
+                            </p:column>
+
+                            <p:column headerText="Reference #" sortBy="#{entity.applicationFormDto.referenceCode}">
+                                <h:outputText value="#{entity.applicationFormDto.referenceCode}"/>
+                            </p:column>
+
+                            <p:column headerText="Applicant" sortBy="#{entity.lastName}">
+                                <h:outputText value="#{(not empty entity.firstName)?entity.firstName.concat(' ').concat(entity.lastName):'Needs Approval'}"/>
+                            </p:column>
+
+                            <p:column headerText="Email" sortBy="#{entity.email}">
+                                <h:outputText value="#{(not empty entity.email)?entity.email:'Needs Approval'}"/>
+                            </p:column>
+
+                            <p:column headerText="Premium" sortBy="#{entity.applicationFormDto.amount}">
+                                <h:outputText value="#{entity.applicationFormDto.amount}"/>
+                            </p:column>
+
+                            <p:column headerText="Review" style="width: 7%; text-align: center;">
+
+                                <p:commandButton disabled="#{not p:ifAllGranted('ROLE_MANAGE_AGENT')}"
+                                                 rendered="#{not empty entity.email and not empty entity.firstName}"
+                                                 icon="fa fa-external-link"
+                                                 actionListener="#{applicationFormMB.onApplicationFormDtoSelected(entity.applicationFormDto)}"
+                                                 process="@this"/>
+
+                            </p:column>
+                        </p:dataTable>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" width="300">
+                <p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes GreenButton" icon="ui-icon-check" />
+                <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no RedButton" icon="ui-icon-close" />
+            </p:confirmDialog>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

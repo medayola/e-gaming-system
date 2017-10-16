@@ -27,14 +27,28 @@
                                         actionListener="#{navigationMB.redirectToPage('agent/register/list')}" ajax="false"/>
                         </p:submenu>
 
+                        <p:submenu id="um_customization21" label="Applications" icon="fa fa-id-card-o">
+
+                            <p:menuitem id="view_apps" value="All Pending" icon="fa fa-recycle"
+                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                        actionListener="#{navigationMB.redirectToPage('applications/list?rt=REVIEW')}" ajax="false" />
+
+                            <p:menuitem id="view_pending_apps" value="Pending" icon="fa fa-recycle"
+                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                        actionListener="#{navigationMB.redirectToPage('applications/list?rt=REVIEW')}" ajax="false" />
+
+
+                        </p:submenu>
+
                         <p:submenu id="um_customization3" label=" My License" icon="fa fa-id-card-o">
 
-                        <p:menuitem id="view_license" value="View License" icon="fa fa-eye"
-                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
-                                    actionListener="#{navigationMB.redirectToPage('setting/policy/user-policy')}" ajax="false" />
-                        <p:menuitem id="apply_for_license" value="Apply for License" icon="fa fa-shopping-cart"
-                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
-                                    actionListener="#{navigationMB.redirectToHome('/ss/buy-policy')}" ajax="false" />
+                            <p:menuitem id="view_license" value="View License" icon="fa fa-eye"
+                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                        actionListener="#{navigationMB.redirectToPage('setting/policy/user-policy')}" ajax="false" />
+
+                            <p:menuitem id="apply_for_license" value="Apply for License" icon="fa fa-shopping-cart"
+                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                        actionListener="#{navigationMB.redirectToHome('/ss/buy-policy')}" ajax="false" />
                         </p:submenu>
 
                         <p:submenu id="um_customization4" label="Registration" icon="fa fa-registered">

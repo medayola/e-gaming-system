@@ -1,5 +1,6 @@
 package com.cwg.egaming.service.custom;
 
+import com.cwg.egaming.domain.DocumentHolder;
 import com.cwg.egaming.domain.UploadedDocument;
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
@@ -97,6 +98,8 @@ public interface DocumentOperationService {
 
     Optional<List<CustomApplicationDto>> getCustomApplicationFormsByStatus(String statusId);
 
+    Optional<CustomApplicationDto> getCustomApplicationFormByReference(String refNumber);
+
     Optional<List<ApplicationFormDto>> getApplicationForms(String refCode, String status);
 
     Optional<ApplicationFormDto> getApplicationForm(String applicationId);
@@ -131,6 +134,8 @@ public interface DocumentOperationService {
                                                      CurrentAppUserDto currentAppUserDto)
             throws InvalidCartContentException;
 
+    Optional<DocumentHolder> createOrRetrieveDocumentHolder(Optional<CustomUserDto> customUserDto,
+                                                            CurrentAppUserDto currentAppUserDto);
 
     Optional<ApplicationFormDto> updateApplicationForm(Optional<ApplicationFormDto> applicationFormDto,
                                                        Optional<List<FormGroup>> formGroups,
@@ -155,4 +160,5 @@ public interface DocumentOperationService {
     Optional<DocumentDto> retrieveDocumentByAppFormId(String transactionId);
 
     Optional<DocumentSearchResultDto> retrieveDocumentByDocumentNumber(String searchEntry);
+
 }

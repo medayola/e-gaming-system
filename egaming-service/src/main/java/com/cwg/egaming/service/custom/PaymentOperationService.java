@@ -124,6 +124,8 @@ public interface PaymentOperationService {
 
     boolean checkPaymentExistenceByInvoiceId(String paymentOptionId);
 
+    boolean checkPaymentExistenceByInvoiceId(String applicationFormId, String paymentStatus);
+
     Optional<PaymentInvoiceDto> getPaymentInvoiceByUserId(String userId);
 
     BigDecimal calculatePremium(List<FormGroup> formGroupList, String policyTypeId);

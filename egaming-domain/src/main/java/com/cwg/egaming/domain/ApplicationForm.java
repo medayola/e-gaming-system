@@ -62,6 +62,12 @@ public class ApplicationForm implements java.io.Serializable, AbstractEntity<Str
     @Column(name="application_status_id", length=40)
     private String applicationStatusId;
 
+    @Column(name="application_state_id", length=40)
+    private String applicationStateId;
+
+    @Column(name="application_state_description", length=100)
+    private String applicationStateDescription;
+
     @Column(name="reference_code")
     private String referenceCode;
     
