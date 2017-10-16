@@ -37,6 +37,14 @@
         .ui-widget {
             font-size: 100%;
         }
+        .ui-label-custom {
+            color: #f4f5f8 !important;
+            line-height: 1.8 !important;
+        }
+        /*ul li, ol li {
+            color: #f4f5f8 !important;
+            line-height: 1.8 !important;
+        }*/
     </style>
 </h:head>
 
@@ -195,7 +203,7 @@
                                                 </p:selectOneMenu>
                                                 <br />
                                                 <br />
-                                                <span style="color: #FE3030; display: block">
+                                                <span style="color: #FE9030; display: block">
                                                     <h:outputLabel id="msg1"
                                                                    value="#{preAgentRegMB.agentTypeMap.size() gt 0?'Please select Applicant Type from the box above':''}" />
                                                 </span>
@@ -205,6 +213,15 @@
                                     </div>
 
                                     <p:growl id="growl" autoUpdate="true" showDetail="false" sticky="false" />
+
+
+                                    <p:outputPanel style="margin-top: 1%; clear: both;"
+                                                   rendered="#{(empty preAgentRegMB.agentTypeDto.name and empty preAgentRegMB.appUserDto.email)}" >
+                                        <p:messages id="agentRegId1" showDetail="false" styleClass="clearfix ui-label-custom"/>
+                                    </p:outputPanel>
+
+
+
                                     <p:outputPanel id="pageFlowId"  style="clear: both; margin-top: 1%">
                                         <p:wizard style="width: 100%" rendered="#{not empty preAgentRegMB.agentTypeDto.name and not empty preAgentRegMB.appUserDto.email}">
                                         <p:spacer/><p:spacer/><p:spacer/><p:spacer/>

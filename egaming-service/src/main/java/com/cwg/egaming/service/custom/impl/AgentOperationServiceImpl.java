@@ -37,7 +37,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
     @Autowired private AgentTypeService agentTypeService;
     @Autowired private BankService bankService;
     @Autowired private CompanyTypeService companyTypeService;
-    @Autowired private PolicyTypeService policyTypeService;
+    @Autowired private ApplicationFormSelectedAgentService selectedAgentService;
 
     @Value("${fa.icon}")
     private String fontAwesomeIcon;
@@ -607,6 +607,18 @@ public class AgentOperationServiceImpl implements AgentOperationService {
 
         return (!preAgentReg.isPresent()? Optional.empty():
                 Optional.of(preAgentRegService.entity2DTO(preAgentReg.get())));
+    }
+
+    @Override
+    public Optional<PreAgentRegDto> retrieveOneSelectedAgentByApplicationFormId(String appFormId) {
+        if(!Optional.ofNullable(appFormId).isPresent()) return Optional.empty();
+        Optional<ApplicationFormSelectedAgent> selectedAgent = selectedAgentService
+                .getRepository()
+                .findByApplicationForm_Id(appFormId);
+
+        return (selectedAgent.isPresent())?
+                Optional.of(preAgentRegService.entity2DTO(selectedAgent.get().getPreAgentReg()))
+                :Optional.empty();
     }
 
     /***********************************************************************/

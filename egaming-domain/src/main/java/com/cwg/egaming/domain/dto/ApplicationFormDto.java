@@ -21,36 +21,40 @@ import java.math.BigDecimal;
 public class ApplicationFormDto implements java.io.Serializable {
 
 	private static final long serialVersionUID = 7401449318966764628L;
-    /**
-     * The fields below are extracted
-     * from the ApplicationForm Entity
-	*/
-	private  BigDecimal amount;
+	/**
+	 * The fields below are extracted
+	 * from the ApplicationForm Entity
+	 */
 	private  String documentHolderId;
-	private  String documentTypeName;
-	private  String referenceCode;
 	private  String formDataId;
-	private  String id;
+	private  String applicationStateDescription;
 	private  Character status;
-	private  String documentId;
+	private  String applicationStateId;
+	private  String referenceCode;
+	private  String documentTypeName;
 	private  String applicationStatusId;
 	private  String policyTypeId;
+	private  String documentId;
+	private  String id;
+	private  BigDecimal amount;
 
 	public ApplicationFormDto(){}
 
 	@Override
 	public String toString() {
 		return "ApplicationFormDto{" +
-				" amount= " + amount +
-				", documentHolderId= " + documentHolderId +
-				", documentTypeName= " + documentTypeName +
-				", referenceCode= " + referenceCode +
+				" documentHolderId= " + documentHolderId +
 				", formDataId= " + formDataId +
-				", id= " + id +
+				", applicationStateDescription= " + applicationStateDescription +
 				", status= " + status +
-				", documentId= " + documentId +
+				", applicationStateId= " + applicationStateId +
+				", referenceCode= " + referenceCode +
+				", documentTypeName= " + documentTypeName +
 				", applicationStatusId= " + applicationStatusId +
 				", policyTypeId= " + policyTypeId +
+				", documentId= " + documentId +
+				", id= " + id +
+				", amount= " + amount +
 				"}";
 	}
 		

@@ -304,7 +304,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                     addInfoMessage("The New " + agentTypeDto.getName() + " Details (" +
                             entity.get().getProfileName() + ") was Successfully registered!");
 
-                    if(policyType.getApplicationFee().longValue() >= 0L) initiatePayment(entity.get(), policyType);
+                    if(policyType.getApplicationFee().longValue() > 0L) initiatePayment(entity.get(), policyType);
                     else redirect(SELF_ENTITY_URL + "?t="+ encryptAndEncodeItem(policyType.getId()) );
 
                 }else addErrorMessage("We're sorry Your details cannot be submitted at this time");

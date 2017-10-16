@@ -3,9 +3,9 @@ package com.cwg.egaming.repository;
 
 import com.cwg.egaming.domain.ApplicationForm;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
+import java.util.Optional;
 
 
 /**
@@ -15,6 +15,8 @@ import java.util.List;
  * 
  */
 public interface ApplicationFormRepository extends JpaRepository<ApplicationForm, String> {
+
+    Optional<ApplicationForm> findByReferenceCode(String refCode);
 
     List<ApplicationForm> findByReferenceCodeAndApplicationStatusId(String refCode, String statusId);
 

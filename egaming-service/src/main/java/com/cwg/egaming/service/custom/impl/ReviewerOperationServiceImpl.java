@@ -1,21 +1,18 @@
 package com.cwg.egaming.service.custom.impl;
 
-import com.cwg.egaming.domain.AgentRegStatus;
-import com.cwg.egaming.domain.AppUser;
-import com.cwg.egaming.domain.Comment;
-import com.cwg.egaming.domain.PreAgentReg;
+import com.cwg.egaming.domain.*;
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
+import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
+import com.cwg.egaming.service.custom.DocumentOperationService;
 import com.cwg.egaming.service.custom.NotificationService;
 import com.cwg.egaming.service.custom.ReviewerOperationService;
 import com.cwg.egaming.service.custom.UserOperationService;
 import com.cwg.egaming.service.dto.CustomUserDto;
 import com.cwg.egaming.service.dto.service.GenericMailDto;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
-import com.cwg.egaming.service.gen.AgentRegStatusService;
-import com.cwg.egaming.service.gen.CommentService;
-import com.cwg.egaming.service.gen.PreAgentRegService;
+import com.cwg.egaming.service.gen.*;
 import org.apache.commons.io.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -38,16 +35,14 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
 
     private  static  final Logger LOGGER = LoggerFactory.getLogger(ReviewerOperationServiceImpl.class);
 
-    @Autowired
-    private PreAgentRegService preAgentRegService;
-    @Autowired
-    private AgentRegStatusService agentRegStatusService;
-    @Autowired
-    private CommentService commentService;
-    @Autowired
-    private UserOperationService userOperationService;
-    @Autowired
-    private NotificationService notificationService;
+    @Autowired private PreAgentRegService preAgentRegService;
+    @Autowired private AgentRegStatusService agentRegStatusService;
+    @Autowired private ApplicationFormService applicationFormService;
+    @Autowired private ApplicationFormSelectedAgentService formSelectedAgentService;
+    @Autowired private CommentService commentService;
+    @Autowired private UserOperationService userOperationService;
+    @Autowired private DocumentOperationService documentOperationService;
+    @Autowired private NotificationService notificationService;
 
     @Value("${scheme.name}")
     private String schemeName;
@@ -76,12 +71,82 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
             Optional<Comment> comment = buildAndSaveReviewComment(reviewerComment, preAgentReg.get(), currentAppUserDto);
             if(!comment.isPresent()) return Optional.empty();
 
+            Optional<CustomUserDto> customUserDto = createNewUserAccountForAgent(preAgentReg.get(),
+                    comment.get(),
+                    agentRegStatus.get().getStatusCode(),
+                    currentAppUserDto);
+
+            if(customUserDto.isPresent()){
+                List<ApplicationFormSelectedAgent> applicationFormSelectedAgent
+                        = formSelectedAgentService.getRepository().findByPreAgentReg(preAgentReg.get());
+
+                ApplicationForm applicationForm = (!applicationFormSelectedAgent.isEmpty())?
+                        applicationFormSelectedAgent.get(0).getApplicationForm():
+                        null;
+
+                boolean wasUpdated = updateApplicationFormUser(applicationForm, customUserDto, currentAppUserDto);
+                LOGGER.info("Was Application Updated with Holder Details {}", wasUpdated);
+            }
+
             deleteUserTemFolder(filePath);
-            if(!createNewUserAccountForAgent(preAgentReg.get(), comment.get(),
-                    agentRegStatus.get().getStatusCode(), currentAppUserDto))
-                throw new Exception("The New User Account could not be Created!");
+//            if(!customUserDto.isPresent())
+//                throw new Exception("The New User Account could not be Created!");
 
             return Optional.of(preAgentRegService.entity2DTO(preAgentReg.get()));
+        }
+
+        return Optional.empty();
+    }
+
+    private boolean updateApplicationFormUser(ApplicationForm applicationForm, Optional<CustomUserDto> customUserDto,
+                                              CurrentAppUserDto currentAppUserDto) {
+        LOGGER.info("*** About Retrieving Associated Application Form Holder ***");
+        Optional<DocumentHolder> documentHolder
+                = documentOperationService.createOrRetrieveDocumentHolder(customUserDto, currentAppUserDto);
+        applicationForm.setDocumentHolder(documentHolder.isPresent()?documentHolder.get():null);
+
+        try {
+            LOGGER.info("*** Saving updated application document holder for {} ***", applicationForm.getDocumentTypeName());
+            ApplicationForm updatedApplicationForm = applicationFormService.saveUpdate(applicationForm, currentAppUserDto);
+            LOGGER.info("*** Finished updating application document holder  for {} ***", applicationForm.getDocumentTypeName());
+            return (updatedApplicationForm != null);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    @Override
+    public Optional<ApplicationFormDto> saveApplicationFormReview(ApplicationFormDto applicationFormDto,
+                                                                  int reviewCode, String reviewerComment,
+                                                                  String filePath,
+                                                                  CurrentAppUserDto currentAppUserDto) throws Exception {
+        if(applicationFormDto == null || reviewerComment == null) return Optional.empty();
+
+        // Obtain the application status
+        Optional<AgentRegStatus> agentRegStatus = getApplicantionStatus(applicationFormDto, reviewCode);
+
+        // Update the application status
+        Optional<ApplicationForm> applicationForm = updateApplicationStatus(applicationFormDto, agentRegStatus,
+                currentAppUserDto);
+
+        if(applicationForm.isPresent()) {
+            // Build and save the Comment Object
+            Optional<Comment> comment = buildAndSaveReviewComment(reviewerComment, applicationForm.get(), currentAppUserDto);
+            deleteUserTemFolder(filePath);
+            LOGGER.info("*** New Agent Status {} == Approved Status {}", agentRegStatus.get().getStatusCode(), AppConstant.RegistrationStatus.APPROVE );
+            //if(agentRegStatus.get().getStatusCode() == AppConstant.RegistrationStatus.APPROVE) {
+            sendApplicationApprovedNotice(AppConstant.NotificationTemplateType
+                            .APPROVED_POLICY_PAYMENT.name().replace("_"," "),
+                    EncDec.INSTANCE.encryptAndEncode(applicationForm.get().getId()),
+                    applicationForm.get(),
+                    agentRegStatus.get(),
+                    AppConstant.NotificationTemplateType.APPROVED_POLICY_PAYMENT);
+            //}
+
+            return (comment.isPresent())? Optional.of(applicationFormService.entity2DTO(applicationForm.get()))
+                    :Optional.empty();
+
         }
 
         return Optional.empty();
@@ -137,6 +202,38 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
         return (agentRegStatusOptional.isPresent())?agentRegStatusOptional : Optional.of(agentRegStatus);
     }
 
+    private Optional<AgentRegStatus> getApplicantionStatus(ApplicationFormDto applicationFormDto, int reviewCode) {
+
+        AgentRegStatus agentRegStatus = agentRegStatusService.findByID(applicationFormDto.getApplicationStatusId());
+
+        LOGGER.info("*** Retrieved previous application status {} ***", agentRegStatus.getName());
+        // Compute and get the next Agent Application Status
+        int newReviewStatusCode = agentRegStatus.getStatusCode() + reviewCode;
+        Optional<AgentRegStatus> agentRegStatusOptional = agentRegStatusService
+                .getRepository().findAgentRegStatusByStatusCodeEquals(newReviewStatusCode);
+        LOGGER.info("*** Retrieved new application status {} ***", agentRegStatusOptional.get());
+
+        return (agentRegStatusOptional.isPresent())?agentRegStatusOptional : Optional.of(agentRegStatus);
+    }
+
+    private Optional<ApplicationForm> updateApplicationStatus(ApplicationFormDto applicationFormDto,
+                                                              Optional<AgentRegStatus> agentRegStatus,
+                                                              CurrentAppUserDto currentAppUserDto) {
+
+        ApplicationForm applicationForm = applicationFormService.dto2Entity(applicationFormDto);
+        applicationForm.setApplicationStatusId(agentRegStatus.get().getId());
+
+        try {
+            LOGGER.info("*** Saving updated application status for {} ***", applicationFormDto.getDocumentTypeName());
+            ApplicationForm updatedApplicationForm = applicationFormService.saveUpdate(applicationForm, currentAppUserDto);
+            LOGGER.info("*** Finished updating application status for {} ***", applicationForm.getDocumentTypeName());
+            return (updatedApplicationForm != null)?Optional.of(updatedApplicationForm):Optional.empty();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return Optional.empty();
+    }
+
     private Optional<Comment> buildAndSaveReviewComment(String reviewerComment, PreAgentReg preAgentReg, CurrentAppUserDto currentAppUserDto) {
 
         AppUser appUser = currentAppUserDto.getAppUser();
@@ -163,10 +260,37 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
 
         return Optional.empty();
     }
+    private Optional<Comment> buildAndSaveReviewComment(String reviewerComment, ApplicationForm applicationForm,
+                                                        CurrentAppUserDto currentAppUserDto) {
 
-    private boolean createNewUserAccountForAgent(PreAgentReg updatedPreAgentReg, Comment comment, int regStatus,
+        AppUser appUser = currentAppUserDto.getAppUser();
+
+        // Build the comment
+        Comment comment = Comment.builder()
+                .comment(reviewerComment)
+                .reviewerId(appUser.getId())
+                .reviewerName(appUser.getAppUserDetail().getFirstName()+" "+appUser.getAppUserDetail().getLastName())
+                .reviewFor(AppConstant.EvaluationType.AGENT_REGISTRATION.name())
+                .reviewDate(ZonedDateTime.now())
+                .status(AppConstant.NEW_ENTITY)
+                .build();
+
+        try {
+            LOGGER.info("*** Saving the Reviewer's Application Comment {} ***", comment.getReviewerName());
+            Comment savedComment = commentService.saveNew(comment, currentAppUserDto);
+            LOGGER.info("*** Finished Saving the Reviewer's Application  Comment for {} ***", comment.getReviewerName());
+            return (savedComment != null)?Optional.of(savedComment):Optional.empty();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return Optional.empty();
+    }
+
+    private Optional<CustomUserDto> createNewUserAccountForAgent(PreAgentReg updatedPreAgentReg, Comment comment, int regStatus,
                                                  CurrentAppUserDto currentAppUserDto)
             throws ModelAlreadyExistException {
+        Optional<CustomUserDto> customUserDto = null;
         if(regStatus == AppConstant.RegistrationStatus.APPROVE) {
             // Build the UserDto Objects
             AppUserDto appUserDto = AppUserDto.builder()
@@ -186,21 +310,27 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
             if(appGroupDtoList.isEmpty() || !appUserTypeDto.isPresent())
                 throw new ModelAlreadyExistException("Could not Create a New User","NEW USER CREATION");
 
-            userOperationService.createNewUser(CustomUserDto.builder()
+            customUserDto = userOperationService.createNewUser(CustomUserDto.builder()
                     .appUser(appUserDto)
                     .appUserDetail(appUserDetailDto)
                     .selectedAppGroupList(appGroupDtoList)
                     .selectedAppUserType(appUserTypeDto.get())
                     .build(), currentAppUserDto);
+
+            return customUserDto;
+
         }else if(regStatus == AppConstant.RegistrationStatus.DECLINE) {
             // Send Notification
             sendRegistrationDeclinedNotice(AppConstant.NotificationTemplateType
                             .STAKEHOLDER_REGISTRATION.name().replace("_"," "),
                     comment.getComment(), updatedPreAgentReg,
                     AppConstant.NotificationTemplateType.STAKEHOLDER_REGISTRATION);
+
+            customUserDto = Optional.of(CustomUserDto.builder().build());
+            return customUserDto;
         }
 
-        return true;
+        return Optional.empty();
     }
 
     private void sendRegistrationDeclinedNotice(String subject, String body, PreAgentReg updatedPreAgentReg,
@@ -215,6 +345,45 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
         optionalData.put("regStatus", updatedPreAgentReg.getAgentRegStatus().getDescription());
         optionalData.put("reason", body);
         optionalData.put("evaluationOffice", evaluatingOffice); // Externalize
+
+        GenericMailDto genericMailDto = GenericMailDto.builder()
+                .countryId(AppConstant.CountryConstant.NIGERIA)
+                .emailBody(body)
+                .emailRecipients(recipientList)
+                .emailSubject(subject)
+                .extraObject(optionalData)
+                .messageId(UUID.randomUUID().toString())
+                .notificationTemplateType(notificationTemplateType)
+                .build();
+
+        try {
+            notificationService.sendMail(genericMailDto);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void sendApplicationApprovedNotice(String subject, String body,
+                                               ApplicationForm updatedApplicationForm,
+                                               AgentRegStatus agentRegStatus,
+                                               AppConstant.NotificationTemplateType notificationTemplateType) {
+        List<String> recipientList = new ArrayList<>();
+        recipientList.add(updatedApplicationForm.getDocumentHolder().getAppUser().getEmail());
+
+        Map<String, String> optionalData = new HashMap<>();
+        AppUserDetail appUserDetail = updatedApplicationForm.getDocumentHolder().getAppUser().getAppUserDetail();
+        Optional<ApplicationFormSelectedAgent> formSelectedAgent = formSelectedAgentService.getRepository()
+                .findByApplicationForm(updatedApplicationForm);
+        String agentName = formSelectedAgent.isPresent()?formSelectedAgent.get().getPreAgentReg().getProfileName():"N/A";
+
+        optionalData.put("firstName", appUserDetail.getFirstName() + " "+ appUserDetail.getLastName());
+        optionalData.put("schemeName", updatedApplicationForm.getDocumentTypeName()); // Externalize
+        optionalData.put("regStatus", agentRegStatus.getDescription());
+        optionalData.put("amount", ""+updatedApplicationForm.getAmount().doubleValue());
+        optionalData.put("status", ""+agentRegStatus.getStatusCode());
+        optionalData.put("formRef", updatedApplicationForm.getReferenceCode().toUpperCase());
+        optionalData.put("appRef", body);
+        optionalData.put("evaluationOffice", agentName); // Externalize
 
         GenericMailDto genericMailDto = GenericMailDto.builder()
                 .countryId(AppConstant.CountryConstant.NIGERIA)

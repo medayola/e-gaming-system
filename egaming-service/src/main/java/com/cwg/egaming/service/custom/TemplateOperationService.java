@@ -1,5 +1,6 @@
 package com.cwg.egaming.service.custom;
 
+import com.cwg.egaming.domain.dto.FormDataDto;
 import com.cwg.egaming.domain.dto.FormElementTemplateDto;
 import com.cwg.egaming.domain.dto.FormFieldTypeDto;
 import com.cwg.egaming.domain.util.AppConstant;
@@ -23,6 +24,8 @@ public interface TemplateOperationService {
 
     Optional<CustomFormDto> getFormElementDefinition(String policyTypeId);
 
+    Optional<FormDataDto> getFormDataById(String formDataId);
+
     Optional<List<CustomFormDto>> getAllFormElementDefinition();
 
     Optional<CustomFormDto> getFormDataByFormNumber(String formReference);
@@ -32,7 +35,6 @@ public interface TemplateOperationService {
     Optional<CustomFormDto> saveFormDetail(CustomFormDto customFormDto,
                                            AppConstant.FormOperationType formOperationType,
                                            CurrentAppUserDto currentAppUserDto) throws InvalidFormTemplate;
-
 
 
 }

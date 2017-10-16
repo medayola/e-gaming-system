@@ -53,8 +53,41 @@
                             <div class="ui-g-10"><h1>#{policyTypeMB.policyType.name}</h1></div>
                         </div>
 
+                        <div class="card ui-g-12">
+                            <h1 style="border-bottom: solid 1px #cecece; padding-bottom: 5px;">
+                                <i class="fa fa-dashboard"></i> Workflow
+                            </h1>
+                            <div class="ui-g-12">
+                                <p:dataTable id="wrkflowId"
+                                             var="entity"
+                                             value="#{policyTypeMB.selectedWorkflowTypeDtoList}"
+                                             draggableRows="true">
+                                    <p:ajax event="rowReorder" listener="#{policyTypeMB.onRowReorder}"
+                                            update="wrkflowId" />
+                                    <f:facet name="header">
+                                        Workflow for #{policyTypeMB.policyType.name}
+                                    </f:facet>
+                                    <p:column headerText="">
+                                        #{entity.label}
+                                        <span class="pull-right" >
+                                            <h:commandLink type="button">
+                                                <span class="fa fa-trash" ></span>
+                                                <p:ajax listener="#{policyTypeMB.onDeleteSelectedWorkflowType(entity)}"
+                                                        event="click"
+                                                        update="wrkflowId"/>
+                                            </h:commandLink>
+                                        </span>
+                                    </p:column>
+                                </p:dataTable>
+
+                            </div>
+                        </div>
+
 
                     </div>
+
+
+
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-3 chat">
                         <!--Form Designer Section -->
@@ -81,49 +114,30 @@
                         </p:panel>
 
 
-                            <p:panel id="policyAttachmentId" header="Add/Edit Attachment" style="overflow: hidden"
+                            <p:panel id="policyAttachmentId" header="Workflow" style="overflow: hidden"
                                  rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
                                 <div class="chat card-w-title half_box">
                                     <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
                                              layout="grid">
-                                    <p:outputLabel value="LicenseName:" for="acSimple" style="font-weight: bold"/>
+                                    <p:outputLabel value="Workflow Name:" for="acSimple" style="font-weight: bold"/>
                                     <p:inputText id="acSimple" value="#{policyTypeMB.policyType.name}"
-                                                 placeholder="i.e. Occupier's Liability Insurance"
+                                                 placeholder="i.e. Advertisement Workflow"
                                                  required="true"
-                                                 requiredMessage="Please enter the Policy  Name"
+                                                 requiredMessage="Please enter the Workflow Name"
                                                  style="margin-bottom:5px;"/>
-
-                                    <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
-                                    <p:inputTextarea id="dd" value="#{policyTypeMB.policyType.description}"
-                                                     rows="3" placeholder="Create a Policy Label"
-                                                     required="true"
-                                                     requiredMessage="Please enter the Policy Label"
-                                                     style="margin-bottom:5px;"/>
-
-                                        <p:outputLabel value="Application Fee:" for="acSimple1" style="font-weight: bold"/>
-                                        <p:inputText id="acSimple1" value="#{policyTypeMB.policyType.applicationFee}"
-                                                     placeholder="i.e.  5000"
-                                                     required="true"
-                                                     requiredMessage="Please enter the application fee"
-                                                     style="margin-bottom:5px;"/>
-
                                 </p:panelGrid>
-                                    <div  class="pull-left">
-                                    <p:commandButton id="addBtnId" actionListener="#{policyTypeMB.saveNewEntity}"
-                                                     value="Add License Type"
-                                                     icon="fa fa-plus"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_POLICY_TYPE'))}"
-                                                     rendered="#{policyTypeMB.newAndEditBtn}"
-                                                     style="margin-bottom:10px;"/>
+                                    <p:panelGrid id="rolePanel11" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                                 layout="grid">
+                                        <ui:repeat value="#{policyTypeMB.workflowTypeDtoList}" var="entity">
+                                            <p:commandButton actionListener="#{policyTypeMB.onSelectWorkflowType(entity)}"
+                                                             value="#{entity.label}"
+                                                             update="wrkflowId"
+                                                             icon="fa fa-plus"
+                                                             style="margin-bottom:2px;"/>
+                                        </ui:repeat>
 
-                                    <p:commandButton id="updateBtnId"
-                                                     actionListener="#{policyTypeMB.saveUpdatedEntity}"
-                                                     value="Save Update"
-                                                     icon="fa fa-pencil"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_POLICY_TYPE'))}"
-                                                     rendered="#{not policyTypeMB.newAndEditBtn}"
-                                                     style="margin-bottom:10px;"/>
-                                </div>
+                                    </p:panelGrid>
+
                             </div>
                         </p:panel>
                     </div>

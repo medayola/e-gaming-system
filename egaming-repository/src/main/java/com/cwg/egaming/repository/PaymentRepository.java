@@ -16,4 +16,7 @@ import java.util.Optional;
 public interface PaymentRepository extends JpaRepository<Payment, String> {
 
     Optional<Payment> findByPaymentInvoiceId(String invoiceId);
+
+    Optional<Payment> findByPaymentInvoice_BillTransactionRefAndPaymentInvoice_PaymentStatus_Id(
+            String billRef, String status);
 } 

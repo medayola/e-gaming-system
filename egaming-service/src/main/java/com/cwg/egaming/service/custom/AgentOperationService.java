@@ -87,4 +87,6 @@ public interface AgentOperationService {
     Optional<List<AgentTypeDto>>searchAgentType(String searchValue);
 
     Optional<PreAgentRegDto> retrieveOneAgentByEmailOrPhone(String email);
+
+    Optional<PreAgentRegDto> retrieveOneSelectedAgentByApplicationFormId(String appFormId);
 }

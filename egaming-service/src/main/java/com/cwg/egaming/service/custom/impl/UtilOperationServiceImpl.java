@@ -61,10 +61,14 @@ public class UtilOperationServiceImpl implements UtilOperationService {
                 Optional<AppUser> userOptional = appUserService.getRepository().findByEmailOrPhoneNumber(searchValue);
                 return userOptional;
             }
+            default: {
+                AppUser userOptional = appUserService.findByID(searchValue);
+                return Optional.ofNullable(userOptional);
+            }
 
         }
 
-        return Optional.empty();
+        //return Optional.empty();
     }
 
 

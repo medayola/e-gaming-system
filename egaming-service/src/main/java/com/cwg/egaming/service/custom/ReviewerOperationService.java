@@ -1,5 +1,6 @@
 package com.cwg.egaming.service.custom;
 
+import com.cwg.egaming.domain.dto.ApplicationFormDto;
 import com.cwg.egaming.domain.dto.PreAgentRegDto;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 
@@ -15,4 +16,7 @@ public interface ReviewerOperationService {
     Optional<PreAgentRegDto> saveAgentRegistrationReview(PreAgentRegDto preAgentRegDto, int reviewCode
             , String reviewerComment, String filePath
             , CurrentAppUserDto currentAppUserDto) throws Exception;
+
+    Optional<ApplicationFormDto> saveApplicationFormReview(ApplicationFormDto applicationFormDto, int reviewCode
+            , String reviewerComment, String filePath, CurrentAppUserDto currentAppUserDto) throws Exception;
 }
