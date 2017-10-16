@@ -1,8 +1,10 @@
 package com.cwg.egaming.web.controller;
 
 
+import com.cwg.egaming.domain.Workflow;
 import com.cwg.egaming.domain.dto.DocumentCycleDto;
 import com.cwg.egaming.domain.dto.PolicyTypeDto;
+import com.cwg.egaming.domain.dto.WorkflowDto;
 import com.cwg.egaming.domain.dto.WorkflowTypeDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
@@ -56,6 +58,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private WorkflowTypeDto workflowTypeDto;
     @Getter@Setter private List<WorkflowTypeDto> workflowTypeDtoList;
     @Getter@Setter private List<WorkflowTypeDto> selectedWorkflowTypeDtoList;
+    @Getter@Setter private WorkflowDto workflowDto;
     @Getter@Setter private boolean newAndEditBtn = true;
     @Getter@Setter private String searchEntry;
     @Getter@Setter private Map<String, Object> documentCycleTypeMap;
@@ -131,12 +134,25 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
 
              Optional<List<WorkflowTypeDto>> workflowTypeDto1 = workflowOperationService.getAllWorkFlowType();
 
+             Optional<WorkflowDto> workflowOptional
+                     = workflowOperationService.getWorkFlowByDocumentTypeId(
+                             EncDec.INSTANCE.decodeAndDecrypt(policyTypeId));
+
+             Optional<List<WorkflowTypeDto>> prevWorkflowTypeDto
+                     = workflowOperationService.getWorkFlowTypeByDocumentTypeId(
+                             EncDec.INSTANCE.decodeAndDecrypt(policyTypeId));
+
             this.policyType  = (policyTypeDto.isPresent())?
                     policyTypeDto.get()
                     :PolicyTypeDto.builder().build();
 
             this.workflowTypeDtoList = (workflowTypeDto1.isPresent() && !workflowTypeDto1.get().isEmpty())?
                     workflowTypeDto1.get():new ArrayList<>();
+
+            workflowDto = (workflowOptional.isPresent())?workflowOptional.get():WorkflowDto.builder().build();
+
+            this.selectedWorkflowTypeDtoList = (prevWorkflowTypeDto.isPresent() && !prevWorkflowTypeDto.get().isEmpty())?
+                           prevWorkflowTypeDto.get(): new ArrayList<>();
         }
     }
 
@@ -189,8 +205,35 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     }
 
     public void saveWorkflow() {
-
+        workflowDto.setPolicyTypeId(policyType.getId());
+        try {
+            Optional<WorkflowDto> entity = workflowOperationService.createWorkFlow(Optional.of(workflowDto),
+                    Optional.ofNullable(selectedWorkflowTypeDtoList),getCurrentAppUserDto());
+            if(entity.isPresent()) addInfoMessage("Workflow " + workflowDto.getName()
+                    + " was successfully saved");
+            else addErrorMessage("Your Workflow Definifition could be saved!. " +
+                    "Please contact your ADMINISTRATOR");
+        } catch (Exception e) {
+            addErrorMessage("The Workflow engine service is temporary down!");
+            e.printStackTrace();
+        }
     }
+
+    public void saveUpdatedWorkflow() {
+        try {
+            Optional<WorkflowDto> entity = workflowOperationService.modifyWorkFlow(Optional.of(workflowDto),
+                    Optional.ofNullable(selectedWorkflowTypeDtoList),getCurrentAppUserDto());
+            if(entity.isPresent()) addInfoMessage("Workflow " + workflowDto.getName()
+                    + " was successfully updated!");
+            else addErrorMessage("Your Workflow Definifition could be updated!. " +
+                    "Please contact your ADMINISTRATOR");
+        } catch (Exception e) {
+            addErrorMessage("The Workflow engine service is temporary down!");
+            e.printStackTrace();
+        }
+    }
+
+
 
     /*************************************************
     * Event Handlers

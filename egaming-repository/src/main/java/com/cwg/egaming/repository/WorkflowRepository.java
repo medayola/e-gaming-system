@@ -12,4 +12,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
  * 
  */
 public interface WorkflowRepository extends JpaRepository<Workflow, String> {
+
+    Workflow findByPolicyType_Id(String policyId);
 } 

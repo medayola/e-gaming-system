@@ -1,5 +1,6 @@
 package com.cwg.egaming.service.custom;
 
+import com.cwg.egaming.domain.dto.WorkflowDto;
 import com.cwg.egaming.domain.dto.WorkflowTypeDto;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 
@@ -17,12 +18,25 @@ public interface WorkflowOperationService {
 
     Optional<List<WorkflowTypeDto>> getAllWorkFlowTypeById(String Id);
 
+    Optional<List<WorkflowTypeDto>> getWorkFlowTypeByDocumentTypeId(String policyId);
+
     Optional<WorkflowTypeDto> createWorkFlowType(Optional<WorkflowTypeDto> workflowTypeDto,
                                                  CurrentAppUserDto currentAppUserDto) throws Exception;
 
     Optional<WorkflowTypeDto> editWorkFlowType(Optional<WorkflowTypeDto> workflowTypeDto,
                                                  CurrentAppUserDto currentAppUserDto) throws Exception;
 
+
+
+    Optional<WorkflowDto> getWorkFlowByDocumentTypeId(String policyId);
+
+    Optional<WorkflowDto> createWorkFlow(Optional<WorkflowDto> workflowDto,
+                                             Optional<List<WorkflowTypeDto>> workflowTypeDtos,
+                                             CurrentAppUserDto currentAppUserDto) throws Exception;
+
+    Optional<WorkflowDto> modifyWorkFlow(Optional<WorkflowDto> workflowDto,
+                                             Optional<List<WorkflowTypeDto>> workflowTypeDtos,
+                                             CurrentAppUserDto currentAppUserDto) throws Exception;
 
 
 }
