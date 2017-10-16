@@ -4,6 +4,8 @@ package com.cwg.egaming.repository;
 import com.cwg.egaming.domain.WorkflowActions;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
+
 
 /**
  *	WorkflowActionsRepository by JCodeGenTool v1.2
@@ -12,4 +14,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
  * 
  */
 public interface WorkflowActionsRepository extends JpaRepository<WorkflowActions, String> {
+
+    List<WorkflowActions> findByWorkflow_Id(String workflowId);
+
+    List<WorkflowActions> findByWorkflow_PolicyType_IdOrderByStepValue(String policyId);
+
+
 } 

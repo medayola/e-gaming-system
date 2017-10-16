@@ -82,18 +82,19 @@
                                 </p:dataTable>
 
                                 <div  class="pull-right" style="margin-top:10px;">
-                                    <p:commandButton id="addWrkFlwId" actionListener="#{policyTypeMB.saveNewEntity}"
+                                    <p:commandButton id="addWrkFlwId" actionListener="#{policyTypeMB.saveWorkflow}"
                                                      value="Save Workflow"
                                                      icon="fa fa-plus"
                                                      disabled="#{empty policyTypeMB.selectedWorkflowTypeDtoList}"
+                                                     rendered="#{empty policyTypeMB.workflowDto.policyTypeId}"
                                                      style="margin-bottom:10px;"/>
 
                                     <p:commandButton id="updateBtnId"
-                                                     actionListener="#{policyTypeMB.saveNewEntity}"
-                                                     value="Save Update"
+                                                     actionListener="#{policyTypeMB.saveUpdatedWorkflow}"
+                                                     value="Update Workflow"
                                                      icon="fa fa-pencil"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_EDIT_GROUP'))}"
-                                                     rendered="#{not appGroupMB.newAndEditBtn}"
+                                                     disabled="#{empty policyTypeMB.selectedWorkflowTypeDtoList}"
+                                                     rendered="#{not empty policyTypeMB.workflowDto.policyTypeId}"
                                                      style="margin-bottom:10px;"/>
 
 
@@ -139,7 +140,7 @@
                                     <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
                                              layout="grid">
                                     <p:outputLabel value="Workflow Name:" for="acSimple" style="font-weight: bold"/>
-                                    <p:inputText id="acSimple" value="#{policyTypeMB.policyType.name}"
+                                    <p:inputText id="acSimple" value="#{policyTypeMB.workflowDto.name}"
                                                  placeholder="i.e. Advertisement Workflow"
                                                  required="true"
                                                  requiredMessage="Please enter the Workflow Name"
