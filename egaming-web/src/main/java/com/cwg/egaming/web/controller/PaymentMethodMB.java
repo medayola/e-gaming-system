@@ -34,7 +34,7 @@ import java.util.Optional;
 public class PaymentMethodMB extends BaseBackingBean implements Serializable {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PaymentMethodMB.class);
-    private static final String ENTITY_URL = "/app/setting/payment/paymentMethod";
+    private static final String ENTITY_URL = "/app/setting/payment/method";
 
     @Autowired
     PaymentMethodService paymentMethodService;
