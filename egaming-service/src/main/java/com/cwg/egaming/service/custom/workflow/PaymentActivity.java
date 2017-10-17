@@ -1,18 +1,16 @@
 package com.cwg.egaming.service.custom.workflow;
 
-import com.cwg.egaming.domain.ApplicationForm;
-import com.cwg.egaming.domain.WorkflowType;
-import com.cwg.egaming.domain.dto.ApplicationFormDto;
+import com.cwg.egaming.domain.dto.WorkflowTypeDto;
 import com.cwg.egaming.domain.util.AppConstant;
-import com.cwg.egaming.service.config.CurrentAppUserDto;
-import com.cwg.egaming.service.gen.ApplicationFormService;
-import com.cwg.egaming.service.gen.WorkflowTypeService;
+import com.cwg.egaming.service.custom.PaymentOperationService;
+import com.cwg.egaming.service.custom.workflow.engine.ApplicationFormContext;
+import com.cwg.egaming.service.custom.workflow.engine.Context;
+import com.cwg.egaming.service.custom.workflow.engine.WorkflowActivity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.io.Serializable;
 import java.util.Optional;
 
 /**
@@ -21,34 +19,27 @@ import java.util.Optional;
  * @Created: 10/15/17
  */
 @Service
-public class PaymentActivity implements Serializable {
+public class PaymentActivity implements WorkflowActivity {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PaymentActivity.class);
 
-    @Autowired private ApplicationFormService applicationFormService;
-    @Autowired private WorkflowTypeService workflowTypeService;
+    @Autowired private PaymentOperationService paymentOperationService;
 
-    public void sendPaymentAdvice() {
+    @Override
+    public void doAction(Context context) throws Exception {
+        boolean isPaymentMade = paymentOperationService.checkPaymentExistenceByInvoiceId(
+                context.getApplicationFormDto().getId(),
+                AppConstant.PaymentStatus.PAID);
 
-    }
+        LOGGER.info("isPaymentMade {}", isPaymentMade);
+        if(isPaymentMade) {
+            WorkflowTypeDto workflowType
+                    = ((ApplicationFormContext)context).getNewState(context.getApplicationFormDto().getApplicationStateId());
 
-    public boolean makePayment(ApplicationFormDto applicationFormDto, CurrentAppUserDto currentAppUserDto) {
-        LOGGER.info("*** STARTED PAYMENT ACTIVITY ***");
-        if(!Optional.ofNullable(applicationFormDto).isPresent()) return false;
-
-        try {
-            ApplicationForm applicationForm = applicationFormService.dto2Entity(applicationFormDto);
-            WorkflowType workflowType = workflowTypeService.findByID(AppConstant.ActivityType.PAYMENT);
-
-            // Update the Application Form's State
-            applicationForm.setApplicationStateId(workflowType.getId());
-            applicationForm.setApplicationStateDescription(workflowType.getLabel());
-
-            applicationForm = applicationFormService.saveUpdate(applicationForm, currentAppUserDto);
-            return Optional.ofNullable(applicationForm).isPresent();
-        }catch (Exception ex) {
-            LOGGER.error("Error Processing: {}", ex.getLocalizedMessage());
+            if(Optional.ofNullable(workflowType).isPresent()) {
+                context.getApplicationFormDto().setApplicationStateId(workflowType.getId());
+                context.getApplicationFormDto().setApplicationStateDescription(workflowType.getLabel());
+            }
         }
-        return false;
     }
 }
