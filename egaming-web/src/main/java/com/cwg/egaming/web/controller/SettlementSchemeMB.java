@@ -1,12 +1,12 @@
 package com.cwg.egaming.web.controller;
 
 
-import com.cwg.egaming.domain.dto.BeneficiarySettlementSchemeDto;
-import com.cwg.egaming.domain.dto.SettlementSchemeDto;
-import com.cwg.egaming.domain.dto.SettlementStrategyDto;
+import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.PayeeSharingFormulaOperationService;
+import com.cwg.egaming.service.custom.SettlementAndSplittingOperationService;
+import com.cwg.egaming.service.gen.BeneficiarySettlementService;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
 import lombok.Setter;
@@ -33,8 +33,8 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
     private  static  final Logger LOGGER = LoggerFactory.getLogger(SettlementSchemeMB.class);
     private  static final String ENTITY_URL = "/app/setting/settlement";
 
-    @Autowired
-    PayeeSharingFormulaOperationService payeeSharingFormulaOperationService;
+    @Autowired PayeeSharingFormulaOperationService payeeSharingFormulaOperationService;
+    @Autowired SettlementAndSplittingOperationService splittingOperationService;
 
     @Getter@Setter private SettlementSchemeDto settlementScheme;
     @Getter@Setter private SettlementSchemeDto selectedSettlementScheme;
@@ -44,11 +44,17 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
     @Getter@Setter private BeneficiarySettlementSchemeDto beneficiarySettlementSchemeDto;
     @Getter@Setter private List<BeneficiarySettlementSchemeDto> beneficiarySettlementSchemeDtoList;
 
+    @Getter@Setter private double settlementBoundaryValue;
     @Getter@Setter private String searchEntry;
     @Getter@Setter private boolean newAndEditBtn = true;
+    @Getter@Setter private boolean readOnlyFlag = true;
     @Getter@Setter private boolean toggle = true;
 
     @Getter@Setter private Map<String, Object> strategyMap;
+    @Getter@Setter private Map<String, Object> beneficiaryMap;
+    @Getter@Setter private Map<String, Object> beneficiaryTypeMap;
+    @Getter@Setter private Map<String, Object> beneficiaryStatusMap;
+    @Getter@Setter private Map<String, Object> revenueSourceMap;
 
     /************************************************
     * Programmatic Page Flow Implementation
@@ -97,14 +103,19 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
     public void initNewAndListBeneficiarySettlementScheme(){
         if (payeeSharingFormulaOperationService != null){
             LOGGER.info("*** Initializing Beneficiary Settlement Scheme Object ***");
-            this.beneficiarySettlementSchemeDto = BeneficiarySettlementSchemeDto.builder().build();
+            this.beneficiarySettlementSchemeDto = BeneficiarySettlementSchemeDto.builder()
+                    .settlementSchemeId(selectedSettlementScheme.getId())
+                    .settlementSchemeName(selectedSettlementScheme.getName())
+                    .build();
             LOGGER.info("*** Beneficiary Settlement Scheme Initialized ***\n" +
                     "***Initializing Beneficiary Settlement Scheme List ***");
-            this.beneficiarySettlementSchemeDtoList = new ArrayList<>();
 
             Optional<List<BeneficiarySettlementSchemeDto>> listOptional = payeeSharingFormulaOperationService
                     .retrieveBeneficiarySettlementSchemeBySchemeId(selectedSettlementScheme.getId());
 
+            this.beneficiarySettlementSchemeDtoList = (listOptional.isPresent())?listOptional.get():new ArrayList<>();
+            // Set the maximum/upper boundary for the beneficiary list
+            setBoundaryValue(this.beneficiarySettlementSchemeDtoList, this.selectedSettlementScheme);
         }
     }
 
@@ -152,11 +163,11 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
         }
     }
 
-    public void saveAttachment(){
+    public void saveSettlementConfig(){
         if(payeeSharingFormulaOperationService != null && this.beneficiarySettlementSchemeDto != null){
             try {
                 // Save New Attachment Record
-                LOGGER.info("*** Saving Beneficiary Settlement Scheme for {} ***", selectedSettlementScheme.getName());
+                  LOGGER.info("*** Saving Beneficiary Settlement Scheme for {} ***", selectedSettlementScheme.getName());
 
                 Optional<BeneficiarySettlementSchemeDto> entity = payeeSharingFormulaOperationService
                         .createBeneficiarySettlementScheme(Optional.of(beneficiarySettlementSchemeDto),
@@ -176,7 +187,7 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
         }
     }
 
-    public void saveUpdatedAttachment(){
+    public void saveUpdatedSettlementConfig(){
         if(payeeSharingFormulaOperationService != null && this.beneficiarySettlementSchemeDto != null){
             try {
 
@@ -237,7 +248,12 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
         LOGGER.info("*** Editing Beneficiary Settlement Scheme with name {} ***",
                 bSettlementSchemeDto.getBeneficiaryName());
         this.beneficiarySettlementSchemeDto = bSettlementSchemeDto;
+
+        setBoundaryValue(this.beneficiarySettlementSchemeDtoList, this.selectedSettlementScheme);
+
+        settlementBoundaryValue += beneficiarySettlementSchemeDto.getSettlementRatio().doubleValue();
         newAndEditBtn = false;
+
     }
 
     public void onDeleteBeneficiarySettlementSchemeDtoSelected(BeneficiarySettlementSchemeDto bSettlementSchemeDto) {
@@ -271,14 +287,59 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
     }
 
     private void buildDropdown() {
-        LOGGER.info("*** Build Dropdown for Settlement Strategy ***");
+        LOGGER.info("*** Build Dropdown for Settlement Strategy, Beneficiary, Beneficiary Type, Beneficiary Status ***");
         strategyMap = new HashMap<>();
+        beneficiaryMap = new HashMap<>();
+        beneficiaryTypeMap = new HashMap<>();
+        beneficiaryStatusMap = new HashMap<>();
+        revenueSourceMap = new HashMap<>();
 
         // Retrieve a list of the settlement strategy
         Optional<List<SettlementStrategyDto>> strategyDtoList = payeeSharingFormulaOperationService
                 .retrieveAllSettlementStrategy();
 
+        Optional<List<BeneficiaryDto>> beneficiaryDtoList = payeeSharingFormulaOperationService
+                .retrieveAllBeneficiary();
+
+        Optional<List<BeneficiaryTypeDto>> beneficiaryTypeDtoList = payeeSharingFormulaOperationService
+                .retrieveAllBeneficiaryType();
+
+        Optional<List<BeneficiarySettlementSchemeStatusDto>> beneficiaryStatusDtoList
+                = payeeSharingFormulaOperationService.retrieveAllBeneficiarySettlementStatus();
+
+        Optional<List<SettlementSchemeRevenueTypeDto>> settlementSchemeStatusDtoList
+                = payeeSharingFormulaOperationService.retrieveAllSettlementSchemeRevenue();
+
+
+
+        // Building the drop down for SettlementStrategy
         for (SettlementStrategyDto bt : strategyDtoList.get()) strategyMap.put(bt.getName(), bt.getId());
+        // Building the drop down for Beneficiary
+        for (BeneficiaryDto bt : beneficiaryDtoList.get()) beneficiaryMap.put(bt.getName(), bt.getId());
+        // Building the drop down for Beneficiary Type
+        for (BeneficiaryTypeDto bt : beneficiaryTypeDtoList.get()) beneficiaryTypeMap.put(bt.getName(), bt.getId());
+        // Building the drop down for Settlement Status
+        for (BeneficiarySettlementSchemeStatusDto bt : beneficiaryStatusDtoList.get())
+            beneficiaryStatusMap.put(bt.getName(), bt.getId());
+        // Building the drop down for Settlement Revenue Source
+        for (SettlementSchemeRevenueTypeDto bt : settlementSchemeStatusDtoList.get())
+            revenueSourceMap.put(bt.getRevenueSourceName(), bt.getId());
+
+
+    }
+
+    private void setBoundaryValue(List<BeneficiarySettlementSchemeDto> beneficiarySettlementSchemeDtos,
+                                  SettlementSchemeDto ss) {
+
+        if(!Optional.ofNullable(ss).isPresent()) return;
+
+        LOGGER.info("Requesting beneficiary settlement allocation computation");
+        settlementBoundaryValue = splittingOperationService
+                .computeSettlementAllocationValue(beneficiarySettlementSchemeDtos,
+                        ss.getSettlementStrategyId());
+
+        LOGGER.info("Got Response for beneficiary settlement allocation computation {}",
+                settlementBoundaryValue);
     }
 
     public void filterList() {

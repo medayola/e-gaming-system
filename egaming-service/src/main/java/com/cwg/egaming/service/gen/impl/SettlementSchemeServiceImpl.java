@@ -67,6 +67,8 @@ public class SettlementSchemeServiceImpl extends AbstractServiceImpl<SettlementS
                 	.poolAccountName(entity.getPoolAccountName())
 					.settlementStrategyId(entity.getSettlementStrategy().getId())
 					.settlementStrategyName(entity.getSettlementStrategy().getName())
+					.settlementSchemeRevenueTypeId(entity.getSettlementSchemeRevenueType() != null?
+							entity.getSettlementSchemeRevenueType().getId():"")
                 	.id(entity.getId())
 				.build();
 			return dto;
@@ -76,6 +78,7 @@ public class SettlementSchemeServiceImpl extends AbstractServiceImpl<SettlementS
 
 		@Override
 		public Collection<SettlementSchemeDto> entities2DTOs(Collection<SettlementScheme> entities) {
+	    	if(entities == null) return new ArrayList<>();
 			Collection<SettlementSchemeDto> dtos =
 			entities.stream().map(this::entity2DTO).collect(Collectors.toCollection(ArrayList::new));
 			return dtos;

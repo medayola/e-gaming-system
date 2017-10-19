@@ -36,6 +36,10 @@ public class SettlementScheme  implements java.io.Serializable, AbstractEntity<S
     @Version
     @Column(name="version")
     private Long version;
+
+    @ManyToOne(fetch=FetchType.LAZY)
+    @JoinColumn(name="revenue_type_id", unique=true)
+    private SettlementSchemeRevenueType settlementSchemeRevenueType;
  
     @ManyToOne(fetch=FetchType.LAZY)    
     @JoinColumn(name="settlement_strategy_id", nullable=false)
