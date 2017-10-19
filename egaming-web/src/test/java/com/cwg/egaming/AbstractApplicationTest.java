@@ -1,0 +1,26 @@
+package com.cwg.egaming;
+
+import com.cwg.egaming.service.custom.SettlementAndSplittingOperationService;
+import com.cwg.egaming.service.custom.workflow.engine.Context;
+import com.cwg.egaming.service.custom.workflow.engine.WorkflowActivity;
+import com.cwg.egaming.service.gen.AgentRegStatusService;
+import com.cwg.egaming.service.gen.ApplicationFormService;
+import com.cwg.egaming.service.gen.PaymentService;
+import org.springframework.beans.factory.annotation.Autowired;
+
+/**
+ * @Author: Josiah Adetayo
+ * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
+ * @Created: 10/19/17
+ */
+
+public abstract class AbstractApplicationTest {
+
+    @Autowired AgentRegStatusService agentRegStatusService;
+    @Autowired ApplicationFormService applicationFormService;
+    @Autowired Context context;
+    @Autowired WorkflowActivity workflowActivity;
+    @Autowired PaymentService paymentService;
+    @Autowired SettlementAndSplittingOperationService splittingOperationService;
+
+}

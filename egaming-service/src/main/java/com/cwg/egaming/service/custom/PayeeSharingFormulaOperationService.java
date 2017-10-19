@@ -112,4 +112,47 @@ public interface PayeeSharingFormulaOperationService {
             Optional<BeneficiarySettlementSchemeDto> beneficiarySettlementSchemeDto)
             throws ModelNotFoundException;
 
+    /**************************************************************************************/
+    /*********                    Payee Settlement Status Operations          *******************/
+    /**************************************************************************************/
+    Optional<BeneficiarySettlementSchemeStatusDto> createBeneficiarySettlementStatus(
+            Optional<BeneficiarySettlementSchemeStatusDto> beneficiarySettlementSchemeDto, CurrentAppUserDto currentAppUserDto)
+            throws ModelAlreadyExistException;
+
+    Optional<BeneficiarySettlementSchemeStatusDto> updateBeneficiarySettlementStatus(
+            Optional<BeneficiarySettlementSchemeStatusDto> beneficiarySettlementStatusDto, CurrentAppUserDto currentAppUserDto)
+            throws ModelAlreadyExistException;
+
+    Optional<BeneficiarySettlementSchemeStatusDto> retrieveOneBeneficiarySettlementStatus(String beneficiarySettlementStatusId);
+
+    Optional<List<BeneficiarySettlementSchemeStatusDto>> retrieveAllBeneficiarySettlementStatus();
+
+    Optional<List<BeneficiarySettlementSchemeStatusDto>> retrieveBeneficiarySettlementStatusByStatuseId(String settlementStatusId);
+
+    Optional<BeneficiarySettlementSchemeStatusDto> deleteBeneficiarySettlementStatus(
+            Optional<BeneficiarySettlementSchemeStatusDto> beneficiarySettlementStatusDto)
+            throws ModelNotFoundException;
+
+    /**************************************************************************************/
+    /*********                    Settlement Scheme Revenue  Operations                 ***/
+    /**************************************************************************************/
+    Optional<SettlementSchemeRevenueTypeDto> createSettlementSchemeRevenueType(Optional<SettlementSchemeRevenueTypeDto> settlementSchemeRevenueTypeDto,
+                                                                               CurrentAppUserDto currentAppUserDto)
+            throws ModelAlreadyExistException;
+
+    Optional<SettlementSchemeRevenueTypeDto> updateSettlementSchemeRevenueType(Optional<SettlementSchemeRevenueTypeDto> settlementSchemeRevenueTypeDto,
+                                                                               CurrentAppUserDto currentAppUserDto)
+            throws ModelAlreadyExistException;
+
+    Optional<SettlementSchemeRevenueTypeDto> retrieveOneSettlementSchemeRevenue(String settlementSchemeRevenueTypeId);
+
+    Optional<SettlementSchemeRevenueTypeDto> deleteSettlementSchemeRevenue(Optional<SettlementSchemeRevenueTypeDto> settlementSchemeRevenueTypeDto)
+            throws ModelNotFoundException;
+
+    Optional<List<SettlementSchemeRevenueTypeDto>> searchForSettlementSchemeRevenue(String searchValue);
+
+    Optional<List<SettlementSchemeRevenueTypeDto>> retrieveAllSettlementSchemeRevenue();
+
+
+
 }

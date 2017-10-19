@@ -1,5 +1,8 @@
 package com.cwg.egaming.domain.util;
 
+import java.text.DecimalFormat;
+import java.time.format.DateTimeFormatter;
+
 /**
  * @Author: Josiah Adetayo
  * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
@@ -27,6 +30,11 @@ public interface AppConstant {
 
     String GET_REQUEST = "GET";
     String POST_REQUEST = "POST";
+
+    DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("MMM d yyyy  HH:mm a");
+    DateTimeFormatter dateFormatNoDate = DateTimeFormatter.ofPattern("MMM d, yyyy");
+
+    DecimalFormat decimalFormat = new DecimalFormat("#,###.00");
 
     enum Gender {
         Male,
@@ -169,6 +177,10 @@ public interface AppConstant {
         String CHECK_BOX = "onemenu";
     }
 
+    enum SettlementOptions {
+        SPLIT_AND_SETTLE,
+        SPLIT_ONLY;
+    }
 
 
     enum NotificationTemplateType {

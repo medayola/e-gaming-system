@@ -74,7 +74,7 @@
                                         #{entity.name}
                                         <p:ajax listener="#{settlementSchemeMB.onSelectBeneficiarySettlementSchemeType(entity)}"
                                                 event="click"
-                                                update="@form:settlementSchemeForm"/>
+                                                update="@form:groupPanelId payeePanelist"/>
                                     </h:commandLink>
                                 </p:column>
 
@@ -141,23 +141,15 @@
                                             <h:outputText value="#{entity.beneficiaryName}"/>
                                         </p:column>
 
-                                        <p:column headerText="Account #" sortBy="#{entity.beneficiaryName}">
-                                            <h:outputText value="#{entity.beneficiaryName}"/>
-                                        </p:column>
-
-                                        <p:column headerText="Payee Type" sortBy="#{entity.beneficiaryTypeName}">
-                                            <h:outputText value="#{entity.beneficiaryTypeName}"/>
+                                        <p:column headerText="Ratio" sortBy="#{entity.settlementRatio}">
+                                            <h:outputText value="#{entity.settlementRatio}"/>
                                         </p:column>
 
                                         <p:column headerText="Amount" sortBy="#{entity.settlementAmount}">
                                             <h:outputText value="#{entity.settlementAmount}" />
                                         </p:column>
 
-                                        <p:column headerText="Ratio" sortBy="#{entity.settlementRatio}">
-                                            <h:outputText value="#{entity.settlementRatio}"/>
-                                        </p:column>
-
-                                        <p:column headerText="Ratio" sortBy="#{entity.beneficiarySettlementSchemeStatusName}">
+                                        <p:column headerText="Status" sortBy="#{entity.beneficiarySettlementSchemeStatusName}">
                                             <h:outputText value="#{entity.beneficiarySettlementSchemeStatusName}"/>
                                         </p:column>
 
@@ -181,8 +173,9 @@
                     </div>
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
-                        <p:panel id="newPanel" header="Add/Edit Policy  Type"
-                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                        <p:outputPanel id="groupPanelId" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
+                            <p:panel id="newPanel" header="Add/Edit Revenue Scheme"
+                                     rendered="#{settlementSchemeMB.toggle and p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
                             <div class="card card-w-title half_box">
 
                                 <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
@@ -228,7 +221,16 @@
                                         <p:ajax event="change" update="selStrategy" process="@this" />
                                     </p:selectOneMenu>
 
-
+                                    <p:outputLabel value="Revenue Source" for="selRevSrc" style="font-weight: bold"/>
+                                    <p:selectOneMenu id="selRevSrc"
+                                                     value="#{settlementSchemeMB.settlementScheme.settlementSchemeRevenueTypeId}"
+                                                     required="true"
+                                                     requiredMessage="Please select a Revenue Source"
+                                                     style="margin-bottom:5px;">
+                                        <f:selectItem itemLabel="Select Revenue Source" itemValue="" />
+                                        <f:selectItems value="#{settlementSchemeMB.revenueSourceMap}" />
+                                        <p:ajax event="change" update="selRevSrc" process="@this" />
+                                    </p:selectOneMenu>
 
                                 </p:panelGrid>
 
@@ -252,6 +254,101 @@
                                 </div>
                             </div>
                         </p:panel>
+
+                            <p:panel id="newAttachment" header="Add/Edit Payee Settlement "
+                                     rendered="#{not settlementSchemeMB.toggle and p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="roleAttach1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                             layout="grid">
+
+                                    <p:outputLabel value="Scheme Name:" for="acSimple11" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple11" value="#{settlementSchemeMB.beneficiarySettlementSchemeDto.settlementSchemeName}"
+                                                 placeholder="i.e. Scheme Name"
+                                                 required="true"
+                                                 readonly="true"
+                                                 requiredMessage="Please enter the Scheme Name"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Beneficiary:" for="selBeneficiary" style="font-weight: bold"/>
+                                    <p:selectOneMenu id="selBeneficiary"
+                                                     value="#{settlementSchemeMB.beneficiarySettlementSchemeDto.beneficiaryId}"
+                                                     required="true"
+                                                     requiredMessage="Please select a Beneficiary"
+                                                     style="margin-bottom:5px;">
+                                        <f:selectItem itemLabel="Select Beneficiary" itemValue="" />
+                                        <f:selectItems value="#{settlementSchemeMB.beneficiaryMap}" />
+                                        <p:ajax event="change" update="selBeneficiary" process="@this" />
+                                    </p:selectOneMenu>
+
+                                    <p:outputLabel value="Beneficiary Type:" for="selBeneficiary" style="font-weight: bold"/>
+                                    <p:selectOneMenu id="selBeneficiaryType"
+                                                     value="#{settlementSchemeMB.beneficiarySettlementSchemeDto.beneficiaryTypeId}"
+                                                     required="true"
+                                                     requiredMessage="Please select a Beneficiary Type"
+                                                     style="margin-bottom:5px;">
+                                        <f:selectItem itemLabel="Select Beneficiary Type" itemValue="" />
+                                        <f:selectItems value="#{settlementSchemeMB.beneficiaryTypeMap}" />
+                                        <p:ajax event="change" update="selBeneficiaryType" process="@this" />
+                                    </p:selectOneMenu>
+
+                                    <p:outputLabel value="Beneficiary Status" for="selBeneficiary" style="font-weight: bold"/>
+                                    <p:selectOneMenu id="selStatus"
+                                                     value="#{settlementSchemeMB.beneficiarySettlementSchemeDto.beneficiarySettlementSchemeStatusId}"
+                                                     required="true"
+                                                     requiredMessage="Please select a status"
+                                                     style="margin-bottom:5px;">
+                                        <f:selectItem itemLabel="Select Strategy" itemValue="" />
+                                        <f:selectItems value="#{settlementSchemeMB.beneficiaryStatusMap}" />
+                                        <p:ajax event="change" update="selStatus" process="@this" />
+                                    </p:selectOneMenu>
+
+                                    <p:outputLabel value="Settlement Ratio (%) #{settlementSchemeMB.beneficiarySettlementSchemeDto.settlementRatio}"
+                                                   for="ratioId" style="font-weight: bold"/>
+                                    <p:spinner id="ratioId" value="#{settlementSchemeMB.beneficiarySettlementSchemeDto.settlementRatio}"
+                                               placeholder="between 0.1 and 100 "
+                                               min="0.1"
+                                               max="#{settlementSchemeMB.settlementBoundaryValue}"
+                                               requiredMessage="Please enter a valid number between 1.0 and 100.0"
+                                                style="margin-bottom:5px; width: 45%"/>
+
+                                    <p:outputLabel value="Sharing Amount:" for="amountId" style="font-weight: bold" rendered="false"/>
+                                    <p:inputText id="amountId" value="#{settlementSchemeMB.beneficiarySettlementSchemeDto.settlementSchemeName}"
+                                                 placeholder="i.e. Scheme Name"
+                                                 required="true"
+                                                 rendered="false"
+                                                 requiredMessage="Please enter the Scheme Name"
+                                                 style="margin-bottom:5px;"/>
+
+
+
+
+                                </p:panelGrid>
+
+                                <div  class="pull-right">
+                                    <p:commandButton id="addBtnId1"
+                                                     actionListener="#{settlementSchemeMB.saveSettlementConfig}"
+                                                     value="Save Beneficiary Settlement"
+                                                     icon="fa fa-plus"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_ATTACHMENT'))}"
+                                                     update="@form:payeePanelist @form:groupPanelId"
+                                                     rendered="#{settlementSchemeMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+                                    <p:commandButton id="updateBtnId1"
+                                                     actionListener="#{settlementSchemeMB.saveUpdatedSettlementConfig}"
+                                                     value="Update Beneficiary Settlement"
+                                                     icon="fa fa-pencil"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_ATTACHMENT'))}"
+                                                     update="@form:payeePanelist @form:groupPanelId"
+                                                     rendered="#{not settlementSchemeMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+                                </div>
+                            </div>
+                        </p:panel>
+                        </p:outputPanel>
+
                     </div>
 
 

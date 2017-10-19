@@ -1,0 +1,111 @@
+package com.cwg.egaming;
+
+import com.cwg.egaming.domain.ApplicationForm;
+import com.cwg.egaming.domain.Payment;
+import com.cwg.egaming.domain.dto.ApplicationFormDto;
+import com.cwg.egaming.domain.dto.PaymentDto;
+import com.cwg.egaming.domain.util.AppConstant;
+import com.cwg.egaming.service.dto.PayeeDto;
+import com.cwg.egaming.web.WebAppServer;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.util.Assert;
+
+import java.util.List;
+
+/**
+ * @Author: Josiah Adetayo
+ * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
+ * @Created: 6/5/17
+ */
+
+@RunWith(SpringRunner.class)
+@SpringBootTest(classes = WebAppServer.class)
+public class ApplicationTest extends AbstractApplicationTest {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(ApplicationTest.class);
+
+
+    @Test
+    public void loadContext() {
+        System.err.println("***This is a test ***");
+    }
+
+    //@Test
+    public void test_workflow() {
+        ApplicationForm applicationForm = applicationFormService.findByID("24127017C14D43D2B4940FF4DBF264A3");
+        ApplicationFormDto applicationFormDto = applicationFormService.entity2DTO(applicationForm);
+        context.setApplicationFormDto(applicationFormDto);
+
+        // Perform the workflow Activity here
+        try {
+            LOGGER.info("**** Before Context {} ***",context.getApplicationFormDto());
+            workflowActivity.doAction(context);
+            LOGGER.info("**** After Context {} ***",context.getApplicationFormDto());
+
+            ApplicationForm applicationForm1 = applicationFormService.dto2Entity(context.getApplicationFormDto());
+            applicationForm1.setApplicationStateId(context.getApplicationFormDto().getApplicationStateId());
+            applicationForm1.setApplicationStateDescription(context.getApplicationFormDto().getApplicationStateDescription());
+            applicationForm1 = applicationFormService.saveUpdate(applicationForm1, null);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        Assert.notNull(context, "***State not Found  ***");
+    }
+
+    @Test
+    public void test_payment_split_and_settlement_service() {
+        Payment payment = paymentService.findByID("62tgrr66");
+        if(payment == null) return;
+
+        PaymentDto paymentDto = paymentService.entity2DTO(payment);
+        splittingOperationService.performSplit(paymentDto.getAmountPaid(), paymentDto.getPaymentReference(),
+                AppConstant.SettlementOptions.SPLIT_AND_SETTLE, null);
+    }
+
+    @Test
+    public void test_payment_split_service() {
+        Payment payment = paymentService.findByID("62tgrr66");
+        if(payment == null) return;
+
+        PaymentDto paymentDto = paymentService.entity2DTO(payment);
+        List<PayeeDto> payeeDtoList =splittingOperationService.performSplit(paymentDto.getAmountPaid(), paymentDto.getPaymentReference(),
+                AppConstant.SettlementOptions.SPLIT_ONLY,null);
+
+        payeeDtoList.forEach(payee -> {
+            LOGGER.info("Payee Name: {}\nShare: {}\n\n", payee.getPayeeName(),
+                    AppConstant.decimalFormat.format(payee.getActualShareAmount()));
+        });
+    }
+
+    @Test
+    public void test_payment_split_and_save_settlement_service() {
+        Payment payment = paymentService.findByID("62tgrr66");
+        if(payment == null) return;
+
+        PaymentDto paymentDto = paymentService.entity2DTO(payment);
+        List<PayeeDto> payeeDtoList =splittingOperationService.performSplit(paymentDto.getAmountPaid(),
+                paymentDto.getPaymentReference(),
+                AppConstant.SettlementOptions.SPLIT_ONLY,null);
+
+        if(payeeDtoList == null) return;
+
+        payeeDtoList.forEach(payee -> {
+            LOGGER.info("Payee Name: {}\nShare: {}\n\n", payee.getPayeeName(),
+                    AppConstant.decimalFormat.format(payee.getActualShareAmount()));
+        });
+
+        // Settle and save details
+        splittingOperationService.allocateBeneficiaryRevenue(payeeDtoList,
+                paymentDto.getPaymentReference(),null);
+    }
+
+
+
+
+
+}

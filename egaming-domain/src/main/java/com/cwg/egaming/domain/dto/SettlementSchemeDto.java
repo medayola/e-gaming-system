@@ -29,6 +29,7 @@ public class SettlementSchemeDto implements java.io.Serializable {
 	 private  String poolAccountNumber;
 	 private  String settlementStrategyId;
 	 private  String settlementStrategyName;
+	 private  String settlementSchemeRevenueTypeId;
 	 private  Character status;
 	 private  String description;
 

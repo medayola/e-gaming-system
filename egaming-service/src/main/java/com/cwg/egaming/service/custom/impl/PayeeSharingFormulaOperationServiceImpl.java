@@ -12,6 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -38,8 +39,8 @@ public class PayeeSharingFormulaOperationServiceImpl implements PayeeSharingForm
     private BeneficiarySettlementSchemeService beneficiarySchemeService;
     @Autowired
     private BeneficiarySettlementSchemeStatusService schemeStatusService;
-    @Autowired
-    private BankService bankService;
+    @Autowired private BankService bankService;
+    @Autowired private SettlementSchemeRevenueTypeService schemeRevenueTypeService;
 
 
 
@@ -508,7 +509,7 @@ public class PayeeSharingFormulaOperationServiceImpl implements PayeeSharingForm
         LOGGER.info("*** Retrieving Beneficiary Settlement Scheme(s) ***");
         Optional<List<BeneficiarySettlementScheme>> settlementSchemeDList =
                 beneficiarySchemeService.getRepository().findBySettlementScheme_Id(settlementSchemeId);
-        LOGGER.info("*** Finished Retrieving Beneficiary Settlement Schemes) {} ***");
+        LOGGER.info("*** Finished Retrieving Beneficiary Settlement Schemes) {} ***", settlementSchemeDList.get().size());
 
         if(!settlementSchemeDList.isPresent()) return Optional.empty();
         return Optional.of((List<BeneficiarySettlementSchemeDto>)
@@ -530,5 +531,142 @@ public class PayeeSharingFormulaOperationServiceImpl implements PayeeSharingForm
 
         return (deletedSettlementScheme == null)?Optional.of(beneficiarySchemeService.entity2DTO(settlementScheme)):
                 Optional.empty();
+    }
+
+
+    @Override
+    public Optional<BeneficiarySettlementSchemeStatusDto> createBeneficiarySettlementStatus(Optional<BeneficiarySettlementSchemeStatusDto> beneficiarySettlementSchemeDto, CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
+        return null;
+    }
+
+    @Override
+    public Optional<BeneficiarySettlementSchemeStatusDto> updateBeneficiarySettlementStatus(Optional<BeneficiarySettlementSchemeStatusDto> beneficiarySettlementStatusDto, CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
+        return null;
+    }
+
+    @Override
+    public Optional<BeneficiarySettlementSchemeStatusDto> retrieveOneBeneficiarySettlementStatus(String beneficiarySettlementStatusId) {
+        return null;
+    }
+
+    @Override
+    public Optional<List<BeneficiarySettlementSchemeStatusDto>> retrieveAllBeneficiarySettlementStatus() {
+        LOGGER.info("*** Retrieving Beneficiary Settlement Status ***");
+        List<BeneficiarySettlementSchemeStatus> settlementStatusDList = schemeStatusService.findAll();
+        LOGGER.info("*** Finished Retrieving Beneficiary Settlement Status {} ***", settlementStatusDList.size());
+
+        if(settlementStatusDList.isEmpty()) return Optional.empty();
+        return Optional.of((List<BeneficiarySettlementSchemeStatusDto>)
+                schemeStatusService.entities2DTOs(settlementStatusDList));
+    }
+
+    @Override
+    public Optional<List<BeneficiarySettlementSchemeStatusDto>> retrieveBeneficiarySettlementStatusByStatuseId(String settlementStatusId) {
+        return null;
+    }
+
+    @Override
+    public Optional<BeneficiarySettlementSchemeStatusDto> deleteBeneficiarySettlementStatus(Optional<BeneficiarySettlementSchemeStatusDto> beneficiarySettlementStatusDto) throws ModelNotFoundException {
+        return null;
+    }
+
+
+    @Override
+    public Optional<List<SettlementSchemeRevenueTypeDto>> retrieveAllSettlementSchemeRevenue() {
+        LOGGER.info("*** Retrieving Settlement Revenue Source ***");
+        List<SettlementSchemeRevenueType> settlementRevenueList = schemeRevenueTypeService.findAll();
+        LOGGER.info("*** Finished Retrieving Settlement Revenue Source  {} ***", settlementRevenueList.size());
+
+        if(settlementRevenueList.isEmpty()) return Optional.ofNullable(new ArrayList<>());;
+        return Optional.of((List<SettlementSchemeRevenueTypeDto>)
+                schemeRevenueTypeService.entities2DTOs(settlementRevenueList));
+    }
+
+    @Override
+    public Optional<SettlementSchemeRevenueTypeDto> createSettlementSchemeRevenueType(Optional<SettlementSchemeRevenueTypeDto> settlementSchemeRevenueTypeDto, CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
+        if(!settlementSchemeRevenueTypeDto.isPresent() )
+            throw new ModelAlreadyExistException("", "Invalid Scheme Revenue Type  was selected!");
+
+
+        LOGGER.info("trying to fetch the Scheme Revenue Type :{}"+ settlementSchemeRevenueTypeDto.get().getRevenueSourceName());
+        SettlementSchemeRevenueType revenueType = SettlementSchemeRevenueType.builder()
+
+                .revenueId(settlementSchemeRevenueTypeDto.get().getRevenueId())
+                .revenueSourceName(settlementSchemeRevenueTypeDto.get().getRevenueSourceName())
+                .build();
+
+
+        LOGGER.info("***** About Saving Scheme Revenue Type Details ******");
+        SettlementSchemeRevenueType sbr = null;
+        try {
+            sbr = schemeRevenueTypeService.saveNew(revenueType, currentAppUserDto);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        LOGGER.info("*** Finished Saving Scheme Revenue Type  Details ***");
+
+        return (sbr != null)?Optional.of(schemeRevenueTypeService.entity2DTO(sbr)):Optional.empty();
+    }
+
+    @Override
+    public Optional<SettlementSchemeRevenueTypeDto> updateSettlementSchemeRevenueType(Optional<SettlementSchemeRevenueTypeDto> settlementSchemeRevenueTypeDto, CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
+        if(!settlementSchemeRevenueTypeDto.isPresent())
+            throw new ModelAlreadyExistException("", "Invalid  Settlement Scheme Revenue was selected!");
+
+        SettlementSchemeRevenueType updatedSettlementScheme = schemeRevenueTypeService.dto2Entity(
+                settlementSchemeRevenueTypeDto.get());
+        updatedSettlementScheme.setRevenueId(settlementSchemeRevenueTypeDto.get().getRevenueId());
+        updatedSettlementScheme.setRevenueSourceName(settlementSchemeRevenueTypeDto.get().getRevenueSourceName());
+
+        LOGGER.info("***** About Updating Beneficiary Settlement Scheme Details ******");
+        SettlementSchemeRevenueType sbt = null;
+        try {
+            sbt = schemeRevenueTypeService.saveUpdate(updatedSettlementScheme, currentAppUserDto);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        LOGGER.info("*** Finished Updating  Settlement Scheme Revenue Type Details ***");
+        return (sbt != null)?Optional.of(schemeRevenueTypeService.entity2DTO(sbt)):Optional.empty();
+    }
+
+
+
+    @Override
+    public Optional<SettlementSchemeRevenueTypeDto> retrieveOneSettlementSchemeRevenue(String settlementSchemeRevenueTypeId) {
+        if(settlementSchemeRevenueTypeId == null) return Optional.empty();
+
+        LOGGER.info("*** Retrieving  Settlement Scheme Revenue ***");
+        SettlementSchemeRevenueType foundSettlementSchemerevenue= schemeRevenueTypeService
+                .findByID(settlementSchemeRevenueTypeId);
+        LOGGER.info("*** Finished Retrieving  Settlement Scheme Revenue  ***");
+
+        return (foundSettlementSchemerevenue == null)? Optional.empty():
+                Optional.of(schemeRevenueTypeService.entity2DTO(foundSettlementSchemerevenue));
+    }
+
+    @Override
+    public Optional<SettlementSchemeRevenueTypeDto> deleteSettlementSchemeRevenue(Optional<SettlementSchemeRevenueTypeDto> settlementSchemeRevenueTypeDto) throws ModelNotFoundException {
+        if(!settlementSchemeRevenueTypeDto.isPresent())
+            throw new ModelNotFoundException("","Invalid  Scheme Revenue Settlement  !");
+
+        SettlementSchemeRevenueType revenueType =
+                schemeRevenueTypeService.dto2Entity(settlementSchemeRevenueTypeDto.get());
+
+        LOGGER.info("**** About Deleting Chosen  Settlement Scheme  Revenue Type ****");
+        SettlementSchemeRevenueType deletedSettlementScheme = schemeRevenueTypeService.delete(revenueType);
+        LOGGER.info("**** Completed Deleting the Chosen  Settlement Scheme Revenue Type ****");
+
+        return (deletedSettlementScheme == null)?Optional.of(schemeRevenueTypeService.entity2DTO(revenueType)):
+                Optional.empty();
+    }
+
+    @Override
+    public Optional<List<SettlementSchemeRevenueTypeDto>> searchForSettlementSchemeRevenue(String searchValue) {
+
+        List<SettlementSchemeRevenueType> settlementSchemeList = schemeRevenueTypeService.getRepository()
+                .searchForEntityList(searchValue);
+
+        return (settlementSchemeList.isEmpty()) ? Optional.empty() :
+                Optional.of((List<SettlementSchemeRevenueTypeDto>) schemeRevenueTypeService.entities2DTOs(settlementSchemeList));
     }
 }

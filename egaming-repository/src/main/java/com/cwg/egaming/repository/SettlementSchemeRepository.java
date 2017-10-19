@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
+import java.util.Optional;
 
 
 /**
@@ -20,4 +21,6 @@ public interface SettlementSchemeRepository extends JpaRepository<SettlementSche
             "where a.name like concat('%',?1,'%') or " +
             "a.poolAccountName like concat('%',?1,'%') ")
     List<SettlementScheme> searchForEntityList(final String queryValue);
+
+    Optional<SettlementScheme> findBySettlementSchemeRevenueType_Id(String schemeRevenueId);
 } 
