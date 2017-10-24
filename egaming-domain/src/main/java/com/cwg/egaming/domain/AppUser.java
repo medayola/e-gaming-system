@@ -70,6 +70,7 @@ public class AppUser  implements java.io.Serializable, AbstractEntity<String> {
 
     @Column(name="last_modified_date", length=19)
     private ZonedDateTime lastModifiedDate;
+
     @OneToMany(fetch=FetchType.LAZY, mappedBy="appUser")
     private Set<AppUserLoginHistory> appUserLoginHistories = new HashSet<AppUserLoginHistory>(0);
 
