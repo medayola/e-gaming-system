@@ -55,21 +55,7 @@ public class PaymentItemMB extends BaseBackingBean implements Serializable {
      * @param pageType
      ************************************************/
     public void redirectToPage(final String pageType) {
-        switch (pageType) {
-            case "LIST":
-                redirect(ENTITY_URL + "/list");
-                break;
-            case "NEW":
-                redirect(ENTITY_URL + "/new");
-                break;
-            case "EDIT": {
-                String entityId = (selectedPaymentItem != null)
-                        ? selectedPaymentItem.getIde()
-                        : "";
-                redirect(ENTITY_URL + "/edit/" + entityId);
-            }
-            break;
-        }
+        redirect(ENTITY_URL + "/" + pageType);
     }
 
 

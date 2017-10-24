@@ -5,9 +5,9 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/template/template.xhtml">
 
-    <ui:define name="title">Payment Status</ui:define>
+    <ui:define name="title">Payment Item</ui:define>
 
-    <ui:define name="viewname">Payment Status</ui:define>
+    <ui:define name="viewname">Payment Item</ui:define>
 
     <f:view>
         <f:metadata>
@@ -46,9 +46,9 @@
                     <!-- LEFT PANE -->
                     <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
                         <div style="width: 100%" class="clearfix">
-                            <h1 style="float: left"><i class="fa fa-lock"></i> Payment Status</h1>
+                            <h1 style="float: left"><i class="fa fa-lock"></i> Payment Item</h1>
                             <div class="pull-right search-item clearfix" style="width: 30%">
-                                <p:inputText placeholder="Filter by Payment Status Name"
+                                <p:inputText placeholder="Filter by Payment Item Name"
                                              value="#{paymentItemMB.searchEntry}">
                                     <p:ajax listener="#{paymentItemMB.filterList}" update="permID"
                                             event="keyup" />
@@ -56,7 +56,7 @@
                             </div>
                         </div>
 
-                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; "> Payment Status helps you to manage defined payemnt status.
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; "> Payment Item helps you to manage defined payemnt status.
                             <br />
                             Here you can :
                             <br /> 1.<strong>View</strong> payment Item
@@ -108,7 +108,7 @@
                     </div>
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
-                        <p:panel id="newPanel" header="Add/Edit Payment Status  Type"
+                        <p:panel id="newPanel" header="Add/Edit Payment Item  Type"
                         >
                             <div class="card card-w-title half_box">
 
@@ -120,6 +120,15 @@
                                                  required="true"
                                                  requiredMessage="Please enter the policy Item Code"
                                                  style="margin-bottom:5px;"/>
+
+
+                                    <p:outputLabel value="Payment Item Description:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputTextarea id="acSimple1" value="#{paymentItemMB.paymentItemDto.description}"
+                                                 placeholder="i.e. 20012001/12020046 "
+                                                 required="true"
+                                                 requiredMessage="Please enter the policy Item Code"
+                                                 style="margin-bottom:5px;"/>
+
 
 
 
