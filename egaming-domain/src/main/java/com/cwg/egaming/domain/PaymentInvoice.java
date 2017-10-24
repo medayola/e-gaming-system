@@ -44,6 +44,10 @@ public class PaymentInvoice  implements java.io.Serializable, AbstractEntity<Str
     @ManyToOne(fetch=FetchType.LAZY)    
     @JoinColumn(name="payment_status_id")
     private PaymentStatus paymentStatus;
+
+    @ManyToOne(fetch=FetchType.LAZY)
+    @JoinColumn(name="payment_item_id")
+    private PaymentItem paymentItem;
  
     
     @Column(name="switch_transaction_id", nullable=false)

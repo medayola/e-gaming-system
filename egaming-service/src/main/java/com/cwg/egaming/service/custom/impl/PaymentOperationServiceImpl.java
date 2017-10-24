@@ -72,6 +72,9 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     //--------------------------------------------------------------------//
     @Autowired
     FeeCalculationServiceFactory feeCalculationServiceFactory;
+  //-----------------------------------------------------------------------//
+    @Autowired
+    PaymentItemService paymentItemService;
 
     private List<FormField> formFields;
 
@@ -671,6 +674,86 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                 .build();
 
         return computeFee(executeFeeCalculatorRulesEngine(ruleList.get(), fcr), formGroupList);
+    }
+
+    @Override
+    public Optional<PaymentItemDto> createPaymentItem(Optional<PaymentItemDto> paymentItemDto, CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
+        if(!paymentItemDto.isPresent() )
+            throw new ModelAlreadyExistException("", "Invalid Item was selected!");
+
+        LOGGER.info("trying to fetch the PaymentItem:{}"+ paymentItemDto.get().getId());
+        LOGGER.info("trying to fetch the PaymentItem :{}"+ paymentItemDto.get().getPaymentCode());
+        PaymentItem paymentItem = PaymentItem.builder()
+                .paymentCode(paymentItemDto.get().getPaymentCode())
+                .description(paymentItemDto.get().getDescription())
+                .build();
+        LOGGER.info("***** About Saving Payment Item ******");
+        PaymentItem b = null;
+        try {
+            b = paymentItemService.saveNew(paymentItem, currentAppUserDto);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        LOGGER.info("*** Finished Saving Payment Item  Details ***");
+
+        return (b != null)?Optional.of(paymentItemService.entity2DTO(b)):Optional.empty();
+    }
+
+    @Override
+    public Optional<PaymentItemDto> updatePaymentItem(Optional<PaymentItemDto> paymentItemDto, CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
+        if(!paymentItemDto.isPresent()) throw new ModelAlreadyExistException("", "Invalid Payment Item was selected!");
+
+        PaymentItem updatedPaymentS = paymentItemService.dto2Entity(paymentItemDto.get());
+        updatedPaymentS.setPaymentCode(paymentItemDto.get().getPaymentCode());
+        updatedPaymentS.setDescription(paymentItemDto.get().getDescription());
+
+        LOGGER.info("***** About Updating Payment Item Details ******");
+        PaymentItem paymentItem = null;
+        try {
+            paymentItem = paymentItemService.saveUpdate(updatedPaymentS, currentAppUserDto);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        LOGGER.info("*** Finished Updating Payment Item  ***");
+
+        return (paymentItem != null)?Optional.of(paymentItemService.entity2DTO(paymentItem)):Optional.empty();
+    }
+
+    @Override
+    public Optional<PaymentItemDto> retrieveOnePaymentItem(String paymentItemId) {
+        if (paymentItemId == null) return Optional.empty();
+
+        LOGGER.info("*** Retrieving Payment Item***");
+        PaymentItem foundPaymentI = paymentItemService.findByID(paymentItemId);
+        LOGGER.info("*** Finished Payment Item ***");
+
+        return (foundPaymentI == null) ? Optional.empty() :
+                Optional.of(paymentItemService.entity2DTO(foundPaymentI));
+    }
+
+    @Override
+    public Optional<List<PaymentItemDto>> retrieveAllPaymentItem() {
+        LOGGER.info("*** Retrieving Payment Item (ies) ***");
+        List<PaymentItem> paymentItemList = paymentItemService.findAll();
+        LOGGER.info("*** Finished Retrieving Payment Item (ies) {} ***", paymentItemList.size());
+
+        if(paymentItemList.isEmpty()) return Optional.empty();
+
+        return Optional.of((List<PaymentItemDto>)paymentItemService.entities2DTOs(paymentItemList));
+    }
+
+    @Override
+    public Optional<PaymentItemDto> deletePaymentItem(Optional<PaymentItemDto> paymentItemDto) throws ModelNotFoundException {
+        if (!paymentItemDto.isPresent()) throw new ModelNotFoundException("", "Invalid Payment Item!");
+
+        PaymentItem paymentItem = paymentItemService.dto2Entity(paymentItemDto.get());
+
+        LOGGER.info("**** About Deleting Chosen Payment Item****");
+        PaymentItem deletePaymentI = paymentItemService.delete(paymentItem);
+        LOGGER.info("**** Completed Deleting the Chosen Payment Item ****");
+
+        return (deletePaymentI == null) ? Optional.of(paymentItemService.entity2DTO(paymentItem)) :
+                Optional.empty();
     }
 
     private String executeFeeCalculatorRulesEngine(List<FeeCalculatorRuleDto> feeCalculatorRuleDtos,
