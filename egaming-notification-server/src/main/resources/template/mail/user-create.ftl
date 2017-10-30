@@ -23,6 +23,6 @@ Good day, your account has been created successfully with the following credenti
 
 <br/>
 
-You are advised to change the password immediately. Please click <a href="http://dcip.com.ng">on this link </a>to do so.
+You are advised to change the password immediately. Please click <a href="http://ldcip.com.ng">on this link </a>to do so.
 
 <#include "../layout/footer.ftl">

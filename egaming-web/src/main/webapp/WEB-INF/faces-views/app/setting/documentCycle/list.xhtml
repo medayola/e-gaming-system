@@ -40,7 +40,7 @@
 
     <ui:define name="content">
 
-        <h:form id="appUserTypeForm" prependId="false" rendered="#{(p:ifAllGranted('ROLE_SETTING_GENERAL'))}">
+        <h:form id="appUserTypeForm" prependId="false" rendered="#{(p:ifAllGranted('ROLE_MANAGE_DOCUMENT_CYCLE'))}">
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
@@ -73,7 +73,7 @@
                                          reflow="true"
                                          rowKey="#{entity.id}"
                                          paginatorPosition="bottom"
-                                         rendered="#{(p:ifAllGranted('ROLE_SETTING_GENERAL'))}"
+                                         rendered="#{(p:ifAllGranted('ROLE_LIST_DOCUMENT_CYCLE'))}"
                                          paginator="true" rows="10">
 
                                 <f:facet name="header">
@@ -93,12 +93,12 @@
                                 </p:column>
 
                                 <p:column headerText="Action" width="10%">
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_SETTING_GENERAL')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_DOCUMENT_CYCLE')}">
                                         <span class="fa fa-pencil" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{documentCycleMB.onEditCycleSelected(entity)}" event="click"
                                                 update="@form:newPanel"/>
                                     </h:commandLink>
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_SETTING_GENERAL')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_DOCUMENT_CYCLE')}">
                                         <span class="fa fa-trash" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{documentCycleMB.onDeleteCycleSelected(entity)}"
                                                 event="click"
@@ -111,7 +111,7 @@
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
                         <p:panel id="newPanel" header="Add/Edit Document Cycle Details"
-                                 rendered="#{(p:ifAllGranted('ROLE_SETTING_GENERAL'))}">
+                                 rendered="#{(p:ifAllGranted('ROLE_MANAGE_DOCUMENT_CYCLE'))}">
                             <div class="card card-w-title half_box">
 
                                 <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
@@ -138,7 +138,7 @@
                                     <p:commandButton id="addBtnId" actionListener="#{documentCycleMB.saveNewEntity}"
                                                      value="Add Document Cycle"
                                                      icon="fa fa-plus"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_SETTING_GENERAL'))}"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_DOCUMENT_CYCLE'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{documentCycleMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
@@ -147,7 +147,7 @@
                                                      actionListener="#{documentCycleMB.saveUpdatedEntity}"
                                                      value="Save Update"
                                                      icon="fa fa-pencil"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_SETTING_GENERAL'))}"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_UPDATE_DOCUMENT_CYCLE'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{not documentCycleMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>

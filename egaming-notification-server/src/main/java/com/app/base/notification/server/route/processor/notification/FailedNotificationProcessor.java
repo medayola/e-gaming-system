@@ -1,4 +1,4 @@
-package com.app.base.notification.server.route.processor.notification;
+package com.app.base.notificationmanager.route.processor.notification;
 
 import org.apache.camel.Exchange;
 import org.apache.camel.Processor;

@@ -40,7 +40,7 @@
 
     <ui:define name="content">
 
-        <h:form id="beneficiaryTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+        <h:form id="beneficiaryTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_PAYMENT_METHOD')}">
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
@@ -69,6 +69,7 @@
                         <div class="chat">
                             <p:dataTable id="permID" var="entity"
                                          value="#{paymentMethodMB.paymentMethodList}"
+                                         rendered="#{p:ifAllGranted('ROLE_LIST_PAYMENT_METHODS')}"
                                          selection="#{paymentMethodMB.selectedPaymentMethod}"
                                          reflow="true"
                                          rowKey="#{entity.id}"
@@ -102,12 +103,12 @@
 
 
                                 <p:column headerText="Action" width="10%">
-                                    <h:commandLink type="button" >
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_PAYMENT_METHOD')}" >
                                         <span class="fa fa-pencil" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{paymentMethodMB.onEditPaymentMethodDtoSelected(entity)}" event="click"
                                                 update="@form:newPanel"/>
                                     </h:commandLink>
-                                    <h:commandLink type="button" >
+                                    <h:commandLink type="button"  disabled="#{not p:ifAllGranted('ROLE_DELETE_PAYMENT_METHOD')}" >
                                         <span class="fa fa-trash" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{paymentMethodMB.onDeletePaymentMethodDtoSelected(entity)}"
                                                 event="click"
@@ -121,7 +122,7 @@
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
                         <p:panel id="newPanel" header="Add/Edit Payment Method"
-                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_PAYMENT_METHOD')}">
                             <div class="card card-w-title half_box">
 
                                 <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
@@ -191,6 +192,7 @@
                                     <p:commandButton id="addBtnId" actionListener="#{paymentMethodMB.saveNewEntity}"
                                                      value="Add Payment Method"
                                                      icon="fa fa-plus"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_PAYMENT_METHOD'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{paymentMethodMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
@@ -199,6 +201,7 @@
                                                      actionListener="#{paymentMethodMB.saveUpdatedEntity}"
                                                      value="Save Update"
                                                      icon="fa fa-pencil"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_PAYMENT_METHOD'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{not paymentMethodMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>

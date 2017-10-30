@@ -5,9 +5,9 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/WEB-INF/template/template.xhtml">
 
-    <ui:define name="title">License</ui:define>
+    <ui:define name="title">Document</ui:define>
 
-    <ui:define name="viewname">License</ui:define>
+    <ui:define name="viewname">Document</ui:define>
 
     <f:view>
         <f:metadata>
@@ -39,7 +39,7 @@
 
     <ui:define name="content">
 
-        <h:form id="appUserTypeForm" prependId="false" rendered="#{(p:ifAllGranted('ROLE_SETTING_GENERAL'))}">
+        <h:form id="appUserTypeForm" prependId="false" rendered="#{(p:ifAllGranted('ROLE_MANAGE_USER_DOCUMENT'))}">
             <div class="ui-g">
                 <div class="ui-g-12">
                     <div class="card" style="overflow: hidden;">
@@ -55,11 +55,11 @@
                         </div>
 
                         <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
-                            You can view your License(s)
+                            You can view your Document(s)
                             <br />
-                            <br />1. Click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing license
-                            <br />  2. Click on <span class="fa fa-trash"></span>   to <strong>Delete</strong>an existing license
-                            <br /> 3. Click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new license
+                            <br />1. Click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing Document
+                            <br />  2. Click on <span class="fa fa-trash"></span>   to <strong>Delete</strong>an existing Document
+                            <br /> 3. Click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new Document
 
                         </p>
 
@@ -70,15 +70,15 @@
                                          reflow="true"
                                          rowKey="#{entity.id}"
                                          paginatorPosition="bottom"
-                                         rendered="#{(p:ifAllGranted('ROLE_SETTING_GENERAL'))}"
+                                         rendered="#{(p:ifAllGranted('ROLE_LIST_USER_DOCUMENT'))}"
                                          paginator="true" rows="10">
 
 
                                 <f:facet name="header">
-                                    User Policy List
+                                    User Document List
                                 </f:facet>
 
-                                <p:column headerText="License" sortBy="#{entity.policyName}">
+                                <p:column headerText="Document" sortBy="#{entity.policyName}">
                                     <h:outputText value="#{entity.policyName}"/>
                                 </p:column>
 
@@ -90,7 +90,7 @@
 
                                 <p:column  headerText="Share" style="width:100px;text-align: center">
 
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_SETTING_GENERAL')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_SHARE_USER_DOCUMENT')}">
                                         <span class="fa fa-pencil" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{userDataMB.sendPolicy(entity)}" event="click"
                                                 update="@form"/>

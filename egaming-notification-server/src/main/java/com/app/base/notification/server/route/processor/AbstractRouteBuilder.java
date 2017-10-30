@@ -1,5 +1,6 @@
 package com.app.base.notification.server.route.processor;
 
+
 import com.cwg.egaming.domain.util.AppConstant;
 import org.apache.camel.builder.RouteBuilder;
 import org.springframework.beans.factory.annotation.Value;

@@ -60,7 +60,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: staging
+    active: leToya
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -133,6 +133,8 @@ captcha:
     key: 6LdQTDIUAAAAAP9EFRfdMDg-SFt1OfaXa2aKGzIu
   public:
     key: 6LdQTDIUAAAAACZjlvD8Oie48b0lTHbLU8mdyB8I
+
+ notification.server.url: http://159.253.147.227:8779
 ---
 spring:
   profiles: olamide
@@ -147,11 +149,12 @@ captcha:
   public:
     key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
 
+notification.server.url: http://159.253.147.227:8779
 ---
 spring:
   profiles: leToya
   datasource:
-    url: jdbc:mysql://10.37.129.3:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
+    url: jdbc:mysql://10.211.55.4:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
     username: hawkdbuser
     password: hawk
 # Captcha KEYS
@@ -160,6 +163,8 @@ captcha:
     key: 6Le9SiMUAAAAAGG0_Ppay-7zRY7K5bE6Q8KGN3rD
   public:
     key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
+
+notification.server.url: http://159.253.147.227:8779
 ---
 spring:
   profiles: ayeola
@@ -173,4 +178,6 @@ captcha:
     key: 6Le9SiMUAAAAAGG0_Ppay-7zRY7K5bE6Q8KGN3rD
   public:
     key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
+
+notification.server.url: http://159.253.147.227:8779
 ---

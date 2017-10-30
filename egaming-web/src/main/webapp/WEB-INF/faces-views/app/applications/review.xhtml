@@ -40,7 +40,7 @@
     </ui:define>
 
     <ui:define name="content">
-        <h:form id="revForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_PENDING_AGENT_APPLICATION')}">
+        <h:form id="revForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_PENDING_APPLICATIONS')}">
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
@@ -397,7 +397,7 @@
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
                         <p:panel id="revPanel" header="Reviewer/Approval"
-                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_PENDING_AGENT_APPLICATION')}">
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_PENDING_APPLICATIONS')}">
                             <div class="card card-w-title half_box" style="margin-top: 0px !important;">
                                 <div style="width: 100%; overflow: hidden;">
                                     <span style="width: 65%; float: left; overflow: hidden;">

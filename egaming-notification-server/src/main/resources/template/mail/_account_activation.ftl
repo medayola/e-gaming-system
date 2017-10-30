@@ -13,7 +13,7 @@
             <br/>
             <br/>
 
-            An LDCIP account, <strong>${headers.userName}</strong> has been created for you. To activate it,
+            An ADCIP account, <strong>${headers.userName}</strong> has been created for you. To activate it,
             please click on the link below
 
             <br/>

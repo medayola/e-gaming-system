@@ -40,7 +40,7 @@
 
     <ui:define name="content">
 
-        <h:form id="beneficiaryTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+        <h:form id="beneficiaryTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_PAYMENT_STATUS')}">
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
@@ -70,6 +70,7 @@
                             <p:dataTable id="permID" var="entity"
                                          value="#{paymentStatusMB.paymentStatusList}"
                                          selection="#{paymentStatusMB.selectedPaymentStatus}"
+                                         rendered="#{p:ifAllGranted('ROLE_LIST_PAYMENT_STATUS')}"
                                          reflow="true"
                                          rowKey="#{entity.id}"
                                          paginatorPosition="bottom"
@@ -86,12 +87,12 @@
 
 
                                 <p:column headerText="Action" width="10%">
-                                    <h:commandLink type="button" >
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_PAYMENT_STATUS')}">
                                         <span class="fa fa-pencil" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{paymentStatusMB.onEditPaymentStatusDtoSelected(entity)}" event="click"
                                                 update="@form:newPanel"/>
                                     </h:commandLink>
-                                    <h:commandLink type="button" >
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_PAYMENT_STATUS')}">
                                         <span class="fa fa-trash" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{paymentStatusMB.onDeletePaymentStatusDtoSelected(entity)}"
                                                 event="click"
@@ -125,6 +126,7 @@
                                     <p:commandButton id="addBtnId" actionListener="#{paymentStatusMB.saveNewEntity}"
                                                      value="Add Payment Status"
                                                      icon="fa fa-plus"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_PAYMENT_STATUS'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{paymentStatusMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
@@ -133,6 +135,7 @@
                                                      actionListener="#{paymentStatusMB.saveUpdatedEntity}"
                                                      value="Save Update"
                                                      icon="fa fa-pencil"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_PAYMENT_STATUS'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{not paymentStatusMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>

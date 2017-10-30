@@ -40,7 +40,7 @@
 
     <ui:define name="content">
 
-        <h:form id="settlementStrategyForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_STRATEGY')}">
+        <h:form id="settlementStrategyForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_BENEFICIARY')}">
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
@@ -71,6 +71,7 @@
                                 <p:dataTable id="regAprovedList" var="entity"
                                              value="#{beneficiaryMB.agentRegDtoList}"
                                              reflow="true"
+                                             rendered="#{p:ifAllGranted('ROLE_LIST_BENEFICIARY')}"
                                              rowKey="#{entity.id}"
                                              paginatorPosition="bottom"
                                              paginator="true" rows="10">
@@ -105,6 +106,7 @@
                                 <p:dataTable id="permID" var="entity"
                                              value="#{beneficiaryMB.beneficiaryDtoList}"
                                              selection="#{beneficiaryMB.selectedBeneficiaryDto}"
+                                             rendered="#{p:ifAllGranted('ROLE_LIST_BENEFICIARY')}"
                                              reflow="true"
                                              rowKey="#{entity.id}"
                                              paginatorPosition="bottom"
@@ -130,12 +132,12 @@
 
 
                                     <p:column headerText="Action" width="10%">
-                                        <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_SETTLEMENT_STRATEGY')}">
+                                        <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_BENEFICIARY')}">
                                             <span class="fa fa-pencil" style="margin: 0 5%;"></span>
                                             <p:ajax listener="#{beneficiaryMB.onEditBeneficiaryDtoSelected(entity)}" event="click"
                                                     update="@form:newPanel"/>
                                         </h:commandLink>
-                                        <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_SETTLEMENT_STRATEGY')}">
+                                        <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_BENEFICIARY')}">
                                             <span class="fa fa-trash" style="margin: 0 5%;"></span>
                                             <p:ajax listener="#{beneficiaryMB.onDeleteBeneficiaryDtoSelected(entity)}"
                                                     event="click"
@@ -154,7 +156,7 @@
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
                         <p:panel id="newPanel" header="Add/Edit Beneficiary"
-                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_STRATEGY')}">
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_BENEFICIARY')}">
                             <div class="card card-w-title half_box">
 
                                 <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
@@ -207,7 +209,7 @@
                                     <p:commandButton id="addBtnId" actionListener="#{beneficiaryMB.saveNewEntity}"
                                                      value="Add Beneficiary"
                                                      icon="fa fa-plus"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_SETTLEMENT_STRATEGY'))}"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_BENEFICIARY'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{beneficiaryMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
@@ -216,7 +218,7 @@
                                                      actionListener="#{beneficiaryMB.saveUpdatedEntity}"
                                                      value="Save Update"
                                                      icon="fa fa-pencil"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_SETTLEMENT_STRATEGY'))}"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_BENEFICIARY'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{not beneficiaryMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>

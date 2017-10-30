@@ -125,11 +125,6 @@
                                          rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
                                          ajax="false" />
 
-                            <p:menuitem id="om_document_type" value="Document Cycle" icon="fa fa-fw fa-history"
-                                        actionListener="#{navigationMB.redirectToPage('setting/documentCycle/list')}"
-                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
-                                        ajax="false" />
-
                             <p:menuitem id="om_fee_calc" value="Fee Strategy" icon="fa fa-fw fa-puzzle-piece"
                                          rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
                                          actionListener="#{navigationMB.redirectToPage('setting/fee/strategy')}" ajax="false" />
@@ -166,6 +161,10 @@
                                          actionListener="#{navigationMB.redirectToPage('setting/settlement/strategy')}" ajax="false" />
                         </p:submenu>
 
+                         <p:menuitem id="om_policy_cycle" value="Document Cycle" icon="fa fa-fw fa-history"
+                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                     actionListener="#{navigationMB.redirectToPage('setting/documentCycle/list')}" ajax="false" />
+
                         <p:menuitem id="om_system" value="Manage Attachment" icon="fa fa-fw fa-paperclip"
                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
                                     actionListener="#{navigationMB.redirectToPage('setting/attachment/list')}" ajax="false" />
@@ -174,8 +173,11 @@
                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
                                     onclick="window.open('http://localhost/news/manage','_new')" ajax="false" />
 
+
+
                          <p:menuitem id="om_company_type" value="Manage Bank" icon="fa fa-fw fa-bank"
                                      rendered="false"
+
                                      actionListener="#{navigationMB.redirectToPage('setting/bank/list')}" ajax="false" />
 
                          <p:menuitem id="om_bank" value="Manage Company Type" icon="fa fa-fw fa-briefcase"

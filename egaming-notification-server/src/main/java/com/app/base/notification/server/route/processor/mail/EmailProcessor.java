@@ -269,6 +269,30 @@ public class EmailProcessor implements Processor {
 					exchange.getOut().setHeader("evaluationOffice", map.get("evaluationOffice").toString());
 
 				break;
+
+			case APPROVED_POLICY_PAYMENT:
+				LOGGER.debug("yes --- APPROVED_POLICY_PAYMENT");
+				exchange.getOut().setHeader(APPROVED_POLICY_PAYMENT.name(), APPROVED_POLICY_PAYMENT.name());
+
+				map = (Map<String, Object>) dto.getExtraObject();
+				if (map.containsKey("firstName"))
+					exchange.getOut().setHeader("firstName", map.get("firstName").toString());
+				if (map.containsKey("schemeName"))
+					exchange.getOut().setHeader("schemeName", map.get("schemeName").toString());
+				if (map.containsKey("regStatus"))
+					exchange.getOut().setHeader("regStatus", map.get("regStatus").toString());
+				if (map.containsKey("amount"))
+					exchange.getOut().setHeader("amount", map.get("amount").toString());
+				if (map.containsKey("status"))
+					exchange.getOut().setHeader("status", map.get("status").toString());
+				if (map.containsKey("appRef"))
+					exchange.getOut().setHeader("appRef", map.get("appRef").toString());
+				if (map.containsKey("formRef"))
+					exchange.getOut().setHeader("formRef", map.get("formRef").toString());
+				if (map.containsKey("evaluationOffice"))
+					exchange.getOut().setHeader("evaluationOffice", map.get("evaluationOffice").toString());
+
+				break;
 			/*case BILL_NEW:
 				LOGGER.debug("yes --- BILL_NEW");
 				exchange.getOut().setHeader(BILL_NEW.name(), BILL_NEW.name());

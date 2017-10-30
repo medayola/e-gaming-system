@@ -31,6 +31,9 @@ public class EmailNotificationRouteBuilder extends AbstractRouteBuilder {
 	private Predicate isStakeholderRegistration = header(AppConstant.NotificationTemplateType.STAKEHOLDER_REGISTRATION.name())
 			.isEqualTo(AppConstant.NotificationTemplateType.STAKEHOLDER_REGISTRATION.name());
 
+	private Predicate isApprovedPolicyPayment = header(AppConstant.NotificationTemplateType.APPROVED_POLICY_PAYMENT.name())
+			.isEqualTo(AppConstant.NotificationTemplateType.APPROVED_POLICY_PAYMENT.name());
+
 	/*private Predicate isConsumerPaid = header(AppConstant.NotificationTemplateType.CONSUMER_PAID.name())
 			.isEqualTo(AppConstant.NotificationTemplateType.CONSUMER_PAID.name());
 
@@ -158,6 +161,10 @@ public class EmailNotificationRouteBuilder extends AbstractRouteBuilder {
 					.when(isStakeholderRegistration)
 						.log(LoggingLevel.INFO, "this is -isStakeholderRegistration")
 						.to("freemarker:/template/mail/_registration_review_alert.ftl").endChoice()
+
+					.when(isApprovedPolicyPayment)
+						.log(LoggingLevel.INFO, "this is -isApprovedPolicyPayment")
+						.to("freemarker:/template/mail/_application_review_alert.ftl").endChoice()
 
 
 		            /*.when(isNewBill)
