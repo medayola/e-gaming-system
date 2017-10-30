@@ -1,7 +1,7 @@
 package com.app.base.notification.server.config;
 
 
-import com.app.base.notification.server.util.MessagingConstant;
+import com.cwg.egaming.service.config.util.MessagingConstant;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;

@@ -3,12 +3,12 @@
         <br><br>
 
         <br>
-        <strong><a href="http://www.cip.com">www.dcip.com</a></strong><br>
+        <strong><a href="http://www.cip.com">www.gaminginenugu.com</a></strong><br>
         <span class="ios-footer">
              <strong> follow us : </strong><br>
-          <a target="_blank" href="https://www.facebook.com/dcip-897932020305145/"><i class="fa fa-facebook"></i>facebook</a>
-            <a target="_blank" href="http://www.twitter.com/dcip"><i class="fa fa-twitter"></i>twitter</a>
-            <a target="_blank" href="https://www.linkedin.com/company/dcip"><i class="fa fa-linkedin"></i>linkedIn</a>
+          <a target="_blank" href="https://www.facebook.com/egms-897932020305145/"><i class="fa fa-facebook"></i>facebook</a>
+            <a target="_blank" href="http://www.twitter.com/egms"><i class="fa fa-twitter"></i>twitter</a>
+            <a target="_blank" href="https://www.linkedin.com/company/egms"><i class="fa fa-linkedin"></i>linkedIn</a>
             </span>
 
         <br><br>

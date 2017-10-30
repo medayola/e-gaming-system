@@ -40,7 +40,7 @@
 
     <ui:define name="content">
 
-        <h:form id="settlementSchemeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+        <h:form id="settlementSchemeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_SCHEME')}">
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
@@ -60,6 +60,7 @@
                             <p:dataTable id="permID" var="entity"
                                          value="#{settlementSchemeMB.settlementSchemeList}"
                                          selection="#{settlementSchemeMB.selectedSettlementScheme}"
+                                         rendered="#{p:ifAllGranted('ROLE_LIST_SETTLEMENT_SCHEME')}"
                                          reflow="true"
                                          rowKey="#{entity.id}"
                                          paginatorPosition="bottom"
@@ -95,12 +96,12 @@
                                 </p:column>
 
                                 <p:column headerText="Action" width="10%">
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_POLICY_TYPE')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_SETTLEMENT_SCHEME')}">
                                         <span class="fa fa-pencil" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{settlementSchemeMB.onEditSettlementSchemeDtoSelected(entity)}" event="click"
                                                 update="@form:newPanel"/>
                                     </h:commandLink>
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_PERMISSION')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_SETTLEMENT_SCHEME')}">
                                         <span class="fa fa-trash" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{settlementSchemeMB.onDeleteSettlementSchemeDtoSelected(entity)}"
                                                 event="click"
@@ -175,7 +176,7 @@
                     <div class="ui-g-12 ui-md-4 chat">
                         <p:outputPanel id="groupPanelId" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
                             <p:panel id="newPanel" header="Add/Edit Revenue Scheme"
-                                     rendered="#{settlementSchemeMB.toggle and p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                                     rendered="#{settlementSchemeMB.toggle and p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_SCHEME')}">
                             <div class="card card-w-title half_box">
 
                                 <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
@@ -238,7 +239,7 @@
                                     <p:commandButton id="addBtnId" actionListener="#{settlementSchemeMB.saveNewEntity}"
                                                      value="Add  Settlement Scheme"
                                                      icon="fa fa-plus"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_POLICY_TYPE'))}"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_SETTLEMENT_SCHEME'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{settlementSchemeMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
@@ -247,7 +248,7 @@
                                                      actionListener="#{settlementSchemeMB.saveUpdatedEntity}"
                                                      value="Save Update"
                                                      icon="fa fa-pencil"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_POLICY_TYPE'))}"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_SETTLEMENT_SCHEME'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{not settlementSchemeMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
@@ -256,7 +257,7 @@
                         </p:panel>
 
                             <p:panel id="newAttachment" header="Add/Edit Payee Settlement "
-                                     rendered="#{not settlementSchemeMB.toggle and p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                                     rendered="#{not settlementSchemeMB.toggle and p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_SCHEME')}">
                             <div class="card card-w-title half_box">
 
                                 <p:panelGrid id="roleAttach1" columns="1" styleClass="form-group ui-panelgrid-blank"

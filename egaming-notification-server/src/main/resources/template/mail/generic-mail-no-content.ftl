@@ -30,7 +30,7 @@ ${body}
                                         <p/>
                                     </td>
                                 </tr>
-                                <#include "layout/mini-signature.ftl">
+                                <#include "../layout/signature.ftl">
                                 </tbody>
                             </table>
                         </td>
@@ -38,7 +38,7 @@ ${body}
                     </tbody>
                 </table>
 
-            <#include "layout/footer-mini.ftl">
+            <#include "../layout/footer.ftl">
             </div>
         </td>
         <td></td>

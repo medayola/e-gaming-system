@@ -60,7 +60,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: development
+    active: vbabxy
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -122,19 +122,6 @@ captcha:
     key: 6Lf-vyUUAAAAALJ21KECVAJKgeuq17iVZsuEa28V
 ---
 spring:
-  profiles: staging
-  datasource:
-    url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
-    username: egaming
-    password: 1HRiVL3bfJ
-# Captcha KEYS
-captcha:
-  private:
-    key: 6LdQTDIUAAAAAP9EFRfdMDg-SFt1OfaXa2aKGzIu
-  public:
-    key: 6LdQTDIUAAAAACZjlvD8Oie48b0lTHbLU8mdyB8I
----
-spring:
   profiles: olamide
   datasource:
     url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
@@ -147,6 +134,7 @@ captcha:
   public:
     key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
 
+notification.server.url: http://159.253.147.227:8779
 ---
 spring:
   profiles: leToya
@@ -160,17 +148,35 @@ captcha:
     key: 6Le9SiMUAAAAAGG0_Ppay-7zRY7K5bE6Q8KGN3rD
   public:
     key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
+
+notification.server.url: http://159.253.147.227:8779
 ---
 spring:
-  profiles: ayeola
+  profiles: vbabxy
   datasource:
     url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
     username: root
-    password: ayeola2014
+    password: $JHKZYV@_007
 # Captcha KEYS
 captcha:
   private:
     key: 6Le9SiMUAAAAAGG0_Ppay-7zRY7K5bE6Q8KGN3rD
   public:
     key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
+
+notification.server.url: http://159.253.147.227:8779
 ---
+spring:
+  profiles: staging
+  datasource:
+    url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: egaming
+    password: 1HRiVL3bfJ
+# Captcha KEYS
+captcha:
+  private:
+    key: 6Le9SiMUAAAAAGG0_Ppay-7zRY7K5bE6Q8KGN3rD
+  public:
+    key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
+
+notification.server.url: http://localhost:8779

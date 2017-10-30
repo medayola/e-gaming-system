@@ -7,11 +7,11 @@ springBoot {
     executable = true
 }
 war {
-    baseName = 'egaming-notification-server'
+    baseName = 'egms-notification-server'
     version = ''
 }
 jar {
-    baseName = 'egaming-notification-server'
+    baseName = 'egms-notification-server'
     version = ''
 }
 

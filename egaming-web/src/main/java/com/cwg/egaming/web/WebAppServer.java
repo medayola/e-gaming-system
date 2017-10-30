@@ -1,7 +1,6 @@
 package com.cwg.egaming.web;
 
 import com.cwg.egaming.domain.util.AppConstant;
-import org.mvel2.util.Make;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;

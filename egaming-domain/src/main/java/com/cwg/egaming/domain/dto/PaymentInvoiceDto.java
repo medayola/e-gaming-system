@@ -28,6 +28,7 @@ public class PaymentInvoiceDto implements java.io.Serializable {
     private  String paymentOptionId;
 	 private  String switchResponse;
     private  String paymentStatusId;
+	private  String paymentItemId;
 	 private  String billTransactionRef;
 	 private  String switchTransactionId;
 	 private  Character status;
@@ -38,19 +39,18 @@ public class PaymentInvoiceDto implements java.io.Serializable {
 
 	@Override
 	public String toString() {
-		return "PaymentInvoiceDto{" + 
-			" requestSwitch= " + requestSwitch + 
-			", walletId= " + walletId + 
-            ", paymentOptionId= " + paymentOptionId + 
-			", switchResponse= " + switchResponse + 
-            ", paymentStatusId= " + paymentStatusId + 
-			", billTransactionRef= " + billTransactionRef + 
-			", switchTransactionId= " + switchTransactionId + 
-			", status= " + status + 
-			", retryTime= " + retryTime + 
-			", id= " + id + 
-		"}";
+		return "PaymentInvoiceDto{" +
+				"requestSwitch='" + requestSwitch + '\'' +
+				", walletId='" + walletId + '\'' +
+				", paymentOptionId='" + paymentOptionId + '\'' +
+				", switchResponse='" + switchResponse + '\'' +
+				", paymentStatusId='" + paymentStatusId + '\'' +
+				", paymentItemId='" + paymentItemId + '\'' +
+				", billTransactionRef='" + billTransactionRef + '\'' +
+				", switchTransactionId='" + switchTransactionId + '\'' +
+				", status=" + status +
+				", retryTime=" + retryTime +
+				", id='" + id + '\'' +
+				'}';
 	}
-
-		
-} 
+}

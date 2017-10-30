@@ -183,17 +183,7 @@ public class PaymentStatusMB extends BaseBackingBean implements Serializable {
 //        readOnlyFlag = false;
     }
 
-//    private void buildDropdown() {
-//        LOGGER.info("*** Build Dropdown for Bank Type ***");
-//        bankTypeMap = new HashMap<>();
-//
-//        // Retrieve a list of the bankType
-//        Optional<List<BankDto>> bankDtoList = bankOperationService.retrieveAllBanks();
-//
-//        for (BankDto bt : bankDtoList.get())
-//            bankTypeMap.put(bt.getName(), bt.getId());
-//
-//    }
+
 
 
 }

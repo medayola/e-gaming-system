@@ -1,6 +1,5 @@
 package com.app.base.notification.server.rs;
 
-
 import com.cwg.egaming.service.util.ApiUtil;
 
 /**

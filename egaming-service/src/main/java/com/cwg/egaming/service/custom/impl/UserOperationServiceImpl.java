@@ -110,6 +110,8 @@ public class UserOperationServiceImpl implements UserOperationService {
                         appUserDetail.getFirstName()+" "+appUserDetail.getLastName(), entity.get(),
                         token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);
 
+                //send sms Notification
+
                 //Passing Parameters for Notification
                 return Optional.of(CustomUserDto.builder().appUser(appUserService.entity2DTO(entity.get())).build());
 

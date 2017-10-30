@@ -40,7 +40,7 @@
 
     <ui:define name="content">
 
-        <h:form id="beneficiaryTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+        <h:form id="beneficiaryTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_BENEFICIARY_TYPE')}">
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
@@ -71,6 +71,7 @@
                                          value="#{beneficiaryTypeMB.beneficiaryTypeDtoList}"
                                          selection="#{beneficiaryTypeMB.selectedBeneficiaryTypeDto}"
                                          reflow="true"
+                                         rendered="#{p:ifAllGranted('ROLE_LIST_BENEFICIARY_TYPE')}"
                                          rowKey="#{entity.id}"
                                          paginatorPosition="bottom"
                                          paginator="true" rows="10">

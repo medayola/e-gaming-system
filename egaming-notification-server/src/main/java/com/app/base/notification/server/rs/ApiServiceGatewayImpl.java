@@ -3,6 +3,7 @@ package com.app.base.notification.server.rs;
 import com.app.base.notification.server.dto.GenericMailDto;
 import com.app.base.notification.server.dto.GenericSmsDto;
 import com.cwg.egaming.service.util.ApiUtil;
+
 import org.apache.camel.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,6 +18,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 import static com.app.base.notification.server.util.MessagingConstant.*;
+import static com.cwg.egaming.service.config.util.MessagingConstant.*;
+import static com.cwg.egaming.service.config.util.MessagingConstant.GENERIC_EMAIL_DIRECT_ENDPOINT;
+import static com.cwg.egaming.service.config.util.MessagingConstant.GENERIC_MULTI_EMAIL_DIRECT_ENDPOINT;
+import static com.cwg.egaming.service.config.util.MessagingConstant.GENERIC_NOTIFICATON_DIRECT_ENDPOINT;
+import static com.cwg.egaming.service.config.util.MessagingConstant.GENERIC_SMS_DIRECT_ENDPOINT;
 import static javax.ws.rs.core.MediaType.APPLICATION_JSON;
 import static org.springframework.http.HttpStatus.OK;
 

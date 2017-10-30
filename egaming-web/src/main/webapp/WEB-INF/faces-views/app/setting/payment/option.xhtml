@@ -40,7 +40,7 @@
 
     <ui:define name="content">
 
-        <h:form id="settlementStrategyForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_STRATEGY')}">
+        <h:form id="settlementStrategyForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_PAYMENT_OPTION')}">
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
@@ -70,6 +70,7 @@
                             <p:dataTable id="permID" var="entity"
                                          value="#{paymentOptionMB.paymentOptionList}"
                                          selection="#{paymentOptionMB.selectedPaymentOption}"
+                                         rendered="#{p:ifAllGranted('ROLE_LIST_PAYMENT_OPTIONS')}"
                                          reflow="true"
                                          rowKey="#{entity.id}"
                                          paginatorPosition="bottom"
@@ -96,12 +97,12 @@
                                 </p:column>
 
                                 <p:column headerText="Action" width="10%">
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_SETTLEMENT_STRATEGY')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_PAYMENT_OPTION')}">
                                         <span class="fa fa-pencil" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{paymentOptionMB.onEditPaymentOptionDtoSelected(entity)}" event="click"
                                                 update="@form:newPanel"/>
                                     </h:commandLink>
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_SETTLEMENT_STRATEGY')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_PAYMENT_OPTION')}">
                                         <span class="fa fa-trash" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{paymentOptionMB.onDeletePaymentOptionDtoSelected(entity)}"
                                                 event="click"
@@ -115,7 +116,7 @@
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
                         <p:panel id="newPanel" header="Add/Edit PaymentOption"
-                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_STRATEGY')}">
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_PAYMENT_OPTION')}">
                             <div class="card card-w-title half_box">
 
                                 <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
@@ -167,6 +168,7 @@
                                     <p:commandButton id="addBtnId" actionListener="#{paymentOptionMB.saveNewEntity}"
                                                      value="Add Payment Option"
                                                      icon="fa fa-plus"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_PAYMENT_OPTION'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{paymentOptionMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
@@ -175,6 +177,7 @@
                                                      actionListener="#{paymentOptionMB.saveUpdatedEntity}"
                                                      value="Save Update"
                                                      icon="fa fa-pencil"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_PAYMENT_OPTION'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{not paymentOptionMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>

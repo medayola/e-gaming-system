@@ -7,8 +7,8 @@ application.version: 2.0
 spring.application.name: app-notification-server
 
 # temp Settings -- Would be moved to the DB
-scheme.name: 'Lagos State Digitized Compulsory Insurance'
-evaluating.office: 'Lagos Safety Commission'
+scheme.name: 'Enugu Gaming System'
+evaluating.office: 'Enugu Gaming Commission'
 
 # token expiration settings
 token.expiration.days: 2
@@ -17,7 +17,7 @@ token.expiration.days: 2
 async.core.pool.size: 7
 async.max.pool.size: 42
 async.queue.capacity: 11
-async.name.prefix: cip-
+async.name.prefix: egms-
 # user font-awesome
 fa.icon:
 # images and logos
@@ -93,7 +93,7 @@ smslive247.sendMsg.uri: http://www.smslive247.com/http/index.aspx?cmd=sendmsg&se
 
 spring:
     profiles:
-      active: development
+      active: vbabxy
     datasource:
         dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
         driverClassName: com.mysql.jdbc.Driver
@@ -154,30 +154,30 @@ spring.jpa:
 spring:
   profiles: production
   datasource:
-    url: jdbc:mysql://159.8.29.26:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
-    username: cipuser
-    password: Z@@fKj96_p$qw#y
+    url: jdbc:mysql://169.51.32.125:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
+    username: egaming
+    password: Pdqr!755@H
 
 rabbitmq:
   host: localhost
   port: 5672
   virtualHost: /
-  username: cipbrok
-  password: k0mpul$0ry
+  username: egms
+  password: 65?bSWyTf2
 
 
 #EMAIL
 email.host: mail.cwlgroup.com
 email.port: 587
 email.username: info.lagosinsure-lsc@cwlgroup.com
-email.password: CWG2016Mailnetwork@2016##
-email.from: 5CI <info.lagosinsure-lsc@cwlgroup.com>
+email.password: P@$$W0rd##_4
+email.from: EGMS <info.lagosinsure-lsc@cwlgroup.com>
 email.enableSsl: true
 email.smtpAuth: true
 email.replyTo: noreply@cwlgroup.com
 
 #App URL
-cip.app.url: https://www.insurelagos-lsc.com
+cip.app.url: https://www.gaminginenugu.com
 ---
 spring:
   profiles: development
@@ -205,8 +205,8 @@ rabbitmq:
 email.host: mail.cwlgroup.com
 email.port: 587
 email.username: info.lagosinsure-lsc@cwlgroup.com
-email.password: P@ssw0rd
-email.from: LagosDCIP <info.lagosinsure-lsc@cwlgroup.com>
+email.password: P@$$W0rd##_4
+email.from: EGMS <info.lagosinsure-lsc@cwlgroup.com>
 email.enableSsl: true
 email.smtpAuth: true
 email.replyTo: info.lagosinsure-lsc@cwlgroup.com
@@ -218,30 +218,43 @@ cip.app.url: http://41.78.157.142:8778
 spring:
   profiles: staging
   datasource:
-    url: jdbc:mysql://localhost:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
-    username: root
-    password: testtest
-
+   url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
+   username: egaming
+   password: 1HRiVL3bfJ
 rabbitmq:
   host: localhost
   port: 5672
   virtualHost: /
-  username: cipbrok
-  password: k0mpul$0ry
+  username: egms
+  password: 65?bSWyTf2
+
+---
+spring:
+    profiles: vbabxy
+    datasource:
+     url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
+     username: root
+     password: $JHKZYV@_007
+rabbitmq:
+    host: localhost
+    port: 5672
+    virtualHost: /
+    username: guest
+    password: guest
 
 
 #EMAIL
 email.host: mail.cwlgroup.com
 email.port: 587
 email.username: info.lagosinsure-lsc@cwlgroup.com
-email.password: P@ssw0rd
-email.from: 5CI <info.lagosinsure-lsc@cwlgroup.com>
+email.password: P@$$W0rd##_4
+email.from: EGMS <info.lagosinsure-lsc@cwlgroup.com>
 email.enableSsl: true
 email.smtpAuth: true
 email.replyTo: noreply@cwlgroup.com
 
 #App URL
-cip.app.url: http://41.78.157.142:8778
+cip.app.url: http://104.237.155.165:8557
 ---
 
 # ===================================================================

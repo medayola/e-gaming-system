@@ -1,7 +1,7 @@
 package com.app.base.notification.server;
 
-import com.app.base.notification.server.util.MessagingConstant;
 import com.cwg.egaming.domain.util.AppConstant;
+import com.cwg.egaming.service.config.util.MessagingConstant;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;

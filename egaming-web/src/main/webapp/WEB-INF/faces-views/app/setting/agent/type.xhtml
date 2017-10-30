@@ -40,7 +40,7 @@
 
     <ui:define name="content">
 
-        <h:form id="agentTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+        <h:form id="agentTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_AGENT_TYPE')}">
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
@@ -68,6 +68,7 @@
                             <p:dataTable id="permID" var="entity"
                                          value="#{agentTypeMB.agentTypeList}"
                                          selection="#{agentTypeMB.selectedAgentType}"
+                                         rendered="#{p:ifAllGranted('ROLE_LIST_AGENT_TYPE')}"
                                          reflow="true"
                                          rowKey="#{entity.id}"
                                          paginatorPosition="bottom"
@@ -86,12 +87,12 @@
                                 </p:column>
 
                                 <p:column headerText="Action" width="10%">
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_POLICY_TYPE')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_AGENT_TYPE')}">
                                         <span class="fa fa-pencil" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{agentTypeMB.onEditAgentTypeSelected(entity)}" event="click"
                                                 update="@form:newPanel"/>
                                     </h:commandLink>
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_POLICY_TYPE')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_AGENT_TYPE')}">
                                         <span class="fa fa-trash" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{agentTypeMB.onDeleteAgentTypeSelected(entity)}"
                                                 event="click"
@@ -105,7 +106,7 @@
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
                         <p:panel id="newPanel" header="Add/Edit Policy  Type"
-                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_AGENT_TYPE')}">
                             <div class="card card-w-title half_box">
 
                                 <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
@@ -130,7 +131,7 @@
                                     <p:commandButton id="addBtnId" actionListener="#{agentTypeMB.saveNewEntity}"
                                                      value="Add Agent Type"
                                                      icon="fa fa-plus"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_POLICY_TYPE'))}"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_AGENT_TYPE'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{agentTypeMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
@@ -139,7 +140,7 @@
                                                      actionListener="#{agentTypeMB.saveUpdatedEntity}"
                                                      value="Save Update"
                                                      icon="fa fa-pencil"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_POLICY_TYPE'))}"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_AGENT_TYPE'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{not agentTypeMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>

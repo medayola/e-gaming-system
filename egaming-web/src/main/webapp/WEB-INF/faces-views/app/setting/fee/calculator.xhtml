@@ -42,7 +42,7 @@
 
     <ui:define name="content">
 
-        <h:form id="appRoleForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
+        <h:form id="appRoleForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_FEE_CALCULATOR')}">
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
@@ -63,7 +63,7 @@
                                          reflow="true"
                                          rowKey="#{entity.id}"
                                          paginatorPosition="bottom"
-                                         rendered="#{p:ifAllGranted('ROLE_LIST_ATTACHMENT')}"
+                                         rendered="#{p:ifAllGranted('ROLE_LIST_CALCULATOR_RULES')}"
                                          paginator="true" rows="10">
 
                                 <f:facet name="header">
@@ -88,12 +88,12 @@
 
 
                                 <p:column headerText="Action" width="10%">
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_ATTACHMENT')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_CALCULATOR_RULE')}">
                                         <span class="fa fa-pencil" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{feeCalculatorMB.onEditFeeCalculatorRuleDtoSelected(entity)}"
                                                 event="click" update="@form:newPanel"/>
                                     </h:commandLink>
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_ATTACHMENT')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_CALCULATOR_RULE')}">
                                         <span class="fa fa-trash" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{feeCalculatorMB.onDeleteFeeCalculatorRuleDtoSelected(entity)}"
                                                 event="click" update="permID"/>
@@ -103,7 +103,7 @@
                         </div>
 
                         <div class="chat">
-                            <p:outputPanel id="attachPanelist" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
+                            <p:outputPanel id="attachPanelist" rendered="#{p:ifAllGranted('ROLE_MANAGE_FEE_CALCULATOR')}">
                                 <p:panel header="Fee Info for #{feeCalculatorMB.selectedFeeCalculatorRuleDto.ruleName}"
                                          style="margin: 2% 0px"
                                          rendered="#{not feeCalculatorMB.toggle}">
@@ -121,7 +121,7 @@
                                                  reflow="true"
                                                  rowKey="#{entity.id}"
                                                  paginatorPosition="bottom"
-                                                 rendered="#{p:ifAllGranted('ROLE_LIST_ATTACHMENT')}"
+                                                 rendered="#{p:ifAllGranted('ROLE_LIST_CALCULATOR_RULES')}"
                                                  paginator="true" rows="10">
 
                                         <f:facet name="header">
@@ -137,7 +137,7 @@
                                         </p:column>
 
                                         <p:column headerText="Action" width="10%">
-                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_ATTACHMENT')}">
+                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_CALCULATOR_RULE')}">
                                                 <span class="fa fa-pencil" style="margin: 0 5%;"></span>
                                                 <p:ajax listener="#{feeCalculatorMB.onEditFeeCalculatorDtoSelected(entity)}"
                                                         event="click"
@@ -145,7 +145,7 @@
                                                         />
                                             </h:commandLink>
 
-                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_ATTACHMENT')}">
+                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_CALCULATOR_RULE')}">
                                                 <span class="fa fa-trash" style="margin: 0 5%;"></span>
                                                 <p:ajax listener="#{feeCalculatorMB.onDeleteFeeCalculatorDtoSelected(entity)}"
                                                         event="click" update="@form:newFeeCalc attachPanelist"
@@ -159,7 +159,7 @@
                     </div>
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
-                        <p:outputPanel id="groupPanelId" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
+                        <p:outputPanel id="groupPanelId" rendered="#{p:ifAllGranted('ROLE_MANAGE_FEE_CALCULATOR')}">
                             <p:panel id="newPanel" header="Add/Edit Premium Calculator Rule"
                                      rendered="#{feeCalculatorMB.toggle}">
                             <div class="card card-w-title half_box">
@@ -265,7 +265,7 @@
                                     <p:commandButton id="addBtnId" actionListener="#{feeCalculatorMB.saveNewEntity}"
                                                      value="Add Rule"
                                                      icon="fa fa-plus"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_ATTACHMENT'))}"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_CALCULATOR_RULE'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{feeCalculatorMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
@@ -274,7 +274,7 @@
                                                      actionListener="#{feeCalculatorMB.saveUpdatedEntity}"
                                                      value="Save Update"
                                                      icon="fa fa-pencil"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_ATTACHMENT'))}"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_CALCULATOR_RULE'))}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{not feeCalculatorMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
@@ -289,7 +289,7 @@
                                     <p:panelGrid id="roleAttach1" columns="2"
                                                  styleClass="form-group ui-panelgrid-blank"
                                                  columnClasses="ui-md-6 ui-md-6"
-                                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_FEE_CALCULATOR')}"
                                                  layout="grid">
                                         <p:inputNumber id="amt" value="#{feeCalculatorMB.feeCalculatorDto.value}"
                                                        required="true" styleClass="form-control"
@@ -338,7 +338,7 @@
                                                          actionListener="#{feeCalculatorMB.saveFee}"
                                                          value="Add Fee"
                                                          icon="fa fa-plus"
-                                                         disabled="#{not (p:ifAllGranted('ROLE_CREATE_ATTACHMENT'))}"
+                                                         disabled="#{not (p:ifAllGranted('ROLE_CREATE_CALCULATOR_RULE'))}"
                                                          update="@form:attachPanelist @form:groupPanelId newFeeCalc"
                                                          rendered="#{feeCalculatorMB.newAndEditBtn}"
                                                          style="margin-bottom:10px;"/>
@@ -347,7 +347,7 @@
                                                          actionListener="#{feeCalculatorMB.saveUpdatedFee}"
                                                          value="Save Update"
                                                          icon="fa fa-pencil"
-                                                         disabled="#{not (p:ifAllGranted('ROLE_MODIFY_ATTACHMENT'))}"
+                                                         disabled="#{not (p:ifAllGranted('ROLE_MODIFY_CALCULATOR_RULE'))}"
                                                          update="@form:attachPanelist @form:groupPanelId newFeeCalc"
                                                          rendered="#{not feeCalculatorMB.newAndEditBtn}"
                                                          style="margin-bottom:10px;"/>
