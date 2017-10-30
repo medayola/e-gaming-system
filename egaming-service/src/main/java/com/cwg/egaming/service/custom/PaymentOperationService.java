@@ -3,7 +3,10 @@ package com.cwg.egaming.service.custom;
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.dto.*;
+import com.cwg.egaming.service.dto.model.AbstractPayloadDto;
 import com.cwg.egaming.service.dto.model.FormField;
+import com.cwg.egaming.service.dto.paydirect.PayDirectDto;
+import com.cwg.egaming.service.dto.paydirect.PayDirectResponseDto;
 import com.cwg.egaming.service.exception.*;
 
 import java.math.BigDecimal;
@@ -60,6 +63,9 @@ public interface PaymentOperationService {
 
     Optional<PaymentMethodDto> deletePaymentMethod(Optional<PaymentMethodDto> paymentMethodDto)
             throws ModelNotFoundException;
+
+//    Optional<PayDirectResponseDto> createPayment(AbstractPayloadDto abstractPayloadDto,
+//                                                 CustomUserPaymentDto customUserPaymentDto,CurrentAppUserDto currentAppUserDto) throws ModelNotFoundException;
 
 
 /**************************************************************************************/

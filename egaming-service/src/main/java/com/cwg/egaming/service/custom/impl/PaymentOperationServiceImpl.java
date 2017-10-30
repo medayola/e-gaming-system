@@ -15,6 +15,8 @@ import com.cwg.egaming.service.custom.payment.factory.PaymentProcessorServiceFac
 import com.cwg.egaming.service.dto.*;
 import com.cwg.egaming.service.dto.model.AbstractPayloadDto;
 import com.cwg.egaming.service.dto.model.FormField;
+import com.cwg.egaming.service.dto.paydirect.PayDirectDto;
+import com.cwg.egaming.service.dto.paydirect.PayDirectResponseDto;
 import com.cwg.egaming.service.dto.request.FeeCalculatorRequest;
 import com.cwg.egaming.service.exception.*;
 import com.cwg.egaming.service.gen.*;
@@ -262,6 +264,33 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         return (deletePaymentM == null) ? Optional.of(paymentMethodService.entity2DTO(paymentMethod)) :
                 Optional.empty();
     }
+
+//    @Override
+//    public Optional<PayDirectResponseDto> createPayment(AbstractPayloadDto abstractPayloadDto,
+//                                                        CustomUserPaymentDto customUserPaymentDto, CurrentAppUserDto currentAppUserDto) throws ModelNotFoundException {
+//        //step 1: get the PaymentMethod
+//       Optional<PaymentMethodDto> foundPaymentMethod= retrieveOnePaymentMethod(customUserPaymentDto.getPaymentMethodId());
+//
+//       if(!foundPaymentMethod.isPresent())
+//           throw new ModelNotFoundException("", "invalid payment method selected ");
+//
+//       //step 2: check if payment option is present
+//        Optional<PaymentOptionDto> foundPaymentOption= retrieveOnePaymentOption(customUserPaymentDto.getPaymentOptionId());
+//
+//        if(!foundPaymentOption.isPresent())
+//            throw new ModelNotFoundException("", "invalid payment option selected ");
+//
+//        //step 3: build paydriect dto
+//
+//        PayDirectDto payDirectDto= PayDirectDto.builder()
+//                .amount(abstractPayloadDto.getAmount())
+//                .clientId(foundPaymentMethod.get().getClientId())
+//                .description("payment ")
+//                .hash()
+//                .build();
+//
+//        return null;
+//    }
 
     @Override
     public Optional<PaymentOptionDto> createPaymentOption(Optional<PaymentOptionDto> paymentOptionDto, CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {

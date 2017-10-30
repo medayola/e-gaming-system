@@ -4,7 +4,7 @@
     <td class="container-padding content" align="left">
         <br>
 
-        <div class="title">Policy Purchase Notification</div>
+        <div class="title">Document  Purchase Notification</div>
         <br>
 
         <div class="body-text">
@@ -28,7 +28,7 @@
             <p/>
             <p/>
 
-            Thanks for choosing Billsnpay.
+            Thank you.
 
         <#include "../layout/signature.ftl">
 

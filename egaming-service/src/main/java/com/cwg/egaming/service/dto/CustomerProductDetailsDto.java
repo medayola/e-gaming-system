@@ -20,6 +20,7 @@ public class CustomerProductDetailsDto implements Serializable {
 
     private CustomerDetailDto customerDetails;
     private ProductDetailDto productDetails;
+    private CustomPaydirectDto customPaydirectDto;
 
     public CustomerProductDetailsDto() {
     }

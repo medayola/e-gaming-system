@@ -13,7 +13,7 @@
             <span>Dear ${headers.requesterFirstName},</span>
             <br/>
             <br/>
-            We have received your request to change the password on your DCIP account.
+            We have received your request to change the password on your EGMS account.
             <br/>
             <br/>
             <b>Password Reset Code : </b>  ${headers.passwordResetCode}
@@ -35,7 +35,7 @@
             <p/>
             <p/>
 
-            Thanks for choosing DCIP.
+            Thanks for choosing EGMS.
 
         <#include "../layout/signature.ftl">
 

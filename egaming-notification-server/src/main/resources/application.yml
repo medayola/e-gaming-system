@@ -93,7 +93,7 @@ smslive247.sendMsg.uri: http://www.smslive247.com/http/index.aspx?cmd=sendmsg&se
 
 spring:
     profiles:
-      active: production
+      active: vbabxy
     datasource:
         dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
         driverClassName: com.mysql.jdbc.Driver
@@ -170,7 +170,7 @@ rabbitmq:
 email.host: mail.cwlgroup.com
 email.port: 587
 email.username: info.lagosinsure-lsc@cwlgroup.com
-email.password: CWG2016Mailnetwork@2016##
+email.password: P@$$W0rd##_4
 email.from: EGMS <info.lagosinsure-lsc@cwlgroup.com>
 email.enableSsl: true
 email.smtpAuth: true
@@ -205,7 +205,7 @@ rabbitmq:
 email.host: mail.cwlgroup.com
 email.port: 587
 email.username: info.lagosinsure-lsc@cwlgroup.com
-email.password: P@ssw0rd
+email.password: P@$$W0rd##_4
 email.from: EGMS <info.lagosinsure-lsc@cwlgroup.com>
 email.enableSsl: true
 email.smtpAuth: true
@@ -228,12 +228,26 @@ rabbitmq:
   username: egms
   password: 65?bSWyTf2
 
+---
+spring:
+    profiles: vbabxy
+    datasource:
+     url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
+     username: root
+     password: $JHKZYV@_007
+rabbitmq:
+    host: localhost
+    port: 5672
+    virtualHost: /
+    username: guest
+    password: guest
+
 
 #EMAIL
 email.host: mail.cwlgroup.com
 email.port: 587
 email.username: info.lagosinsure-lsc@cwlgroup.com
-email.password: P@ssw0rd
+email.password: P@$$W0rd##_4
 email.from: EGMS <info.lagosinsure-lsc@cwlgroup.com>
 email.enableSsl: true
 email.smtpAuth: true

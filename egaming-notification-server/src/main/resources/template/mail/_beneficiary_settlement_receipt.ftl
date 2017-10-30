@@ -15,7 +15,7 @@
             <br/>
             <br/>
 
-            <h3>Abia Digitalized Compulsory Insurance Settlement Receipt for ${headers.settlementDate}</h3>
+            <h3>Enugu Gaming Settlement Receipt for ${headers.settlementDate}</h3>
             <br/>
             <br/>
 
