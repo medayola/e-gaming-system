@@ -13,6 +13,7 @@ import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.service.dto.CustomGroupRole;
 import com.cwg.egaming.service.dto.CustomUserDto;
 import com.cwg.egaming.service.dto.service.GenericMailDto;
+import com.cwg.egaming.service.dto.service.GenericSmsDto;
 import com.cwg.egaming.service.exception.InvalidTokenException;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.exception.UserNotFoundException;
@@ -130,39 +131,6 @@ public class UserOperationServiceImpl implements UserOperationService {
     }
 
 
-    @Override
-    public Optional<AppUser> createQuickUser(CustomUserDto customUserDto, CurrentAppUserDto currentAppUserDto)
-            throws ModelAlreadyExistException {
-        if(customUserDto == null) return Optional.empty();
-
-        String searchValue = (customUserDto.getAppUser().getEmail() != null
-                && !customUserDto.getAppUser().getEmail().isEmpty())?customUserDto.getAppUser().getEmail():
-                customUserDto.getAppUserDetail().getPhoneNumber();
-        // Check for the user existence
-        Optional<AppUser> appUser = utilOperationService.verifyEntityExistence(searchValue, AppConstant.EntityType.USER_EMAIL_OR_PHONE);
-
-        if(appUser.isPresent()) return appUser;
-
-        Optional<CustomUserDto> customUserDto1;
-        try {
-            // Create a new user
-            AppUserType aut = appUserTypeService.findByID(AppConstant.UserType.DEFAULT_USER);
-            AppGroup ag = appGroupService.findByID(AppConstant.Group.DEFAULT);
-            List<AppGroup> appGroups = new ArrayList<>();
-            appGroups.add(ag);
-            //
-            customUserDto.setSelectedAppUserType(appUserTypeService.entity2DTO(aut));
-            customUserDto.setSelectedAppGroupList((List<AppGroupDto>) appGroupService.entities2DTOs(appGroups));
-
-            customUserDto1 = createNewUser(customUserDto, currentAppUserDto);
-        }catch (Exception ex) {
-            LOGGER.error("Error creating quick user {}", ex.getLocalizedMessage());
-            return Optional.empty();
-        }
-        return customUserDto1.isPresent()?Optional.of(appUserService.dto2Entity(customUserDto1.get().getAppUser()))
-                :Optional.empty();
-    }
-
 
     @Override
     public Optional<CustomUserDto> modifyUser(CustomUserDto customUserDto,
@@ -264,26 +232,6 @@ public class UserOperationServiceImpl implements UserOperationService {
         return Optional.of(userDto);
     }
 
-    @Override
-    public Optional<CustomUserDto> retrieveOneAppUserByEmailOrPhone(String uniqueId) {
-        if(uniqueId == null || uniqueId.isEmpty()) return Optional.empty();
-
-        Optional<AppUser> appUser;
-
-        try {
-            appUser = utilOperationService.verifyEntityExistence(uniqueId, AppConstant.EntityType.USER_EMAIL_OR_PHONE);
-        } catch (ModelAlreadyExistException e) {
-            LOGGER.error("*** Could not verify User supplied details ***");
-            return Optional.empty();
-        }
-
-        if(!appUser.isPresent()) return Optional.empty();
-
-        // BUILD CUSTOM USER DTO
-        CustomUserDto userDto = convertToCustomUserDto(appUser.get());
-
-        return Optional.of(userDto);
-    }
 
     @Override
     public Optional<List<CustomUserDto>> retrieveAllAppUser() {
