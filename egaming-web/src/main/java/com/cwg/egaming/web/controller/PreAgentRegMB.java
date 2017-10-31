@@ -367,6 +367,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                 .customerEmail(entity.getEmail())
                 .customerName(entity.getProfileName())
                 .customerPhone(entity.getPhoneNumber())
+                .customerAddress(entity.getAddress())
                 .build();
 
         ProductDetailDto productDetailDto= ProductDetailDto.builder()

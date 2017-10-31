@@ -105,17 +105,20 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
            LOGGER.info("*** Initializing New Payment Object *** {}", selectedPaymentOptionDto);
 
            try {
-               Optional<Map<String, List<FormField>>> objectMap = paymentOperationService
-                       .processPaymentViaPaymentProcessor(customerProductDetailsDto,
-                               selectedPaymentOptionDto, getCurrentAppUserDTO());
+//               Optional<Map<String, List<FormField>>> objectMap = paymentOperationService
+//                       .processPaymentViaPaymentProcessor(customerProductDetailsDto,
+//                               selectedPaymentOptionDto, getCurrentAppUserDTO());
+               Optional<ResponseStatusDto> responseStatusDto = paymentOperationService
+                       .processPaymentViaPaymentProcessor(customerProductDetailsDto,selectedPaymentOptionDto,
+                               0,getCurrentAppUserDTO());
                //LOGGER.info(" am here {} ", getCurrentAppUserDTO());
-               if(!objectMap.isPresent()) {
+               if(!responseStatusDto.isPresent()) {
                    addErrorMessage("The Selected Payment Processing Channel could not complete the transaction");
                    return;
                }
-               LOGGER.info("Found objectMap {}", objectMap);
-               addToSession(getCurrentSession(), objectMap);
-               redirect(PUBLIC_PAYMENT_PROCESSOR);
+               LOGGER.info("Found objectMap {}", responseStatusDto.get());
+               addToSession(getCurrentSession(), responseStatusDto.get());
+               redirect("/pay/payment-receipt?transactionId=" + responseStatusDto.get().getPayDirectResponseDto().getResponseEntity().getBody().getServiceNumber());
            } catch (InvalidPaymentProcessorException e) {
                e.printStackTrace();
                addErrorMessage("The Chosen Payment Processor Service is currently unavailable");

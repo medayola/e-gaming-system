@@ -21,6 +21,7 @@ import com.cwg.egaming.service.dto.paydirect.PayDirectResponseDto;
 import com.cwg.egaming.service.dto.request.FeeCalculatorRequest;
 import com.cwg.egaming.service.exception.*;
 import com.cwg.egaming.service.gen.*;
+import com.google.gson.Gson;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -67,6 +68,9 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     CartService cartService;
     @Autowired
     CartLineItemService cartLineItemService;
+
+    @Autowired
+    Gson gson;
     @Autowired
     FeeCalculatorOperationService feeCalculatorOperationService;
     //-----------------------------------------------------------------------//
@@ -578,12 +582,6 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                            // + "?tn=" + EncDec.INSTANCE.encryptAndEncode(trans_id + ":" + amount))
                     .build();
 
-            LOGGER.info("payload generated {} ", abstractPayloadDto);
-            // Build the complete payload here
-            ResponseStatusDto responseStatusDto = paydirectPaymentProcessorStrategy
-                    .getTransactionStatus(abstractPayloadDto);
-
-
             PaymentInvoice paymentInvoice = PaymentInvoice.builder()
                     .billTransactionRef(customerProductDetailsDto.getProductDetails().getProductId()) // This will be gotten from the Bill Reference passed
                     .paymentOption(paymentOption)
@@ -592,9 +590,25 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                     .paymentStatus(paymentStatusService.findByID(AppConstant.PaymentStatus.NOT_PAID))
                     .build();
 
-            // Save the SwitchBillPayment - I'm coming back
-            return (paymentInvoiceService.saveNew(paymentInvoice, currentAppUserDto) != null) ?
-                    Optional.of(responseStatusDto) : Optional.empty();
+           PaymentInvoice paymentInvoice1= paymentInvoiceService.saveNew(paymentInvoice, currentAppUserDto);
+
+            LOGGER.info("payload generated {} ", abstractPayloadDto);
+            // Build the complete payload here
+
+            if(paymentInvoice1 !=null){
+                ResponseStatusDto responseStatusDto = paydirectPaymentProcessorStrategy
+                        .getTransactionStatus(abstractPayloadDto);
+
+                LOGGER.info(" response status dto {} ", responseStatusDto.getPayDirectResponseDto());
+
+                if(responseStatusDto != null){
+                    paymentInvoice1.setSwitchResponse(gson.toJson(responseStatusDto.getPayDirectResponseDto()));
+
+                    return (paymentInvoiceService.saveUpdate(paymentInvoice1, currentAppUserDto) != null) ?
+                            Optional.of(responseStatusDto) : Optional.empty();
+                }
+
+            }
 
         }catch (Exception ex){
             LOGGER.debug("Failed Transaction {}", ex.getMessage());
@@ -624,9 +638,12 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     public Optional<PaymentInvoiceDto> findOnePaymentInvoiceById(String invoiceId) {
         if(invoiceId == null) return Optional.empty();
 
-        PaymentInvoice paymentInvoice = paymentInvoiceService.findByID(invoiceId);
-        return (paymentInvoice != null)?
-                Optional.of(paymentInvoiceService.entity2DTO(paymentInvoice)):Optional.empty();
+      //  PaymentInvoice paymentInvoice = paymentInvoiceService.findByID(invoiceId);
+
+        Optional<PaymentInvoice> paymentInvoice = paymentInvoiceService.getRepository().findBySwitchTransactionId(invoiceId);
+
+        return (paymentInvoice.isPresent())?
+                Optional.of(paymentInvoiceService.entity2DTO(paymentInvoice.get())):Optional.empty();
     }
 
     @Override

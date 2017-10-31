@@ -366,7 +366,10 @@ public class AgentOperationServiceImpl implements AgentOperationService {
                 // Create User Account if not exist
                 if(!regOptional.isPresent()) createUserAccount(savedPreAgentReg, applicationFormDto1, currentAppUserDto);
 
-                return (applicationFormDto1.isPresent())?Optional.of(preAgentRegService.entity2DTO(savedPreAgentReg))
+                PreAgentRegDto preAgentRegDto1 = preAgentRegService.entity2DTO(savedPreAgentReg);
+                preAgentRegDto1.setId(applicationFormDto1.get().getId());
+
+                return (applicationFormDto1.isPresent())?Optional.of(preAgentRegDto1)
                         :Optional.of(preAgentRegService.entity2DTO(savedPreAgentReg));
             }
         } catch (Exception e) {
