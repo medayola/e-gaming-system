@@ -37,6 +37,8 @@ public class GenericSmsDto implements Serializable {
 	@NotEmpty
 	private String countryId;
 
+	private Object extraObject;
+
 	public GenericSmsDto() {
 	}
 

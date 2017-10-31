@@ -13,6 +13,7 @@ import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.service.dto.CustomGroupRole;
 import com.cwg.egaming.service.dto.CustomUserDto;
 import com.cwg.egaming.service.dto.service.GenericMailDto;
+import com.cwg.egaming.service.dto.service.GenericSmsDto;
 import com.cwg.egaming.service.exception.InvalidTokenException;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.exception.UserNotFoundException;
@@ -90,6 +91,7 @@ public class UserOperationServiceImpl implements UserOperationService {
                 String password= appUser.getPassword();
                 String token = (password == null || password.isEmpty())?UUID.randomUUID().toString():"";
                 LOGGER.info("Password ................{} ", password);
+                LOGGER.info("UserType Created {}\nApp Group {} ", appUserType, appGroupList);
                 // Hash the password
                 appUser.setPassword((password != null)?passwordEncoder.encode(appUser.getPassword()):"");
                 appUser.setManagedBy((currentAppUserDto != null)?currentAppUserDto.getCurrentUserId():null);
@@ -101,20 +103,21 @@ public class UserOperationServiceImpl implements UserOperationService {
                 Optional<AppUser> entity = saveNewUserAccountWithGroupPermission(appUser,
                         appUserDetail, appUserType, appGroupList, currentAppUserDto);
 
+                LOGGER.info("Is Appuser {}", entity.isPresent());
                 if(!entity.isPresent())
                     return Optional.empty();
 
                 // Send User Notification
-                sendUserAccountNotification(
+                /*sendUserAccountNotification(
                         AppConstant.UserAccountManagementNotificationType.FIRST_TIME_LOGIN.getUserAccountType(),
                         appUserDetail.getFirstName()+" "+appUserDetail.getLastName(), entity.get(),
-                        token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);
+                        token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);*/
 
                 //send sms Notification
-                /*sendUserAccountNotification(
+                sendUserAccountSMSNotification(
                     AppConstant.UserAccountManagementNotificationType.FIRST_TIME_LOGIN.getUserAccountType(),
-                    appUserDetail.getFirstName()+" "+appUserDetail.getLastName(), entity.get(),
-                    token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);*/
+                    appUserDetail.getFirstName(), entity.get(),
+                    token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);
 
                 //Passing Parameters for Notification
                 return Optional.of(CustomUserDto.builder().appUser(appUserService.entity2DTO(entity.get())).build());
@@ -947,35 +950,35 @@ public class UserOperationServiceImpl implements UserOperationService {
         }
     }
 
-    /*private void sendUserAccountNotification(String subject, String body, AppUser appUser, String token,
+    private void sendUserAccountSMSNotification(String subject, String body, AppUser appUser, String token,
                                              AppConstant.NotificationTemplateType notificationTemplateType) {
         List<String> recipientList = new ArrayList<>();
         Map<String, String> optionalData = new HashMap<>();
-        recipientList.add(appUser.getEmail());
+        AppUserDetail appUserDetail = Optional.ofNullable(appUser.getAppUserDetail()).isPresent()?
+                appUser.getAppUserDetail():appUserDetailService.findByID(appUser.getId());
+        LOGGER.info("appUser {}, appUserDetails {}", appUser, appUserDetail);
 
-
-        optionalData.put("firstName", body);
-        optionalData.put("userName", appUser.getEmail());
+        recipientList.add(appUserDetail.getPhoneNumber());
         optionalData.put("token", token);
 
-        GenericMailDto genericMailDto = GenericMailDto.builder()
-                .countryId(AppConstant.CountryConstant.NIGERIA)
-                .emailBody(body)
-                .emailRecipients(recipientList)
-                .emailSubject(subject)
-                .extraObject(optionalData)
+        GenericSmsDto genericSmsDto
+                = GenericSmsDto.builder()
                 .messageId(UUID.randomUUID().toString())
-                .notificationTemplateType(notificationTemplateType)
+                .message(body)
+                .messageRecipientNo(recipientList)
+                .countryId(AppConstant.CountryConstant.NIGERIA)
+                .extraObject(optionalData)
                 .build();
 
+
         try {
-            notificationService.sendMail(genericMailDto);
+            LOGGER.info("Sending the user credentials via SMS");
+            notificationService.sendSms(genericSmsDto);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
     }
 
-    */
 
     private ZonedDateTime getDateInDays(int days) {
         ZonedDateTime today = ZonedDateTime.now();

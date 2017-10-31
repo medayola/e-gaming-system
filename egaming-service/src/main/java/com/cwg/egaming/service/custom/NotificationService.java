@@ -1,6 +1,7 @@
 package com.cwg.egaming.service.custom;
 
 import com.cwg.egaming.service.dto.service.GenericMailDto;
+import com.cwg.egaming.service.dto.service.GenericSmsDto;
 
 import java.util.ArrayList;
 import java.util.Map;
@@ -16,4 +17,6 @@ public interface NotificationService {
 
     void sendMail(GenericMailDto genericMailDto) throws InterruptedException;
     void sendMail(ArrayList<GenericMailDto> genericMailDto) throws InterruptedException;
+
+    void sendSms(GenericSmsDto genericSmsDto) throws InterruptedException;
 }

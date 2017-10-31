@@ -44,6 +44,8 @@ public class GenericSmsDto implements Serializable {
 	@JsonIgnore
 	private DeliverSmsStrategy deliverSmsStrategy;
 
+	private Object extraObject;
+
 	public GenericSmsDto() {
 	}
 
