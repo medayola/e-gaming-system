@@ -75,6 +75,13 @@ public class SmsProcessor {
 //                genericSmsDto.sendMessage(deliverSmsByTwilioStrategy);
 //                LOGGER.info("finished sending sms using twilio ");
 		}*/
+
+
+				LOGGER.info("about sending sms using sms - live");
+				genericSmsDto.sendMessage(deliverSmsBySmsLive247Strategy);
+				LOGGER.info("finished sending sms using sms - live");
+
+
 	}
 
 

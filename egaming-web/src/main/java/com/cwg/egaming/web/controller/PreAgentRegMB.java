@@ -164,6 +164,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                         .companyLogo(defaultCompanyLogo)
                         .bankId(getDefaultBank())
                         .email(appUserDto.getEmail())
+                        .phoneNumber(appUserDto.getEmail())
                         .build();
 
                 boardMembers = new ArrayList<>();
