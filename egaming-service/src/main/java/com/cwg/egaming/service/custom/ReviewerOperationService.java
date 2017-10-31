@@ -19,4 +19,9 @@ public interface ReviewerOperationService {
 
     Optional<ApplicationFormDto> saveApplicationFormReview(ApplicationFormDto applicationFormDto, int reviewCode
             , String reviewerComment, String filePath, CurrentAppUserDto currentAppUserDto) throws Exception;
+
+    Optional<PreAgentRegDto> autoCreateAgent(PreAgentRegDto preAgentRegDto, int reviewCode
+            , String reviewerComment, String filePath, CurrentAppUserDto currentAppUserDto) throws Exception;
+
+
 }

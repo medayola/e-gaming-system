@@ -27,6 +27,10 @@ public interface PreAgentRegRepository extends JpaRepository<PreAgentReg, String
             "where p.profileName like concat('%',?1,'%') or p.rcNo like concat('%',?1,'%') ")
     Optional<List<PreAgentReg>> searchForEntityList(final String queryValue);
 
+    @Query("select p from PreAgentReg p " +
+            "where p.email = ?1 or p.phoneNumber = ?1")
+    Optional<PreAgentReg> findPreAgentRegByEmailOrPhoneNumber(final String queryValue);
+
     Optional<List<PreAgentReg>>  findPreAgentRegByAgentRegStatus(AgentRegStatus agentRegStatus);
 
     Optional<PreAgentReg>  findPreAgentRegByEmail(String searchEntry);

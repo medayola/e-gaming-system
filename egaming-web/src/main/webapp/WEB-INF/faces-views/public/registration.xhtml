@@ -129,6 +129,8 @@
                                     <ui:repeat value="#{policyTypeMB.policyTypeList}" var="entity">
                                         <li> <a href="/ss/registration?t=#{policyTypeMB.encodeId(entity.id)}"> #{entity.name}</a> </li>
                                     </ui:repeat>
+                                    <!--<li> <a href="/ss/registration?t=8BA8785B_848D"> Proprietor</a> </li>
+                                    <li> <a href="/ss/registration?t=8F794BCC_339F"> Agent</a> </li>-->
                                 </ul>
                             </li>
                             <li><a href="http://104.237.155.165/news/"> NEWS </a> </li>
@@ -474,7 +476,7 @@
                                                 </p:panelGrid>
                                             </p:panel>
                                         </p:tab>
-                                        <p:tab title="Application Form" >
+                                        <p:tab title="#{policyCartMB.customFormDto.policyTypeDto.name}" >
                                             <p:panel id="appFormId"  header="Application Form" style="margin-top: 1%; overflow: hidden">
                                                 <div class="ui-g-12" style="border-bottom: solid 1px #cccccc">
                                                     <h1>

@@ -98,24 +98,6 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
         return Optional.empty();
     }
 
-    private boolean updateApplicationFormUser(ApplicationForm applicationForm, Optional<CustomUserDto> customUserDto,
-                                              CurrentAppUserDto currentAppUserDto) {
-        LOGGER.info("*** About Retrieving Associated Application Form Holder ***");
-        Optional<DocumentHolder> documentHolder
-                = documentOperationService.createOrRetrieveDocumentHolder(customUserDto, currentAppUserDto);
-        applicationForm.setDocumentHolder(documentHolder.isPresent()?documentHolder.get():null);
-
-        try {
-            LOGGER.info("*** Saving updated application document holder for {} ***", applicationForm.getDocumentTypeName());
-            ApplicationForm updatedApplicationForm = applicationFormService.saveUpdate(applicationForm, currentAppUserDto);
-            LOGGER.info("*** Finished updating application document holder  for {} ***", applicationForm.getDocumentTypeName());
-            return (updatedApplicationForm != null);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return false;
-    }
-
     @Override
     public Optional<ApplicationFormDto> saveApplicationFormReview(ApplicationFormDto applicationFormDto,
                                                                   int reviewCode, String reviewerComment,
@@ -151,6 +133,59 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
 
         return Optional.empty();
     }
+
+    @Override
+    public Optional<PreAgentRegDto> autoCreateAgent(PreAgentRegDto preAgentRegDto,
+                                                    int reviewCode,
+                                                    String reviewerComment,
+                                                    String filePath,
+                                                    CurrentAppUserDto currentAppUserDto) throws Exception {
+        if(!Optional.ofNullable(preAgentRegDto).isPresent() || !Optional.ofNullable(reviewerComment).isPresent())
+            return Optional.empty();
+
+        // Obtain the registration status
+        Optional<AgentRegStatus> agentRegStatus = getNewAgentRegStatus(preAgentRegDto, reviewCode);
+
+        // Update the Agent registration status
+        Optional<PreAgentReg> preAgentReg = updateAgentRegistrationStatus(preAgentRegDto,
+                agentRegStatus,
+                currentAppUserDto);
+
+        if(preAgentReg.isPresent()) {
+
+            Optional<CustomUserDto> customUserDto = createNewUserAccountForAgent(preAgentReg.get(),
+                    Comment.builder().comment(reviewerComment).build(),
+                    agentRegStatus.get().getStatusCode(),
+                    currentAppUserDto);
+
+            deleteUserTemFolder(filePath);
+            if(!customUserDto.isPresent())
+                throw new Exception("The New User Account could not be Created!");
+
+            return Optional.of(preAgentRegService.entity2DTO(preAgentReg.get()));
+        }
+
+        return Optional.empty();
+    }
+
+    private boolean updateApplicationFormUser(ApplicationForm applicationForm, Optional<CustomUserDto> customUserDto,
+                                              CurrentAppUserDto currentAppUserDto) {
+        LOGGER.info("*** About Retrieving Associated Application Form Holder ***");
+        Optional<DocumentHolder> documentHolder
+                = documentOperationService.createOrRetrieveDocumentHolder(customUserDto, currentAppUserDto);
+        applicationForm.setDocumentHolder(documentHolder.isPresent()?documentHolder.get():null);
+
+        try {
+            LOGGER.info("*** Saving updated application document holder for {} ***", applicationForm.getDocumentTypeName());
+            ApplicationForm updatedApplicationForm = applicationFormService.saveUpdate(applicationForm, currentAppUserDto);
+            LOGGER.info("*** Finished updating application document holder  for {} ***", applicationForm.getDocumentTypeName());
+            return (updatedApplicationForm != null);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
 
     private void deleteUserTemFolder(String filePath) {
         if(filePath == null)
@@ -294,7 +329,8 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
         if(regStatus == AppConstant.RegistrationStatus.APPROVE) {
             // Build the UserDto Objects
             AppUserDto appUserDto = AppUserDto.builder()
-                    .email(updatedPreAgentReg.getEmail())
+                    .email((updatedPreAgentReg.getEmail() != null)?updatedPreAgentReg.getEmail()
+                            :updatedPreAgentReg.getPhoneNumber()+"@"+"mail.com")
                     .build();
 
             AppUserDetailDto appUserDetailDto = AppUserDetailDto.builder()
@@ -401,4 +437,6 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
             e.printStackTrace();
         }
     }
+
+
 }

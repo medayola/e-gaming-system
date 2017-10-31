@@ -78,6 +78,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private Map<String, Object> agentTypeMap;
     @Getter@Setter private String bankId;
     @Getter@Setter private String policyId;
+    @Getter@Setter private String policyName;
     @Getter@Setter private String companyTypeId;
     @Getter@Setter private String agentTypeId;
 
