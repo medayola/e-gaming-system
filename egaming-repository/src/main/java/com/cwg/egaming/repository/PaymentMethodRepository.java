@@ -22,5 +22,8 @@ public interface PaymentMethodRepository extends JpaRepository<PaymentMethod, St
     Optional <PaymentMethod> findAllPaymentMethod(final String queryValue);
 
 
+    Optional<PaymentMethod> findByClientId( final String clientId);
+
+
 
 } 

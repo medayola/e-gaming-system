@@ -173,11 +173,11 @@
                                                                     style="width: 75px; height: 75px; border-radius: 5px; border-color: #CECECE"/>
                                                 </div>
                                                 <div style="float: left; margin-left: 1%; width: 68%;">
-                                                    Enter your email<br /><br />
+                                                    Enter your phone number<br /><br />
                                                     <p:inputText id="regEmail"
-                                                                 placeholder="Please enter your email"
+                                                                 placeholder="Enter your Phone Number"
                                                                  required="true"
-                                                                 requiredMessage="Please enter your email"
+                                                                 requiredMessage="Please enter your Phone Number/Email"
                                                                  value="#{preAgentRegMB.appUserDto.email}" />
                                                     <br />
                                                     <p:commandButton value=" Send "
@@ -390,7 +390,7 @@
                                                 <p:captcha label="Captcha" requiredMessage="Please click on the box to revalidate your entry"/>
                                             </p:panel>
                                         </p:tab>
-                                        <p:tab title="Address" >
+                                        <p:tab title="Contact" >
                                             <p:panel id="contactId" header="Contact Details" >
                                                 <p style="margin: 2% 0px ">
                                                     Enter your contact details and <i>Click Next</i> to proceed.<br />
@@ -406,11 +406,12 @@
                                                                  requiredMessage="Address is required"
                                                                  value="#{preAgentRegMB.preAgentRegDto.address}"  />
 
-                                                    <p:outputLabel value="Business Email" for="email" />
+                                                    <p:outputLabel value="Business Email" for="email" rendered="false" />
                                                     <p:inputText id="email" size="40"  required="true"
                                                                  requiredMessage="Email is required"
                                                                  value="#{preAgentRegMB.preAgentRegDto.email}"
                                                                  readonly="true"
+                                                                 rendered="false"
                                                                  validatorMessage="Invalid Email address"
                                                                  placeholder="abcbusiness@yahoo.com">
                                                         <f:validateRegex
@@ -421,6 +422,7 @@
                                                     <p:inputText id="phone" size="40"  required="true"
                                                                  requiredMessage="Mobile/Phone is required"
                                                                  value="#{preAgentRegMB.preAgentRegDto.phoneNumber}"
+                                                                 readonly="true"
                                                                  validatorMessage="Invalid Phone Number"
                                                                  placeholder="08010010090">
                                                         <f:validateRegex pattern="^0[7-9][0-4]\d{8}$"/>

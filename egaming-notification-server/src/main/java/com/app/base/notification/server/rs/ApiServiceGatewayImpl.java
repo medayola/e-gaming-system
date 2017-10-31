@@ -3,10 +3,10 @@ package com.app.base.notification.server.rs;
 import com.app.base.notification.server.dto.GenericMailDto;
 import com.app.base.notification.server.dto.GenericSmsDto;
 import com.cwg.egaming.service.util.ApiUtil;
-
 import org.apache.camel.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 
 import javax.inject.Inject;
@@ -16,13 +16,9 @@ import javax.ws.rs.Consumes;
 import javax.ws.rs.Produces;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Map;
 
-import static com.app.base.notification.server.util.MessagingConstant.*;
 import static com.cwg.egaming.service.config.util.MessagingConstant.*;
-import static com.cwg.egaming.service.config.util.MessagingConstant.GENERIC_EMAIL_DIRECT_ENDPOINT;
-import static com.cwg.egaming.service.config.util.MessagingConstant.GENERIC_MULTI_EMAIL_DIRECT_ENDPOINT;
-import static com.cwg.egaming.service.config.util.MessagingConstant.GENERIC_NOTIFICATON_DIRECT_ENDPOINT;
-import static com.cwg.egaming.service.config.util.MessagingConstant.GENERIC_SMS_DIRECT_ENDPOINT;
 import static javax.ws.rs.core.MediaType.APPLICATION_JSON;
 import static org.springframework.http.HttpStatus.OK;
 
@@ -52,8 +48,15 @@ public class ApiServiceGatewayImpl extends ApiBaseController implements ApiServi
 	@Produce(uri = GENERIC_NOTIFICATON_DIRECT_ENDPOINT)
 	ProducerTemplate sendGenericNotificationProducerTemplate;
 
+	@Produce(uri = GENERIC_SMS_DIRECT_ENDPOINT)
+	ProducerTemplate sendGenericSmsAlertProducerTemplate;
+
+
 	@Inject
 	private ApiUtil apiUtil;
+
+	@Value("${cip.app.url}")
+	private String mainAppUrl;
 
 
 	@RequestMapping("/greet")
@@ -283,6 +286,39 @@ public class ApiServiceGatewayImpl extends ApiBaseController implements ApiServi
 
 		return genericSmsDto;
 	}
+
+	@RequestMapping(method = RequestMethod.POST, value = "/sendGenericSmsDto")
+	@ResponseStatus(OK)
+	public String sendGenericSmsDto(@Valid @RequestBody final GenericSmsDto genericSmsDto) {
+
+		LOGGER.info("messageId:{}, sendTo:{},  countryId:{},  message:{}"
+				, genericSmsDto.getMessageId()
+				, genericSmsDto.getMessageRecipientNo()
+				, genericSmsDto.getCountryId()
+				, genericSmsDto.getMessage());
+
+		Map<String, Object> extraDetails = (Map<String, Object>) genericSmsDto.getExtraObject();
+		String message = "Dear " + genericSmsDto.getMessage() + ", A user account has been created for you. " +
+				"Please follow the link to activate your account " + mainAppUrl + "/ss/complete-registration?token=" +
+				extraDetails.get("token") + " Thank You!";
+
+		genericSmsDto.setMessageId("EGMS");
+		genericSmsDto.setMessage(message);
+
+		sendGenericSmsAlertProducerTemplate.send(new Processor() {
+							public void process(Exchange exchange) throws Exception {
+								exchange.setPattern(ExchangePattern.InOnly);
+								Message inMessage = exchange.getIn();
+
+								inMessage.setBody(genericSmsDto);
+								LOGGER.debug("### I have finished sending the msg ###");
+							}
+						});
+
+		return "ok";
+	}
+
+
 
 	@RequestMapping(method = RequestMethod.GET, value = "/genericMailDto")
 	@ResponseStatus(OK)

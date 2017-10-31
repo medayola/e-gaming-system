@@ -97,6 +97,13 @@ public interface PaymentOperationService {
                                                                              CurrentAppUserDto currentAppUserDto)
             throws InvalidPaymentProcessorException;
 
+    Optional<ResponseStatusDto> processPaymentViaPaymentProcessor(CustomerProductDetailsDto customerProductDetailsDto,
+                                                                             PaymentOptionDto selectedPaymentOptionDto,
+                                                                             int authCode,
+                                                                             CurrentAppUserDto currentAppUserDto)
+            throws InvalidPaymentProcessorException;
+
+
 
     Optional<CustomPaymentDto> retrieveUserDetails(Optional<CustomPaymentDto> customPaymentDto)
     throws  ModelNotFoundException;

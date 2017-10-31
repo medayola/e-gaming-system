@@ -19,7 +19,7 @@ public abstract class AbstractApplicationTest {
     @Autowired AgentRegStatusService agentRegStatusService;
     @Autowired ApplicationFormService applicationFormService;
     @Autowired Context context;
-    @Autowired WorkflowActivity workflowActivity;
+//    @Autowired WorkflowActivity workflowActivity;
     @Autowired PaymentService paymentService;
     @Autowired SettlementAndSplittingOperationService splittingOperationService;
 

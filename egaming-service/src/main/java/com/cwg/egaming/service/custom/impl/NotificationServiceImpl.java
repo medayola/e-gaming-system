@@ -2,6 +2,7 @@ package com.cwg.egaming.service.custom.impl;
 
 import com.cwg.egaming.service.custom.NotificationService;
 import com.cwg.egaming.service.dto.service.GenericMailDto;
+import com.cwg.egaming.service.dto.service.GenericSmsDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -75,5 +76,27 @@ public class NotificationServiceImpl implements NotificationService {
         sendMail(url, genericMailDto);
 
         return;
+    }
+
+    @Async
+    @Override
+    public void sendSms(GenericSmsDto genericSmsDto) throws InterruptedException {
+        LOGGER.info("About Sending SMS {}", genericSmsDto);
+
+        String url = String.format(notificationServiceUrl + "/api/v1/route-manager/sendGenericSmsDto");
+
+        sendSms(url, genericSmsDto);
+
+        return;
+    }
+
+    private void sendSms(String url, Object request) {
+        try {
+            LOGGER.debug("About Sending SMS to URL {}", url);
+            String status = restTemplate.postForObject(url, request, String.class);
+            LOGGER.debug("Status of sending sms message is {} ", status);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
