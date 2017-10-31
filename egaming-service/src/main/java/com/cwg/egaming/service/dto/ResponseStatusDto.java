@@ -1,5 +1,6 @@
 package com.cwg.egaming.service.dto;
 
+import com.cwg.egaming.service.dto.paydirect.PayDirectResponseDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,6 +21,7 @@ public class ResponseStatusDto implements Serializable {
     private String responseDescription;
     private String fullResponseFromPaymentProcessor;
     private boolean responseCodeFlag;
+    private PayDirectResponseDto payDirectResponseDto;
 
     public ResponseStatusDto() {
     }
@@ -31,6 +33,7 @@ public class ResponseStatusDto implements Serializable {
                 ", responseDescription='" + responseDescription + '\'' +
                 ", fullResponseFromPaymentProcessor='" + fullResponseFromPaymentProcessor + '\'' +
                 ", responseCodeFlag=" + responseCodeFlag +
+                ", payDirectResponseDto=" + payDirectResponseDto +
                 '}';
     }
 }

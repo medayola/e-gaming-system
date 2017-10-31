@@ -9,6 +9,7 @@ import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.FeeCalculatorOperationService;
 import com.cwg.egaming.service.custom.PaymentOperationService;
 import com.cwg.egaming.service.custom.UtilOperationService;
+import com.cwg.egaming.service.custom.impl.payment.PaydirectPaymentProcessorStrategy;
 import com.cwg.egaming.service.custom.payment.PaymentProcessorPayLoadBuilder;
 import com.cwg.egaming.service.custom.payment.factory.FeeCalculationServiceFactory;
 import com.cwg.egaming.service.custom.payment.factory.PaymentProcessorServiceFactory;
@@ -25,6 +26,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.inject.Inject;
 import java.math.BigDecimal;
 import java.time.ZonedDateTime;
 import java.util.*;
@@ -53,6 +55,9 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     PaymentService paymentService;
     @Autowired
     UtilOperationService utilOperationService;
+
+    @Inject
+    PaydirectPaymentProcessorStrategy paydirectPaymentProcessorStrategy;
     @Autowired
     PaymentProcessorPayLoadBuilder paymentProcessorPayLoadBuilder;
     @Autowired
@@ -265,32 +270,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                 Optional.empty();
     }
 
-//    @Override
-//    public Optional<PayDirectResponseDto> createPayment(AbstractPayloadDto abstractPayloadDto,
-//                                                        CustomUserPaymentDto customUserPaymentDto, CurrentAppUserDto currentAppUserDto) throws ModelNotFoundException {
-//        //step 1: get the PaymentMethod
-//       Optional<PaymentMethodDto> foundPaymentMethod= retrieveOnePaymentMethod(customUserPaymentDto.getPaymentMethodId());
-//
-//       if(!foundPaymentMethod.isPresent())
-//           throw new ModelNotFoundException("", "invalid payment method selected ");
-//
-//       //step 2: check if payment option is present
-//        Optional<PaymentOptionDto> foundPaymentOption= retrieveOnePaymentOption(customUserPaymentDto.getPaymentOptionId());
-//
-//        if(!foundPaymentOption.isPresent())
-//            throw new ModelNotFoundException("", "invalid payment option selected ");
-//
-//        //step 3: build paydriect dto
-//
-//        PayDirectDto payDirectDto= PayDirectDto.builder()
-//                .amount(abstractPayloadDto.getAmount())
-//                .clientId(foundPaymentMethod.get().getClientId())
-//                .description("payment ")
-//                .hash()
-//                .build();
-//
-//        return null;
-//    }
+
 
     @Override
     public Optional<PaymentOptionDto> createPaymentOption(Optional<PaymentOptionDto> paymentOptionDto, CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
@@ -536,6 +516,85 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
             // Save the SwitchBillPayment - I'm coming back
             return (paymentInvoiceService.saveNew(paymentInvoice, currentAppUserDto) != null) ?
                     Optional.of(urlAndFieldsMap) : Optional.empty();
+
+        }catch (Exception ex){
+            LOGGER.debug("Failed Transaction {}", ex.getMessage());
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public Optional<ResponseStatusDto> processPaymentViaPaymentProcessor(CustomerProductDetailsDto customerProductDetailsDto,
+                                                                         PaymentOptionDto selectedPaymentOptionDto,
+                                                                         int authCode, CurrentAppUserDto currentAppUserDto)
+            throws InvalidPaymentProcessorException {
+
+
+        LOGGER.info(" am here {} ", currentAppUserDto);
+
+        if(customerProductDetailsDto == null || selectedPaymentOptionDto == null ) return Optional.empty();
+        LOGGER.info("Name {} ", customerProductDetailsDto.getCustomerDetails().getCustomerName());
+        LOGGER.info("Email{}", customerProductDetailsDto.getCustomerDetails().getCustomerEmail());
+        LOGGER.info("Payment Name {} ", selectedPaymentOptionDto.getName());
+
+        // Generate the transaction ID
+        String trans_id = utilOperationService.generateReferenceNumber(1);
+        PaymentOption paymentOption = paymentOptionService.dto2Entity(selectedPaymentOptionDto);
+        if(paymentOption == null) return Optional.empty();
+
+        LOGGER.info("*************Am here ***************");
+
+        try {
+            PaymentMethod paymentMethod = paymentOption.getPaymentMethod();
+            String transName = paymentMethod.getSwitchTransactionResponseFieldName();
+
+            BigDecimal amount = customerProductDetailsDto.getProductDetails().getProductPrice();
+            LOGGER.info("total amount is {} ", amount);
+
+            String paymentProcName = paymentMethod.getName();
+            LOGGER.info("Payment Method Name {}", paymentProcName);
+
+            // Build the AbstractPayLoad
+            AbstractPayloadDto abstractPayloadDto = AbstractPayloadDto.builder()
+                    .transactionId(trans_id)
+                   // .productId(customerProductDetailsDto.getProductDetails().getProductCode()) //6204
+                   // .paymentProcessorType(paymentMethod.getName())
+                    .payerEmail(customerProductDetailsDto.getCustomerDetails().getCustomerEmail()) // Will get this from the consumer details
+                    .payerName(customerProductDetailsDto.getCustomerDetails().getCustomerName()) // Will get this from the consumer details
+                    .payerPhone(customerProductDetailsDto.getCustomerDetails().getCustomerPhone()) // Will get this from the consumer details
+                   // .paymentType(paymentOption.getName()) // Would get this from the Bill Name
+                    .clientId(paymentMethod.getClientId())
+                    .payerDescription(customerProductDetailsDto.getProductDetails().getProductDescription())
+                    .channelName("POS")
+                    .payerAddress(customerProductDetailsDto.getCustomerDetails().getCustomerAddress())
+                    .itemCode(paymentOption.getName())
+
+                    .clientSecret(paymentMethod.getClientSecret())
+                   // .macKey(paymentMethod.getMacKey())
+                  //  .extras(paymentMethod.getExtraRequirement())
+                    .amount(amount)
+                   // .currencyCode("566")
+                   // .callbackURL(paymentMethod.getCallBackUrl()
+                           // + "?tn=" + EncDec.INSTANCE.encryptAndEncode(trans_id + ":" + amount))
+                    .build();
+
+            LOGGER.info("payload generated {} ", abstractPayloadDto);
+            // Build the complete payload here
+            ResponseStatusDto responseStatusDto = paydirectPaymentProcessorStrategy
+                    .getTransactionStatus(abstractPayloadDto);
+
+
+            PaymentInvoice paymentInvoice = PaymentInvoice.builder()
+                    .billTransactionRef(customerProductDetailsDto.getProductDetails().getProductId()) // This will be gotten from the Bill Reference passed
+                    .paymentOption(paymentOption)
+                    .requestSwitch(paymentMethod.getName())
+                    .switchTransactionId(trans_id)
+                    .paymentStatus(paymentStatusService.findByID(AppConstant.PaymentStatus.NOT_PAID))
+                    .build();
+
+            // Save the SwitchBillPayment - I'm coming back
+            return (paymentInvoiceService.saveNew(paymentInvoice, currentAppUserDto) != null) ?
+                    Optional.of(responseStatusDto) : Optional.empty();
 
         }catch (Exception ex){
             LOGGER.debug("Failed Transaction {}", ex.getMessage());

@@ -26,13 +26,17 @@ public class AbstractPayloadDto implements Serializable{
     private String macKey;
     private String extras;
     private String clientId;
+    private String channelName;
     private String clientSecret;
     // More Specific Attribute
     private String productId;
     private String payerName; // This can also substitute with other attribute that are not captured i.e product description
     private String payerEmail;
     private String payerPhone;
+    private String payerAddress;
+    private String itemCode;
     private String paymentType;
+    private String payerDescription;
 
     public AbstractPayloadDto() {
     }
@@ -48,6 +52,10 @@ public class AbstractPayloadDto implements Serializable{
                 ", payerName='" + payerName + '\'' +
                 ", payerEmail='" + payerEmail + '\'' +
                 ", payerPhone='" + payerPhone + '\'' +
+                ", payerAddress='" + payerAddress + '\'' +
+                ", payerDescription='" + payerDescription + '\'' +
+                ", channelName='" + channelName + '\'' +
+                ", itemCode='" + itemCode + '\'' +
                 ", paymentType='" + paymentType + '\'' +
                 '}';
     }

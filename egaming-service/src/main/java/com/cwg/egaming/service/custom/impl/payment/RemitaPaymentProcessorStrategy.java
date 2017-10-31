@@ -75,4 +75,9 @@ public class RemitaPaymentProcessorStrategy implements PaymentProcessorStrategy 
 
         return statusResponse;
     }
+
+    @Override
+    public ResponseStatusDto getTransactionStatus(AbstractPayloadDto abstractPayloadDto) {
+        return null;
+    }
 }

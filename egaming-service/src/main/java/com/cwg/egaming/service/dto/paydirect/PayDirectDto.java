@@ -50,6 +50,8 @@ public class PayDirectDto implements Serializable{
 
     private String dateBooked;
 
+    private String itemCode;
+
     @Override
     public String toString() {
         return "PayDirectDto{" +
@@ -65,6 +67,7 @@ public class PayDirectDto implements Serializable{
                 ", location='" + location + '\'' +
                 ", description='" + description + '\'' +
                 ", firstName='" + firstName + '\'' +
+                ", itemCode='" + itemCode + '\'' +
                 ", dateBooked='" + dateBooked + '\'' +
                 ", paymentMethodName='" + paymentMethodName + '\'' +
                 '}';

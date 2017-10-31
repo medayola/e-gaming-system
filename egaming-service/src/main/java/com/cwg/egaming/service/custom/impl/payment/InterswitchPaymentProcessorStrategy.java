@@ -60,4 +60,9 @@ public class InterswitchPaymentProcessorStrategy implements PaymentProcessorStra
     public ResponseStatusDto getTransactionStatus(Map<String, String> parameterMap) {
         return null;
     }
+
+    @Override
+    public ResponseStatusDto getTransactionStatus(AbstractPayloadDto abstractPayloadDto) {
+        return null;
+    }
 }
