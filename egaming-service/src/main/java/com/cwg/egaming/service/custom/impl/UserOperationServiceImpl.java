@@ -111,6 +111,10 @@ public class UserOperationServiceImpl implements UserOperationService {
                         token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);
 
                 //send sms Notification
+                /*sendUserAccountNotification(
+                    AppConstant.UserAccountManagementNotificationType.FIRST_TIME_LOGIN.getUserAccountType(),
+                    appUserDetail.getFirstName()+" "+appUserDetail.getLastName(), entity.get(),
+                    token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);*/
 
                 //Passing Parameters for Notification
                 return Optional.of(CustomUserDto.builder().appUser(appUserService.entity2DTO(entity.get())).build());
@@ -942,6 +946,36 @@ public class UserOperationServiceImpl implements UserOperationService {
             e.printStackTrace();
         }
     }
+
+    /*private void sendUserAccountNotification(String subject, String body, AppUser appUser, String token,
+                                             AppConstant.NotificationTemplateType notificationTemplateType) {
+        List<String> recipientList = new ArrayList<>();
+        Map<String, String> optionalData = new HashMap<>();
+        recipientList.add(appUser.getEmail());
+
+
+        optionalData.put("firstName", body);
+        optionalData.put("userName", appUser.getEmail());
+        optionalData.put("token", token);
+
+        GenericMailDto genericMailDto = GenericMailDto.builder()
+                .countryId(AppConstant.CountryConstant.NIGERIA)
+                .emailBody(body)
+                .emailRecipients(recipientList)
+                .emailSubject(subject)
+                .extraObject(optionalData)
+                .messageId(UUID.randomUUID().toString())
+                .notificationTemplateType(notificationTemplateType)
+                .build();
+
+        try {
+            notificationService.sendMail(genericMailDto);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    */
 
     private ZonedDateTime getDateInDays(int days) {
         ZonedDateTime today = ZonedDateTime.now();

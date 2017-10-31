@@ -160,7 +160,7 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
 
             deleteUserTemFolder(filePath);
             if(!customUserDto.isPresent())
-                throw new Exception("The New User Account could not be Created!");
+                throw new Exception("The New User Account has been Created but Notification could not be sent!");
 
             return Optional.of(preAgentRegService.entity2DTO(preAgentReg.get()));
         }
