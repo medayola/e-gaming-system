@@ -2,14 +2,20 @@ package com.cwg.egaming.web.controller;
 
 
 import com.cwg.egaming.domain.dto.*;
+import com.cwg.egaming.domain.util.AppConstant;
+import com.cwg.egaming.service.custom.DocumentOperationService;
+import com.cwg.egaming.service.custom.PaydirectService;
 import com.cwg.egaming.service.custom.PaymentOperationService;
 import com.cwg.egaming.service.custom.UtilOperationService;
+import com.cwg.egaming.service.dto.CustomApplicationDto;
 import com.cwg.egaming.service.dto.CustomPaymentDto;
 import com.cwg.egaming.service.dto.CustomerProductDetailsDto;
 import com.cwg.egaming.service.dto.model.FormField;
+import com.cwg.egaming.service.dto.paydirect.PayDirectResponseDto;
 import com.cwg.egaming.web.dto.PremiumDetailsDto;
 import com.cwg.egaming.web.dto.ReceiptDto;
 import com.cwg.egaming.web.util.BaseBackingBean;
+import com.google.gson.Gson;
 import lombok.Getter;
 import lombok.Setter;
 import org.slf4j.Logger;
@@ -37,11 +43,17 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
 
     @Autowired
     private PaymentOperationService paymentOperationService;
+
+    @Autowired
+    Gson gson;
     @Autowired
     private UtilOperationService utilOperationService;
 
     @Getter@Setter private CustomPaymentDto customPaymentDto;
     @Getter@Setter private ReceiptDto receiptDto;
+
+    @Autowired
+    DocumentOperationService documentOperationService;
 
     @Getter@Setter private CustomerProductDetailsDto customerProductDetailsDto;
     @Getter@Setter private List<CustomPaymentDto> paymentMethodList;
@@ -72,6 +84,8 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
     * Page Initialization Activity
     **************************************************/
    public void initReceipt () {
+
+
        if (paymentOperationService != null) {
            LOGGER.info("*** Retrieving Payment Receipt {} ***", transactionId);
            Optional<PaymentInvoiceDto> paymentInvoiceDto = paymentOperationService
@@ -79,32 +93,44 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
 
            if(!paymentInvoiceDto.isPresent()){redirect("/"); return;}
            LOGGER.info("*** Retrieving Payment Receipt 1 {} ***", paymentInvoiceDto.get());
-           Optional<PaymentDto> paymentDto = paymentOperationService
-                   .findPaymentByInvoiceId(paymentInvoiceDto.get().getId());
-           LOGGER.info("*** Retrieving Payment Receipt 2{} ***", paymentDto.get());
-           List<PremiumDetailsDto> premiumDetailsDtos =
-                   buildPremiumDetails(paymentInvoiceDto.get().getBillTransactionRef());
+//           Optional<PaymentDto> paymentDto = paymentOperationService
+//                   .findPaymentByInvoiceId(paymentInvoiceDto.get().getId());
+//           LOGGER.info("*** Retrieving Payment Receipt 2{} ***", paymentDto.get());
+//           List<PremiumDetailsDto> premiumDetailsDtos =
+//                   buildPremiumDetails(paymentInvoiceDto.get().getBillTransactionRef());
+//
+//           BigDecimal totalAmount = premiumDetailsDtos
+//                   .stream()
+//                   .map(PremiumDetailsDto::getAmount)
+//                   .reduce(BigDecimal::add)
+//                   .get();
+//           // This for demo please
+//           BigDecimal subTotal = totalAmount;
 
-           BigDecimal totalAmount = premiumDetailsDtos
-                   .stream()
-                   .map(PremiumDetailsDto::getAmount)
-                   .reduce(BigDecimal::add)
-                   .get();
-           // This for demo please
-           BigDecimal subTotal = totalAmount;
+
+
+           PayDirectResponseDto payDirectResponseDto=gson.fromJson(paymentInvoiceDto.get().getSwitchResponse()
+                   ,PayDirectResponseDto.class);
 
            try {
+               LOGGER.info("************** custom application dto ****************");
+
+
+               Optional<CustomApplicationDto> customApplicationDto = documentOperationService.
+                       getApplicationFormById(paymentInvoiceDto.get().getBillTransactionRef());
+
+               LOGGER.info(" amount {} ", customApplicationDto.get().getApplicationFormDto().getAmount());
+
                receiptDto = ReceiptDto.builder()
-                       .receiptNo(paymentInvoiceDto.get().getBillTransactionRef().replaceAll("[^\\d]", ""))
-                       .receiptDate(paymentDto.get().getPaymentDate())
-                       .recipientName(getCurrentAppUserDto().getFirstname() + " " + getCurrentAppUserDto().getLastname())
-                       .recipientAddress("")
-                       .recipientEmail(getCurrentAppUserDto().getUsername())
-                       .recipientPhone(getCurrentAppUserDto().getAppUser().getAppUserDetail().getPhoneNumber())
-                       .subTotalAmount(subTotal)
-                       .totalAmount(totalAmount)
-                       .charges(new BigDecimal(0))
-                       .premiumDetailsDtoList(premiumDetailsDtos)
+                       .receiptNo(payDirectResponseDto.getResponseEntity().getBody().getCustReferenceNumber())
+                       .receiptDate((ZonedDateTime.now()))
+                       .recipientName(payDirectResponseDto.getResponseEntity().getBody().getFirstName())
+                      // .recipientAddress(customApplicationDto.get().getAddress())
+                       .recipientPhone(payDirectResponseDto.getResponseEntity().getBody().getEmail())
+                      // .subTotalAmount(subTotal)
+                       .totalAmount(customApplicationDto.get().getApplicationFormDto().getAmount())
+                      // .charges(new BigDecimal(0))
+                       //.premiumDetailsDtoList(premiumDetailsDtos)
                        .build();
 
                LOGGER.info("Invoice {}", paymentInvoiceDto);

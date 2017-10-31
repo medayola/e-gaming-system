@@ -97,7 +97,7 @@
                                             </h4>
                                         </div>
                                         <div id="#{payment.id}" class="panel-collapse collapse">
-                                            <div class="panel-body">
+                                            <div class="panel-body" style="border: WindowFrame">
                                                 #{paymentMB.onPaymentMethodSelected(payment)}
                                                 <ui:repeat value="#{paymentMB.paymentOptionDtoList}" var="entity">
                                                     <div class="ui-g-3 ui-md-3 shadow"
@@ -107,7 +107,7 @@
                                                             <i class="#{entity.faIcon}" style="font-size: 4em;"
                                                                aria-hidden="true">
                                                                 <span style="display: block; font-size: 0.4em">
-                                                                    #{entity.name}
+                                                                    #{entity.description}
                                                                 </span>
                                                             </i>
                                                         </p:commandLink>

@@ -1,45 +1,45 @@
-package com.cwg.egaming.service.custom.workflow;
-
-import com.cwg.egaming.domain.dto.WorkflowTypeDto;
-import com.cwg.egaming.domain.util.AppConstant;
-import com.cwg.egaming.service.custom.PaymentOperationService;
-import com.cwg.egaming.service.custom.workflow.engine.ApplicationFormContext;
-import com.cwg.egaming.service.custom.workflow.engine.Context;
-import com.cwg.egaming.service.custom.workflow.engine.WorkflowActivity;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
-import java.util.Optional;
-
-/**
- * @Author: Josiah Adetayo
- * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
- * @Created: 10/15/17
- */
-@Service
-public class PaymentActivity implements WorkflowActivity {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(PaymentActivity.class);
-
-    @Autowired private PaymentOperationService paymentOperationService;
-
-    @Override
-    public void doAction(Context context) throws Exception {
-        boolean isPaymentMade = paymentOperationService.checkPaymentExistenceByInvoiceId(
-                context.getApplicationFormDto().getId(),
-                AppConstant.PaymentStatus.PAID);
-
-        LOGGER.info("isPaymentMade {}", isPaymentMade);
-        if(isPaymentMade) {
-            WorkflowTypeDto workflowType
-                    = ((ApplicationFormContext)context).getNewState(context.getApplicationFormDto().getApplicationStateId());
-
-            if(Optional.ofNullable(workflowType).isPresent()) {
-                context.getApplicationFormDto().setApplicationStateId(workflowType.getId());
-                context.getApplicationFormDto().setApplicationStateDescription(workflowType.getLabel());
-            }
-        }
-    }
-}
+//package com.cwg.egaming.service.custom.workflow;
+//
+//import com.cwg.egaming.domain.dto.WorkflowTypeDto;
+//import com.cwg.egaming.domain.util.AppConstant;
+//import com.cwg.egaming.service.custom.PaymentOperationService;
+//import com.cwg.egaming.service.custom.workflow.engine.ApplicationFormContext;
+//import com.cwg.egaming.service.custom.workflow.engine.Context;
+//import com.cwg.egaming.service.custom.workflow.engine.WorkflowActivity;
+//import org.slf4j.Logger;
+//import org.slf4j.LoggerFactory;
+//import org.springframework.beans.factory.annotation.Autowired;
+//import org.springframework.stereotype.Service;
+//
+//import java.util.Optional;
+//
+///**
+// * @Author: Josiah Adetayo
+// * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
+// * @Created: 10/15/17
+// */
+//@Service
+//public class PaymentActivity implements WorkflowActivity {
+//
+//    private static final Logger LOGGER = LoggerFactory.getLogger(PaymentActivity.class);
+//
+//    @Autowired private PaymentOperationService paymentOperationService;
+//
+//    @Override
+//    public void doAction(Context context) throws Exception {
+//        boolean isPaymentMade = paymentOperationService.checkPaymentExistenceByInvoiceId(
+//                context.getApplicationFormDto().getId(),
+//                AppConstant.PaymentStatus.PAID);
+//
+//        LOGGER.info("isPaymentMade {}", isPaymentMade);
+//        if(isPaymentMade) {
+//            WorkflowTypeDto workflowType
+//                    = ((ApplicationFormContext)context).getNewState(context.getApplicationFormDto().getApplicationStateId());
+//
+//            if(Optional.ofNullable(workflowType).isPresent()) {
+//                context.getApplicationFormDto().setApplicationStateId(workflowType.getId());
+//                context.getApplicationFormDto().setApplicationStateDescription(workflowType.getLabel());
+//            }
+//        }
+//    }
+//}

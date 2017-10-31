@@ -3,6 +3,7 @@ package com.cwg.egaming.service.custom.payment;
 
 import com.cwg.egaming.service.dto.ResponseStatusDto;
 import com.cwg.egaming.service.dto.model.AbstractPayloadDto;
+import com.cwg.egaming.service.exception.ModelNotFoundException;
 
 import java.util.Map;
 
@@ -20,4 +21,6 @@ public interface PaymentProcessorStrategy {
     Map<String, Object> buildPayLoad(final AbstractPayloadDto abstractPayloadDto);
 
     ResponseStatusDto getTransactionStatus(Map<String, String> parameterMap);
+
+    ResponseStatusDto getTransactionStatus(final AbstractPayloadDto abstractPayloadDto) throws ModelNotFoundException;
 }
