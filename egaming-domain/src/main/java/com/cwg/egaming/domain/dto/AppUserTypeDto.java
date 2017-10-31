@@ -23,22 +23,22 @@ public class AppUserTypeDto implements java.io.Serializable {
      * The fields below are extracted
      * from the AppUserType Entity
 	*/
-	 private  String id;
-	 private  String name;
-	 private  String description;
-	 private  Character status;
+	private  String id;
+	private  String homePageUrl;
+	private  String name;
+	private  String description;
+	private  Character status;
 
 	public AppUserTypeDto(){}
 
 	@Override
 	public String toString() {
-		return "AppUserTypeDto{" + 
-			" id= " + id + 
-			", name= " + name + 
-			", description= " + description + 
-			", status= " + status + 
-		"}";
+		return "AppUserTypeDto{" +
+				"id='" + id + '\'' +
+				", homePageUrl='" + homePageUrl + '\'' +
+				", name='" + name + '\'' +
+				", description='" + description + '\'' +
+				", status=" + status +
+				'}';
 	}
-
-		
-} 
+}

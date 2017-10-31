@@ -43,7 +43,9 @@ public class AppUserType  implements java.io.Serializable, AbstractEntity<String
     
     @Column(name="description", length=80)
     private String description;
- 
+
+	@Column(name="home_page_url", nullable=false)
+	private String homePageUrl;
     
     @Column(name="status", length=1)
     private Character status;

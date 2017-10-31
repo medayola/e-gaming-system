@@ -39,8 +39,6 @@ public class UserOperationServiceImpl implements UserOperationService {
 
     private  static  final Logger LOGGER = LoggerFactory.getLogger(UserOperationServiceImpl.class);
 
-
-
     @Autowired AppUserService appUserService;
     @Autowired AppUserTypeService appUserTypeService;
     @Autowired AppUserDetailService appUserDetailService;
@@ -51,6 +49,7 @@ public class UserOperationServiceImpl implements UserOperationService {
     @Autowired AppUserPermissionService appUserPermissionService;
     @Autowired PasswordEncoder passwordEncoder;
     @Autowired UtilOperationService utilOperationService;
+
     @Autowired NotificationService notificationService;
 
     @Value("${default.profile.picture}")
@@ -69,94 +68,57 @@ public class UserOperationServiceImpl implements UserOperationService {
             LOGGER.debug("Error: User Service or the UserDto is unavailable at this time");
             return Optional.empty();
         }
-        Optional<AppUser> User = utilOperationService.verifyEntityExistence(customUserDto.getAppUser().getEmail(), AppConstant.EntityType.USER_EMAIL);
 
-        if(User.isPresent())
+        if(utilOperationService.verifyEntityExistence(
+                customUserDto.getAppUser().getEmail(), AppConstant.EntityType.USER_EMAIL).isPresent())
             throw new ModelAlreadyExistException("AppUser Email", "User With this EMAIL already exist");
 
         try {
-                // Save New AppUser Record
-                LOGGER.info("About Saving New User Account! with {} group selected ",
-                        customUserDto.getSelectedAppGroupList().size());
+            // Save New AppUser Record
+            LOGGER.info("About Saving New User Account! with {} group selected ",
+                    customUserDto.getSelectedAppGroupList().size());
 
-                AppUser appUser = buildNewAppUser(customUserDto.getAppUser());
-                AppUserDetail appUserDetail = buildNewAppUserDetail(customUserDto.getAppUserDetail());
-                AppUserType appUserType = appUserTypeService.dto2Entity(customUserDto.getSelectedAppUserType());
-                List<AppGroup> appGroupList = (customUserDto.getSelectedAppGroupList() != null)?
-                        (List<AppGroup>) appGroupService.dtos2Entities(customUserDto.getSelectedAppGroupList())
-                        :new ArrayList<>();
+            AppUser appUser = buildNewAppUser(customUserDto.getAppUser());
+            AppUserDetail appUserDetail = buildNewAppUserDetail(customUserDto.getAppUserDetail());
+            AppUserType appUserType = appUserTypeService.dto2Entity(customUserDto.getSelectedAppUserType());
+            List<AppGroup> appGroupList = (customUserDto.getSelectedAppGroupList() != null)?
+                    (List<AppGroup>) appGroupService.dtos2Entities(customUserDto.getSelectedAppGroupList())
+                    :new ArrayList<>();
 
 
-                String password= appUser.getPassword();
-                String token = (password == null || password.isEmpty())?UUID.randomUUID().toString():"";
-                LOGGER.info("Password ................{} ", password);
-                // Hash the password
-                appUser.setPassword((password != null)?passwordEncoder.encode(appUser.getPassword()):"");
-                appUser.setManagedBy((currentAppUserDto != null)?currentAppUserDto.getCurrentUserId():null);
-                appUser.setStatus(AppConstant.NEW_ENTITY);
-                appUserDetail.setProfilePicture(defaultProfilePicture);
-                appUserDetail.setTokenValue(token);
-                appUserDetail.setTokenExpiryDate(ZonedDateTime.now().plusDays(tokenExpirationInDays));
+            String password= appUser.getPassword();
+            String token = (password == null || password.isEmpty())?UUID.randomUUID().toString():"";
+            LOGGER.info("Password ................{} ", password);
+            // Hash the password
+            appUser.setPassword((password != null)?passwordEncoder.encode(appUser.getPassword()):"");
+            appUser.setManagedBy((currentAppUserDto != null)?currentAppUserDto.getCurrentUserId():null);
+            appUser.setStatus(AppConstant.NEW_ENTITY);
+            appUserDetail.setProfilePicture(defaultProfilePicture);
+            appUserDetail.setTokenValue(token);
+            appUserDetail.setTokenExpiryDate(ZonedDateTime.now().plusDays(tokenExpirationInDays));
 
-                Optional<AppUser> entity = saveNewUserAccountWithGroupPermission(appUser,
-                        appUserDetail, appUserType, appGroupList, currentAppUserDto);
+            Optional<AppUser> entity = saveNewUserAccountWithGroupPermission(appUser,
+                    appUserDetail, appUserType, appGroupList, currentAppUserDto);
 
-                if(!entity.isPresent())
-                    return Optional.empty();
+            if(!entity.isPresent())
+                return Optional.empty();
 
-                // Send User Notification
-                sendUserAccountNotification(
-                        AppConstant.UserAccountManagementNotificationType.FIRST_TIME_LOGIN.getUserAccountType(),
-                        appUserDetail.getFirstName()+" "+appUserDetail.getLastName(), entity.get(),
-                        token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);
+            // Send User Notification
+            sendUserAccountNotification(
+                    AppConstant.UserAccountManagementNotificationType.FIRST_TIME_LOGIN.getUserAccountType(),
+                    appUserDetail.getFirstName()+" "+appUserDetail.getLastName(), entity.get(),
+                    token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);
 
-                //send sms Notification
+            //Passing Parameters for Notification
+            return Optional.of(CustomUserDto.builder().appUser(appUserService.entity2DTO(entity.get())).build());
 
-                //Passing Parameters for Notification
-                return Optional.of(CustomUserDto.builder().appUser(appUserService.entity2DTO(entity.get())).build());
-
-            } catch (Exception e) {
-                e.printStackTrace();
-                LOGGER.debug("Error: The New User Account Creation Service is TEMPORARY DOWN! " );
-            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            LOGGER.debug("Error: The New User Account Creation Service is TEMPORARY DOWN! " );
+        }
 
         return Optional.empty();
     }
-
-
-    @Override
-    public Optional<AppUser> createQuickUser(CustomUserDto customUserDto, CurrentAppUserDto currentAppUserDto)
-            throws ModelAlreadyExistException {
-        if(customUserDto == null) return Optional.empty();
-
-        String searchValue = (customUserDto.getAppUser().getEmail() != null
-                && !customUserDto.getAppUser().getEmail().isEmpty())?customUserDto.getAppUser().getEmail():
-                customUserDto.getAppUserDetail().getPhoneNumber();
-        // Check for the user existence
-        Optional<AppUser> appUser = utilOperationService.verifyEntityExistence(searchValue, AppConstant.EntityType.USER_EMAIL_OR_PHONE);
-
-        if(appUser.isPresent()) return appUser;
-
-        Optional<CustomUserDto> customUserDto1;
-        try {
-            // Create a new user
-            AppUserType aut = appUserTypeService.findByID(AppConstant.UserType.DEFAULT_USER);
-            AppGroup ag = appGroupService.findByID(AppConstant.Group.DEFAULT);
-            List<AppGroup> appGroups = new ArrayList<>();
-            appGroups.add(ag);
-            //
-            customUserDto.setSelectedAppUserType(appUserTypeService.entity2DTO(aut));
-            customUserDto.setSelectedAppGroupList((List<AppGroupDto>) appGroupService.entities2DTOs(appGroups));
-
-            customUserDto1 = createNewUser(customUserDto, currentAppUserDto);
-        }catch (Exception ex) {
-            LOGGER.error("Error creating quick user {}", ex.getLocalizedMessage());
-            return Optional.empty();
-        }
-        return customUserDto1.isPresent()?Optional.of(appUserService.dto2Entity(customUserDto1.get().getAppUser()))
-                :Optional.empty();
-    }
-
 
     @Override
     public Optional<CustomUserDto> modifyUser(CustomUserDto customUserDto,
@@ -174,7 +136,7 @@ public class UserOperationServiceImpl implements UserOperationService {
             AppUserType appUserType = appUserTypeService.dto2Entity(customUserDto.getSelectedAppUserType());
             List<AppGroup> appGroupList = (customUserDto.getSelectedAppGroupList() != null)?
                     (List<AppGroup>) appGroupService.dtos2Entities(
-                    customUserDto.getSelectedAppGroupList())
+                            customUserDto.getSelectedAppGroupList())
                     : new ArrayList<>();
 
 
@@ -209,6 +171,39 @@ public class UserOperationServiceImpl implements UserOperationService {
     }
 
     @Override
+    public Optional<AppUser> createQuickUser(CustomUserDto customUserDto, CurrentAppUserDto currentAppUserDto)
+            throws ModelAlreadyExistException {
+        if(customUserDto == null) return Optional.empty();
+
+        String searchValue = (customUserDto.getAppUser().getEmail() != null
+                && !customUserDto.getAppUser().getEmail().isEmpty())?customUserDto.getAppUser().getEmail():
+                customUserDto.getAppUserDetail().getPhoneNumber();
+        // Check for the user existence
+        Optional<AppUser> appUser = utilOperationService.verifyEntityExistence(
+                searchValue, AppConstant.EntityType.USER_EMAIL_OR_PHONE);
+        if(appUser.isPresent()) return appUser;
+
+        Optional<CustomUserDto> customUserDto1;
+        try {
+            // Create a new user
+            AppUserType aut = appUserTypeService.findByID(AppConstant.UserType.DEFAULT_USER);
+            AppGroup ag = appGroupService.findByID(AppConstant.Group.DEFAULT);
+            List<AppGroup> appGroups = new ArrayList<>();
+            appGroups.add(ag);
+            //
+            customUserDto.setSelectedAppUserType(appUserTypeService.entity2DTO(aut));
+            customUserDto.setSelectedAppGroupList((List<AppGroupDto>) appGroupService.entities2DTOs(appGroups));
+
+            customUserDto1 = createNewUser(customUserDto, currentAppUserDto);
+        }catch (Exception ex) {
+            LOGGER.error("Error creating quick user {}", ex.getLocalizedMessage());
+            return Optional.empty();
+        }
+        return customUserDto1.isPresent()?Optional.of(appUserService.dto2Entity(customUserDto1.get().getAppUser()))
+                :Optional.empty();
+    }
+
+    @Override
     public Optional<CustomUserDto> retrieveOneAppUser(CustomUserDto customUserDto) {
 
         if(customUserDto == null || customUserDto.getId().isEmpty())
@@ -225,26 +220,7 @@ public class UserOperationServiceImpl implements UserOperationService {
         return Optional.of(userDto);
     }
 
-    @Override
-    public Optional<CustomUserDto> retrieveOneAppUserByEmailOrPhone(String uniqueId) {
-        if(uniqueId == null || uniqueId.isEmpty()) return Optional.empty();
 
-        Optional<AppUser> appUser;
-
-        try {
-            appUser = utilOperationService.verifyEntityExistence(uniqueId, AppConstant.EntityType.USER_EMAIL_OR_PHONE);
-        } catch (ModelAlreadyExistException e) {
-            LOGGER.error("*** Could not verify User supplied details ***");
-            return Optional.empty();
-        }
-
-        if(!appUser.isPresent()) return Optional.empty();
-
-        // BUILD CUSTOM USER DTO
-        CustomUserDto userDto = convertToCustomUserDto(appUser.get());
-
-        return Optional.of(userDto);
-    }
 
     @Override
     public Optional<List<CustomUserDto>> retrieveAllAppUser() {
@@ -281,9 +257,7 @@ public class UserOperationServiceImpl implements UserOperationService {
             return Optional.of(convertToCustomUserDto(appUserListOptional.get()));
         }else
             return Optional.empty();
-
     }
-
 
 
     @Override
@@ -423,6 +397,7 @@ public class UserOperationServiceImpl implements UserOperationService {
         AppUserType aut = appUserTypeService.dto2Entity(appUserTypeDto);
         aut.setName(appUserTypeDto.getName());
         aut.setDescription(appUserTypeDto.getDescription());
+        aut.setHomePageUrl(appUserTypeDto.getHomePageUrl());
         appUserTypeDto.setStatus(AppConstant.SEEN_ENTITY);
 
         try {
@@ -483,9 +458,9 @@ public class UserOperationServiceImpl implements UserOperationService {
         List<AppGroupRole> appGroupRoleList = new ArrayList<>();
         // Obtain the permissions for the assignee
         Optional<List<AppUserPermission>> appUserPermissionList = appUserPermissionService
-                                                               .getRepository().findByAppUser_Id(assigneeId);
+                .getRepository().findByAppUser_Id(assigneeId);
         Optional<List<AppUserPermission>> userPermissionsList = appUserPermissionService
-                                                               .getRepository().findByAppUser_Id(assignerId);
+                .getRepository().findByAppUser_Id(assignerId);
 
 
         for (AppGroup appGroup : appGroupList) {
@@ -584,6 +559,29 @@ public class UserOperationServiceImpl implements UserOperationService {
     }
 
     @Override
+    public Optional<CustomUserDto> retrieveOneAppUserByEmailOrPhone(String uniqueId) {
+        if(uniqueId == null || uniqueId.isEmpty()) return Optional.empty();
+
+        Optional<AppUser> appUser;
+
+        try {
+            appUser = utilOperationService.verifyEntityExistence(uniqueId, AppConstant.EntityType.USER_EMAIL_OR_PHONE);
+        } catch (ModelAlreadyExistException e) {
+            LOGGER.error("*** Could not verify User supplied details ***");
+            return Optional.empty();
+        }
+
+        if(!appUser.isPresent()) return Optional.empty();
+
+        // BUILD CUSTOM USER DTO
+        CustomUserDto userDto = convertToCustomUserDto(appUser.get());
+
+        return Optional.of(userDto);
+    }
+
+
+
+    @Override
     public Optional<CustomUserDto> saveUserProfilePicture(CustomUserDto userDto,
                                                           CurrentAppUserDto currentAppUserDto) throws Exception {
         if(userDto == null || userDto.getAppUserDetail() == null) return Optional.empty();
@@ -653,8 +651,8 @@ public class UserOperationServiceImpl implements UserOperationService {
     }
 
     private Optional<AppUser> updateUserAccount(AppUser appUser, AppUserDetail appUserDetail,
-                                                         AppUserType appUserType, List<AppGroup> appGroupList,
-                                                         CurrentAppUserDto currentAppUserDto) throws Exception {
+                                                AppUserType appUserType, List<AppGroup> appGroupList,
+                                                CurrentAppUserDto currentAppUserDto) throws Exception {
 
         LOGGER.info("**** Validating the Update User Account parameter entries ****"); // 1. Validate the supplied parameters
         if(appUser == null || appUserDetail == null || appUserType == null ) return Optional.empty();
@@ -683,8 +681,8 @@ public class UserOperationServiceImpl implements UserOperationService {
     }
 
     private Optional<AppUser> saveNewUserAccountWithGroupPermission(AppUser appUser, AppUserDetail appUserDetail,
-                                                          AppUserType appUserType, List<AppGroup> appGroupList,
-                                                          CurrentAppUserDto currentAppUserDto) throws Exception {
+                                                                    AppUserType appUserType, List<AppGroup> appGroupList,
+                                                                    CurrentAppUserDto currentAppUserDto) throws Exception {
 
         LOGGER.info("**** Validating the parameter entries ****"); // 1. Validate the supplied parameters
         if(appUser == null || appUserDetail == null || appUserType == null ||
@@ -753,7 +751,7 @@ public class UserOperationServiceImpl implements UserOperationService {
     }
 
     private Optional<AppGroupUser> saveUserGroupPermission(AppUserDto appUserDto, List<CustomGroupRole> customGroupRoleList,
-                                                 CurrentAppUserDto currentAppUserDto) throws UserNotFoundException {
+                                                           CurrentAppUserDto currentAppUserDto) throws UserNotFoundException {
         Optional<List<AppGroup>> appGroupList = extractAppGroupList(customGroupRoleList);
         LOGGER.info("*** Extracted User Grouped Permissions ***");
         if(!appGroupList.isPresent()) return Optional.empty();
@@ -848,7 +846,7 @@ public class UserOperationServiceImpl implements UserOperationService {
     private boolean containsAppGroup(final String strFinder, List<AppGroupDto> eList){
         boolean isFound = false;
         for(AppGroupDto obj : eList) {
-                if(obj.getName().equals(strFinder)) return true;
+            if(obj.getName().equals(strFinder)) return true;
         }
 
         return isFound;
@@ -858,11 +856,11 @@ public class UserOperationServiceImpl implements UserOperationService {
 
         // Create the CustomUserDto List
         CustomUserDto cud = CustomUserDto.builder()
-                    .id(appUser.getId())
-                    .appUser(appUserService.entity2DTO(appUser) )
-                    .appUserDetail(appUserDetailService.entity2DTO(appUser.getAppUserDetail()))
-                    .selectedAppUserType(appUserTypeService.entity2DTO(appUser.getAppUserDetail().getAppUserType()))
-                    .build();
+                .id(appUser.getId())
+                .appUser(appUserService.entity2DTO(appUser) )
+                .appUserDetail(appUserDetailService.entity2DTO(appUser.getAppUserDetail()))
+                .selectedAppUserType(appUserTypeService.entity2DTO(appUser.getAppUserDetail().getAppUserType()))
+                .build();
 
         // Add the CustomUserDto to the List
         return cud;
@@ -943,10 +941,5 @@ public class UserOperationServiceImpl implements UserOperationService {
         }
     }
 
-    private ZonedDateTime getDateInDays(int days) {
-        ZonedDateTime today = ZonedDateTime.now();
-        today.plusDays(days);
 
-        return today;
-    }
 }

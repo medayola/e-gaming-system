@@ -2,6 +2,7 @@ package com.cwg.egaming.web.controller;
 
 
 import com.cwg.egaming.service.config.CurrentAppUserDto;
+import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
 import lombok.Setter;
@@ -32,6 +33,9 @@ public class LoginMB extends BaseBackingBean implements Serializable {
     @Autowired
     private AuthenticationManager authenticationManager;
 
+    @Autowired private UtilOperationService utilOperationService;
+
+
     @Getter
     @Setter
     private String username;
@@ -47,6 +51,8 @@ public class LoginMB extends BaseBackingBean implements Serializable {
 
     public void login() {
         Authentication auth;
+        CurrentAppUserDto cauDto;
+        String appUserTypeId;
 
         try{
             // Request for Authentication
@@ -54,9 +60,11 @@ public class LoginMB extends BaseBackingBean implements Serializable {
             // Delegates to the CustomAuthenticationProvider @see WebAppAuthenticationProvider
             auth = authenticationManager.authenticate(request);
             // Get the user Principal and convert to the Current authenticated user
-            CurrentAppUserDto cauDto = (CurrentAppUserDto) auth.getPrincipal();
+            cauDto = (CurrentAppUserDto) auth.getPrincipal();
             // Get the Group Name from the Current User Object
             groupName = (cauDto != null)?cauDto.getGroupName():"No Group";
+
+            appUserTypeId = cauDto.getAppUser().getAppUserDetail().getAppUserType().getId();
 
         }catch(AuthenticationException ae ){
             LOGGER.error("User Authentication Failed {}", ae.getMessage());
@@ -69,7 +77,8 @@ public class LoginMB extends BaseBackingBean implements Serializable {
         SecurityContextHolder.getContext().setAuthentication(auth);
         LOGGER.info("User {} was Successfully Authenticated and is the Group {} and others", username, groupName);
 
-        redirect("/welcome");
+//        redirect("/welcome");
+        redirect(utilOperationService.getHomePageUrl(appUserTypeId));
     }
 
 }

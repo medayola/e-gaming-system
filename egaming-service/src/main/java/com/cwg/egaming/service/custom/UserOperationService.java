@@ -88,6 +88,8 @@ public interface UserOperationService {
 
     boolean checkIfPlatformAdmin(String userTypeId);
 
+   // boolean checkUserExistence(String email, String phone);
+
     Optional<CustomUserDto> saveUserProfilePicture(CustomUserDto userDto,
                                                    CurrentAppUserDto currentAppUserDto) throws Exception;
 
