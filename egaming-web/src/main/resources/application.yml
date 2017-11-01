@@ -60,7 +60,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: leToya
+    active: staging
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -175,8 +175,8 @@ spring:
 # Captcha KEYS
 captcha:
   private:
-    key: 6Le9SiMUAAAAAGG0_Ppay-7zRY7K5bE6Q8KGN3rD
+    key: 6LdjoDIUAAAAAPXVsWeq9mEPTnvHWL6FKs2lq7IL
   public:
-    key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
+    key: 6LdjoDIUAAAAAPm1JRUypGtkr2LHo41H0OyUvRPh
 
-notification.server.url: http://localhost:8779
+notification.server.url: http://159.253.147.227:8779

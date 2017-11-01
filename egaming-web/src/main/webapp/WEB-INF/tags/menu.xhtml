@@ -187,7 +187,7 @@
                                      actionListener="#{navigationMB.redirectToPage('setting/company/type')}" ajax="false" />
 
                          <p:menuitem id="om_agent_type" value="Manage Agent Type" icon="fa fa-fw fa-cloud"
-                                     rendered="false"
+                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
                                      actionListener="#{navigationMB.redirectToPage('setting/agent/type')}" ajax="false" />
 
 
