@@ -58,19 +58,21 @@ public class AppUserTypeServiceImpl extends AbstractServiceImpl<AppUserType, Str
 		public AppUserTypeDto entity2DTO(AppUserType entity) {
 
 			AppUserTypeDto dto
-			= AppUserTypeDto
-			.builder()
-                	.status(entity.getStatus())
-                	.description(entity.getDescription())
-                	.name(entity.getName())
-                	.id(entity.getId())
-				.build();
+					= AppUserTypeDto
+					.builder()
+					.homePageUrl(entity.getHomePageUrl())
+					.status(entity.getStatus())
+					.description(entity.getDescription())
+					.name(entity.getName())
+					.id(entity.getId())
+					.build();
 			return dto;
 
 		}
 
 
-		@Override
+
+	@Override
 		public Collection<AppUserTypeDto> entities2DTOs(Collection<AppUserType> entities) {
 			Collection<AppUserTypeDto> dtos =
 			entities.stream().map(this::entity2DTO).collect(Collectors.toCollection(ArrayList::new));

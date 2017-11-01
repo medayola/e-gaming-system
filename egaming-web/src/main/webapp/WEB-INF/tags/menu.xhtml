@@ -15,26 +15,27 @@
                         <p:menuitem id="om_dashboard" value="Dashboard" icon="fa fa-fw fa-home" actionListener="#{navigationMB.redirectToHome('/welcome')}" ajax="false"/>
 
                         <p:submenu id="um_customization2" label="Operator Management" icon="fa fa-fw fa-user"
-                                   rendered="#{(p:ifAllGranted('ROLE_MANAGE_AGENT'))}">
+                                   rendered="false">
                             <p:menuitem id="menu1" value="Pending Review" icon="fa fa-pencil-square-o"
-                                        rendered="#{(p:ifAllGranted('ROLE_MANAGE_PENDING_AGENT_APPLICATION'))}"
+                                        rendered="false"
                                         actionListener="#{navigationMB.redirectToPage('agent/registered/list?rt=REVIEW')}" ajax="false"/>
                             <p:menuitem id="menu2" value="Pending Approval" icon="fa fa-pencil-square-o"
-                                        rendered="#{(p:ifAllGranted('ROLE_MANAGE_REVIEW_AGENT_APPLICATION'))}"
+                                        rendered="false"
                                         actionListener="#{navigationMB.redirectToPage('agent/registered/list?rt=FINAL_REVIEW')}" ajax="false"/>
                             <p:menuitem id="menu3" value="Manage Operator" icon="fa fa-fw fa-users"
                                         rendered="false"
                                         actionListener="#{navigationMB.redirectToPage('agent/register/list')}" ajax="false"/>
                         </p:submenu>
 
-                        <p:submenu id="um_customization21" label="Applications" icon="fa fa-id-card-o">
+                        <p:submenu id="um_customization21" label="Applications"  rendered="#{p:ifAllGranted('ROLE_MANAGE_APPLICATION')}"
+                                   icon="fa fa-id-card-o">
 
                             <p:menuitem id="view_apps" value="All Pending" icon="fa fa-recycle"
-                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_APPLICATION')}"
                                         actionListener="#{navigationMB.redirectToPage('applications/list?rt=REVIEW')}" ajax="false" />
 
                             <p:menuitem id="view_pending_apps" value="Pending" icon="fa fa-recycle"
-                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_APPLICATION')}"
                                         actionListener="#{navigationMB.redirectToPage('applications/list?rt=REVIEW')}" ajax="false" />
 
 
@@ -43,20 +44,15 @@
                         <p:submenu id="um_customization3" label=" My License" icon="fa fa-id-card-o">
 
                             <p:menuitem id="view_license" value="View License" icon="fa fa-eye"
-                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_USER_DOCUMENT')}"
                                         actionListener="#{navigationMB.redirectToPage('setting/policy/user-policy')}" ajax="false" />
 
-                            <p:menuitem id="apply_for_license" value="Apply for License" icon="fa fa-shopping-cart"
-                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
-                                        actionListener="#{navigationMB.redirectToHome('/ss/buy-policy')}" ajax="false" />
                         </p:submenu>
 
-                        <p:submenu id="um_customization4" label="Registration" icon="fa fa-registered">
-
-                        <p:menuitem id="register_premises_status" value="Download Template" icon="fa fa-cloud-download"
-                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                        <p:menuitem id="register_premises_status" value="Asset Registration" icon="fa fa-registered"
+                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_USER_DOCUMENT')}"
                                     actionListener="#{navigationMB.redirectToHome('/app/document/list')}" ajax="false" />
-                        </p:submenu>
+
 
                         <p:submenu id="om_components" label="Reports" icon="fa fa-fw fa-book" rendered="false">
                             <p:menuitem id="om_sample" value="Sample Page" icon="fa fa-fw fa-columns" actionListener="#{navigationMB.redirectToPage('welcome')}" ajax="false" />
@@ -153,7 +149,8 @@
 
                          </p:submenu>
 
-                         <p:submenu id="om_components2" label="Sharing Management" icon="fa fa-fw fa-sitemap" rendered="true">
+                         <p:submenu id="om_components2" label="Sharing Management" icon="fa fa-fw fa-sitemap"
+                                    rendered="#{p:ifAllGranted('ROLE_MANAGE_SHARING_MANAGEMENT')}" >
                              <p:menuitem id="om_sample2" value="Manage Scheme" icon="fa fa-fw fa-gears"
                                          actionListener="#{navigationMB.redirectToPage('setting/settlement/scheme')}" ajax="false" />
                              <p:menuitem id="om_forms2" value="Manage Payee" icon="fa fa-fw fa-user"
@@ -190,7 +187,7 @@
                                      actionListener="#{navigationMB.redirectToPage('setting/company/type')}" ajax="false" />
 
                          <p:menuitem id="om_agent_type" value="Manage Agent Type" icon="fa fa-fw fa-cloud"
-                                     rendered="false"
+                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
                                      actionListener="#{navigationMB.redirectToPage('setting/agent/type')}" ajax="false" />
 
 

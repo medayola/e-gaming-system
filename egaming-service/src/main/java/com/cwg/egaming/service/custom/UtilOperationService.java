@@ -31,6 +31,8 @@ public interface UtilOperationService {
 
     String generateReferenceNumber(long counter);
 
+    String generateProductNumber(long counter);
+
     String buildFeeLabel(FeeBuilderDto feeBuilderDto);
 
     String getHomePageUrl(String appUserTypeId);

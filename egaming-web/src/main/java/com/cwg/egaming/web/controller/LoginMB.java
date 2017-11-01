@@ -33,6 +33,9 @@ public class LoginMB extends BaseBackingBean implements Serializable {
     @Autowired private AuthenticationManager authenticationManager;
     @Autowired private UtilOperationService utilOperationService;
 
+    @Autowired private UtilOperationService utilOperationService;
+
+
     @Getter
     @Setter
     private String username;

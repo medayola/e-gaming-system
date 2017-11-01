@@ -51,7 +51,7 @@
                                 <p:inputText placeholder="Filter by Account Type Name"
                                              value="#{appUserTypeMB.searchEntry}">
                                     <p:ajax listener="#{appUserTypeMB.filterList}" update="permID"
-                                        event="keyup" />
+                                            event="keyup" />
                                 </p:inputText>
                             </div>
                             <div style="clear: both; display: block; margin-bottom: 5px; padding: 5px;">
@@ -63,11 +63,11 @@
                         </div>
 
                         <div class="chat">
-                             <p:dataTable id="permID" var="entity" value="#{appUserTypeMB.appUserTypeList}"
+                            <p:dataTable id="permID" var="entity" value="#{appUserTypeMB.appUserTypeList}"
                                          reflow="true"
                                          rowKey="#{entity.id}"
                                          paginatorPosition="bottom"
-                                          rendered="#{(p:ifAllGranted('ROLE_LIST_USER_TYPE'))}"
+                                         rendered="#{(p:ifAllGranted('ROLE_LIST_USER_TYPE'))}"
                                          paginator="true" rows="10">
 
                                 <f:facet name="header">
@@ -81,6 +81,12 @@
                                 <p:column headerText="Label" sortBy="#{entity.description}">
                                     <h:outputText value="#{entity.description}"/>
                                 </p:column>
+
+                                <p:column headerText="Url" sortBy="#{entity.homePageUrl}">
+                                    <h:outputText value="#{entity.homePageUrl}"/>
+                                </p:column>
+
+
 
                                 <p:column headerText="Action" width="10%">
                                     <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_USER_TYPE')}">
@@ -100,48 +106,56 @@
                     </div>
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
-                            <p:panel id="newPanel" header="Add/Edit User Account Type"
-                                     rendered="#{(p:ifAllGranted('ROLE_MANAGE_USER_TYPE'))}">
-                                <div class="card card-w-title half_box">
+                        <p:panel id="newPanel" header="Add/Edit User Account Type"
+                                 rendered="#{(p:ifAllGranted('ROLE_MANAGE_USER_TYPE'))}">
+                            <div class="card card-w-title half_box">
 
-                                    <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
-                                                 layout="grid">
-                                        <p:outputLabel value="Account Type Name:" for="acSimple" style="font-weight: bold"/>
-                                        <p:inputText id="acSimple" value="#{appUserTypeMB.appUserType.name}"
-                                                     placeholder="i.e. Platform Administrator"
+                                <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+                                    <p:outputLabel value="Account Type Name:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple" value="#{appUserTypeMB.appUserType.name}"
+                                                 placeholder="i.e. Platform Administrator"
+                                                 required="true"
+                                                 requiredMessage="Please enter the User Account Name"
+                                                 style="margin-bottom:5px;"/>
+
+
+                                    <p:outputLabel value="Home Page Url:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple1" value="#{appUserTypeMB.appUserType.homePageUrl}"
+                                                 placeholder="i.e. /welcome"
+                                                 required="true"
+                                                 requiredMessage="Please enter the  Home Page Url"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
+                                    <p:inputTextarea id="dd" value="#{appUserTypeMB.appUserType.description}"
+                                                     rows="3" placeholder="Create a User Account Label"
                                                      required="true"
-                                                     requiredMessage="Please enter the User Account Name"
+                                                     requiredMessage="Please enter the User Account Label"
                                                      style="margin-bottom:5px;"/>
 
-                                        <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
-                                        <p:inputTextarea id="dd" value="#{appUserTypeMB.appUserType.description}"
-                                                         rows="3" placeholder="Create a User Account Label"
-                                                         required="true"
-                                                         requiredMessage="Please enter the User Account Label"
-                                                         style="margin-bottom:5px;"/>
+                                </p:panelGrid>
 
-                                    </p:panelGrid>
+                                <div  class="pull-right">
+                                    <p:commandButton id="addBtnId" actionListener="#{appUserTypeMB.saveNewEntity}"
+                                                     value="Add Account Type"
+                                                     icon="fa fa-plus"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_USER_TYPE'))}"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{appUserTypeMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
 
-                                    <div  class="pull-right">
-                                        <p:commandButton id="addBtnId" actionListener="#{appUserTypeMB.saveNewEntity}"
-                                                         value="Add Account Type"
-                                                         icon="fa fa-plus"
-                                                         disabled="#{not (p:ifAllGranted('ROLE_CREATE_USER_TYPE'))}"
-                                                         update="@form:permID @form:newPanel"
-                                                         rendered="#{appUserTypeMB.newAndEditBtn}"
-                                                         style="margin-bottom:10px;"/>
-
-                                        <p:commandButton id="updateBtnId"
-                                                         actionListener="#{appUserTypeMB.saveUpdatedEntity}"
-                                                         value="Save Update"
-                                                         icon="fa fa-pencil"
-                                                         disabled="#{not (p:ifAllGranted('ROLE_MODIFY_USER_TYPE'))}"
-                                                         update="@form:permID @form:newPanel"
-                                                         rendered="#{not appUserTypeMB.newAndEditBtn}"
-                                                         style="margin-bottom:10px;"/>
-                                    </div>
+                                    <p:commandButton id="updateBtnId"
+                                                     actionListener="#{appUserTypeMB.saveUpdatedEntity}"
+                                                     value="Save Update"
+                                                     icon="fa fa-pencil"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_USER_TYPE'))}"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{not appUserTypeMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
                                 </div>
-                            </p:panel>
+                            </div>
+                        </p:panel>
                     </div>
 
 
