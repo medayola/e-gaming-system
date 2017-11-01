@@ -1,6 +1,7 @@
 package com.cwg.egaming.service.custom.impl;
 
 import com.cwg.egaming.domain.AppUser;
+import com.cwg.egaming.domain.AppUserType;
 import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
@@ -9,6 +10,7 @@ import com.cwg.egaming.service.dto.FeeBuilderDto;
 import com.cwg.egaming.service.dto.FormGroup;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.gen.AppUserService;
+import com.cwg.egaming.service.gen.AppUserTypeService;
 import com.google.gson.Gson;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -31,10 +33,9 @@ public class UtilOperationServiceImpl implements UtilOperationService {
     private static final Logger LOGGER = LoggerFactory.getLogger(UtilOperationServiceImpl.class);
 
     //Inject the appropriate service(s)
-    @Autowired
-    AppUserService appUserService;
-    @Autowired
-    Gson gson;
+    @Autowired AppUserService appUserService;
+    @Autowired Gson gson;
+    @Autowired private AppUserTypeService appUserTypeService;
 
     @Override
     public CurrentAppUserDto getCurrentAppUser(CurrentAppUserDto currentAppUserDto) {
@@ -196,6 +197,12 @@ public class UtilOperationServiceImpl implements UtilOperationService {
                     feeBuilderDto.getSelectedFormLabel());
         }
         return "";
+    }
+
+    @Override
+    public String getHomePageUrl(String appUserTypeId) {
+        AppUserType appUserType = appUserTypeService.findByID(appUserTypeId);
+        return (appUserType != null)?appUserType.getHomePageUrl():"/";
     }
 
     @Override

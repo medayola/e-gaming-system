@@ -64,16 +64,17 @@ public class CustomUserDetailsService implements UserDetailsService {
 
         if (user == null) {
             LOGGER.info("Query returned no results for user '" + userName + "'");
-
             throw new UsernameNotFoundException("Username not found");
         }
 
-        AppUser foundUser = appUserService.getRepository().findByUserName(userName);
+        Optional<AppUser> foundUser = appUserService.getRepository().findByEmailOrPhoneNumber(userName);
+        if(!foundUser.isPresent()) throw new UsernameNotFoundException("User not found");
+
         Set<GrantedAuthority> dbAuthsSet = new HashSet<>();
 
         // Load the Roles/Permissions for the Found Users
         //dbAuthsSet.addAll(loadGroupAuthorities(foundUser.getId()));
-        dbAuthsSet.addAll(loadAuthorities(foundUser.getId()));
+        dbAuthsSet.addAll(loadAuthorities(foundUser.get().getId()));
         List<GrantedAuthority> dbAuths = new ArrayList<>(dbAuthsSet);
 
         if (dbAuths.isEmpty()) {
@@ -121,21 +122,21 @@ public class CustomUserDetailsService implements UserDetailsService {
 
                 LOGGER.error("app User service is null");
             }
-            AppUser user = appUserService.getRepository().findByUserName(userName);
+            Optional<AppUser> user = appUserService.getRepository().findByEmailOrPhoneNumber(userName);
 
-            if (user != null) {
+            if (user.isPresent()) {
 
                 LOGGER.info("The user with the username {} was found", userName);
 
-                Optional<AppUserDetail> appUserDetailOptional = appUserDetailService.getRepository().findByUserId(user.getId());
+                Optional<AppUserDetail> appUserDetailOptional = appUserDetailService.getRepository().findByUserId(user.get().getId());
 
                 if(appUserDetailOptional.isPresent()){
                     AppUserDetail appUserDetail = appUserDetailOptional.get();
                     LOGGER.info("The AppUserDetail was found for the user with the  username {}", userName);
 
                     User u = new User(
-                            user.getEmail(),
-                            user.getPassword(),
+                            user.get().getEmail(),
+                            user.get().getPassword(),
                             appUserDetail.getAccountEnabled(),
                             appUserDetail.getAccountNotExpired(),
                             appUserDetail.getCredentialsNotExpired(),
@@ -248,7 +249,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         // Please set the session Id here
         currentUserLoginHistory.setSessionId(requestedSessionId);
 
-        AppUser appUser = appUserService.getRepository().findByUserName(username);
+        Optional<AppUser> appUser = appUserService.getRepository().findByEmailOrPhoneNumber(username);
 
         // Check if it passes the security UserDetails object retrieval
         if (applicationUser != null) {
@@ -272,12 +273,12 @@ public class CustomUserDetailsService implements UserDetailsService {
                     LOGGER.info("User authentication passed all checks, updating his failedCount to nought\n");
 
                     User user = (User) applicationUser;
-                    AppUserDetail appUserDetails = appUser.getAppUserDetail();
+                    AppUserDetail appUserDetails = appUser.get().getAppUserDetail();
 
-                    List<GrantedAuthority> grantedAuthorities = loadAuthorities(appUser.getId());
+                    List<GrantedAuthority> grantedAuthorities = loadAuthorities(appUser.get().getId());
 //                    List<GrantedAuthority> grantedAuthorities = loadGroupAuthorities(appUser.getId());
 
-                    AppGroup appGroup = appGroupUserService.getRepository().findUserAssignedGroups(appUser.getId()).get(0);
+                    AppGroup appGroup = appGroupUserService.getRepository().findUserAssignedGroups(appUser.get().getId()).get(0);
 
                     boolean imeiChanged = true;
                     if(imei.isPresent()){
@@ -285,7 +286,7 @@ public class CustomUserDetailsService implements UserDetailsService {
                         //check with the user-id if this is the same imei the user last logged in with....
                         List<AppUserLoginHistory> userLoginHistory = appUserLoginHistoryService
                                 .getRepository()
-                                .findAppUserLoginHistoryByUserId(appUser.getId());
+                                .findAppUserLoginHistoryByUserId(appUser.get().getId());
 
                         AppUserLoginHistory loginHistory = null;
                         if (!userLoginHistory.isEmpty()) {
@@ -298,7 +299,7 @@ public class CustomUserDetailsService implements UserDetailsService {
                     }
 
                     currentUserLoginHistory.setLoginStatus("User with {" + username + "} logged in successfully ");
-                    currentUserLoginHistory.setAppUser(appUser);
+                    currentUserLoginHistory.setAppUser(appUser.get());
                     currentUserLoginHistory.setLoginSuccessful(true);
                     currentUserLoginHistory.setBrowser(userAgent);
 
@@ -311,7 +312,7 @@ public class CustomUserDetailsService implements UserDetailsService {
                             user.isCredentialsNonExpired(),
                             user.isAccountNonLocked(),
                             grantedAuthorities,
-                            appUser,
+                            appUser.get(),
                             appUserDetails.getFirstName(),
                             appUserDetails.getLastName(),
                             appUserDetails.getOtherName(),
@@ -319,7 +320,7 @@ public class CustomUserDetailsService implements UserDetailsService {
                             appGroup.getId(),
                             appGroup.getName(),
                             imeiChanged,
-                            requestedSessionId, appUser.getId());
+                            requestedSessionId, appUser.get().getId());
 
                     // Persist the current user login history
                     appUserLoginHistoryService.saveNew(currentUserLoginHistory, currentAppUserDto);
@@ -332,7 +333,7 @@ public class CustomUserDetailsService implements UserDetailsService {
             catch (BadCredentialsException e) {
                 e.printStackTrace();
                 currentUserLoginHistory.setLoginStatus("The user {" + username + "} could not log in successfully ");
-                currentUserLoginHistory.setAppUser(appUser);
+                currentUserLoginHistory.setAppUser(appUser.get());
                 currentUserLoginHistory.setLoginSuccessful(false);
                 currentUserLoginHistory.setBrowser(userAgent);
                 appUserLoginHistoryService.getRepository().save(getDefaultUser(currentUserLoginHistory));
@@ -342,7 +343,7 @@ public class CustomUserDetailsService implements UserDetailsService {
             catch (Exception e) {
                 e.printStackTrace();
                 currentUserLoginHistory.setLoginStatus("The user {" + username + "} could not log in successfully ");
-                currentUserLoginHistory.setAppUser(appUser);
+                currentUserLoginHistory.setAppUser(appUser.get());
                 currentUserLoginHistory.setLoginSuccessful(false);
                 currentUserLoginHistory.setBrowser(userAgent);
                 appUserLoginHistoryService.getRepository().save(getDefaultUser(currentUserLoginHistory));
@@ -352,7 +353,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         } else {
             LOGGER.debug("Authenticating user with email= {}", username.replaceFirst("@.*", "@***"));
             currentUserLoginHistory.setLoginStatus("The user {" + username + "} could not log successfully ");
-            currentUserLoginHistory.setAppUser(appUser);
+            currentUserLoginHistory.setAppUser(appUser.get());
             currentUserLoginHistory.setLoginSuccessful(false);
             currentUserLoginHistory.setBrowser(userAgent);
             appUserLoginHistoryService.getRepository().save(getDefaultUser(currentUserLoginHistory));

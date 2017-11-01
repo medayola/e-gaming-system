@@ -26,18 +26,20 @@ public class AppUserTypeDto implements java.io.Serializable {
 	 private  String id;
 	 private  String name;
 	 private  String description;
+	 private  String homePageUrl;
 	 private  Character status;
 
 	public AppUserTypeDto(){}
 
 	@Override
 	public String toString() {
-		return "AppUserTypeDto{" + 
-			" id= " + id + 
-			", name= " + name + 
-			", description= " + description + 
-			", status= " + status + 
-		"}";
+		return "AppUserTypeDto{" +
+				" id= " + id +
+				", homePageUrl= " + homePageUrl +
+				", name= " + name +
+				", description= " + description +
+				", status= " + status +
+				"}";
 	}
 
 		

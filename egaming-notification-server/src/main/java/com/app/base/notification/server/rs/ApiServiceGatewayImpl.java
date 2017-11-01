@@ -177,21 +177,7 @@ public class ApiServiceGatewayImpl extends ApiBaseController implements ApiServi
 						})
 		);
 
-//		sendGenericMailAlertProducerTemplate.send(new Processor() {
-//			public void process(Exchange exchange) throws Exception {
-//				exchange.setPattern(ExchangePattern.InOnly);
-//				Message inMessage = exchange.getIn();
-//
-////				inMessage.setHeader("to", genericMailDto.getEmailRecipients());
-//				inMessage.setHeader("to", "clement.ojo@cwg-plc.com");
-//				inMessage.setHeader("body", genericMailDto.getEmailBody());
-//				inMessage.setHeader("subject", genericMailDto.getEmailSubject());
-//
-//				inMessage.setBody(genericMailDto);
-//			}
-//		});
 		return "Ok";
-
 	}
 
 //	@RequestMapping(method = RequestMethod.POST, value = SEND_GENERIC_MAIL_ENDPOINT)
@@ -291,6 +277,7 @@ public class ApiServiceGatewayImpl extends ApiBaseController implements ApiServi
 	@ResponseStatus(OK)
 	public String sendGenericSmsDto(@Valid @RequestBody final GenericSmsDto genericSmsDto) {
 
+		LOGGER.info("***********************  SEND_GENERIC_SMS_ENDPOINT REQUEST STARTED ********************************");
 		LOGGER.info("messageId:{}, sendTo:{},  countryId:{},  message:{}"
 				, genericSmsDto.getMessageId()
 				, genericSmsDto.getMessageRecipientNo()
@@ -314,6 +301,8 @@ public class ApiServiceGatewayImpl extends ApiBaseController implements ApiServi
 								LOGGER.debug("### I have finished sending the msg ###");
 							}
 						});
+
+		LOGGER.info("*********************** SEND_GENERIC_MAIL_ENDPOINT REQUEST ENDED *************************\n\n");
 
 		return "ok";
 	}

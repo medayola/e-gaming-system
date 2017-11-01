@@ -33,6 +33,8 @@ public interface UtilOperationService {
 
     String buildFeeLabel(FeeBuilderDto feeBuilderDto);
 
+    String getHomePageUrl(String appUserTypeId);
+
     long convertToKobo(final double amount);
 
     /**
