@@ -37,6 +37,10 @@ public class UtilOperationServiceImpl implements UtilOperationService {
     @Autowired Gson gson;
     @Autowired private AppUserTypeService appUserTypeService;
 
+
+    private static final long BASE = 7;
+    private static final String DIGIT = "0123456789";
+
     @Override
     public CurrentAppUserDto getCurrentAppUser(CurrentAppUserDto currentAppUserDto) {
         return (currentAppUserDto != null)? currentAppUserDto :null;
@@ -119,6 +123,11 @@ public class UtilOperationServiceImpl implements UtilOperationService {
 
         LOGGER.info("Generated Form Ref Number {}",transValue);
         return transValue;
+    }
+
+    @Override
+    public String generateProductNumber(long number) {
+        return encode(number).substring(5);
     }
 
     @Override
@@ -208,5 +217,16 @@ public class UtilOperationServiceImpl implements UtilOperationService {
     @Override
     public long convertToKobo(final double amount) {
         return (long)(amount * 100);
+    }
+
+    private static String encode(long num) {
+        StringBuilder sb = new StringBuilder();
+
+        while (num > 0) {
+            sb.append(DIGIT.charAt((int) (num % BASE)));
+            num /= BASE;
+        }
+
+        return sb.reverse().toString();
     }
 }

@@ -8,6 +8,7 @@ import com.cwg.egaming.service.custom.AgentOperationService;
 import com.cwg.egaming.service.custom.DocumentOperationService;
 import com.cwg.egaming.service.custom.ReviewerOperationService;
 import com.cwg.egaming.service.dto.CustomAttachmentDto;
+import com.cwg.egaming.service.dto.CustomUserDto;
 import com.cwg.egaming.service.dto.FormGroup;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.exception.ModelNotFoundException;
@@ -357,14 +358,26 @@ public class AgentOperationServiceImpl implements AgentOperationService {
                         .policyTypeId(policyTypeDto.getId())
                         .build();
 
+                // Build the custom user object
+                CustomUserDto customUserDto = CustomUserDto.builder()
+                        .appUser(AppUserDto.builder().email(savedPreAgentReg.getPhoneNumber()).build())
+                        .appUserDetail(AppUserDetailDto.builder()
+                                .firstName(savedPreAgentReg.getProfileName())
+                                .lastName(savedPreAgentReg.getContactPerson())
+                                .phoneNumber(savedPreAgentReg.getPhoneNumber())
+                                .build())
+                        .build();
+
                 //Save the associated application form
-                Optional<ApplicationFormDto> applicationFormDto1 = documentOperationService.saveApplicationForm(Optional.of(applicationFormDto),
+                Optional<ApplicationFormDto> applicationFormDto1
+                        = documentOperationService.saveApplicationForm(Optional.of(applicationFormDto),
                         Optional.of(preAgentRegService.entity2DTO(savedPreAgentReg)),
+                        Optional.of(customUserDto),
                         Optional.of(formGroupList),
                         currentAppUserDto);
 
                 // Create User Account if not exist
-                if(!regOptional.isPresent()) createUserAccount(savedPreAgentReg, applicationFormDto1, currentAppUserDto);
+                //if(!regOptional.isPresent()) createUserAccount(savedPreAgentReg, applicationFormDto1, currentAppUserDto);
 
                 PreAgentRegDto preAgentRegDto1 = preAgentRegService.entity2DTO(savedPreAgentReg);
                 preAgentRegDto1.setId(applicationFormDto1.get().getId());

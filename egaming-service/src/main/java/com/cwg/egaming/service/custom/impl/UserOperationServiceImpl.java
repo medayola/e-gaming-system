@@ -71,10 +71,11 @@ public class UserOperationServiceImpl implements UserOperationService {
             LOGGER.debug("Error: User Service or the UserDto is unavailable at this time");
             return Optional.empty();
         }
-        Optional<AppUser> User = utilOperationService.verifyEntityExistence(customUserDto.getAppUser().getEmail(), AppConstant.EntityType.USER_EMAIL);
+        Optional<AppUser> User = utilOperationService.verifyEntityExistence(
+                        customUserDto.getAppUser().getEmail(), AppConstant.EntityType.USER_EMAIL_OR_PHONE);
 
         if(User.isPresent())
-            throw new ModelAlreadyExistException("AppUser Email", "User With this EMAIL already exist");
+            throw new ModelAlreadyExistException("User Account", "User with this Account already exist");
 
         try {
                 // Save New AppUser Record
