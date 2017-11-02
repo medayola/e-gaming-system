@@ -34,7 +34,7 @@ public class PaydirectPaymentProcessorStrategy implements PaymentProcessorStrate
 
     private static final Logger LOGGER= LoggerFactory.getLogger(PaydirectPaymentProcessorStrategy.class);
 
-    private static final String PAYDIRECT_URL= "http://41.78.157.184:9000/api/vi/pd/create-pay";
+//    private static final String PAYDIRECT_URL= "http://41.78.157.184:9000/api/vi/pd/create-pay";
 
     @Inject
     PaymentMethodService paymentMethodService;
@@ -80,17 +80,17 @@ public class PaydirectPaymentProcessorStrategy implements PaymentProcessorStrate
 
 
             //step 1: compute hash
-            String hash= MessageDigestGenerator.computeHash(
-                    new StringBuilder(abstractPayloadDto.getClientId())
-                            .append(transactionId)
-                            .append(abstractPayloadDto.getPayerEmail()) // Product Description
-                            .append(abstractPayloadDto.getClientSecret())
-                            .append(utilOperationService.convertToKobo
-                                    (abstractPayloadDto.getAmount().doubleValue()))
-                            .append(abstractPayloadDto.getPayerAddress())
-                            .toString());
+            String message = new StringBuilder(abstractPayloadDto.getClientId())
+                    .append(transactionId)
+                    .append(abstractPayloadDto.getPayerEmail()) // Product Description
+                    .append(abstractPayloadDto.getClientSecret())
+                    .append(utilOperationService.convertToKobo
+                            (abstractPayloadDto.getAmount().doubleValue()))
+                    .append(abstractPayloadDto.getPayerAddress()).toString();
 
-            LOGGER.info(" hash generated {} ", hash);
+            String hash= MessageDigestGenerator.computeHash(message);
+
+            LOGGER.info(" message {}, \nhash generated {} ", message, hash);
             PayDirectDto payDirectDto= PayDirectDto.builder()
                     .hash(hash)
                     .description(abstractPayloadDto.getPayerDescription())
@@ -112,7 +112,8 @@ public class PaydirectPaymentProcessorStrategy implements PaymentProcessorStrate
 
             RestTemplate template= new RestTemplate();
 
-            PayDirectResponseDto responseStatusDto= template.postForObject(PAYDIRECT_URL, payDirectDto,PayDirectResponseDto.class);
+            PayDirectResponseDto responseStatusDto= template.postForObject(abstractPayloadDto.getCallbackURL(),
+                    payDirectDto, PayDirectResponseDto.class);
 
             LOGGER.info(" response status {} ", responseStatusDto);
 

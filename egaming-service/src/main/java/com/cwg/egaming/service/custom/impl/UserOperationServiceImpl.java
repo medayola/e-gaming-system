@@ -968,13 +968,12 @@ public class UserOperationServiceImpl implements UserOperationService {
 
         GenericSmsDto genericSmsDto
                 = GenericSmsDto.builder()
-                .messageId(UUID.randomUUID().toString())
+                .messageId(subject)
                 .message(body)
                 .messageRecipientNo(recipientList)
                 .countryId(AppConstant.CountryConstant.NIGERIA)
                 .extraObject(optionalData)
                 .build();
-
 
         try {
             LOGGER.info("Sending the user credentials via SMS");

@@ -54,6 +54,7 @@ public class MultiAppSecurityConfiguration {
                     .disable()
                     .authorizeRequests()
                     .antMatchers("/").permitAll()
+                    .antMatchers("/api/v1/egms/**").permitAll()
                     .antMatchers("/account/**").permitAll()
                     .antMatchers("/ss/**").permitAll()
                     .antMatchers("/pay/**").permitAll()

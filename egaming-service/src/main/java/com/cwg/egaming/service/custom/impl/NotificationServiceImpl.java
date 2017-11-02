@@ -82,6 +82,7 @@ public class NotificationServiceImpl implements NotificationService {
     @Override
     public void sendSms(GenericSmsDto genericSmsDto) throws InterruptedException {
         LOGGER.info("About Sending SMS {}", genericSmsDto);
+        LOGGER.info("Notification Sevice Url {}", notificationServiceUrl);
 
         String url = String.format(notificationServiceUrl + "/api/v1/route-manager/sendGenericSmsDto");
 

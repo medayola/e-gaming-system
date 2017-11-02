@@ -16,8 +16,6 @@ import com.cwg.egaming.service.custom.payment.factory.PaymentProcessorServiceFac
 import com.cwg.egaming.service.dto.*;
 import com.cwg.egaming.service.dto.model.AbstractPayloadDto;
 import com.cwg.egaming.service.dto.model.FormField;
-import com.cwg.egaming.service.dto.paydirect.PayDirectDto;
-import com.cwg.egaming.service.dto.paydirect.PayDirectResponseDto;
 import com.cwg.egaming.service.dto.request.FeeCalculatorRequest;
 import com.cwg.egaming.service.exception.*;
 import com.cwg.egaming.service.gen.*;
@@ -44,53 +42,35 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     private static final Logger LOGGER = LoggerFactory.getLogger(PaymentOperationServiceImpl.class);
 
     //inject all neccessary classes
-    @Autowired
-    PaymentStatusService paymentStatusService;
-    @Autowired
-    PaymentInvoiceService paymentInvoiceService;
-    @Autowired
-    PaymentMethodService paymentMethodService;
-    @Autowired
-    PaymentOptionService paymentOptionService;
-    @Autowired
-    PaymentService paymentService;
-    @Autowired
-    UtilOperationService utilOperationService;
+    @Autowired PaymentStatusService paymentStatusService;
+    @Autowired PaymentInvoiceService paymentInvoiceService;
+    @Autowired PaymentMethodService paymentMethodService;
+    @Autowired PaymentOptionService paymentOptionService;
+    @Autowired PaymentService paymentService;
+    @Autowired UtilOperationService utilOperationService;
 
-    @Inject
-    PaydirectPaymentProcessorStrategy paydirectPaymentProcessorStrategy;
-    @Autowired
-    PaymentProcessorPayLoadBuilder paymentProcessorPayLoadBuilder;
-    @Autowired
-    private PaymentProcessorServiceFactory paymentProcessorServiceFactory;
+    @Inject PaydirectPaymentProcessorStrategy paydirectPaymentProcessorStrategy;
+    @Autowired PaymentProcessorPayLoadBuilder paymentProcessorPayLoadBuilder;
+    @Autowired private PaymentProcessorServiceFactory paymentProcessorServiceFactory;
     //-----------------------------------------------------------------------//
-    @Autowired
-    CartService cartService;
-    @Autowired
-    CartLineItemService cartLineItemService;
+    @Autowired CartService cartService;
+    @Autowired CartLineItemService cartLineItemService;
 
-    @Autowired
-    Gson gson;
-    @Autowired
-    FeeCalculatorOperationService feeCalculatorOperationService;
+    @Autowired Gson gson;
+    @Autowired FeeCalculatorOperationService feeCalculatorOperationService;
     //-----------------------------------------------------------------------//
-    @Autowired
-    PolicyTypeService policyTypeService;
-    @Autowired
-    FormDataService formDataService;
-    @Autowired
-    FormElementDefinitionService formElementDefinitionService;
+    @Autowired PolicyTypeService policyTypeService;
+    @Autowired FormDataService formDataService;
+    @Autowired FormElementDefinitionService formElementDefinitionService;
     //--------------------------------------------------------------------//
-    @Autowired
-    FeeCalculationServiceFactory feeCalculationServiceFactory;
+    @Autowired FeeCalculationServiceFactory feeCalculationServiceFactory;
   //-----------------------------------------------------------------------//
-//    @Autowired
-//    PaymentItemService paymentItemService;
 
     private List<FormField> formFields;
 
     @Override
-    public Optional<PaymentStatusDto> createPaymentStatus(Optional<PaymentStatusDto> paymentStatusDto, CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
+    public Optional<PaymentStatusDto> createPaymentStatus(Optional<PaymentStatusDto> paymentStatusDto,
+                                                          CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
         if(!paymentStatusDto.isPresent() || paymentStatusDto.get().getId() == null)
             throw new ModelAlreadyExistException("", "Invalid Status was selected!");
 
@@ -569,14 +549,14 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                    // .paymentType(paymentOption.getName()) // Would get this from the Bill Name
                     .clientId(paymentMethod.getClientId())
                     .payerDescription(customerProductDetailsDto.getProductDetails().getProductDescription())
-                    .channelName("POS")
+                    .channelName(paymentOption.getCategory())
                     .payerAddress(customerProductDetailsDto.getCustomerDetails().getCustomerAddress())
                     .itemCode(paymentOption.getName())
-
                     .clientSecret(paymentMethod.getClientSecret())
                    // .macKey(paymentMethod.getMacKey())
                   //  .extras(paymentMethod.getExtraRequirement())
                     .amount(amount)
+                    .callbackURL(paymentMethod.getPaymentProcessorUrl())
                    // .currencyCode("566")
                    // .callbackURL(paymentMethod.getCallBackUrl()
                            // + "?tn=" + EncDec.INSTANCE.encryptAndEncode(trans_id + ":" + amount))

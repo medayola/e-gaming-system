@@ -1,6 +1,8 @@
 package com.cwg.egaming.service.dto.api;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import org.springframework.http.ResponseEntity;
 
@@ -11,6 +13,8 @@ import org.springframework.http.ResponseEntity;
  * -------------------------------------------------------------
  */
 @Data
+@Builder
+@AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ApiResponse {
 
@@ -25,6 +29,8 @@ public class ApiResponse {
 	private String requestedCommand = "";
 
 	private ResponseEntity<?> responseEntity;
+
+	public ApiResponse(){}
 
 
 }

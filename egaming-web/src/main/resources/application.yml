@@ -48,6 +48,7 @@ fa.icon: fa-user,fa-umbrella,fa-suitcase,fa-user
 # app user permission
 application.user.permission.url: /app/account/user/permission?i=
 
+
 # token expiration settings
 token.expiration.days: 2
 
@@ -180,3 +181,4 @@ captcha:
     key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
 
 notification.server.url: http://localhost:8779
+---

@@ -304,7 +304,7 @@ public class ApiServiceGatewayImpl extends ApiBaseController implements ApiServi
 
 		LOGGER.info("*********************** SEND_GENERIC_MAIL_ENDPOINT REQUEST ENDED *************************\n\n");
 
-		return "ok";
+		return "Ok";
 	}
 
 

@@ -1,29 +1,23 @@
 package com.cwg.egaming;
 
-import com.cwg.egaming.domain.ApplicationForm;
-import com.cwg.egaming.domain.Payment;
-import com.cwg.egaming.domain.dto.ApplicationFormDto;
-import com.cwg.egaming.domain.dto.PaymentDto;
 import com.cwg.egaming.domain.util.AppConstant;
-import com.cwg.egaming.service.custom.impl.payment.PaydirectPaymentProcessorStrategy;
-import com.cwg.egaming.service.dto.PayeeDto;
 import com.cwg.egaming.service.dto.ResponseStatusDto;
 import com.cwg.egaming.service.dto.model.AbstractPayloadDto;
-import com.cwg.egaming.service.dto.paydirect.PayDirectResponseDto;
+import com.cwg.egaming.service.dto.service.GenericSmsDto;
 import com.cwg.egaming.service.exception.ModelNotFoundException;
 import com.cwg.egaming.web.WebAppServer;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
-import org.springframework.util.Assert;
 
-import javax.inject.Inject;
 import java.math.BigDecimal;
-import java.util.List;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 /**
  * @Author: Josiah Adetayo
@@ -37,8 +31,6 @@ public class ApplicationTest extends AbstractApplicationTest {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ApplicationTest.class);
 
-    @Autowired
-    PaydirectPaymentProcessorStrategy paydirectPaymentProcessorStrategy;
 
 
     @Test
@@ -138,5 +130,20 @@ public class ApplicationTest extends AbstractApplicationTest {
         LOGGER.info(" respose status {} ", responseStatusDto);
     }
 
+    @Test
+    public void test_sms() throws InterruptedException {
+        Map<String, Object> extraObj = new HashMap<>();
+        extraObj.put("token", UUID.randomUUID().toString().replace("-",""));
+
+        GenericSmsDto genericSmsDto = GenericSmsDto.builder()
+                .messageId("EGMS")
+                .message("Baba-Ijebu")
+                .messageRecipientNo(Arrays.asList(new String[]{"07082868383"}))
+                .countryId(AppConstant.CountryConstant.NIGERIA)
+                .extraObject(extraObj)
+                .build();
+
+        notificationService.sendSms(genericSmsDto);
+    }
 
 }
