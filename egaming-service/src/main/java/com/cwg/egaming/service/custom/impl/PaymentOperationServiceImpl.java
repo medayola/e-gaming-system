@@ -27,6 +27,7 @@ import org.springframework.stereotype.Service;
 
 import javax.inject.Inject;
 import java.math.BigDecimal;
+import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.util.*;
 
@@ -667,6 +668,53 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
 
         } catch (Exception e) {
             throw new PaymentException("Error Occurred Saving Payment Details "+e.getLocalizedMessage());
+        }
+    }
+
+    @Override
+    public Optional<PaymentDto> processAndSaveSuccessfulSwitchResponse(Optional<PaymentInvoiceDto> paymentInvoiceDto,
+                                                                       PaymentUpdateRequestDto updateRequestDto, CurrentAppUserDto currentAppUserDto) throws PaymentException {
+        if(!paymentInvoiceDto.isPresent())
+            throw new PaymentException("Wrong Payment Invoice/Transaction Id");
+
+        PaymentInvoice paymentInvoice = paymentInvoiceService.dto2Entity(paymentInvoiceDto.get());
+        if(!Optional.ofNullable(paymentInvoice).isPresent()) throw new PaymentException("Could not process the " +
+                "Payment Invoice Update");
+
+        //fix make sure payment has not already been logged in the system
+        //causes double records on use refresh
+        Optional<Payment> paymentOptional = paymentService.getRepository()
+                .findByPaymentInvoiceId(paymentInvoice.getId());
+
+        if (paymentOptional.isPresent())
+            throw new PaymentException("Duplicate Payment: This payment already exists!");
+
+        //Build the Payment Details and Save the payment details
+        Payment payment = Payment.builder()
+                .amountPaid(updateRequestDto.getAmount())
+                .paymentDate(updateRequestDto.getPaymentDate().atStartOfDay(ZoneOffset.UTC))
+                .narration(updateRequestDto.getPaymentDescription()) // Will be externalized
+                .paymentInvoice(paymentInvoice)
+                .paymentOption(paymentInvoice.getPaymentOption())
+                .paymentReference(gson.toJson(updateRequestDto))
+                .build();
+
+        try {
+            // Save the payment details
+            Payment savedPayment = paymentService.saveNew(payment, currentAppUserDto);
+            // Update the payment status of the payment  invoice
+            LOGGER.info("Updating the payment status to PAID");
+            paymentInvoice.setPaymentStatus(paymentStatusService.findByID(AppConstant.PaymentStatus.PAID));
+            paymentInvoiceService.saveUpdate(paymentInvoice, currentAppUserDto);
+            LOGGER.info("Finished updating the payment status to PAID");
+            //send mail to user to acknowledge payment
+            //LOGGER.debug("finished sending alert to user for bill payment");
+
+            LOGGER.debug("Payment Record successfully created");
+            return (savedPayment != null)?Optional.of(paymentService.entity2DTO(savedPayment)):Optional.empty();
+        } catch (Exception e) {
+            throw new PaymentException("Payment Update Error Occurred Saving Payment Details "
+                    +e.getLocalizedMessage());
         }
     }
 

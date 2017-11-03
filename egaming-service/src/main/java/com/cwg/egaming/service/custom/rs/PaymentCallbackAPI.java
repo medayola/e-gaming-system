@@ -1,8 +1,16 @@
 package com.cwg.egaming.service.custom.rs;
 
+import com.cwg.egaming.domain.dto.PaymentDto;
+import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
+import com.cwg.egaming.service.custom.PaymentOperationService;
+import com.cwg.egaming.service.dto.PaymentUpdateRequestDto;
+import com.cwg.egaming.service.dto.api.ApiError;
+import com.cwg.egaming.service.dto.api.ApiErrors;
 import com.cwg.egaming.service.dto.api.ApiResponse;
+import org.apache.commons.lang.WordUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +21,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.ws.rs.Consumes;
 import javax.ws.rs.Produces;
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 /**
  * @Author: Josiah Adetayo
@@ -28,11 +40,116 @@ public class PaymentCallbackAPI extends ApiBase {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PaymentCallbackAPI.class);
 
+    @Autowired private PaymentOperationService paymentOperationService;
+
+
     @ResponseStatus(HttpStatus.OK)
     @RequestMapping(value = ApiBase.UPDATE_PAYMENT_REFERENCE)
-    public ResponseEntity<ApiResponse> processAndUpdatePaymentReference(@RequestBody String body) {
-        LOGGER.error("Hurray We got here!!!");
+    public ResponseEntity<ApiResponse> processAndUpdatePaymentReference(
+            @RequestBody PaymentUpdateRequestDto requestDto) {
 
-        return new ResponseEntity<>(ApiResponse.builder().build(), HttpStatus.OK);
+        LOGGER.info("\n*********** UPDATE PENDING CUSTOMER PAYMENT TRANSACTION ************");
+        LOGGER.info(" **** Payment Update Request Payload {} ***", requestDto);
+
+        ApiResponse response = null;
+        List<ApiError> apiErrors = new ArrayList<>();
+
+        LOGGER.info("**** Validating the Request Payload ***");
+        apiErrors = validateEntries(requestDto);
+
+        if(!apiErrors.isEmpty()) {
+            LOGGER.error("Invalid Request {}", apiErrors);
+            response = ApiResponse.builder()
+                    .statusCode(HttpStatus.NO_CONTENT.value())
+                    .apiErrors(new ApiErrors(apiErrors.size(), apiErrors))
+                    .build();
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+
+        try {
+            //internal transaction id sent out
+            String switch_trans_id = requestDto.getTransactionId(); //Get this from the switch response
+            LOGGER.info("*** CallBack: Retrieve the selected Switch Transaction Id {}", switch_trans_id);
+
+            // Retrieve the selected SwitchBillPayment
+            LOGGER.info("Retrieve the selected PaymentInvoice {}", switch_trans_id, requestDto.getAmount());
+            Optional<PaymentInvoiceDto> paymentInvoiceDto =
+                    paymentOperationService.findPaymentInvoiceBySwitchId(switch_trans_id);
+
+            if(!paymentInvoiceDto.isPresent()) {
+                apiErrors.add(new ApiError(HttpStatus.NOT_FOUND.value()+"",
+                        "Transaction Id does not exist"));
+
+                return new ResponseEntity<>(ApiResponse.builder()
+                        .statusCode(HttpStatus.NOT_FOUND.value())
+                        .apiErrors(new ApiErrors(apiErrors.size(), apiErrors))
+                        .build(),
+                        HttpStatus.BAD_REQUEST);
+            }
+
+
+                Optional<PaymentDto> paymentDto = paymentOperationService.processAndSaveSuccessfulSwitchResponse(
+                        paymentInvoiceDto, requestDto, null);
+
+        }catch (Exception ex) {
+            ex.printStackTrace();
+            apiErrors.add(new ApiError(HttpStatus.NOT_FOUND.value()+"", ex.getMessage()));
+
+            //responseDto = buildResponse("011","Invalid Transaction");
+            return new ResponseEntity<>(ApiResponse.builder()
+                    .statusCode(HttpStatus.NOT_FOUND.value())
+                    .apiErrors(new ApiErrors(apiErrors.size(), apiErrors))
+                    .build(),
+                    HttpStatus.BAD_REQUEST);
+        }
+
+
+        //Process the success
+        if(apiErrors.isEmpty()) {
+            response = ApiResponse.builder()
+                    .statusCode(0)
+                    .requestedCommand(ApiBase.UPDATE_PAYMENT_REFERENCE)
+                    .requestSuccessful(true)
+                    .build();
+        }
+
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+
+
+    private List<ApiError> validateEntries(Object object) {
+        // Declared the ApiError List Class
+        List<ApiError> apiErrorList = new ArrayList<>();
+
+        // Iterate through the supplied parameter
+        for (Field field : object.getClass().getDeclaredFields()) {
+            try {
+                field.setAccessible(true);
+                LOGGER.info("{}: {}", field.getName(), field.get(object));
+                isContentEmpty(WordUtils.capitalize(splitCamelCase(field.getName())), field.get(object), apiErrorList);
+                field.setAccessible(false);
+            } catch (IllegalAccessException e) {
+                e.printStackTrace();
+            }
+        }
+
+        return apiErrorList;
+    }
+
+    private boolean isContentEmpty(String title, Object object, List<ApiError> apiErrors) {
+        boolean isEmpty = !Optional.ofNullable(object).isPresent();
+        if(isEmpty) apiErrors.add(new ApiError(EMPTY_MESSAGE_CODE, String.format(EMPTY_MESSAGE, title) ));
+        return isEmpty;
+    }
+
+    private String splitCamelCase(String s) {
+        return s.replaceAll(
+                String.format("%s|%s|%s",
+                        "(?<=[A-Z])(?=[A-Z][a-z])",
+                        "(?<=[^A-Z])(?=[A-Z])",
+                        "(?<=[A-Za-z])(?=[^A-Za-z])"),
+                " "
+        );
     }
 }

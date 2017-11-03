@@ -3,10 +3,7 @@ package com.cwg.egaming.service.custom;
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.dto.*;
-import com.cwg.egaming.service.dto.model.AbstractPayloadDto;
 import com.cwg.egaming.service.dto.model.FormField;
-import com.cwg.egaming.service.dto.paydirect.PayDirectDto;
-import com.cwg.egaming.service.dto.paydirect.PayDirectResponseDto;
 import com.cwg.egaming.service.exception.*;
 
 import java.math.BigDecimal;
@@ -129,6 +126,18 @@ public interface PaymentOperationService {
                                                                 String amount_paid,
                                                                 Map<String, String> parameterMap,
                                                                 CurrentAppUserDto currentAppUserDto) throws PaymentException;
+    /**
+     *
+     * @param paymentInvoiceDto
+     * @param updateRequestDto
+     * @param currentAppUserDto
+     * @return
+     */
+    Optional<PaymentDto> processAndSaveSuccessfulSwitchResponse(Optional<PaymentInvoiceDto> paymentInvoiceDto,
+                                                                PaymentUpdateRequestDto updateRequestDto,
+                                                                CurrentAppUserDto currentAppUserDto) throws PaymentException;
+
+
 
     Optional<PaymentDto> generatePolicy(Optional<PaymentInvoiceDto> paymentInvoiceDto,
                                         CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException;
