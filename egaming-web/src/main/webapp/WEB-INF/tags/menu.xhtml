@@ -22,9 +22,11 @@
                             <p:menuitem id="menu2" value="Pending Approval" icon="fa fa-pencil-square-o"
                                         rendered="false"
                                         actionListener="#{navigationMB.redirectToPage('agent/registered/list?rt=FINAL_REVIEW')}" ajax="false"/>
+
                             <p:menuitem id="menu3" value="Manage Operator" icon="fa fa-fw fa-users"
                                         rendered="false"
                                         actionListener="#{navigationMB.redirectToPage('agent/register/list')}" ajax="false"/>
+
                         </p:submenu>
 
                         <p:submenu id="um_customization21" label="Applications"  rendered="#{p:ifAllGranted('ROLE_MANAGE_APPLICATION')}"
@@ -37,6 +39,10 @@
                             <p:menuitem id="view_pending_apps" value="Pending" icon="fa fa-recycle"
                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_APPLICATION')}"
                                         actionListener="#{navigationMB.redirectToPage('applications/list?rt=REVIEW')}" ajax="false" />
+
+                            <p:menuitem id="all_application" value="All Applications" icon="fa fa-pencil-square-o"
+
+                                        actionListener="#{navigationMB.redirectToPage('applications/all-list')}" ajax="false" />
 
 
                         </p:submenu>
@@ -173,7 +179,7 @@
 
                         <p:menuitem id="om_news" value="Manage News" icon="fa fa-fw fa-paperclip"
                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
-                                    onclick="window.open('http://localhost/news/manage','_new')" ajax="false" />
+                                    onclick="window.open('https://www.gaminginenugu.com/news/manage','_new')" ajax="false" />
 
 
 

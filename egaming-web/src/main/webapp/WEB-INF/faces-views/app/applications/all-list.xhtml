@@ -38,7 +38,7 @@
     </ui:define>
 
     <ui:define name="content">
-        <h:form id="appGroupForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_APPLICATIONS')}">
+        <h:form id="appGroupForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_AGENT')}">
             <div class="ui-g">
                 <div class="ui-g-12">
                     <div class="card" style="overflow: hidden;">
@@ -79,7 +79,7 @@
                                      rowKey="#{entity.id}" paginator="true"
                                      paginatorPosition="bottom"
                                      rows="10"
-                                     rendered="#{p:ifAllGranted('ROLE_LIST_APPLICATIONS')}"
+                                     rendered="#{p:ifAllGranted('ROLE_LIST_AGENT')}"
                                      style="margin-bottom:0">
 
 

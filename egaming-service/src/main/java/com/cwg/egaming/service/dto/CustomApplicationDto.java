@@ -7,6 +7,7 @@ import lombok.Builder;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.time.ZonedDateTime;
 
 /**
  * @Author: Josiah Adetayo
@@ -27,6 +28,8 @@ public class CustomApplicationDto implements Serializable{
     private String email;
     private String phoneNumber;
     private String address;
+    private ZonedDateTime applicationDate;
+    private String  applicationStatus;
     // Company name/logo
     private String companyName;
     private String logo;

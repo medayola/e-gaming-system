@@ -1166,6 +1166,9 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
             Optional<ApplicationFormSelectedAgent> selectedAgent = selectedAgentService.getRepository()
                     .findByApplicationForm(applicationForm);
 
+            // Get the Application Status
+            AgentRegStatus agentRegStatus = agentRegStatusService.findByID(applicationForm.getApplicationStatusId());
+
             return CustomApplicationDto.builder()
                     .applicationFormDto(applicationFormService.entity2DTO(applicationForm))
                     .documentHolderDto((documentHolder == null)? null
@@ -1177,6 +1180,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                     .address(address.getAddressLine1())
                     .companyName(selectedAgent.isPresent()?selectedAgent.get().getPreAgentReg().getProfileName():"")
                     .logo(selectedAgent.isPresent()?selectedAgent.get().getPreAgentReg().getCompanyLogo():"")
+                    .applicationStatus(agentRegStatus.getName())
                     .build();
         }
 
