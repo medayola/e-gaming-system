@@ -96,7 +96,7 @@ public class PaymentCallbackAPI extends ApiBase {
             ex.printStackTrace();
             apiErrors.add(new ApiError(HttpStatus.NOT_FOUND.value()+"", ex.getMessage()));
 
-            LOGGER.error("Invalid Request {}", apiErrors);
+            LOGGER.error("Error: Invalid Request {}", apiErrors);
             return new ResponseEntity<>(ApiResponse.builder()
                     .statusCode(HttpStatus.NOT_FOUND.value())
                     .apiErrors(new ApiErrors(apiErrors.size(), apiErrors))
