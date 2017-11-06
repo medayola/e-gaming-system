@@ -80,6 +80,7 @@ public class PaymentCallbackAPI extends ApiBase {
                 apiErrors.add(new ApiError(HttpStatus.NOT_FOUND.value()+"",
                         "Transaction Id does not exist"));
 
+                LOGGER.error("Invalid Request {}", apiErrors);
                 return new ResponseEntity<>(ApiResponse.builder()
                         .statusCode(HttpStatus.NOT_FOUND.value())
                         .apiErrors(new ApiErrors(apiErrors.size(), apiErrors))
@@ -95,7 +96,7 @@ public class PaymentCallbackAPI extends ApiBase {
             ex.printStackTrace();
             apiErrors.add(new ApiError(HttpStatus.NOT_FOUND.value()+"", ex.getMessage()));
 
-            //responseDto = buildResponse("011","Invalid Transaction");
+            LOGGER.error("Invalid Request {}", apiErrors);
             return new ResponseEntity<>(ApiResponse.builder()
                     .statusCode(HttpStatus.NOT_FOUND.value())
                     .apiErrors(new ApiErrors(apiErrors.size(), apiErrors))
@@ -113,6 +114,7 @@ public class PaymentCallbackAPI extends ApiBase {
                     .build();
         }
 
+        LOGGER.info("Request Processed Successfully with status Ok {}", response);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 

@@ -184,10 +184,8 @@ spring:
   profiles: development
   datasource:
     url: jdbc:mysql://localhost:3306/cip?useUnicode=true&characterEncoding=utf8&useSSL=false
-    username: test
-    password: testtest
-#    username: EagleUser
-#    password: $JHKZYV@_007
+    username: dev
+    password: test@4$
 
 rabbitmq:
   host: localhost

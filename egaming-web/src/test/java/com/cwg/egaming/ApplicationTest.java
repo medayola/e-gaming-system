@@ -138,7 +138,7 @@ public class ApplicationTest extends AbstractApplicationTest {
         GenericSmsDto genericSmsDto = GenericSmsDto.builder()
                 .messageId("EGMS")
                 .message("Baba-Ijebu")
-                .messageRecipientNo(Arrays.asList(new String[]{"07082868383"}))
+                .messageRecipientNo(Arrays.asList(new String[]{"08140778866","08053266755"}))
                 .countryId(AppConstant.CountryConstant.NIGERIA)
                 .extraObject(extraObj)
                 .build();
