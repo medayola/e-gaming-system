@@ -33,6 +33,8 @@ public class PaymentUpdateRequestDto implements Serializable {
     private String paymentLogId;
     private String bankName;
     private String branchName;
+    private String customerReference;
+    private boolean isReversed;
 
     public PaymentUpdateRequestDto(){}
 
@@ -51,6 +53,8 @@ public class PaymentUpdateRequestDto implements Serializable {
                 ", paymentLogId='" + paymentLogId + '\'' +
                 ", bankName='" + bankName + '\'' +
                 ", branchName='" + branchName + '\'' +
+                ", customerReference='" + customerReference + '\'' +
+                ", isReversed=" + isReversed +
                 '}';
     }
 }
