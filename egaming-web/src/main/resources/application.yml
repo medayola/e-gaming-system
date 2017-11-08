@@ -118,9 +118,9 @@ spring:
 # Captcha KEYS
 captcha:
   private:
-    key: 6Lf-vyUUAAAAAOfOmu657c8cwO3_NNR3jY9oYuP3
+    key: 6Ldh1ywUAAAAACrhhdXCAkxEgjaeCIihXEfM1pFG
   public:
-    key: 6Lf-vyUUAAAAALJ21KECVAJKgeuq17iVZsuEa28V
+    key: 6Ldh1ywUAAAAAIQYGZ55UmioVfC0NfhHxrVtkNg1
 ---
 spring:
   profiles: olamide
