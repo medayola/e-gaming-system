@@ -382,6 +382,7 @@ public class UserOperationServiceImpl implements UserOperationService {
         AppUserType newAppUserType = AppUserType.builder()
                 .name(appUserTypeDto.getName())
                 .description(appUserTypeDto.getDescription())
+                .homePageUrl(appUserTypeDto.getHomePageUrl())
                 .status(AppConstant.NEW_ENTITY)
                 .build();
 
