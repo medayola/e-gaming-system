@@ -177,7 +177,7 @@ captcha:
   private:
     key: 6Le7lTcUAAAAAMw4Si5uu0-gLXpUfD67s6ghTp9l
   public:
-    key: 66Le7lTcUAAAAAPdUlnC4ESA4Mb1Pgt81S79jFFVC
+    key: 6Le7lTcUAAAAAPdUlnC4ESA4Mb1Pgt81S79jFFVC
 
-notification.server.url: http://localhost:8779
+notification.server.url: http://159.253.147.227:8779
 ---
