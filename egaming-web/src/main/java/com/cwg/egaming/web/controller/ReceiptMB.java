@@ -122,7 +122,7 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
                LOGGER.info(" amount {} ", customApplicationDto.get().getApplicationFormDto().getAmount());
 
                receiptDto = ReceiptDto.builder()
-                       .receiptNo(payDirectResponseDto.getResponseEntity().getBody().getCustReferenceNumber())
+                       .receiptNo(payDirectResponseDto.getResponseEntity().getBody().getCustomerReference())
                        .receiptDate((ZonedDateTime.now()))
                        .recipientName(payDirectResponseDto.getResponseEntity().getBody().getFirstName())
                       // .recipientAddress(customApplicationDto.get().getAddress())
