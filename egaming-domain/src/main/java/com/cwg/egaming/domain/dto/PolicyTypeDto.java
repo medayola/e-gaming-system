@@ -25,29 +25,31 @@ public class PolicyTypeDto implements java.io.Serializable {
 	 * The fields below are extracted
 	 * from the PolicyType Entity
 	 */
-	private  String logo;
-	private  Character status;
-	private  String bgPic;
-	private  String name;
+	private  Boolean publicVisibility;
+	private  String documentCategoryId;
 	private  String id;
+	private  String name;
 	private  String documentCycleId;
+	private  String bgPic;
+	private  Character status;
+	private  BigDecimal applicationFee;
+	private  String logo;
 	private  String description;
-	private BigDecimal applicationFee;
-	private boolean publicVisibility;
 
 	public PolicyTypeDto(){}
 
 	@Override
 	public String toString() {
 		return "PolicyTypeDto{" +
-				" logo= " + logo +
-				", status= " + status +
-				", bgPic= " + bgPic +
-				", name= " + name +
+				" publicVisibility= " + publicVisibility +
+				", documentCategoryId= " + documentCategoryId +
 				", id= " + id +
-				", applicationFee= " + applicationFee +
-				", publicVisibility= " + publicVisibility +
+				", name= " + name +
 				", documentCycleId= " + documentCycleId +
+				", bgPic= " + bgPic +
+				", status= " + status +
+				", applicationFee= " + applicationFee +
+				", logo= " + logo +
 				", description= " + description +
 				"}";
 	}

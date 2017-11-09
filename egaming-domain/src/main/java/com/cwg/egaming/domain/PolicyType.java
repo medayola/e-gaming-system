@@ -38,6 +38,10 @@ public class PolicyType  implements java.io.Serializable, AbstractEntity<String>
     private long version;
 
     @ManyToOne(fetch=FetchType.LAZY)
+    @JoinColumn(name="document_category_id")
+    private DocumentCategory documentCategory;
+
+    @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn(name="document_cycle_id")
     private DocumentCycle documentCycle;
 
