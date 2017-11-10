@@ -84,8 +84,7 @@ public class PaydirectPaymentProcessorStrategy implements PaymentProcessorStrate
                     .append(transactionId)
                     .append(abstractPayloadDto.getPayerEmail()) // Product Description
                     .append(abstractPayloadDto.getClientSecret())
-                    .append(utilOperationService.convertToKobo
-                            (abstractPayloadDto.getAmount().doubleValue()))
+                    .append(abstractPayloadDto.getAmount().doubleValue())
                     .append(abstractPayloadDto.getPayerAddress()).toString();
 
             String hash= MessageDigestGenerator.computeHash(message);
