@@ -153,6 +153,7 @@
                                                     <p:ajax listener="#{policyTypeMB.onEditAttachmentDtoSelected(entity)}" event="click"
                                                             update="@form:policyAttachmentId"/>
                                                 </h:commandLink>
+
                                                 <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_ATTACHMENT')}">
                                                     <span class="fa fa-trash" style="margin: 0 5%;"></span>
                                                     <p:ajax listener="#{policyTypeMB.onDeleteAttachmentDtoSelected(entity)}"
