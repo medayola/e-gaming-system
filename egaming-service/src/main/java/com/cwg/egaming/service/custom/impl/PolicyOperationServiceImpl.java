@@ -8,6 +8,7 @@ import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.PolicyOperationService;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.exception.UserNotFoundException;
+import com.cwg.egaming.service.gen.DocumentCategoryService;
 import com.cwg.egaming.service.gen.DocumentCycleService;
 import com.cwg.egaming.service.gen.FormElementDefinitionService;
 import com.cwg.egaming.service.gen.PolicyTypeService;
@@ -33,6 +34,7 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
     @Autowired private PolicyTypeService policyTypeService;
     @Autowired private FormElementDefinitionService formElementDefinitionService;
     @Autowired private DocumentCycleService documentCycleService;
+    @Autowired private DocumentCategoryService documentCategoryService;
 
     @Override
     public Optional<List<PolicyTypeDto>> retrieveAllPolicyType() {
@@ -103,9 +105,11 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
                 .name(policyTypeDto.getName())
                 .description(policyTypeDto.getDescription())
                 .applicationFee(policyTypeDto.getApplicationFee())
+                .documentCategory(documentCategoryService.findByID(policyTypeDto.getDocumentCategoryId()))
                 .documentCycle(documentCycleService.findByID(policyTypeDto.getDocumentCycleId()))
                 .bgPic(policyTypeDto.getBgPic())
-                .publicVisibility(policyTypeDto.isPublicVisibility())
+               
+                .publicVisibility(policyTypeDto.getPublicVisibility())
                 .status(AppConstant.NEW_ENTITY)
                 .build();
 
@@ -133,10 +137,11 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
         PolicyType pt = policyTypeService.dto2Entity(policyTypeDto);
         pt.setName(policyTypeDto.getName());
         pt.setDescription(policyTypeDto.getDescription());
+        pt.setDocumentCategory(documentCategoryService.findByID(policyTypeDto.getDocumentCategoryId()));
         pt.setDocumentCycle(documentCycleService.findByID(policyTypeDto.getDocumentCycleId()));
         pt.setApplicationFee(policyTypeDto.getApplicationFee());
         pt.setBgPic(policyTypeDto.getBgPic());
-        pt.setPublicVisibility(policyTypeDto.isPublicVisibility());
+        pt.setPublicVisibility(policyTypeDto.getPublicVisibility());
         policyTypeDto.setStatus(AppConstant.SEEN_ENTITY);
 
         try {

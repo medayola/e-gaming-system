@@ -61,7 +61,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: development
+    active: olamide
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -97,7 +97,7 @@ spring.jpa.hibernate.ddl-auto: none
 spring.jpa.open-in-view: true
 ---
 spring:
-  profiles: development
+  profiles: olamide
   datasource:
     url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
     username: test
@@ -123,7 +123,7 @@ captcha:
     key: 6Ldh1ywUAAAAAIQYGZ55UmioVfC0NfhHxrVtkNg1
 ---
 spring:
-  profiles: olamide
+  profiles: meday
   datasource:
     url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
     username: root

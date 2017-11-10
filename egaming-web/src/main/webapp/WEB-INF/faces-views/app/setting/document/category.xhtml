@@ -1,0 +1,161 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Document Category Details</ui:define>
+
+    <ui:define name="viewname">Document Category Details</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{documentCategoryMB.initNew}"/>
+            <f:viewAction action="#{documentCategoryMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="appUserTypeForm" prependId="false" rendered="#{(p:ifAllGranted('ROLE_MANAGE_DOCUMENT_CYCLE'))}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-sitemap"></i> Document Category  Details</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by Document Duration"
+                                             value="#{documentCategoryMB.searchEntry}">
+                                    <p:ajax listener="#{documentCategoryMB.filterList}" update="permID"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
+                            This page allows you to manage the details of each document category.<br />
+                            <br />
+                            On this Page you can:
+                            <br /> 1.<strong>View</strong> available document category(s)
+                            <br />2. click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing document category
+                            <br />  3. click on <span class="fa fa-trash"></span>   to <strong>Delete</strong> cycleexisting document category
+                            <br /> 4. click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new document category
+
+                        </p>
+
+
+                        <div class="chat">
+                            <p:dataTable id="permID" var="entity" value="#{documentCategoryMB.categoryDtoList}"
+                                         reflow="true"
+                                         rowKey="#{entity.id}"
+                                         paginatorPosition="bottom"
+                                         rendered="#{(p:ifAllGranted('ROLE_LIST_DOCUMENT_CYCLE'))}"
+                                         paginator="true" rows="10">
+
+                                <f:facet name="header">
+                                    Document Category List
+                                </f:facet>
+
+                                <p:column headerText="Document Category Name" sortBy="#{entity.name}">
+                                    <h:outputText value="#{entity.name}"/>
+                                </p:column>
+
+
+
+                                <p:column headerText="Description" sortBy="#{entity.description}">
+                                    <h:outputText value="#{entity.description}"/>
+                                </p:column>
+
+                                <p:column headerText="Action" width="10%">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_DOCUMENT_CYCLE')}">
+                                        <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{documentCategoryMB.onEditCategorySelected(entity)}" event="click"
+                                                update="@form:newPanel"/>
+                                    </h:commandLink>
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_DOCUMENT_CYCLE')}">
+                                        <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{documentCategoryMB.onDeleteCategorySelected(entity)}"
+                                                event="click"
+                                                update="permID"/>
+                                    </h:commandLink>
+                                </p:column>
+                            </p:dataTable>
+                        </div>
+                    </div>
+                    <!-- RIGHT PANE -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <p:panel id="newPanel" header="Add/Edit Document Category Details"
+                                 rendered="#{(p:ifAllGranted('ROLE_MANAGE_DOCUMENT_CYCLE'))}">
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+                                    <p:outputLabel value="Document Category Name:" for="policyCycleName" style="font-weight: bold"/>
+                                    <p:inputText id="policyCycleName" value="#{documentCategoryMB.documentCategoryDto.name}"
+                                                 placeholder="* Document Cycle Name. i.e Annual"
+                                                 required="true" requiredMessage="Please enter the Cycle name"/>
+
+
+
+
+                                    <p:outputLabel value=" Description:" for="description" style="font-weight: bold"/>
+                                    <p:inputText id="description" value="#{documentCategoryMB.documentCategoryDto.description}"
+                                                 placeholder="* Description. "
+                                                 required="true" requiredMessage="Please enter the description"/>
+
+                                </p:panelGrid>
+
+                                <div  class="pull-right">
+                                    <p:commandButton id="addBtnId" actionListener="#{documentCategoryMB.saveNewEntity}"
+                                                     value="Add Document Category"
+                                                     icon="fa fa-plus"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_DOCUMENT_CYCLE'))}"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{documentCategoryMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+                                    <p:commandButton id="updateBtnId"
+                                                     actionListener="#{documentCategoryMB.saveUpdatedEntity}"
+                                                     value="Save Update"
+                                                     icon="fa fa-pencil"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_UPDATE_DOCUMENT_CYCLE'))}"
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{not documentCategoryMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+                                </div>
+                            </div>
+                        </p:panel>
+                    </div>
+
+
+                </div>
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

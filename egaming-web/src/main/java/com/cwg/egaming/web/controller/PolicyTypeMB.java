@@ -2,10 +2,7 @@ package com.cwg.egaming.web.controller;
 
 
 import com.cwg.egaming.domain.Workflow;
-import com.cwg.egaming.domain.dto.DocumentCycleDto;
-import com.cwg.egaming.domain.dto.PolicyTypeDto;
-import com.cwg.egaming.domain.dto.WorkflowDto;
-import com.cwg.egaming.domain.dto.WorkflowTypeDto;
+import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.DocumentOperationService;
@@ -62,6 +59,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private boolean newAndEditBtn = true;
     @Getter@Setter private String searchEntry;
     @Getter@Setter private Map<String, Object> documentCycleTypeMap;
+    @Getter@Setter private Map<String, Object> documentCategoryTypeMap;
     @Getter@Setter private boolean  readOnlyFlag = true;
     @Getter private String companyLogo;
 
@@ -318,14 +316,20 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     private void buildDropdown() {
         LOGGER.info("*** Build Dropdown for Policy Type Method ***");
         documentCycleTypeMap = new HashMap<>();
+        documentCategoryTypeMap = new HashMap<>();
 
-        // Retrieve a list of the bankType
+        // Retrieve a list of the document Cycle
         Optional<List<DocumentCycleDto>> documentCycleDtoList = documentOperationService.retrieveAllDocumentCycle();
 
         for (DocumentCycleDto bt : documentCycleDtoList.get())
             documentCycleTypeMap.put(bt.getName(), bt.getId());
 
+        // Retrieve a list of Document Category
+        Optional<List<DocumentCategoryDto>> documentCategoryDtoList = documentOperationService.retrieveAllDocumentCategory();
+        for (DocumentCategoryDto dto :documentCategoryDtoList.get())
+            documentCategoryTypeMap.put(dto.getName(), dto.getId());
     }
+
 
     public String encodeId(String id) {
         return encryptAndEncodeItem(id);
