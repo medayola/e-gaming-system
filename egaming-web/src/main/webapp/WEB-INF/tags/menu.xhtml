@@ -127,6 +127,16 @@
                                          rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
                                          ajax="false" />
 
+                            <p:menuitem id="om_policy_category" value="Document Category" icon="fa fa-fw fa-sitemap"
+                                        actionListener="#{navigationMB.redirectToPage('setting/document/category')}"
+                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
+                                        ajax="false" />
+
+                            <p:menuitem id="om_policy_cycle1" value="Document Cycle" icon="fa fa-fw fa-history"
+                                        actionListener="#{navigationMB.redirectToPage('setting/document/cycle')}"
+                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
+                                        ajax="false" />
+
                             <p:menuitem id="om_fee_calc" value="Fee Strategy" icon="fa fa-fw fa-puzzle-piece"
                                          rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
                                          actionListener="#{navigationMB.redirectToPage('setting/fee/strategy')}" ajax="false" />

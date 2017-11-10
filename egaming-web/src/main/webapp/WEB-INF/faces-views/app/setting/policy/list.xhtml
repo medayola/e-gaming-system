@@ -94,6 +94,11 @@
                                     <h:outputText value="#{entity.description}"/>
                                 </p:column>
 
+                                <p:column headerText="Category" sortBy="#{entity.documentCategoryName}">
+                                    <h:outputText value="#{entity.documentCategoryName}"/>
+                                </p:column>
+
+
                                 <p:column headerText="Action" width="10%">
                                     <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_POLICY_TYPE')}">
                                         <span class="fa fa-pencil" style="margin: 0 5%;"></span>
@@ -166,6 +171,18 @@
                                                      requiredMessage="Please Select Document Cycle">
                                         <f:selectItem itemLabel="Select Document Cycle" itemValue=""/>
                                         <f:selectItems value="#{policyTypeMB.documentCycleTypeMap}"/>
+                                        <f:ajax event="change" update="policyCycleId" />
+                                    </p:selectOneMenu>
+
+                                    <p:outputLabel value="Document Category:" for="policyCategoryId" style="font-weight: bold"/>
+                                    <p:selectOneMenu id="policyCategoryId"
+                                                     value="#{policyTypeMB.policyType.documentCategoryId}"
+                                                     required="true"
+                                                     placeholder="* Document Cycle"
+                                                     style="width: 100%;"
+                                                     requiredMessage="Please Select Document Category">
+                                        <f:selectItem itemLabel="Select Document Category" itemValue=""/>
+                                        <f:selectItems value="#{policyTypeMB.documentCategoryTypeMap}"/>
                                         <f:ajax event="change" update="policyCycleId" />
                                     </p:selectOneMenu>
 

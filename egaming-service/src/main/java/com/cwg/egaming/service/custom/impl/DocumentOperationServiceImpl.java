@@ -57,6 +57,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
         @Autowired PreAgentRegService preAgentRegService;
         @Autowired DocumentHolderService documentHolderService;
         @Autowired AgentRegStatusService agentRegStatusService;
+        @Autowired DocumentCategoryService documentCategoryService;
 
         @Autowired ApplicationFormSelectedAgentService agentService;
         @Autowired FormDataService formDataService;
@@ -482,7 +483,106 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
 
         /*****************************************************************************************************************/
         /******************************************   IMPLEMENTING DOCUMENTS CYCLE METHODS *************************************************/
-        /*****************************************************************************************************************/
+    @Override
+    public Optional<List<DocumentCategoryDto>> searchForDocumentCategory(String searchValue) {
+        List<DocumentCategory> categoryList = documentCategoryService.getRepository().searchForEntityList(searchValue);
+
+        return (categoryList.isEmpty())?Optional.empty():
+                Optional.of((List<DocumentCategoryDto>) documentCategoryService.entities2DTOs(categoryList));
+    }
+
+    @Override
+    public Optional<DocumentCategoryDto> createNewDocumentCategory(DocumentCategoryDto documentCategoryDto, CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
+        if(documentCategoryDto == null)
+            return Optional.empty();
+
+        DocumentCategory documentCategory = DocumentCategory.builder()
+                .name(documentCategoryDto.getName())
+                .description(documentCategoryDto.getDescription())
+                .status(AppConstant.NEW_ENTITY)
+                .build();
+
+        try {
+            LOGGER.info("***** About Saving Category Details ******");
+            documentCategory = documentCategoryService.saveNew(documentCategory,
+                    currentAppUserDto);
+            LOGGER.info("*** Finished Saving Category Details ***");
+
+            return Optional.of(documentCategoryService.entity2DTO(documentCategory));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Optional.empty();
+        }
+
+    }
+    @Override
+    public Optional<DocumentCategoryDto> modifyDocumentCategoryDto(DocumentCategoryDto documentCategoryDto, CurrentAppUserDto currentAppUserDto) throws UserNotFoundException {
+        if(documentCategoryDto == null)
+            return Optional.empty();
+
+        DocumentCategory documentCategory;
+        DocumentCategory category = documentCategoryService.dto2Entity(documentCategoryDto);
+        category.setName(documentCategoryDto.getName());
+        category.setDescription(documentCategoryDto.getDescription());
+        category.setStatus(AppConstant.SEEN_ENTITY);
+
+        try {
+            LOGGER.info("*** About Saving Updated Category Details, {}-{} ***",category.getName(), category.getDescription());
+            category = documentCategoryService.saveUpdate(category, currentAppUserDto);
+            LOGGER.info("*** Finished Saving Updated Cycle  Details ***");
+
+            return Optional.of(documentCategoryService.entity2DTO(category));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Optional.empty();
+        }
+
+    }
+
+    @Override
+    public Optional<DocumentCategoryDto> deleteDocumentategory(DocumentCategoryDto documentCategoryDto) throws UserNotFoundException {
+        if(documentCategoryDto == null)
+            throw new UserNotFoundException("No Such Document Category Found");
+
+        DocumentCategory category = documentCategoryService.dto2Entity(documentCategoryDto);
+
+        LOGGER.info("**** About Deleting category ****");
+        DocumentCategory category1 = documentCategoryService.delete(category);
+        LOGGER.info("**** Completed Deleting the Category ****");
+
+        if(category1 == null)
+            return Optional.of(documentCategoryService.entity2DTO(category));
+        else
+            return Optional.empty();
+    }
+    @Override
+    public Optional<List<DocumentCategoryDto>> retrieveAllDocumentCategory() {
+        List<DocumentCategory> categoryList = documentCategoryService.findAll();
+
+        if(categoryList.isEmpty())
+            return Optional.empty();
+
+        // CONVERT ENTITIES To DTO
+        List<DocumentCategoryDto> categoryDtos =
+                (List<DocumentCategoryDto>) documentCategoryService.entities2DTOs(categoryList);
+
+        return Optional.of(categoryDtos);
+    }
+    @Override
+    public Optional<DocumentCategoryDto> retrieveDocumentCategoryById(String documentId) {
+        DocumentCategory appUserType = documentCategoryService.findByID(documentId);
+
+        if(appUserType == null) return Optional.empty();
+
+        // CONVERT ENTITY To DTO
+        DocumentCategoryDto appUserTypeDto = documentCategoryService.entity2DTO(appUserType);
+
+        return Optional.of(appUserTypeDto);
+    }
+
+    /*****************************************************************************************************************/
 
 
         @Override

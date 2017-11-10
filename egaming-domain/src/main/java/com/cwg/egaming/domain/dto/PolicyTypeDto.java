@@ -36,22 +36,24 @@ public class PolicyTypeDto implements java.io.Serializable {
 	private  String logo;
 	private  String description;
 
+	private String documentCategoryName;
 	public PolicyTypeDto(){}
 
 	@Override
 	public String toString() {
 		return "PolicyTypeDto{" +
-				" publicVisibility= " + publicVisibility +
-				", documentCategoryId= " + documentCategoryId +
-				", id= " + id +
-				", name= " + name +
-				", documentCycleId= " + documentCycleId +
-				", bgPic= " + bgPic +
-				", status= " + status +
-				", applicationFee= " + applicationFee +
-				", logo= " + logo +
-				", description= " + description +
-				"}";
+				"publicVisibility=" + publicVisibility +
+				", documentCategoryId='" + documentCategoryId + '\'' +
+				", id='" + id + '\'' +
+				", name='" + name + '\'' +
+				", documentCycleId='" + documentCycleId + '\'' +
+				", bgPic='" + bgPic + '\'' +
+				", status=" + status +
+				", applicationFee=" + applicationFee +
+				", logo='" + logo + '\'' +
+				", description='" + description + '\'' +
+				", documentCategoryName='" + documentCategoryName + '\'' +
+				'}';
 	}
 
 

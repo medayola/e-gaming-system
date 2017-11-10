@@ -28,6 +28,26 @@ public class PaymentOptionDto implements java.io.Serializable {
 	 private  String description;
 	 private  String logo;
      private  String paymentMethodId;
+     private String  policyTypeId;
+
+	@Override
+	public String toString() {
+		return "PaymentOptionDto{" +
+				"name='" + name + '\'' +
+				", status=" + status +
+				", description='" + description + '\'' +
+				", logo='" + logo + '\'' +
+				", paymentMethodId='" + paymentMethodId + '\'' +
+				", policyTypeId='" + policyTypeId + '\'' +
+				", policyTypeName='" + policyTypeName + '\'' +
+				", faIcon='" + faIcon + '\'' +
+				", id='" + id + '\'' +
+				", category='" + category + '\'' +
+				", paymentMethodName='" + paymentMethodName + '\'' +
+				'}';
+	}
+
+	private String  policyTypeName;
 	 private  String faIcon;
 	 private  String id;
 	 private  String category;
@@ -37,19 +57,5 @@ public class PaymentOptionDto implements java.io.Serializable {
 
 	public PaymentOptionDto(){}
 
-	@Override
-	public String toString() {
-		return "PaymentOptionDto{" + 
-			" name= " + name + 
-			", status= " + status + 
-			", description= " + description + 
-			", logo= " + logo + 
-            ", paymentMethodId= " + paymentMethodId + 
-			", faIcon= " + faIcon + 
-			", id= " + id + 
-			", category= " + category + 
-		"}";
-	}
 
-		
 } 

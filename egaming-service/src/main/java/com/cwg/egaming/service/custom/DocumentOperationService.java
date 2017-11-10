@@ -87,6 +87,28 @@ public interface DocumentOperationService {
     Optional<List<DocumentCycleDto>> retrieveAllDocumentCycle();
 
     Optional<DocumentCycleDto> retrieveDocumentCycleById(String documentId);
+
+
+
+
+    /*****************************************************************************************************************/
+    /******************************************   IMPLEMENTING DOCUMENTS CATEGORY METHODS *************************************************/
+    /*****************************************************************************************************************/
+    Optional<List<DocumentCategoryDto>> searchForDocumentCategory(String searchValue);
+
+    Optional<DocumentCategoryDto> createNewDocumentCategory(DocumentCategoryDto documentCategoryDto, CurrentAppUserDto currentAppUserDto)
+            throws ModelAlreadyExistException;
+
+    Optional<DocumentCategoryDto> modifyDocumentCategoryDto(DocumentCategoryDto  appUserTypeDto , CurrentAppUserDto currentAppUserDto)
+            throws UserNotFoundException;
+
+    Optional<DocumentCategoryDto> deleteDocumentategory(DocumentCategoryDto documentCategoryDto)
+            throws UserNotFoundException;
+
+    Optional<List<DocumentCategoryDto>> retrieveAllDocumentCategory();
+
+    Optional<DocumentCategoryDto> retrieveDocumentCategoryById(String documentId);
+
     /*********************************************************************************************
      * Application Form Services
      ********************************************************************************************/
