@@ -2,11 +2,15 @@ package com.cwg.egaming.web.controller;
 
 
 import com.cwg.egaming.domain.PaymentOption;
+import com.cwg.egaming.domain.dto.DocumentCycleDto;
 import com.cwg.egaming.domain.dto.PaymentMethodDto;
 import com.cwg.egaming.domain.dto.PaymentOptionDto;
+import com.cwg.egaming.domain.dto.PolicyTypeDto;
 import com.cwg.egaming.service.custom.PaymentOperationService;
+import com.cwg.egaming.service.custom.PolicyOperationService;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.gen.PaymentOptionService;
+import com.cwg.egaming.service.gen.PolicyTypeService;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
 import lombok.Setter;
@@ -38,6 +42,8 @@ public class PaymentOptionMB extends BaseBackingBean implements Serializable {
     PaymentOptionService paymentOptionService;
     @Autowired
     PaymentOperationService paymentOperationService;
+    @Autowired
+    PolicyOperationService policyOperationService;
 
     @Getter @Setter private PaymentOption paymentOption;
     @Getter @Setter private PaymentOption selectedPaymentOption;
@@ -47,6 +53,7 @@ public class PaymentOptionMB extends BaseBackingBean implements Serializable {
     @Getter @Setter private boolean newAndEditBtn = true;
     @Getter @Setter private String searchEntry;
     @Getter @Setter private Map<String, Object> paymentMethodMap;
+    @Getter @Setter private Map<String, Object> policyTypeMap;
 
 
     /************************************************
@@ -185,12 +192,20 @@ public class PaymentOptionMB extends BaseBackingBean implements Serializable {
     private void buildDropdown() {
         LOGGER.info("*** Build Dropdown for Payment Method ***");
         paymentMethodMap = new HashMap<>();
+        policyTypeMap = new HashMap<>();
 
         // Retrieve a list of the bankType
         Optional<List<PaymentMethodDto>> paymentMethodDtoList = paymentOperationService.retrieveAllPaymentMethod();
 
         for (PaymentMethodDto pmt : paymentMethodDtoList.get())
             paymentMethodMap.put(pmt.getName(), pmt.getId());
+
+        // Retrieve a list of the document Cycle
+        Optional<List<PolicyTypeDto>> policyTypeDtoList = policyOperationService.retrieveAllPolicyType();
+
+        for (PolicyTypeDto bt : policyTypeDtoList.get())
+            policyTypeMap.put(bt.getName(), bt.getId());
+
 
     }
 
