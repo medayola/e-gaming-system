@@ -28,7 +28,7 @@ public class Body implements Serializable {
 
     private String email;
 
-    private String custReferenceNumber;
+    private String customerReference;
 
     private String firstName;
 
