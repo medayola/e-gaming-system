@@ -93,7 +93,7 @@ smslive247.sendMsg.uri: http://www.smslive247.com/http/index.aspx?cmd=sendmsg&se
 
 spring:
     profiles:
-      active: development
+      active: production
     datasource:
         dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
         driverClassName: com.mysql.jdbc.Driver
@@ -178,7 +178,7 @@ email.replyTo: noreply@cwlgroup.com
 
 #App URL
 #cip.app.url: https://www.gaminginenugu.com
-cip.app.url: http://104.237.155.165:8557
+cip.app.url: https://gaminginenugu.com/
 ---
 spring:
   profiles: development
@@ -220,6 +220,7 @@ spring:
    url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
    username: egaming
    password: 1HRiVL3bfJ
+
 rabbitmq:
   host: localhost
   port: 5672
@@ -241,8 +242,22 @@ rabbitmq:
     username: guest
     password: guest
 
+---
+spring:
+    profiles: letoya
+    datasource:
+     url: jdbc:mysql://10.211.55.4:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
+     username: hawkdbuser
+     password: hawk
+rabbitmq:
+    host: localhost
+    port: 5672
+    virtualHost: /
+    username: guest
+    password: guest
 
 #EMAIL
+#email.host: mail.gmail.com
 email.host: mail.cwlgroup.com
 email.port: 587
 email.username: info.lagosinsure-lsc@cwlgroup.com
@@ -250,10 +265,11 @@ email.password: P@$$W0rd##_4
 email.from: EGMS <info.lagosinsure-lsc@cwlgroup.com>
 email.enableSsl: true
 email.smtpAuth: true
-email.replyTo: noreply@cwlgroup.com
+email.replyTo: info.lagosinsure-lsc@cwlgroup.com
 
 #App URL
 cip.app.url: http://104.237.155.165:8557
+#cip.app.url: http://localhost:8778
 ---
 
 # ===================================================================

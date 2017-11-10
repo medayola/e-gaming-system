@@ -105,7 +105,7 @@
                     </div>
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
-                        <p:panel id="newPanel" header="Add/Edit Policy  Type"
+                        <p:panel id="newPanel" header="Add/Edit Agent Type"
                                  rendered="#{p:ifAllGranted('ROLE_MANAGE_AGENT_TYPE')}">
                             <div class="card card-w-title half_box">
 
@@ -113,14 +113,14 @@
                                              layout="grid">
                                     <p:outputLabel value="Agent Type Name:" for="acSimple" style="font-weight: bold"/>
                                     <p:inputText id="acSimple" value="#{agentTypeMB.agentType.name}"
-                                                 placeholder="i.e. Insurance Company"
+                                                 placeholder="i.e. Pool"
                                                  required="true"
                                                  requiredMessage="Please enter the Agent Type Name"
                                                  style="margin-bottom:5px;"/>
 
                                     <p:outputLabel value="Short Description:" for="dd" style="font-weight: bold"/>
                                     <p:inputTextarea id="dd" value="#{agentTypeMB.agentType.description}"
-                                                     rows="3" placeholder="This is an Underwriter Agent"
+                                                     rows="3" placeholder="This is a Pool Agent"
                                                      required="true"
                                                      requiredMessage="Please enter the Agent Type Label"
                                                      style="margin-bottom:5px;"/>

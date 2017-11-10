@@ -38,7 +38,7 @@
         <f:viewParam name="t" value="#{preAgentRegMB.preAgentRegId}" required="false"/>
         <f:viewParam name="t" value="#{policyCartMB.policyTypeId}" required="false"/>
         <f:viewAction action="#{preAgentRegMB.initNew}"/>
-        <f:viewAction action="#{documentCategoryMB.initList}" />
+        <f:viewAction action="#{policyTypeMB.initList}" />
         <f:viewAction action="#{policyCartMB.initApplicationForm}" />
     </f:metadata>
 </f:view>
@@ -113,8 +113,8 @@
                             </li>
                             <li class="dropdown"><a href="#" data-toggle="dropdown"> Register
                                 <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
-                                <ui:repeat value="#{documentCategoryMB.categoryDtoList}" var="entity">
-                                    <li> <a href="/ss/registration?t=#{documentCategoryMB.encodeId(entity.id)}"> #{entity.name}</a> </li>
+                                <ui:repeat value="#{policyTypeMB.policyTypeList}" var="entity">
+                                    <li> <a href="/ss/registration?t=#{policyTypeMB.encodeId(entity.id)}"> #{entity.name}</a> </li>
                                 </ui:repeat>
                             </li>
                             <li><a href="http://104.237.155.165/news/"> NEWS </a> </li>

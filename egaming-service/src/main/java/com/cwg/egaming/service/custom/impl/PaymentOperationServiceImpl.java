@@ -192,6 +192,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         updatedPaymentM.setDescription(paymentMethodDto.get().getDescription());
         updatedPaymentM.setClientId(paymentMethodDto.get().getClientId());
         updatedPaymentM.setClientSecret(paymentMethodDto.get().getClientSecret());
+        updatedPaymentM.setPaymentProcessorUrl(paymentMethodDto.get().getPaymentProcessorUrl());
         LOGGER.info("***** About Updating Payment Method Details ******");
         PaymentMethod paymentMethod = null;
         try {

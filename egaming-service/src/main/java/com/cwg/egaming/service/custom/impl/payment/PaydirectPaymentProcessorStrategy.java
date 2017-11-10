@@ -17,7 +17,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import javax.inject.Inject;
-import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.time.ZonedDateTime;
 import java.util.Date;
@@ -93,8 +92,7 @@ public class PaydirectPaymentProcessorStrategy implements PaymentProcessorStrate
             PayDirectDto payDirectDto= PayDirectDto.builder()
                     .hash(hash)
                     .description(abstractPayloadDto.getPayerDescription())
-                    .amount(BigDecimal.valueOf(utilOperationService.convertToKobo
-                            (abstractPayloadDto.getAmount().doubleValue())))
+                    .amount(abstractPayloadDto.getAmount())
                     .channelName(abstractPayloadDto.getChannelName())
                     .clientId(abstractPayloadDto.getClientId())
                     .dateBooked(AppConstant.dateFormat.format(ZonedDateTime.now()))
