@@ -30,7 +30,7 @@ import java.util.Optional;
 @Scope("view")
 public class DocumentCycleMB extends BaseBackingBean implements Serializable {
 
-    private  static  final Logger LOGGER = LoggerFactory.getLogger(BankMB.class);
+    private  static  final Logger LOGGER = LoggerFactory.getLogger(DocumentCycleMB.class);
     private  static final String ENTITY_URL = "/app/setting/documentCycle";
 
     @Autowired
