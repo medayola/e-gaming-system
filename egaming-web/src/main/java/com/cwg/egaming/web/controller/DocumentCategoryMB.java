@@ -164,6 +164,10 @@ public class DocumentCategoryMB  extends BaseBackingBean implements Serializable
         redirectToPage("EDIT");
     }
 
+    public String encodeId(String id) {
+        return encryptAndEncodeItem(id);
+    }
+
     public void onRowUnselect(UnselectEvent event) {
         selectedDocumentCategoryDto = null;
     }
