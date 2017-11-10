@@ -161,7 +161,19 @@
                                         <f:selectItem itemLabel="Select Payment Method" itemValue=""/>
                                         <f:selectItems value="#{paymentOptionMB.paymentMethodMap}"/>
                                         <f:ajax event="change" update="paymentMethodId" />
+                                    </p:selectOneMenu>  <p:outputLabel value="Document Type:" for="policyTypeId" style="font-weight: bold"/>
+                                    <p:selectOneMenu id="policyTypeId"
+                                                     value="#{paymentOptionMB.paymentOptionDto.policyTypeId}"
+                                                     required="true"
+                                                     placeholder="* Document Type"
+                                                     style="width: 100%;"
+                                                     requiredMessage="Please Select Document Type">
+                                        <f:selectItem itemLabel="Select Document  Type" itemValue=""/>
+                                        <f:selectItems value="#{paymentOptionMB.policyTypeMap}"/>
+                                        <f:ajax event="change" update="policyTypeId" />
                                     </p:selectOneMenu>
+
+
                                 </p:panelGrid>
 
                                 <div  class="pull-right">
