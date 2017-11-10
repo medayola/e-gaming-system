@@ -2,16 +2,14 @@ package com.cwg.egaming.web.controller;
 
 
 import com.cwg.egaming.domain.Workflow;
-import com.cwg.egaming.domain.dto.DocumentCycleDto;
-import com.cwg.egaming.domain.dto.PolicyTypeDto;
-import com.cwg.egaming.domain.dto.WorkflowDto;
-import com.cwg.egaming.domain.dto.WorkflowTypeDto;
+import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.DocumentOperationService;
 import com.cwg.egaming.service.custom.FileUploadManagerService;
 import com.cwg.egaming.service.custom.PolicyOperationService;
 import com.cwg.egaming.service.custom.WorkflowOperationService;
+import com.cwg.egaming.service.dto.CustomAttachmentDto;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
 import lombok.Setter;
@@ -64,6 +62,10 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private Map<String, Object> documentCycleTypeMap;
     @Getter@Setter private boolean  readOnlyFlag = true;
     @Getter private String companyLogo;
+
+    // Document/Attachment Specification
+    @Getter@Setter private AttachmentDto attachmentDto;
+    @Getter@Setter private List<AttachmentDto> attachmentDtoList;
 
     @Value("${default.document.type.logo}")
     private String defaultDocumentTypeLogo;
@@ -153,6 +155,8 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
 
             this.selectedWorkflowTypeDtoList = (prevWorkflowTypeDto.isPresent() && !prevWorkflowTypeDto.get().isEmpty())?
                            prevWorkflowTypeDto.get(): new ArrayList<>();
+
+            initNewAndListAttachment();
         }
     }
 
@@ -211,7 +215,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
                     Optional.ofNullable(selectedWorkflowTypeDtoList),getCurrentAppUserDto());
             if(entity.isPresent()) addInfoMessage("Workflow " + workflowDto.getName()
                     + " was successfully saved");
-            else addErrorMessage("Your Workflow Definifition could be saved!. " +
+            else addErrorMessage("Your Workflow Definition could not be saved!. " +
                     "Please contact your ADMINISTRATOR");
         } catch (Exception e) {
             addErrorMessage("The Workflow engine service is temporary down!");
@@ -225,11 +229,69 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
                     Optional.ofNullable(selectedWorkflowTypeDtoList),getCurrentAppUserDto());
             if(entity.isPresent()) addInfoMessage("Workflow " + workflowDto.getName()
                     + " was successfully updated!");
-            else addErrorMessage("Your Workflow Definifition could be updated!. " +
+            else addErrorMessage("Your Workflow Definition could not be updated!. " +
                     "Please contact your ADMINISTRATOR");
         } catch (Exception e) {
             addErrorMessage("The Workflow engine service is temporary down!");
             e.printStackTrace();
+        }
+    }
+
+    public void saveAttachment(){
+        if(documentOperationService != null && this.attachmentDto != null){
+            try {
+                // Save New Attachment Record
+                LOGGER.info("*** (Policy Type) Saving Attachment for {} ***", policyType.getName());
+
+                //Build the CustomAttachmentDto
+                CustomAttachmentDto cad = CustomAttachmentDto.builder()
+                        .attachmentDto(this.attachmentDto)
+                        .systemAttachmentDto(null)
+                        .policyTypeDto(policyType)
+                        .build();
+
+                Optional<CustomAttachmentDto> entity = documentOperationService
+                        .createDocumentAttachment(cad, getCurrentAppUserDto());
+
+                if(entity.isPresent()){
+                    addInfoMessage("The Attachment Details was Successfully Added!");
+                    // Re-Initialize the AttachmentDto Object
+                    initNewAndListAttachment();
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public void saveUpdatedAttachment(){
+        if(documentOperationService != null && this.attachmentDto != null){
+            try {
+
+                LOGGER.info("*** Updating Attachment for ***");
+
+                //Build the CustomAttachmentDto
+                CustomAttachmentDto cad = CustomAttachmentDto.builder()
+                        .attachmentDto(this.attachmentDto)
+                        .systemAttachmentDto(null)
+                        .policyTypeDto(policyType)
+                        .build();
+
+                Optional<CustomAttachmentDto> entity = documentOperationService.modifyAttachmentDocument(
+                        cad, getCurrentAppUserDto());
+
+                if(entity.isPresent()){
+                    addInfoMessage("The Attachment Details for "+ policyType.getName()
+                            +" was Successfully Updated!");
+                    // Re-Initialize the Attachment Object
+                    initNewAndListAttachment();
+                    newAndEditBtn = true;
+                }
+
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
     }
 
@@ -300,6 +362,35 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
         this.selectedWorkflowTypeDtoList.remove(workflowTypeDto);
     }
 
+    public void onEditAttachmentDtoSelected(AttachmentDto attachmentDto) {
+        LOGGER.info("*** Editing Attachment with name {} ***", attachmentDto.getName());
+        this.attachmentDto = attachmentDto;
+        newAndEditBtn = false;
+    }
+
+    public void onDeleteAttachmentDtoSelected(AttachmentDto attachmentDto) {
+
+        LOGGER.info("*** (Policy Type) About Deleting Attachment with name {} ***", attachmentDto.getName());
+        try {
+            Optional<CustomAttachmentDto> cad = documentOperationService
+                    .deleteAttachmentDocument(CustomAttachmentDto.builder()
+                            .attachmentDto(attachmentDto)
+                            .policyTypeDto(this.policyType)
+                            .systemAttachmentDto(null)
+                            .build());
+
+            if(cad.isPresent())  {
+                // Remove the selected Object from the list
+                this.attachmentDtoList.remove(attachmentDto);
+                addInfoMessage("The Attachment Type " + attachmentDto.getName() +" was successfully removed!");
+            }
+            else addErrorMessage("Selected Attachment COULD NOT be deleted");
+        }catch(Exception ex) {
+            ex.printStackTrace();
+            addErrorMessage("The server cannot process your request at this time!");
+        }
+    }
+
     public void onRowReorder(ReorderEvent event) {
         LOGGER.info("Row ReOrdered {}", this.selectedWorkflowTypeDtoList);
     }
@@ -325,6 +416,24 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
         for (DocumentCycleDto bt : documentCycleDtoList.get())
             documentCycleTypeMap.put(bt.getName(), bt.getId());
 
+    }
+
+    private void initNewAndListAttachment(){
+        if (Optional.ofNullable(documentOperationService).isPresent()){
+            LOGGER.info("*** Start initializing Attachment Object ***");
+            this.attachmentDto = AttachmentDto.builder().build();
+            LOGGER.info("*** Finished attachment Initialized ***\n***Initializing Attachment List ***");
+            this.attachmentDtoList = new ArrayList<>();
+
+            Optional<List<CustomAttachmentDto>> listOptional = documentOperationService
+                    .retrieveAttachmentByTypeId(policyType.getId());
+
+            LOGGER.info("** Fetched Attachment {}", listOptional.isPresent());
+            if(listOptional.isPresent()) {
+                for(CustomAttachmentDto caDto :  listOptional.get())
+                    this.attachmentDtoList.add(caDto.getAttachmentDto());
+            }
+        }
     }
 
     public String encodeId(String id) {

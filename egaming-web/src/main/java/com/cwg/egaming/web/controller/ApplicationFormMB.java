@@ -24,6 +24,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.File;
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -70,6 +71,7 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
     @Getter@Setter private List<FormGroup> formGroupList;
     @Getter@Setter private boolean newAndEditBtn = true;
     @Getter@Setter private String searchEntry;
+    BigDecimal amount;
 
     @Value("${file.upload.temp.path}")
     private String fileUploadTempPath;
@@ -338,6 +340,19 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
         }
     }
 
+    public BigDecimal computeAmountPayable(List<FormDataDto> formData) {
+        amount = new BigDecimal(0);
+        formData.forEach(formDataDto -> {
+            amount = amount.add(paymentOperationService.calculatePremium(
+                    utilOperationService.generateFormGroupObjectFromJson(formDataDto.getFormDataEntry()),
+                    this.policyTypeDto.getId()
+            ));
+
+        });
+
+        LOGGER.info("Total Amount {}", amount);
+        return amount;
+    }
 
     public void onApplicationFormDtoSelected(ApplicationFormDto applicationFormDto) {
         this.selectedApplicationFormDto = applicationFormDto;

@@ -208,8 +208,10 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
 
         @Override
         public Optional<List<CustomAttachmentDto>> retrieveAttachmentByTypeId(String attachmentTypeId) {
+            LOGGER.info("**** Attachment Id {} ", attachmentTypeId);
             List<Attachment> attachmentList = attachmentService.getRepository().findByAttachmentType(attachmentTypeId);
 
+            LOGGER.info("*** Found a total of {} attachments ", attachmentList.size());
             if(attachmentList == null || attachmentList.isEmpty())
                 return Optional.empty();
 

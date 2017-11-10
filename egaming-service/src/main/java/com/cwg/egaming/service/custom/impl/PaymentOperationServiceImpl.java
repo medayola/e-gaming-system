@@ -951,7 +951,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         for(FormGroup f: formGroupList) {
             for(FormControl fc: f.getFormControls())
                 if (fc.getLabel().contains(formLabel))
-                    return Long.parseLong(fc.getValue().toString());
+                    return Long.parseLong(fc.getValue().toString().replace("\"",""));
         }
 
         return 0;

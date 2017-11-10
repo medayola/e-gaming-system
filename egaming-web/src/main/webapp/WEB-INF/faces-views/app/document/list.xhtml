@@ -70,12 +70,24 @@
                                          closable="true"
                                          style="margin:0 auto; width: 60%; font-size: larger"
                                          rendered="#{fileOperationManagerMB.formDataList.size() gt 0 and not empty applicationFormMB.policyTypeDto.name}" >
-                                    <div>
+                                    <div style="padding: 1% 0">
                                         There are a total of
                                         <span style="font-weight: bolder; color: #EC3333">
                                             #{fileOperationManagerMB.formDataList.size()} record(s)
                                         </span>
                                         to be submitted
+                                    </div>
+                                    <div style="border-bottom: solid thin #CECECE; width: 100%; height: 2px;"></div>
+                                    <div style="width: 100%; overflow: hidden; font-size: 1.4em">
+                                        Amount Payable
+                                        <span class="pull-right">
+                                            &#8358;
+                                            <h:outputLabel
+                                                    value="#{applicationFormMB.computeAmountPayable(fileOperationManagerMB.formDataList)}">
+                                                <f:convertNumber pattern="###,###.00" />
+                                            </h:outputLabel>
+
+                                        </span>
                                     </div>
                                     <div style="margin: 1% 0; padding-top: 1%; border-top: solid thin #CECECE; overflow: hidden; width: 100%">
                                         <div  class="pull-right">

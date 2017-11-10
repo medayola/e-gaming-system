@@ -41,19 +41,14 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
     private  static  final Logger LOGGER = LoggerFactory.getLogger(ReceiptMB.class);
     private  static final String ENTITY_URL = "/pay";
 
-    @Autowired
     private PaymentOperationService paymentOperationService;
-
-    @Autowired
-    Gson gson;
-    @Autowired
     private UtilOperationService utilOperationService;
+    private DocumentOperationService documentOperationService;
+
+    @Autowired Gson gson;
 
     @Getter@Setter private CustomPaymentDto customPaymentDto;
     @Getter@Setter private ReceiptDto receiptDto;
-
-    @Autowired
-    DocumentOperationService documentOperationService;
 
     @Getter@Setter private CustomerProductDetailsDto customerProductDetailsDto;
     @Getter@Setter private List<CustomPaymentDto> paymentMethodList;
@@ -70,6 +65,15 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
 
     @Getter @Setter private boolean newAndEditBtn = true;
     @Getter @Setter private String searchEntry;
+
+    @Autowired
+    public ReceiptMB(PaymentOperationService paymentOperationService,
+                     UtilOperationService utilOperationService,
+                     DocumentOperationService documentOperationService) {
+        this.paymentOperationService = paymentOperationService;
+        this.utilOperationService = utilOperationService;
+        this.documentOperationService = documentOperationService;
+    }
 
     /************************************************
         * Programmatic Page Flow Implementation

@@ -61,8 +61,8 @@ public class SystemAttachmentServiceImpl extends AbstractServiceImpl<SystemAttac
 					= SystemAttachmentDto
 					.builder()
 					.description(entity.getDescription())
-					.agentTypeId(entity.getAgentType().getId())
-					.agentTypeName(entity.getAgentType().getName())
+					.agentTypeId((entity.getAgentType() != null)?entity.getAgentType().getId():null)
+					.agentTypeName((entity.getAgentType() != null)?entity.getAgentType().getName():null)
 					.status(entity.getStatus())
 					.name(entity.getName())
 					.id(entity.getId())

@@ -25,7 +25,7 @@ public class PolicyTypeDto implements java.io.Serializable {
 	 * The fields below are extracted
 	 * from the PolicyType Entity
 	 */
-	private  Boolean publicVisibility;
+	private  boolean publicVisibility;
 	private  String documentCategoryId;
 	private  String id;
 	private  String name;

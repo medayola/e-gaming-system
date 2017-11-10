@@ -60,7 +60,7 @@ public class PolicyTypeServiceImpl extends AbstractServiceImpl<PolicyType, Strin
 		PolicyTypeDto dto
 				= PolicyTypeDto
 				.builder()
-				.documentCategoryId(entity.getDocumentCategory().getId())
+				.documentCategoryId((entity.getDocumentCategory() != null)?entity.getDocumentCategory().getId():null)
 				.documentCycleId(entity.getDocumentCycle().getId())
 				.bgPic(entity.getBgPic())
 				.name(entity.getName())

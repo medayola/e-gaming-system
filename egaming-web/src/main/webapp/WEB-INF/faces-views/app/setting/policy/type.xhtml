@@ -3,6 +3,7 @@
                 xmlns:f="http://java.sun.com/jsf/core"
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui"
+                xmlns:fn="http://java.sun.com/jsp/jstl/functions"
                 template="/WEB-INF/template/template.xhtml">
 
     <ui:define name="title">Document Type Customization</ui:define>
@@ -103,6 +104,68 @@
                             </div>
                         </div>
 
+                        <div class="card ui-g-12">
+                            <h1 style="border-bottom: solid 1px #cecece; padding-bottom: 5px;">
+                                <i class="fa fa-dashboard"></i> Document Attachment
+                            </h1>
+                            <div class="ui-g-12">
+                                <p:outputPanel id="attachPanelist">
+                                    <p:panel header="Attachment Info for #{policyTypeMB.policyType.name}"
+                                             style="margin: 2% 0px">
+
+                                        <p style="margin: 2% 0px ">
+                                            Add and Modify document required to for this Document type.<br />
+                                            The attachment(s) you specify will guide the user on the document needed to complete
+                                            the process successfuly<br /><br />
+                                            <i>Click <strong>#{systemAttachmentMB.selectedSystemAttachment.name}</strong></i>
+                                            to switch back to the Attachment Type Screen.
+                                        </p>
+
+                                        <p:dataTable id="attachment_id" var="entity" value="#{policyTypeMB.attachmentDtoList}"
+                                                     reflow="true"
+                                                     rowKey="#{entity.id}"
+                                                     paginatorPosition="bottom"
+                                                     paginator="true" rows="10">
+
+                                            <f:facet name="header">
+                                                Attachment List
+                                            </f:facet>
+
+                                            <p:column headerText="Name" sortBy="#{entity.name}">
+                                                <h:outputText value="#{entity.name}"/>
+                                            </p:column>
+
+                                            <p:column headerText="File Size" sortBy="#{entity.fileSize}">
+                                                <h:outputText value="#{entity.fileSize}"/>
+                                            </p:column>
+
+                                            <p:column headerText="File Type" sortBy="#{entity.extension}">
+                                                <h:outputText value="#{fn:toUpperCase(entity.extension)}" />
+                                            </p:column>
+
+                                            <p:column headerText="Mandatory?" sortBy="#{entity.requiredDoc}">
+                                                <h:outputText value="#{entity.requiredDoc}"/>
+                                            </p:column>
+
+                                            <p:column headerText="Action" width="10%">
+                                                <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_ATTACHMENT')}">
+                                                    <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                                    <p:ajax listener="#{policyTypeMB.onEditAttachmentDtoSelected(entity)}" event="click"
+                                                            update="@form:policyAttachmentId"/>
+                                                </h:commandLink>
+                                                <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_ATTACHMENT')}">
+                                                    <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                                    <p:ajax listener="#{policyTypeMB.onDeleteAttachmentDtoSelected(entity)}"
+                                                            event="click"
+                                                            update="attachment_id"/>
+                                                </h:commandLink>
+                                            </p:column>
+                                        </p:dataTable>
+                                    </p:panel>
+                                </p:outputPanel>
+                            </div>
+                        </div>
+
 
                     </div>
 
@@ -133,8 +196,8 @@
                                 </div>
                         </p:panel>
 
-
-                            <p:panel id="policyAttachmentId" header="Workflow" style="overflow: hidden"
+                        <!--Form Workflow Section -->
+                        <p:panel id="policyWorkflowId" header="Workflow" style="overflow: hidden; margin-bottom: 5px;"
                                  rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
                                 <div class="chat card-w-title half_box">
                                     <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
@@ -159,6 +222,71 @@
                                     </p:panelGrid>
 
                             </div>
+                        </p:panel>
+
+                        <!--Form Attachements Section -->
+                        <p:panel id="policyAttachmentId" header="Attachment" style="overflow: hidden"
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="roleAttach1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                             layout="grid">
+                                    <p:outputLabel value="Attachment Name:" for="acSimple11" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple11" value="#{policyTypeMB.attachmentDto.name}"
+                                                 placeholder="i.e. Attachment Name"
+                                                 required="true"
+                                                 requiredMessage="Please enter the Attachment Name"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Maximum File Size:" for="fileSizeId" style="font-weight: bold"/>
+                                    <p:inputText id="fileSizeId" value="#{policyTypeMB.attachmentDto.fileSize}"
+                                                 rows="3" placeholder="i.e. 1024"
+                                                 required="true"
+                                                 requiredMessage="Please enter the file size"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="File Type" for="fileExtId" style="font-weight: bold"/>
+                                    <p:selectOneMenu id="fileExtId"
+                                                     value="#{policyTypeMB.attachmentDto.extension}"
+                                                     required="true"
+                                                     placeholder="* File Type"
+                                                     requiredMessage="Please Select a File Type"
+                                                     style="margin-bottom:5px;">
+                                        <f:selectItem itemLabel="Select File Type" itemValue=""/>
+                                        <f:selectItem itemLabel="PDF" itemValue="pdf"/>
+                                        <f:ajax event="change"
+                                                update="fileExtId"/>
+                                    </p:selectOneMenu>
+
+                                    <p:outputLabel value="Attachment is" style="font-weight: bold"/>
+                                    <p:selectBooleanCheckbox value="#{policyTypeMB.attachmentDto.requiredDoc}"
+                                                             itemLabel="Mandatory?"
+                                                             style="width: 100%"/>
+
+                                </p:panelGrid>
+
+                                <div  class="pull-right">
+                                    <p:commandButton id="addBtnId1"
+                                                     actionListener="#{policyTypeMB.saveAttachment}"
+                                                     value="Add Attachment"
+                                                     icon="fa fa-plus"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_ATTACHMENT'))}"
+                                                     update="@form:attachPanelist"
+                                                     rendered="#{policyTypeMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+                                    <p:commandButton id="updateBtnId1"
+                                                     actionListener="#{policyTypeMB.saveUpdatedAttachment}"
+                                                     value="Save Update"
+                                                     icon="fa fa-pencil"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_ATTACHMENT'))}"
+                                                     update="@form:attachPanelist"
+                                                     rendered="#{not policyTypeMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+                                </div>
+                            </div>
+
                         </p:panel>
                     </div>
 
