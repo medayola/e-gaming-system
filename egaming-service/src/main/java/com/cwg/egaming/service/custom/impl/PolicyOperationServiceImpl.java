@@ -108,8 +108,7 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
                 .documentCategory(documentCategoryService.findByID(policyTypeDto.getDocumentCategoryId()))
                 .documentCycle(documentCycleService.findByID(policyTypeDto.getDocumentCycleId()))
                 .bgPic(policyTypeDto.getBgPic())
-               
-                .publicVisibility(policyTypeDto.getPublicVisibility())
+                .publicVisibility(policyTypeDto.isPublicVisibility())
                 .status(AppConstant.NEW_ENTITY)
                 .build();
 
@@ -141,7 +140,7 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
         pt.setDocumentCycle(documentCycleService.findByID(policyTypeDto.getDocumentCycleId()));
         pt.setApplicationFee(policyTypeDto.getApplicationFee());
         pt.setBgPic(policyTypeDto.getBgPic());
-        pt.setPublicVisibility(policyTypeDto.getPublicVisibility());
+        pt.setPublicVisibility(policyTypeDto.isPublicVisibility());
         policyTypeDto.setStatus(AppConstant.SEEN_ENTITY);
 
         try {

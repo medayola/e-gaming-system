@@ -31,7 +31,7 @@ import java.util.Optional;
 public class DocumentCycleMB extends BaseBackingBean implements Serializable {
 
     private  static  final Logger LOGGER = LoggerFactory.getLogger(DocumentCycleMB.class);
-    private  static final String ENTITY_URL = "/app/setting/documentCycle";
+    private  static final String ENTITY_URL = "/app/setting/document";
 
     @Autowired
     DocumentOperationService documentOperationService;
@@ -53,7 +53,7 @@ public class DocumentCycleMB extends BaseBackingBean implements Serializable {
      ************************************************/
     public void redirectToPage( final String pageType ){
         switch (pageType){
-            case "LIST": redirect(ENTITY_URL + "/list");
+            case "LIST": redirect(ENTITY_URL + "/cycle");
                 break;
             case "NEW": redirect(ENTITY_URL + "/new");
                 break;

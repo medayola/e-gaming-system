@@ -31,8 +31,7 @@ public class DocumentCategoryMB  extends BaseBackingBean implements Serializable
     private  static  final Logger LOGGER = LoggerFactory.getLogger(DocumentCategoryMB.class);
     private  static final String ENTITY_URL = "/app/setting/document";
 
-    @Autowired
-    DocumentOperationService documentOperationService;
+    @Autowired DocumentOperationService documentOperationService;
 
     @Getter
     @Setter
@@ -61,7 +60,8 @@ public class DocumentCategoryMB  extends BaseBackingBean implements Serializable
      ***************************************************/
     public void initList(){
         if(documentOperationService != null) {
-            Optional<List<DocumentCategoryDto>> DocumentCategoryDtoOptional = documentOperationService.retrieveAllDocumentCategory();
+            Optional<List<DocumentCategoryDto>> DocumentCategoryDtoOptional
+                    = documentOperationService.retrieveAllDocumentCategory();
 
             this.categoryDtoList = (DocumentCategoryDtoOptional.isPresent())?
                     DocumentCategoryDtoOptional.get()
@@ -102,7 +102,7 @@ public class DocumentCategoryMB  extends BaseBackingBean implements Serializable
                         .createNewDocumentCategory(documentCategoryDto, getCurrentAppUserDto());
                 if(entity != null){
                     addInfoMessage("The New  Documents Category Details was Successfully Created!");
-                    redirectToPage("category");
+                    redirectToPage("LIST");
                 }
             } catch (Exception e) {
                 e.printStackTrace();
@@ -120,7 +120,7 @@ public class DocumentCategoryMB  extends BaseBackingBean implements Serializable
                         getCurrentAppUserDto());
                 if(entity != null){
                     addInfoMessage("The  Documents Category Details was Successfully Updated!");
-                    redirectToPage("category");
+                    redirectToPage("LIST");
                 }
 
             } catch (Exception e) {

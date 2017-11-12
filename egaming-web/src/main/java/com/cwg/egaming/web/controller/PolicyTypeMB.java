@@ -41,6 +41,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
 
     private  static  final Logger LOGGER = LoggerFactory.getLogger(PolicyTypeMB.class);
     private  static final String ENTITY_URL = "/app/setting/policy/type";
+    private  static final String DEFAULT_ENTITY_URL = "/app/setting/policy";
     private  static final String CUSTOM_ENTITY_URL = "/app/setting/policy/type?id=";
     private static final String POLICY_URL = "/policy/buyPolicy";
 
@@ -80,6 +81,8 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     ************************************************/
     public void redirectToPage( final String pageType ){
         switch (pageType){
+            case "DEFAULT": redirect(DEFAULT_ENTITY_URL + "/list");
+            break;
             case "LIST": redirect(ENTITY_URL + "/list");
             break;
             case "NEW": redirect(ENTITY_URL + "/new");
@@ -196,10 +199,10 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
                         getCurrentAppUserDto());
                 if(entity.isPresent()){
                     addInfoMessage("The Policy Type Details was Successfully Updated!");
-
+                    redirectToPage("DEFAULT");
                     // Re-Initialize the AppRole Object
-                    initNew();
-                    newAndEditBtn = true;
+//                    initNew();
+//                    newAndEditBtn = true;
                 }
 
             } catch (Exception e) {
@@ -326,7 +329,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
             if(ar.isPresent())  {
                 // Remove the selected Object from the list
                 this.policyTypeList.remove(aPolicyType);
-                addInfoMessage("The Policy Type " + aPolicyType.getName() +" was successfully removed!");
+                addInfoMessage("The Policy Type (" + aPolicyType.getName() +") was successfully removed!");
             }
             else addErrorMessage("Selected Policy Type COULD NOT be deleted");
         }catch(Exception ex) {

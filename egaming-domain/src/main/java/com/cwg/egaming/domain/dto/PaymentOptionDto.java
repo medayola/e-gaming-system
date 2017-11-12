@@ -23,11 +23,12 @@ public class PaymentOptionDto implements java.io.Serializable {
      * The fields below are extracted
      * from the PaymentOption Entity
 	*/
-	 private  String name;
-	 private  Character status;
-	 private  String description;
-	 private  String logo;
-     private  String paymentMethodId;
+	 private String name;
+	 private Character status;
+	 private String description;
+	 private String logo;
+	 private String documentTypeId;
+     private String paymentMethodId;
      private String  policyTypeId;
 
 	@Override

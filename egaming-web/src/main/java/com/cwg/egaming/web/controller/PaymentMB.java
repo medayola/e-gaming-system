@@ -136,7 +136,7 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
     public void onRowSelect(SelectEvent event) {}
 
     public void onPaymentMethodSelected(PaymentMethodDto paymentMethodDto) {
-            LOGGER.info("*** Retrieving Payment Option  *** {}",paymentMethodDto );
+            LOGGER.info("*** Retrieving Payment Option for  *** {}",paymentMethodDto );
         try {
             Optional<List<PaymentOptionDto>> paymentOptionDtoListOptional =
                     paymentOperationService.retrievePaymentOptionByPaymentMethod(paymentMethodDto.getId());

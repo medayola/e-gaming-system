@@ -960,12 +960,12 @@
                                                                        value="See application details >>"
                                                                        style="margin: 1% 0"
                                                                        update="showForm"
-                                                                       actionListener="#{preAgentRegMB.onTottleShowAppForm}"
+                                                                       actionListener="#{preAgentRegMB.onToggleShowAppForm}"
                                                                         />
 
                                                     </div>
                                                     <div class="ui-g-12 ui-md-6 card" style="display: none;">
-                                                        <p:panel header="Attachment" style="padding: 0px;" rendered="false">
+                                                        <p:panel header="Attachment" style="padding: 0px;" rendered="true">
                                                             <p:dataTable var="entity"
                                                                          value="#{preAgentRegMB.customAttachmentDtoList}"
                                                                          reflow="true"

@@ -73,7 +73,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     public Optional<PaymentStatusDto> createPaymentStatus(Optional<PaymentStatusDto> paymentStatusDto,
                                                           CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
         if(!paymentStatusDto.isPresent() || paymentStatusDto.get().getId() == null)
-            throw new ModelAlreadyExistException("", "Invalid Status was selected!");
+            throw new ModelAlreadyExistException("Invalid Status Entry", "Invalid Status was selected!");
 
         LOGGER.info("trying to fetch the paymentStatus:{}"+ paymentStatusDto.get().getId());
         LOGGER.info("trying to fetch the PaymentStatus :{}"+ paymentStatusDto.get().getType());
@@ -364,6 +364,21 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
 
 
     }
+
+    @Override
+    public Optional<List<PaymentOptionDto>> retrievePaymentOptionByPaymentMethod(
+            String paymentMethodId, String documentTypeId) throws ModelNotFoundException {
+
+        if (paymentMethodId == null || documentTypeId == null) return Optional.empty();
+
+        LOGGER.info("*** Retrieving  all Payment Option***");
+        Optional<List<PaymentOption>> foundPaymentO
+                = paymentOptionService.getRepository().findByPaymentMethod_Id(paymentMethodId);
+        LOGGER.info("*** Finished Payment Option ***");
+
+        return Optional.of((List<PaymentOptionDto>)paymentOptionService.entities2DTOs(foundPaymentO.get()));
+    }
+
     @Override
     public Optional<CustomPaymentDto> retrieveUserDetails(Optional<CustomPaymentDto> customPaymentDto) throws ModelNotFoundException {
 

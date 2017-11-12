@@ -53,7 +53,9 @@ public class PaymentOption  implements java.io.Serializable, AbstractEntity<Stri
     @Column(name="fa_icon", length=50)
     private String faIcon;
  
-    
+    @Column(name="document_type_id", length=40)
+    private String documentTypeId;
+
     @Column(name="logo", length=100)
     private String logo;
  

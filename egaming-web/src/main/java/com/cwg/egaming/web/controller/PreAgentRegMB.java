@@ -47,12 +47,11 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
     @Autowired private ReviewerOperationService reviewerOperationService;
     @Autowired private FileUploadManagerService fileUploadManagerService;
     @Autowired private UserOperationService userOperationService;
-    @Autowired
-    PolicyOperationService policyTypeService;
+    @Autowired private PolicyOperationService policyTypeService;
 
     @Getter@Setter private PreAgentRegDto preAgentRegDto;
 
-    @Getter@Setter private PolicyTypeDto policyTypeDto;
+//    @Getter@Setter private PolicyTypeDto policyTypeDto;
     @Getter@Setter private PreAgentRegDto selectedPreAgentRegDto;
     @Getter@Setter private List<PreAgentRegDto> preAgentRegDtoList;
 
@@ -151,6 +150,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
         try {
             if (agentOperationService != null) {
                 LOGGER.info("Search for records with the email or phone number {}", appUserDto.getEmail());
+
                 Optional<CustomUserDto> customUserDto1
                         = userOperationService.retrieveOneAppUserByEmailOrPhone(appUserDto.getEmail());
                 customUserDto = customUserDto1.isPresent()?customUserDto1.get():CustomUserDto.builder().build();
@@ -167,15 +167,13 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                         .phoneNumber(appUserDto.getEmail())
                         .build();
 
-                boardMembers = new ArrayList<>();
-                /*Optional<AgentTypeDto> agentDetails = agentOperationService.getAgentType(preAgentRegId);
-                agentTypeDto = agentDetails.get();
-                LOGGER.info("*** Selected Agent Registration, {} with FA {} ***", agentTypeDto.getName(),
-                        agentTypeDto.getFavicon());*/
+                initializeDocumentTypeAndItsAttachment();
 
+                boardMembers = new ArrayList<>();
                 directory = UUID.randomUUID().toString();
                 filePath = "";
                 buildDropdown();
+
             } else
                 redirect("/");
         } catch (Exception ex) {
@@ -185,8 +183,18 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
     }
 
     public void initReg() {
-        LOGGER.info("*** Initializing User mail object");
+        LOGGER.info("*** Initializing User mail object ***");
         appUserDto = AppUserDto.builder().build();
+    }
+
+    private void initializeDocumentTypeAndItsAttachment() {
+        LOGGER.info("*** Decrypting and decoding document type ID ***");
+        policyId = decryptAndDecodeItem(preAgentRegId);
+        LOGGER.info("*** Retrieving the selected Document Type ***");
+        onPolicyTypeSelected();
+        LOGGER.info("*** Finished Document Type Retrieval and Initializing the associated attachment ***");
+        onDocumentTypeSelected();
+        LOGGER.info("*** Finished initializing the attachment for the selected Document Type ***");
     }
 
     public void initNewLogin(){
@@ -428,7 +436,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
         agentTypeDto = agentTypeDto1.isPresent()?agentTypeDto1.get():AgentTypeDto.builder().build();
         LOGGER.info("Agent Type Retrieved {}",agentTypeDto.getName());
 
-        Optional<SystemAttachmentDto> systemAttachmentDto = documentOperationService.
+        /*Optional<SystemAttachmentDto> systemAttachmentDto = documentOperationService.
                 retrieveOneDocumentByAgentType(agentTypeId);
 
         Optional<List<CustomAttachmentDto>> customAttachmentDtoListOptional =
@@ -436,8 +444,19 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                         systemAttachmentDto.get().getId():"");
 
         this.customAttachmentDtoList = customAttachmentDtoListOptional.isPresent()?
+                customAttachmentDtoListOptional.get():new ArrayList<>();*/
+    }
+
+    public void onDocumentTypeSelected() {
+        Optional<List<CustomAttachmentDto>> customAttachmentDtoListOptional =
+                documentOperationService.retrieveAttachmentByTypeId((policyId != null)?
+                        policyId:"");
+
+        this.customAttachmentDtoList = customAttachmentDtoListOptional.isPresent()?
                 customAttachmentDtoListOptional.get():new ArrayList<>();
     }
+
+
 
     public void onPreAgentRegDtoSelected(PreAgentRegDto preAgentRegDto1) {
         this.selectedPreAgentRegDto = preAgentRegDto1;
@@ -482,7 +501,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
 
     }
 
-    public void onTottleShowAppForm() {
+    public void onToggleShowAppForm() {
         formShown = !formShown;
     }
 
@@ -598,7 +617,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                 policyTypeService.retrievePolicyTypeById(policyId);
         policyType = (policyTypeDto.isPresent()) ? policyTypeDto.get() : PolicyTypeDto.builder().build();
 
-        LOGGER.info(" policy type {} ", policyType.getId());
+        LOGGER.info("*** Policy Type {} ***", policyType.getName());
     }
 
     public void filterList() {

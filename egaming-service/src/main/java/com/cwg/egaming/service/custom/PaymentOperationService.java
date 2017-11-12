@@ -108,6 +108,11 @@ public interface PaymentOperationService {
     Optional<List<PaymentOptionDto>> retrievePaymentOptionByPaymentMethod(String paymentMethodId)
         throws  ModelNotFoundException;
 
+    Optional<List<PaymentOptionDto>> retrievePaymentOptionByPaymentMethod(String paymentMethodId, String documentTypeId)
+        throws  ModelNotFoundException;
+
+
+
     Optional<PaymentInvoiceDto> findPaymentInvoiceBySwitchId(String switchId);
 
     Optional<PaymentDto> findPaymentByInvoiceId(String invoiceId);
