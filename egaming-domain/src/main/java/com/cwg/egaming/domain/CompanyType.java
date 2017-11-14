@@ -133,6 +133,7 @@ public class CompanyType  implements java.io.Serializable, AbstractEntity<String
     public void beforeEntityIsSaved() {
 		setCreatedDate(ZonedDateTime.now());
 		id = ID.generateUUIDString();
+		setStatus('N');
     }
 
     /**
@@ -142,6 +143,7 @@ public class CompanyType  implements java.io.Serializable, AbstractEntity<String
     @PreUpdate
     public void beforeEntityUpdated() {
     	setLastModifiedDate(ZonedDateTime.now());
+		setStatus('U');
     }
 }
 

@@ -69,7 +69,7 @@
                         <div class="chat">
                             <p:dataTable id="permID" var="entity"
                                          value="#{paymentOptionMB.paymentOptionList}"
-                                         selection="#{paymentOptionMB.selectedPaymentOption}"
+                                         selection="#{paymentOptionMB.selectedPaymentOptionDto}"
                                          rendered="#{p:ifAllGranted('ROLE_LIST_PAYMENT_OPTIONS')}"
                                          reflow="true"
                                          rowKey="#{entity.id}"
@@ -161,14 +161,16 @@
                                         <f:selectItem itemLabel="Select Payment Method" itemValue=""/>
                                         <f:selectItems value="#{paymentOptionMB.paymentMethodMap}"/>
                                         <f:ajax event="change" update="paymentMethodId" />
-                                    </p:selectOneMenu>  <p:outputLabel value="Document Type:" for="policyTypeId" style="font-weight: bold"/>
+                                    </p:selectOneMenu>
+
+                                    <p:outputLabel value="Document Type:" for="policyTypeId" style="font-weight: bold"/>
                                     <p:selectOneMenu id="policyTypeId"
                                                      value="#{paymentOptionMB.paymentOptionDto.policyTypeId}"
                                                      required="true"
                                                      placeholder="* Document Type"
                                                      style="width: 100%;"
                                                      requiredMessage="Please Select Document Type">
-                                        <f:selectItem itemLabel="Select Document  Type" itemValue=""/>
+                                        <f:selectItem itemLabel="Select Document Type" itemValue=""/>
                                         <f:selectItems value="#{paymentOptionMB.policyTypeMap}"/>
                                         <f:ajax event="change" update="policyTypeId" />
                                     </p:selectOneMenu>

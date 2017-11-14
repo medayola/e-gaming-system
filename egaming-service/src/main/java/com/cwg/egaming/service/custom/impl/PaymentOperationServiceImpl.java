@@ -263,16 +263,17 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         if(!paymentOptionDto.isPresent() )
             throw new ModelAlreadyExistException("", "Invalid Option was selected!");
 
-        LOGGER.info("trying to fetch the payment Option:{}"+ paymentOptionDto.get().getId());
-        LOGGER.info("trying to fetch the Payment Option :{}"+ paymentOptionDto.get().getName());
-        PaymentOption paymentOption = PaymentOption.builder()
+        LOGGER.info("*** Selected Payment Option: {}, {}"+ paymentOptionDto.get().getId(),
+                paymentOptionDto.get().getName());
 
+        PaymentOption paymentOption = PaymentOption.builder()
                 .name(paymentOptionDto.get().getName())
                 .description(paymentOptionDto.get().getDescription())
                 .category(paymentOptionDto.get().getCategory())
                 .logo(paymentOptionDto.get().getLogo())
                 .faIcon(paymentOptionDto.get().getFaIcon())
                 .paymentMethod(paymentMethodService.findByID(paymentOptionDto.get().getPaymentMethodId()))
+                .documentTypeId(paymentOptionDto.get().getPolicyTypeId())
                 .build();
         LOGGER.info("***** About Saving Payment Option ******");
         PaymentOption PO = null;
@@ -281,7 +282,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        LOGGER.info("*** Finished Saving Payment Mewthod  Details ***");
+        LOGGER.info("*** Finished Saving Payment Method  Details ***");
 
         return (PO != null)?Optional.of(paymentOptionService.entity2DTO(PO)):Optional.empty();
     }
@@ -291,22 +292,20 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     public Optional<PaymentOptionDto> updatePaymentOption(Optional<PaymentOptionDto> paymentOptionDto, CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
         if(!paymentOptionDto.isPresent()) throw new ModelAlreadyExistException("", "Invalid Payment Option was selected!");
 
-        PaymentOption updatedPaymentO = paymentOptionService.dto2Entity(paymentOptionDto.get());
+        PaymentOption updatedPayment = paymentOptionService.dto2Entity(paymentOptionDto.get());
 
-        updatedPaymentO.setName(paymentOptionDto.get().getName());
-        updatedPaymentO.setDescription(paymentOptionDto.get().getDescription());
-        updatedPaymentO.setCategory(paymentOptionDto.get().getCategory());
-        updatedPaymentO.setFaIcon(paymentOptionDto.get().getFaIcon());
-        updatedPaymentO.setLogo(paymentOptionDto.get().getLogo());
-        updatedPaymentO.setPaymentMethod(paymentMethodService.findByID(paymentOptionDto.get().getPaymentMethodId()));
-
-        // updatedPaymentS.setPaymentInvoices(paymentInvoiceService.findByID(paymentMethodDto.get().getPaymentInvoiceId()));
-
+        updatedPayment.setName(paymentOptionDto.get().getName());
+        updatedPayment.setDescription(paymentOptionDto.get().getDescription());
+        updatedPayment.setCategory(paymentOptionDto.get().getCategory());
+        updatedPayment.setFaIcon(paymentOptionDto.get().getFaIcon());
+        updatedPayment.setLogo(paymentOptionDto.get().getLogo());
+        updatedPayment.setDocumentTypeId(paymentOptionDto.get().getPolicyTypeId());
+        updatedPayment.setPaymentMethod(paymentMethodService.findByID(paymentOptionDto.get().getPaymentMethodId()));
 
         LOGGER.info("***** About Updating Payment Option Details ******");
         PaymentOption paymentOption = null;
         try {
-            paymentOption = paymentOptionService.saveUpdate(updatedPaymentO, currentAppUserDto);
+            paymentOption = paymentOptionService.saveUpdate(updatedPayment, currentAppUserDto);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -314,6 +313,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
 
         return (paymentOption != null)?Optional.of(paymentOptionService.entity2DTO(paymentOption)):Optional.empty();
     }
+
     @Override
     public Optional<PaymentOptionDto> retrieveOnePaymentOption(String paymentOptionId) {
         if (paymentOptionId == null) return Optional.empty();
@@ -371,10 +371,11 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
 
         if (paymentMethodId == null || documentTypeId == null) return Optional.empty();
 
-        LOGGER.info("*** Retrieving  all Payment Option***");
+        LOGGER.info("*** Retrieving  all Payment Options  ***");
         Optional<List<PaymentOption>> foundPaymentO
-                = paymentOptionService.getRepository().findByPaymentMethod_Id(paymentMethodId);
-        LOGGER.info("*** Finished Payment Option ***");
+                = paymentOptionService.getRepository().findByPaymentMethod_IdAndDocumentTypeId(
+                        paymentMethodId, documentTypeId);
+        LOGGER.info("*** Finished Payment Options Retrieval ***");
 
         return Optional.of((List<PaymentOptionDto>)paymentOptionService.entities2DTOs(foundPaymentO.get()));
     }

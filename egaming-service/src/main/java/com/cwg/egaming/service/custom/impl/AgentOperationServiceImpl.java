@@ -309,7 +309,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
             preAgentReg = PreAgentReg.builder()
                     .profileName(preAgentRegDto.getProfileName())
                     .contactPerson(preAgentRegDto.getContactPerson())
-                    .companyType(processCompanyType(preAgentRegDto))
+                    .companyType(processCompanyType(preAgentRegDto, policyTypeDto))
                     .establishmentYear(establishmentYear)
                     .noOfBranches(preAgentRegDto.getNoOfBranches())
                     .totalStaffAtHeadOffice(preAgentRegDto.getTotalStaffAtHeadOffice())
@@ -521,6 +521,23 @@ public class AgentOperationServiceImpl implements AgentOperationService {
     }
 
     @Override
+    public List<CompanyTypeDto> retrieveCompanyTypeByDocumentCategory(String categoryName) {
+        if(!Optional.ofNullable(categoryName).isPresent()) return new ArrayList<>();
+
+        LOGGER.info("*** Operator Type: {}", categoryName);
+        String createdBy = "SYSTEM";
+
+        // Retrieve the CompanyType List
+        List<CompanyType> companyTypeList = (categoryName.contains(AppConstant.StakeholderType.STAKEHOLDER_NAME[1]))?
+                companyTypeService.getRepository().findByCreatedByNot(createdBy):
+                companyTypeService.getRepository().findByCreatedBy(createdBy);
+
+        if(companyTypeList.isEmpty()) return new ArrayList<>();
+
+        return (List<CompanyTypeDto>) companyTypeService.entities2DTOs(companyTypeList);
+    }
+
+    @Override
     public Optional<BankDto> retrieveOneBank(String bankId) {
         Bank bank = bankService.findByID(bankId);
 
@@ -665,6 +682,14 @@ public class AgentOperationServiceImpl implements AgentOperationService {
         return companyTypeService.findByID(agentRegDto.getCompanyTypeId());
     }
 
+    private CompanyType processCompanyType(PreAgentRegDto agentRegDto, PolicyTypeDto policyTypeDto) {
+        if(policyTypeDto.getDocumentCategoryName().contains(AppConstant.StakeholderType.STAKEHOLDER_NAME[1]))
+            createCompanyType(agentRegDto);
+        return companyTypeService.findByID(agentRegDto.getCompanyTypeId());
+    }
+
+
+
     private void createCompanyType(PreAgentRegDto agentRegDto) {
         CompanyType ct = CompanyType.builder()
                 .agentType(agentTypeService.findByID(AppConstant.StakeholderType.STAKEHOLDER_ID[1]))
@@ -675,6 +700,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
             LOGGER.error("Error Creating New Operator Type {}",e.getLocalizedMessage());
         }
     }
+
 
 //    private PolicyType processPolicyType(PreAgentRegDto agentRegDto) {
 //        if(agentRegDto.getPolicyId() == null || agentRegDto.getPolicyId().isEmpty()) {

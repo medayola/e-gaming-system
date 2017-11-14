@@ -139,7 +139,8 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
             LOGGER.info("*** Retrieving Payment Option for  *** {}",paymentMethodDto );
         try {
             Optional<List<PaymentOptionDto>> paymentOptionDtoListOptional =
-                    paymentOperationService.retrievePaymentOptionByPaymentMethod(paymentMethodDto.getId());
+                    paymentOperationService.retrievePaymentOptionByPaymentMethod(
+                            paymentMethodDto.getId(), customerProductDetailsDto.getProductDetails().getProductCode());
 
             this.paymentOptionDtoList = (paymentOptionDtoListOptional.isPresent())?paymentOptionDtoListOptional.get()
                     : new ArrayList<>();
@@ -148,6 +149,7 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
             LOGGER.info("the payment Option retrieved {}:" ,paymentOptionDtoListOptional.get());
         } catch (ModelNotFoundException e) {
             e.printStackTrace();
+            redirect("/");
         }
 
     }

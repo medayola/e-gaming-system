@@ -27,9 +27,15 @@ public class PaymentOptionDto implements java.io.Serializable {
 	 private Character status;
 	 private String description;
 	 private String logo;
-	 private String documentTypeId;
      private String paymentMethodId;
-     private String  policyTypeId;
+     private String policyTypeId;
+	 private String  policyTypeName;
+	 private  String faIcon;
+	 private  String id;
+	 private  String category;
+
+	// Custom Properties
+	private  String paymentMethodName;
 
 	@Override
 	public String toString() {
@@ -47,14 +53,6 @@ public class PaymentOptionDto implements java.io.Serializable {
 				", paymentMethodName='" + paymentMethodName + '\'' +
 				'}';
 	}
-
-	private String  policyTypeName;
-	 private  String faIcon;
-	 private  String id;
-	 private  String category;
-
-	// Custom Properties
-	private  String paymentMethodName;
 
 	public PaymentOptionDto(){}
 

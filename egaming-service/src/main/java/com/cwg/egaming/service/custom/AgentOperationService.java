@@ -64,6 +64,8 @@ public interface AgentOperationService {
 
     List<CompanyTypeDto> retrieveAllCompanyTypeByAgentTypeId(String agentTypeId);
 
+    List<CompanyTypeDto> retrieveCompanyTypeByDocumentCategory(String categoryName);
+
     Optional<BankDto> retrieveOneBank(String bankId);
 
     Optional<CompanyTypeDto> retrieveOneCompanyType(String companyTypeId);

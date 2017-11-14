@@ -65,7 +65,7 @@ public class PaymentOptionServiceImpl extends AbstractServiceImpl<PaymentOption,
                 	.description(entity.getDescription())
                 	.id(entity.getId())
                 	.status(entity.getStatus())
-					.documentTypeId(entity.getDocumentTypeId())
+					.policyTypeId(entity.getDocumentTypeId())
                 	.category(entity.getCategory())
                 	.logo(entity.getLogo())
                 	.faIcon(entity.getFaIcon())

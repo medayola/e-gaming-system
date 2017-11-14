@@ -163,7 +163,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                         PreAgentRegDto.builder()
                         .companyLogo(defaultCompanyLogo)
                         .bankId(getDefaultBank())
-                        .email(appUserDto.getEmail())
+//                        .email(appUserDto.getEmail())
                         .phoneNumber(appUserDto.getEmail())
                         .build();
 
@@ -380,7 +380,8 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
 
         ProductDetailDto productDetailDto= ProductDetailDto.builder()
                 .productId(entity.getId())
-                .productCode(policyType.getId().substring(0, 11))
+//                .productCode(policyType.getId().substring(0, 11))
+                .productCode(policyType.getId())
                 .productDescription(policyType.getDescription())
                 .productName(policyType.getName())
                 .productPrice(policyType.getApplicationFee())
@@ -397,20 +398,21 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
 
     /*************************************************
      * Event Handlers
-     * @param event
+     * @param
      **************************************************/
     public void buildDropdown() {
         LOGGER.info("*** Build Dropdown for Bank/CompanyType/Agent Type ***");
         bankDtoMap = new HashMap<>();
-        companyTypeMap = new HashMap<>();
+//        companyTypeMap = new HashMap<>();
         policyTypeMap = new HashMap<>();
         agentTypeMap = new HashMap<>();
 
         // Retrieve a list of the businessType/Bank
         List<BankDto> bankDtoList = agentOperationService.retrieveAllBank();
 
-        List<CompanyTypeDto> companyTypeDtoList =
-                agentOperationService.retrieveAllCompanyType();
+//        List<CompanyTypeDto> companyTypeDtoList =
+//                agentOperationService.retrieveCompanyTypeByDocumentCategory(agentTypeDto.getName());
+//                        policyType.getDocumentCategoryName());
 
         Optional<List<PolicyTypeDto>> policyTypeDto = policyTypeService.retrieveAllPolicyType();
 
@@ -419,8 +421,8 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
         for (BankDto bt : bankDtoList)
             bankDtoMap.put(bt.getName(), bt.getId());
 
-        for (CompanyTypeDto ctd : companyTypeDtoList)
-            companyTypeMap.put(ctd.getName(), ctd.getId());
+//        for (CompanyTypeDto ctd : companyTypeDtoList)
+//            companyTypeMap.put(ctd.getName(), ctd.getId());
 
         for (PolicyTypeDto bt : policyTypeDto.get())
             policyTypeMap.put(bt.getName(), bt.getId());
@@ -430,11 +432,24 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
 
     }
 
+    private void buildDropDownOnSelection() {
+        companyTypeMap = new HashMap<>();
+
+        List<CompanyTypeDto> companyTypeDtoList =
+                agentOperationService.retrieveCompanyTypeByDocumentCategory(agentTypeDto.getName());
+        LOGGER.info("*** CompanyType Type {} ***", companyTypeDtoList.size());
+
+        for (CompanyTypeDto ctd : companyTypeDtoList)
+            companyTypeMap.put(ctd.getName(), ctd.getId());
+    }
+
     public void onAgentTypeselected() {
         Optional<AgentTypeDto> agentTypeDto1 = agentOperationService.retrieveOneAgentType(agentTypeId);
 
         agentTypeDto = agentTypeDto1.isPresent()?agentTypeDto1.get():AgentTypeDto.builder().build();
         LOGGER.info("Agent Type Retrieved {}",agentTypeDto.getName());
+
+        buildDropDownOnSelection();
 
         /*Optional<SystemAttachmentDto> systemAttachmentDto = documentOperationService.
                 retrieveOneDocumentByAgentType(agentTypeId);

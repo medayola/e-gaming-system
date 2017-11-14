@@ -38,17 +38,13 @@ public class PaymentOptionMB extends BaseBackingBean implements Serializable {
     private static final Logger LOGGER = LoggerFactory.getLogger(PaymentOptionMB.class);
     private static final String ENTITY_URL = "/app/setting/payment/option";
 
-    @Autowired
-    PaymentOptionService paymentOptionService;
-    @Autowired
-    PaymentOperationService paymentOperationService;
-    @Autowired
-    PolicyOperationService policyOperationService;
+    @Autowired PaymentOptionService paymentOptionService;
+    @Autowired PaymentOperationService paymentOperationService;
+    @Autowired PolicyOperationService policyOperationService;
 
-    @Getter @Setter private PaymentOption paymentOption;
-    @Getter @Setter private PaymentOption selectedPaymentOption;
     @Getter @Setter private List<PaymentOptionDto> paymentOptionList;
     @Getter @Setter private PaymentOptionDto paymentOptionDto;
+    @Getter @Setter private PaymentOptionDto selectedPaymentOptionDto;
     @Getter @Setter private String paymentOptionId;
     @Getter @Setter private boolean newAndEditBtn = true;
     @Getter @Setter private String searchEntry;
@@ -84,19 +80,11 @@ public class PaymentOptionMB extends BaseBackingBean implements Serializable {
 
     public void initNew() {
         if (paymentOperationService != null) {
-            LOGGER.info("*** Initializing New Payment Object ***");
+            LOGGER.info("*** Initializing New Payment Option Object ***");
             this.paymentOptionDto = PaymentOptionDto.builder().build();
             buildDropdown();
-
-            LOGGER.info("*** Finished Initializing New Payment  Object ***");
+            LOGGER.info("*** Finished Initializing New Payment Option Object ***");
         }
-    }
-
-    public void initEdit() {
-//        if (paymentOptionService != null){
-//            this.paymentOption = paymentOptionService.findByID(
-//            EncDec.INSTANCE.decodeAndDecrypt(paymentOptionId));
-//        }
     }
 
     /********************************************
@@ -146,10 +134,8 @@ public class PaymentOptionMB extends BaseBackingBean implements Serializable {
      * Event Handlers
      * @param event
      **************************************************/
-
     public void onRowSelect(SelectEvent event) {
     }
-
 
     public void onEditPaymentOptionDtoSelected(PaymentOptionDto paymentOptionDto) {
         LOGGER.info("Editing Payment Option with name {}", paymentOptionDto.getName());

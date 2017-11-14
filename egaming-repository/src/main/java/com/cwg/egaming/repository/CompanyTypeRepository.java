@@ -23,4 +23,7 @@ public interface CompanyTypeRepository extends JpaRepository<CompanyType, String
 
     List<CompanyType> findByAgentType_Id(String agentTypeId);
 
+    List<CompanyType> findByCreatedByNot(String createdBy);
+    List<CompanyType> findByCreatedBy(String createdBy);
+
 } 

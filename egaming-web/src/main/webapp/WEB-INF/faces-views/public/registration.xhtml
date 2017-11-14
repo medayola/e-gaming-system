@@ -200,7 +200,7 @@
                                                                  requiredMessage="Please Select an Applicant Type">
                                                     <f:selectItem itemLabel="Select Applicant Type" itemValue=""/>
                                                     <f:selectItems value="#{preAgentRegMB.agentTypeMap}"/>
-                                                    <p:ajax event="change" update="applicantTypeId pageFlowId"
+                                                    <p:ajax event="change" update="applicantTypeId pageFlowId companyTypeId"
                                                             listener="#{preAgentRegMB.onAgentTypeselected}"/>
                                                 </p:selectOneMenu>
                                                 <br />
@@ -246,10 +246,9 @@
                                                                  style="width: 100%; margin: 0 auto"
                                                                  rendered="#{preAgentRegMB.preAgentRegDto!=null}" >
 
-                                                        <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'Registered Business Name':'Full Name'}"
+                                                        <p:outputLabel value="Registered Business Name"
                                                                        for="profileName" />
-                                                        <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'RC Number':'Agent NO'}"
-                                                                       for="rcNo" />
+                                                        <p:outputLabel value="Trading Name" for="contactPerson" />
 
                                                         <p:inputText id="profileName" size="40"
                                                                      placeholder="i.e. ABC LIMITED"
@@ -262,25 +261,18 @@
                                                             <p:ajax event="blur" update="profileName" />
                                                         </p:inputText>
 
-                                                        <p:inputText id="rcNo" size="40" placeholder="i.e 111999"
+                                                        <p:inputText id="contactPerson" size="40" placeholder="Trading Name"
                                                                      style="width: 100%;"
-                                                                     required="true"
-                                                                     title=" e.g. 111999"
-                                                                     requiredMessage="Registered Number is required"
-                                                                     value="#{preAgentRegMB.preAgentRegDto.rcNo}"  >
-                                                            <p:ajax event="blur" update="rcNo" />
-                                                            <p:tooltip id="toolTipFocus2" for="rcNo" showEvent="focus" hideEvent="blur" />
+                                                                     title="Trading Name if it is different from the Business Name"
+                                                                     value="#{preAgentRegMB.preAgentRegDto.contactPerson}"  >
+                                                            <p:ajax event="blur" update="contactPerson" />
+                                                            <p:tooltip id="toolTipFocus3" for="contactPerson" showEvent="focus" hideEvent="blur" />
                                                         </p:inputText>
 
-                                                    </p:panelGrid>
-                                                    <p:panelGrid id="displayGrid2" columns="2"  styleClass="ui-panelgrid-blank"
-                                                                 columnClasses="ui-grid-col-6,ui-grid-col-6"
-                                                                 layout="grid"
-                                                                 style="width: 100%; margin: 0 auto"
-                                                                 rendered="#{preAgentRegMB.preAgentRegDto!=null and preAgentRegMB.agentTypeDto.name eq 'Proprietor'}">
-
                                                         <p:outputLabel value="Establishment Year" for="establishmentYear" />
-                                                        <p:outputLabel value="Staff Strength" for="staffStrength" />
+                                                        <p:outputLabel value="#{preAgentRegMB.policyType.documentCategoryName.contains('Proprietor')?'Company Type':'Proprietor'}"
+                                                                       for="companyTypeId" />
+
 
                                                         <p:calendar id="establishmentYear"
                                                                     value="#{preAgentRegMB.preAgentRegDto.selectedDate}"
@@ -291,9 +283,46 @@
                                                                     requiredMessage="Please Select a Valid Date!"
                                                                     pattern="yyyy-mm-dd" />
 
+                                                        <p:selectOneMenu id="companyTypeId"
+                                                                         value="#{preAgentRegMB.preAgentRegDto.companyTypeId}"
+                                                                         required="true"
+                                                                         placeholder="* Nature of Business"
+                                                                         style="width: 100%; height: 100%;"
+                                                                         requiredMessage="Please Select a #{preAgentRegMB.policyType.documentCategoryName.contains('Proprietor')?'Company Type':'Proprietor'}">
+                                                            <f:selectItem itemLabel="Select #{preAgentRegMB.policyType.documentCategoryName.contains('Proprietor')?'Company Type':'Proprietor'}"
+                                                                          itemValue=""/>
+                                                            <f:selectItems value="#{preAgentRegMB.companyTypeMap}"/>
+                                                            <f:ajax event="change" update="companyTypeId"
+                                                                    listener="#{preAgentRegMB.onCompanyTypeSelected}"/>
+                                                        </p:selectOneMenu>
+
+
+                                                    </p:panelGrid>
+                                                    <p:panelGrid id="displayGrid2" columns="2"  styleClass="ui-panelgrid-blank"
+                                                                 columnClasses="ui-grid-col-6,ui-grid-col-6"
+                                                                 layout="grid"
+                                                                 style="width: 100%; margin: 0 auto"
+                                                                 rendered="#{preAgentRegMB.preAgentRegDto!=null and preAgentRegMB.agentTypeDto.name eq 'Proprietor'}">
+
+                                                        <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'CAC Registration Number':'Agent NO'}"
+                                                                       for="rcNo" />
+                                                        <p:outputLabel value="" />
+
+                                                        <p:inputText id="rcNo" size="40" placeholder="i.e 111999"
+                                                                     style="width: 100%;"
+                                                                     title=" e.g. 111999"
+                                                                     value="#{preAgentRegMB.preAgentRegDto.rcNo}"  >
+                                                            <p:ajax event="blur" update="rcNo" />
+                                                            <p:tooltip id="toolTipFocus2" for="rcNo" showEvent="focus" hideEvent="blur" />
+                                                        </p:inputText>
+
+
+                                                        <p:outputLabel value="Staff Strength" for="staffStrength"
+                                                                       rendered="false" />
 
                                                         <p:inputText id="staffStrength" size="40" placeholder="Staff Strength"
                                                                      style="width: 100%;"
+                                                                     rendered="false"
                                                                      value="#{preAgentRegMB.preAgentRegDto.staffStrength}"
                                                                      required="true"
                                                                      title="The Total No of Staff in your company e.g. 500 "
@@ -342,20 +371,10 @@
                                                                  style="width: 100%; margin: 0 auto"
                                                                  rendered="#{preAgentRegMB.preAgentRegDto!=null and (preAgentRegMB.agentTypeDto.name ne 'Proprietor')}">
                                                         <p:outputLabel value="" />
-                                                        <p:outputLabel value="Proprietor" for="companyTypeId" />
+
 
                                                         <p:outputLabel value="" />
-                                                        <p:selectOneMenu id="companyTypeId"
-                                                                         value="#{preAgentRegMB.preAgentRegDto.companyTypeId}"
-                                                                         required="true"
-                                                                         placeholder="* Nature of Business"
-                                                                         style="width: 100%; height: 100%;"
-                                                                         requiredMessage="Please Select a Proprietor">
-                                                            <f:selectItem itemLabel="Select Proprietor" itemValue=""/>
-                                                            <f:selectItems value="#{preAgentRegMB.companyTypeMap}"/>
-                                                            <f:ajax event="change" update="companyTypeId"
-                                                                    listener="#{preAgentRegMB.onCompanyTypeSelected}"/>
-                                                        </p:selectOneMenu>
+
                                                     </p:panelGrid>
                                                     <p:panelGrid columns="2" styleClass="ui-panelgrid-blank"
                                                                  columnClasses="ui-grid-col-6,ui-grid-col-6"
@@ -397,28 +416,16 @@
                                                     <strong>Note:</strong> Fields mark * are mandatory.
                                                 </p>
                                                 <p:panelGrid id="display21" columns="2"  styleClass="ui-panelgrid-blank"
-                                                             columnClasses="ui-grid-col-4,ui-grid-col-8"
+                                                             columnClasses="ui-grid-col-5,ui-grid-col-7"
                                                              rendered="#{preAgentRegMB.preAgentRegDto!=null}" >
-                                                    <p:outputLabel value="Business Address" for="address" />
+                                                    <p:outputLabel value="#{preAgentRegMB.policyType.documentCategoryName.contains('Proprietor')?'Head Office':'Business'} Address" for="address" />
                                                     <p:inputText id="address" size="40"
-                                                                 placeholder="i.e. Home Town/LGA/State"
+                                                                 placeholder="i.e. Town/LGA/State"
                                                                  required="true"
                                                                  requiredMessage="Address is required"
                                                                  value="#{preAgentRegMB.preAgentRegDto.address}"  />
 
-                                                    <p:outputLabel value="Business Email" for="email" rendered="false" />
-                                                    <p:inputText id="email" size="40"  required="true"
-                                                                 requiredMessage="Email is required"
-                                                                 value="#{preAgentRegMB.preAgentRegDto.email}"
-                                                                 readonly="true"
-                                                                 rendered="false"
-                                                                 validatorMessage="Invalid Email address"
-                                                                 placeholder="abcbusiness@yahoo.com">
-                                                        <f:validateRegex
-                                                                pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$"/>
-                                                    </p:inputText>
-
-                                                    <p:outputLabel value="Mobile/Phone" for="phone" />
+                                                    <p:outputLabel value="Company Phone Number" for="phone" />
                                                     <p:inputText id="phone" size="40"  required="true"
                                                                  requiredMessage="Mobile/Phone is required"
                                                                  value="#{preAgentRegMB.preAgentRegDto.phoneNumber}"
@@ -426,6 +433,18 @@
                                                                  validatorMessage="Invalid Phone Number"
                                                                  placeholder="08010010090">
                                                         <f:validateRegex pattern="^0[7-9][0-4]\d{8}$"/>
+                                                    </p:inputText>
+
+                                                    <p:outputLabel value="Company Email Address" for="email" rendered="true" />
+                                                    <p:inputText id="email" size="40"
+                                                                 required="#{preAgentRegMB.policyType.documentCategoryName.contains('Proprietor')}"
+                                                                 requiredMessage="Email is required"
+                                                                 value="#{preAgentRegMB.preAgentRegDto.email}"
+                                                                 rendered="true"
+                                                                 validatorMessage="Invalid Email address"
+                                                                 placeholder="abcbusiness@yahoo.com">
+                                                        <f:validateRegex
+                                                                pattern="(^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$)|(^\s*$)"/>
                                                     </p:inputText>
 
                                                     <p:outputLabel value="Website" for="website" />
@@ -876,10 +895,10 @@
                                                         <p:panel header="Applicant  Profile">
                                                             <p:panelGrid columns="2"  styleClass="ui-panelgrid-blank"
                                                                          columnClasses="ui-grid-col-6,ui-grid-col-6"
-                                                                         style="width: 100%; margin: 0 auto" >
+                                                                         style="width: 100%; margin: 0 auto; font-size: medium" >
 
-                                                                <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'Business':'Agent'} Logo" />
-                                                                <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'Business':'Full'} Name" />
+                                                                <p:outputLabel value="Business Logo" />
+                                                                <p:outputLabel value="Registered Business Name" />
 
                                                                 <p:outputPanel style="width: 100%; background: #fefefe;" align="center">
                                                                     <h:graphicImage value="/resources/images/logo/#{preAgentRegMB.preAgentRegDto.companyLogo}"
@@ -890,11 +909,10 @@
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.profileName}"
                                                                                style="font-weight: 100"/>
 
-                                                                <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'Rc Number':'Agent No.'}" />
+                                                                <p:outputLabel value="Trading Name (If not Registered Business)" />
                                                                 <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'Establishment Year':''}"/>
 
-
-                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.rcNo}"
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.contactPerson}"
                                                                                style="font-weight: 100"/>
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.selectedDate}"
                                                                                rendered="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')}"
@@ -902,20 +920,23 @@
                                                                     <f:convertDateTime pattern="YYYY" />
                                                                 </p:outputLabel>
 
-                                                                <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'Staff Strength':''}" />
-                                                                <p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name ne 'Proprietor')?'Business Type':''}" />
+                                                                <p:outputLabel value="#{(preAgentRegMB.policyType.documentCategoryName.contains('Proprietor'))?'Business Type':'Proprietor'}" />
+                                                                <p:outputLabel value="CAC Registration Number"
+                                                                 rendered="#{preAgentRegMB.policyType.documentCategoryName.contains('Proprietor')}"/>
 
-                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.staffStrength}"
-                                                                               style="font-weight: 100"
-                                                                               rendered="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')}"
-                                                                >
-                                                                    <f:convertNumber pattern="###,###.00" />
-                                                                </p:outputLabel>
                                                                 <p:outputLabel value="#{preAgentRegMB.companyTypeId}"
-                                                                               rendered="#{(preAgentRegMB.agentTypeDto.name ne 'Proprietor')}"
+                                                                               style="font-weight: 100"/>
+                                                                <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.rcNo}"
+                                                                               rendered="#{preAgentRegMB.policyType.documentCategoryName.contains('Proprietor')}"
                                                                                style="font-weight: 100"/>
 
 
+                                                                <!--<p:outputLabel value="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')?'Staff Strength':''}" />-->
+                                                                <!--<p:outputLabel value="#{preAgentRegMB.preAgentRegDto.staffStrength}"
+                                                                               style="font-weight: 100"
+                                                                               rendered="#{(preAgentRegMB.agentTypeDto.name eq 'Proprietor')}" >
+                                                                    <f:convertNumber pattern="###,###.00" />
+                                                                </p:outputLabel>-->
 
                                                                 <p:outputLabel value="No Of Branches" rendered="false" />
                                                                 <p:outputLabel value="Registered Capital" rendered="false" />
@@ -941,15 +962,15 @@
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.website}"
                                                                                style="font-weight: 100" />
 
-                                                                <p:outputLabel value="Business Address" />
+                                                                <p:outputLabel value="#{preAgentRegMB.policyType.documentCategoryName.contains('Proprietor')?'Head Office':'Business'} Address" />
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.address}"
                                                                                style="font-weight: 100"/>
 
-                                                                <p:outputLabel value="Business Email" />
+                                                                <p:outputLabel value="Business Email Address" />
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.email}"
                                                                                style="font-weight: 100"/>
 
-                                                                <p:outputLabel value="Business Phone" />
+                                                                <p:outputLabel value="Business Phone Number" />
                                                                 <p:outputLabel value="#{preAgentRegMB.preAgentRegDto.phoneNumber}"
                                                                                style="font-weight: 100" />
 
@@ -957,14 +978,14 @@
                                                         </p:panel>
                                                         <br />
                                                         <p:commandLink type="button"
-                                                                       value="See application details >>"
+                                                                       value="Click here to Show/Hide application details >>"
                                                                        style="margin: 1% 0"
                                                                        update="showForm"
                                                                        actionListener="#{preAgentRegMB.onToggleShowAppForm}"
                                                                         />
 
                                                     </div>
-                                                    <div class="ui-g-12 ui-md-6 card" style="display: none;">
+                                                    <div class="ui-g-12 ui-md-6 card" >
                                                         <p:panel header="Attachment" style="padding: 0px;" rendered="true">
                                                             <p:dataTable var="entity"
                                                                          value="#{preAgentRegMB.customAttachmentDtoList}"
