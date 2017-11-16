@@ -173,10 +173,12 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                 directory = UUID.randomUUID().toString();
                 filePath = "";
                 buildDropdown();
+                buildDropDownOnSelection();
 
             } else
                 redirect("/");
         } catch (Exception ex) {
+            ex.printStackTrace();
             LOGGER.info("*** Wrong/No Registration Type Selected ***");
             redirect("/");
         }
@@ -311,7 +313,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                         + entity.isPresent());
 
                 if (entity.isPresent()) {
-                    addInfoMessage("The New " + agentTypeDto.getName() + " Details (" +
+                    addInfoMessage("The New " + entity.get().getProfileName() + " Details (" +
                             entity.get().getProfileName() + ") was Successfully registered!");
 
                     if(policyType.getApplicationFee().longValue() > 0L) initiatePayment(entity.get(), policyType);
@@ -436,7 +438,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
         companyTypeMap = new HashMap<>();
 
         List<CompanyTypeDto> companyTypeDtoList =
-                agentOperationService.retrieveCompanyTypeByDocumentCategory(agentTypeDto.getName());
+                agentOperationService.retrieveCompanyTypeByDocumentCategory(policyType.getDocumentCategoryName());
         LOGGER.info("*** CompanyType Type {} ***", companyTypeDtoList.size());
 
         for (CompanyTypeDto ctd : companyTypeDtoList)

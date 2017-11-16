@@ -177,13 +177,13 @@
 
                                     <div class="ui-g-12" style="overflow: hidden">
                                         <p:outputPanel >
-                                            <div class="ui-g-6" style="border: solid thin #CECECE; border-radius: 4px; padding: 15px">
-                                                <div style="float: left; width: 30%">
+                                            <div class="ui-g-12" style="border: solid thin #CECECE; border-radius: 4px; padding: 15px">
+                                                <div style="float: left; width: 15%">
                                                     <h:graphicImage value="/resources/images/logo.png"
                                                                     styleClass="img-responsive"
                                                                     style="width: 75px; height: 75px; border-radius: 5px; border-color: #CECECE"/>
                                                 </div>
-                                                <div style="float: left; margin-left: 1%; width: 68%;">
+                                                <div style="float: left; width: 48%;">
                                                     Enter your phone number<br /><br />
                                                     <p:inputText id="regEmail"
                                                                  placeholder="Enter your Phone Number"
@@ -194,33 +194,13 @@
                                                     <p:commandButton value=" Send "
                                                                      styleClass="pull-right"
                                                                      style="background: #EE9933"
-                                                                     update="applicantTypeId  msg1"
+                                                                     update="pageFlowId companyTypeId"
                                                                      process="@this regEmail"
                                                                      actionListener="#{preAgentRegMB.initNew}" />
                                                 </div>
                                             </div>
 
-                                            <div class="ui-g-5" style="border: solid thin #CECECE; border-radius: 4px; margin-left: 2%; padding: 15px">
-                                                Please select the applicant type you would prefer
-                                                <br />
-                                                <br />
-                                                <p:selectOneMenu id="applicantTypeId"
-                                                                 value="#{preAgentRegMB.agentTypeId}"
-                                                                 required="true"
-                                                                 style="width: 100%; height: 100%;"
-                                                                 requiredMessage="Please Select an Applicant Type">
-                                                    <f:selectItem itemLabel="Select Applicant Type" itemValue=""/>
-                                                    <f:selectItems value="#{preAgentRegMB.agentTypeMap}"/>
-                                                    <p:ajax event="change" update="applicantTypeId pageFlowId companyTypeId"
-                                                            listener="#{preAgentRegMB.onAgentTypeselected}"/>
-                                                </p:selectOneMenu>
-                                                <br />
-                                                <br />
-                                                <span style="color: #FE9030; display: block">
-                                                    <h:outputLabel id="msg1"
-                                                                   value="#{preAgentRegMB.agentTypeMap.size() gt 0?'Please select Applicant Type from the box above':''}" />
-                                                </span>
-                                            </div>
+
                                         </p:outputPanel>
 
                                     </div>
@@ -236,7 +216,7 @@
 
 
                                     <p:outputPanel id="pageFlowId"  style="clear: both; margin-top: 1%">
-                                        <p:wizard style="width: 100%" rendered="#{not empty preAgentRegMB.agentTypeDto.name and not empty preAgentRegMB.appUserDto.email}">
+                                        <p:wizard style="width: 100%" rendered="#{not empty preAgentRegMB.customAttachmentDtoList and not empty preAgentRegMB.appUserDto.email}">
                                             <p:spacer/><p:spacer/><p:spacer/><p:spacer/>
                                             <p:tab  title="Applicant  Details" >
                                                 <p:messages id="agentRegId" showDetail="false" />
