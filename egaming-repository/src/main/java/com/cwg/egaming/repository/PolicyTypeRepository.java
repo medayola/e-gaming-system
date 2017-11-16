@@ -21,5 +21,7 @@ public interface PolicyTypeRepository extends JpaRepository<PolicyType, String> 
 
     List<PolicyType> findByPublicVisibility(boolean isVisible);
 
+    List<PolicyType> findByDocumentCategory_IdAndPublicVisibility(String documentCategoryId, boolean isVisible);
+
 
 } 

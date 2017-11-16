@@ -1,5 +1,6 @@
 package com.cwg.egaming.service.custom;
 
+import com.cwg.egaming.domain.DocumentCategory;
 import com.cwg.egaming.domain.DocumentHolder;
 import com.cwg.egaming.domain.UploadedDocument;
 import com.cwg.egaming.domain.dto.*;
@@ -106,6 +107,8 @@ public interface DocumentOperationService {
             throws UserNotFoundException;
 
     Optional<List<DocumentCategoryDto>> retrieveAllDocumentCategory();
+
+    Optional<List<CustomDocumentCategory>> retrieveCustomDocumentCategory();
 
     Optional<DocumentCategoryDto> retrieveDocumentCategoryById(String documentId);
 

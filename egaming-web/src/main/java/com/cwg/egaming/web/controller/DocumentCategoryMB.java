@@ -3,6 +3,7 @@ package com.cwg.egaming.web.controller;
 import com.cwg.egaming.domain.dto.DocumentCategoryDto;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.DocumentOperationService;
+import com.cwg.egaming.service.dto.CustomDocumentCategory;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
 import lombok.Setter;
@@ -33,13 +34,12 @@ public class DocumentCategoryMB  extends BaseBackingBean implements Serializable
 
     @Autowired DocumentOperationService documentOperationService;
 
-    @Getter
-    @Setter
-    private DocumentCategoryDto documentCategoryDto;
+    @Getter@Setter private DocumentCategoryDto documentCategoryDto;
     @Getter@Setter private DocumentCategoryDto selectedDocumentCategoryDto;
     @Getter@Setter private List<DocumentCategoryDto> categoryDtoList;
     @Getter@Setter private List<DocumentCategoryDto> selectedDocumentCategoryDtoList;
     @Getter@Setter private String  categoryId;
+    @Getter@Setter private List<CustomDocumentCategory> customDocumentCategoryList;
     @Getter@Setter private boolean newAndEditBtn = true;
     @Getter@Setter private String searchEntry;
 
@@ -64,6 +64,17 @@ public class DocumentCategoryMB  extends BaseBackingBean implements Serializable
                     = documentOperationService.retrieveAllDocumentCategory();
 
             this.categoryDtoList = (DocumentCategoryDtoOptional.isPresent())?
+                    DocumentCategoryDtoOptional.get()
+                    :new ArrayList<>();
+        }
+    }
+
+    public void initCustomCategoryList(){
+        if(documentOperationService != null) {
+            Optional<List<CustomDocumentCategory>> DocumentCategoryDtoOptional
+                    = documentOperationService.retrieveCustomDocumentCategory();
+
+            this.customDocumentCategoryList = (DocumentCategoryDtoOptional.isPresent())?
                     DocumentCategoryDtoOptional.get()
                     :new ArrayList<>();
         }

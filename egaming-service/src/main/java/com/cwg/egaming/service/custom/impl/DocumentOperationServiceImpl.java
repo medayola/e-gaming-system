@@ -6,6 +6,7 @@ import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.DocumentOperationService;
+import com.cwg.egaming.service.custom.PolicyOperationService;
 import com.cwg.egaming.service.custom.UserOperationService;
 import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.service.dto.*;
@@ -62,11 +63,11 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
         @Autowired ApplicationFormSelectedAgentService agentService;
         @Autowired FormDataService formDataService;
         @Autowired FormElementDefinitionService formElementDefinitionService;
-        @Autowired
-        UtilOperationService utilOperationService;
+        @Autowired UtilOperationService utilOperationService;
         @Autowired ApplicationFormSelectedAgentService selectedAgentService;
         @Autowired CartLineItemService cartLineItemService;
         @Autowired UserOperationService userOperationService;
+        @Autowired PolicyOperationService policyOperationService;
 
         private List<ApplicationForm> applicationForms;
 
@@ -570,6 +571,34 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
 
         return Optional.of(categoryDtos);
     }
+
+    @Override
+    public Optional<List<CustomDocumentCategory>> retrieveCustomDocumentCategory() {
+        List<DocumentCategory> categoryList = documentCategoryService.findAll();
+        List<CustomDocumentCategory> customCategoryList = new ArrayList<>();
+
+        LOGGER.info("*** Validating Document Category List Retrieved ***");
+        if(categoryList.isEmpty()) return Optional.empty();
+
+        categoryList.stream().forEach(dc -> {
+            Optional<List<PolicyTypeDto>> typeDtoList =
+                    policyOperationService.retrieveAllPolicyTypeByDocumentCategoryAndVisibility(dc.getId(),
+                    AppConstant.DocumentTypeAccess.PUBLIC_ACCESS_VIEW);
+
+            customCategoryList.add(
+                    CustomDocumentCategory.builder()
+                            .id(dc.getId())
+                            .name(dc.getName())
+                            .policyTypeDtoList(typeDtoList.isPresent()?typeDtoList.get():new ArrayList<>())
+                            .build()
+            );
+        });
+        LOGGER.info("*** Finished Retrieving and Building Custom Document Category/Type *** {}",
+                customCategoryList.size());
+
+        return Optional.of(customCategoryList);
+    }
+
     @Override
     public Optional<DocumentCategoryDto> retrieveDocumentCategoryById(String documentId) {
         DocumentCategory appUserType = documentCategoryService.findByID(documentId);

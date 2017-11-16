@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://java.sun.com/jsp/jstl/core">
+<h:head>
+
+    <!-- Basic Page Needs -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="E-GMS Enugu Gaming Platform" />
+    <meta name="author" content="CWGPLC" />
+
+    <!-- Page Title -->
+    <title> Welcome to E-GMS Enugu Gaming Platform </title>
+
+    <link rel="shortcut icon" href="#{resource['vanilla-layout:images/fav.png']}" type="image/png" />
+
+    <!-- Mobile Specific Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Bootstrap core CSS -->
+    <h:outputStylesheet name="css/bootstrap.min.css" library="vanilla-layout" />
+    <!-- Font Awesome CSS -->
+    <h:outputStylesheet name="fonts/font-awesome/css/font-awesome.min.css" library="vanilla-layout" />
+    <!-- Flex Slider -->
+    <h:outputStylesheet name="css/flexslider.css" library="vanilla-layout" />
+    <!-- Owl Carousel -->
+    <h:outputStylesheet name="css/owl.carousel.min.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/owl.theme.min.css" library="vanilla-layout" />
+    <!-- Custom styles for this template -->
+    <h:outputStylesheet name="css/style.css" library="vanilla-layout" />
+
+</h:head>
+<f:metadata>
+    <f:viewAction action="#{policyTypeMB.initList}" />
+</f:metadata>
+<h:body styleClass="homepage">
+    <!-- Preloader -->
+    <!-- Preloader -->
+    <div class="loader-wrapper">
+        <div class="sk-cube-grid">
+            <div class="sk-cube sk-cube1"></div>
+            <div class="sk-cube sk-cube2"></div>
+            <div class="sk-cube sk-cube3"></div>
+            <div class="sk-cube sk-cube4"></div>
+            <div class="sk-cube sk-cube5"></div>
+            <div class="sk-cube sk-cube6"></div>
+            <div class="sk-cube sk-cube7"></div>
+            <div class="sk-cube sk-cube8"></div>
+            <div class="sk-cube sk-cube9"></div>
+        </div>
+    </div>
+
+
+    <!-- Page Wrapper -->
+    <div class="wrapper">
+
+        <!-- Header Section -->
+        <header>
+            <div class="header-area">
+
+                <!-- Top Contact Info -->
+                <div class="row logo-top-info">
+                    <div class="container">
+                        <div class="col-md-3 logo">
+                            <!-- Main Logo -->
+                            <a href="index.xhtml"><img src="#{resource['vanilla-layout:images/logo.png']}" alt="Offshore Logo" /></a>
+                            <!-- Responsive Toggle Menu -->
+                            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                                <span class="sr-only"> Main Menu </span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </button>
+                        </div>
+                        <div class="col-md-9 top-info-social">
+                            <div class="pull-right">
+                                <div class="top-info">
+                                    <div class="call">
+                                        <h3> CALL US </h3>
+                                        <p> +2348141381197 </p>
+                                    </div>
+                                    <div class="email">
+                                        <h3> EMAIL US </h3>
+                                        <p> Support@gaminginenugu.com </p>
+                                    </div>
+
+                                </div>
+                                <div class="social">
+                                    <ul class="social-icons">
+                                        <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                                        <li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+                                        <li><a href="#"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Navigation Section -->
+                <nav id="navbar" class="collapse navbar-collapse main-menu">
+                    <div class="container">
+                        <ul class="main-menu">
+                            <li class="active"> <a href="/ss/index"> Home </a></li>
+                            <li><a href="/ss/about"> About</a></li>
+                            <li><a href="/ss/profile"> Organization Profile </a></li>
+                            <li class="dropdown"><a href="#" data-toggle="dropdown"> Legislation
+                                <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
+                                <ul>
+                                    <li> <a href="#"> Enugu Gaming Laws</a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Betting </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Promotions</a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Proprietors / Agents </a> </li>
+                                </ul>
+                            </li>
+                            <li class="dropdown"><a href="#" data-toggle="dropdown"> Register
+                                <i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>
+                                <ul>
+                                    <ui:repeat value="#{policyTypeMB.policyTypeList}" var="entity">
+                                        <li> <a href="/ss/registration?t=#{policyTypeMB.encodeId(entity.id)}"> #{entity.name}</a> </li>
+                                    </ui:repeat>
+                                    <!--<li> <a href="/ss/registration?t=8BA8785B_848D"> Proprietor</a> </li>
+                                    <li> <a href="/ss/registration?t=8F794BCC_339F"> Agent</a> </li>-->
+                                </ul>
+                            </li>
+                            <li><a href="https://www.gaminginenugu.com/news/"> NEWS </a> </li>
+                            <!--<li><a href="http://localhost/news/"> NEWS </a> </li>-->
+                            <li><a href="#"> CAREERS </a> </li>
+                        <!--<li><a href="/account/signup"> SIGN UP </a> </li>-->
+                        <li><a href="/ss/contact"> CONTACT</a> </li>
+                        <li><a href="/account/sign-in"> LOGIN</a> </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- Header Section -->
+
+        <!-- Main Content Section -->
+        <main class="main">
+
+            <section class="home-slider">
+                <div class="flexslider">
+                    <ul class="slides">
+
+                        <li class="has-overlay">
+                            <img src="#{resource['vanilla-layout:images/slider1.jpg']}" alt="Slider 1" />
+                            <div class="slider-content text-center">
+                                <div class="container">
+                                    <h2>Welcome to ESGC</h2>
+                                    <p>The Enugu State Gaming Commission (ESGC) was established under an Edict in 1991.<br />
+                                        The Commission was primarily born out of the need to regulate the operations of lottery<br />
+                                        business, promote transparency and accountability in lottery; and protect the interests of players,<br />
+                                        stakeholders and the general public.
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-overlay">
+                            <img src="#{resource['vanilla-layout:images/slider2.jpg']}" alt="Slider 2" />
+                            <div class="slider-content text-center">
+                                <div class="container">
+
+                                    <h2>Most advanced gaming platform</h2>
+                                    <p> A platform that enables online and offline monitoring and enforcement of Proprietors<br />
+                                        and agents betting operations across within the state.</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-overlay">
+                            <img src="#{resource['vanilla-layout:images/slider3.jpg']}" alt="slider 3" />
+                            <div class="slider-content text-center">
+                                <div class="container">
+
+                                    <h2>Welcome to Enugu</h2>
+                                    <p> Land of opportunites</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="home-company">
+                <div class="container">
+                    <div class="row company">
+                        <div class="col-md-5 col-sm-8">
+                            <div class="company-details">
+                                <h2 class="company-title color-title"> E-GMS </h2>
+                                <h4 class="company-subtitle subtitle"> Enugu State Gaming Commission was established under an Edict in 1991.</h4>
+                                <p>It has the mandate for the regulation, promotion, control and taxation of gaming activities such as casino, lotteries, lotto, pools betting, and such other games. Its operations are directed at providing a healthy ambient socioeconomic environment for gaming culture in the State, and in that regard increasing Internally Generated Revenue (IGR) for the State.</p>
+                                <a href="#" class="btn btn-primary" role="button"> READ MORE </a>
+                            </div>
+                        </div>
+
+                        <div class="col-md-7 col-sm-12">
+                            <div class="company-image">
+
+                                <div class="img-right hover-effect">
+                                    <img src="#{resource['vanilla-layout:images/lottery_art.png']}" alt="Company Image" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section here -->
+            <section class="home-services-other">
+                <div class="container">
+                    <div class="section-title text-center">
+                        <h2 class="title-services-other title-2">FEATURES</h2>
+                        <h4 class="subtitle-services-other subtitle-2">Our GMS will help harness the potentials in the state and aggregate operations, while generating incremental revenue.</h4>
+                        <div class="spacer-50"> </div>
+                    </div>
+
+                    <div class="row services-other">
+                        <div class="col-sm-4">
+                            <div class="img-box">
+                                <img src="#{resource['vanilla-layout:images/service-icon1.png']}" alt="SHELL CHEMICALS" />
+                            </div>
+                            <div class="services-info">
+                                <h4 class="services-title-one subtitle">ONLINE REGISTRATION</h4>
+                                <p>Online Registration and Licensing (New and Renewal) management with an integrated payment gateway that supports multiple payment options</p>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <div class="img-box">
+                                <img src="#{resource['vanilla-layout:images/service-icon2.png']}" alt="COMMERCIAL FUELS" />
+                            </div>
+                            <div class="services-info">
+                                <h4 class="services-title-one subtitle">LICENSE APPROVAL</h4>
+                                <p>Proprietors /Agents license approval Management</p>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <div class="img-box">
+                                <img src="#{resource['vanilla-layout:images/service-icon3.png']}" alt="AVIATION FUELS" />
+                            </div>
+                            <div class="services-info">
+                                <h4 class="services-title-one subtitle">FEES COLLECTION</h4>
+                                <p>Registration, License and Betting Fees Collection</p>
+                            </div>
+                        </div>
+
+                        <div class="clearfix spacer-70"></div>
+
+                        <div class="col-sm-4">
+                            <div class="img-box">
+                                <img src="#{resource['vanilla-layout:images/service-icon4.png']}" alt="LUBRICANTS" />
+                            </div>
+                            <div class="services-info">
+                                <h4 class="services-title-one subtitle">NOTIFICATIONS</h4>
+                                <p>Draw Result Management and Notifications</p>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <div class="img-box">
+                                <img src="#{resource['vanilla-layout:images/service-icon5.png']}" alt="MARINE FUELS" />
+                            </div>
+                            <div class="services-info">
+                                <h4 class="services-title-one subtitle">REPORTS</h4>
+                                <p>Management Dashboard for Reports</p>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <div class="img-box">
+                                <img src="#{resource['vanilla-layout:images/service-icon6.png']}" alt="LIQUIFIED PETROLIUM GAS" />
+                            </div>
+                            <div class="services-info">
+                                <h4 class="services-title-one subtitle">LOTTO</h4>
+                                <p>Lottery Management System</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+        <!-- Main Content Section -->
+
+        <!-- Footer Section -->
+        <footer>
+            <div class="footer">
+                <div class="container">
+                    <!-- Prefooter Section -->
+                    <div class="row pre-footer">
+                        <div class="col-md-4">
+                            <div class="contact-box">
+                                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                                <div class="contact-details">
+                                    <h4 class="pre-footer-title">HEAD OFFICE</h4>
+                                    <p>Enugu  State Gaming Commission,
+28 Okpara Avenue, former CCB Building,
+left wing, first floor, Enugu. </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="contact-box">
+                                <i class="fa fa-phone" aria-hidden="true"></i>
+                                <div class="contact-details">
+                                    <h4 class="pre-footer-title">CALL US</h4>
+                                    <p>SUPPORT1: +2348141381197
+                                        <br /> SUPPORT2: +2348141381198</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="contact-box">
+                                <i class="fa fa-envelope" aria-hidden="true"></i>
+                                <div class="contact-details">
+                                    <h4 class="pre-footer-title">EMAIL US</h4>
+                                    <p>Support@gaminginenugu.com<br /><br /></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Prefooter Section -->
+
+                    <!-- Footer widgets -->
+                    <div class="row widgets">
+                        <div class="col-md-4 col-sm-6">
+                            <div class="about-txt widget">
+                                <img src="#{resource['vanilla-layout:images/footer-logo.png']}" alt="logo" />
+
+                                <p>Enugu State Gaming Commission was established under an Edict in 1991. It has the mandate for the regulation, promotion, control and taxation of gaming activities such as casino, lotteries, lotto, pools betting, and such other games. Its operations are directed at providing a healthy ambient socioeconomic environment for gaming culture in the State, and in that regard increasing Internally Generated Revenue (IGR) for the State.</p>
+
+                                <div class="widgets-social">
+                                    <a href="#"> <i class="fa fa-facebook" aria-hidden="true"></i> </a>
+                                    <a href="#"> <i class="fa fa-twitter" aria-hidden="true"></i></a>
+                                    <a href="#"> <i class="fa fa-linkedin" aria-hidden="true"></i></a>
+                                    <a href="#"> <i class="fa fa-instagram" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-6">
+                            <div class="quick-links widget">
+                                <h2 class="widget-title">REGISTRATION</h2>
+                                <ul>
+                                    <li> <a href="/ss/registration?t=8BA8785B_848D"> Proprietor</a> </li>
+                                    <li> <a href="/ss/registration?t=8F794BCC_339F"> Agent</a> </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="spacer-50 visible-sm"></div>
+
+                        <div class="col-md-3 col-sm-6">
+                            <div class="our-services widget">
+                                <h2 class="widget-title">LEGISLATION</h2>
+                                <ul>
+                                    <li> <a href="#"> Enugu Gaming Laws </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Betting </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Promotions </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Proprietors / Agents </a> </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="newsletter widget">
+                                <h2 class="widget-title">Newsletter</h2>
+                                <p>Subscribe to our newsletters to receive latest news and updates.</p>
+                                <!-- ============= Mailchimp Subscribe Form ============= -->
+
+                                <form action="#" id="subscribeform" method="post">
+                                    <div class="form-group">
+                                        <input type="email" id="email" name="email" placeholder="Enter your email" class="form-control" title="Please enter your email" data-msg-email="Please enter a valid email" />
+                                    </div>
+                                    <button type="submit" class="btn btn-block" id="js-subscribe-btn"> Subscribe Now! </button>
+
+                                    <div id="js-subscribe-result" data-success-msg="Done. Subscribed" data-error-msg="Oops. Error!"></div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Footer widgets -->
+                </div>
+            </div>
+            <!-- Copyright -->
+            <div class="copyright">
+                <div class="container">
+                    <div class="row copyright-bar">
+                        <div class="col-md-6">
+                            <p>Copyright © 2017 E-GMS. All rights reserved.</p>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <p> <a href="#"> Terms of use</a> <a href="#">Privacy Policy</a> <span></span></p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Copyright -->
+        </footer>
+        <!-- Footer Section -->
+
+        <!-- back-to-top link -->
+        <a href="#0" class="cd-top"> Top </a>
+
+    </div>
+    <!-- Page Wrapper -->
+
+    <!-- Jquery Library -->
+    <h:outputScript name="js/jquery.min.js" library="vanilla-layout" />
+    <!-- Bootstrap core JavaScript -->
+    <h:outputScript name="js/bootstrap.min.js" library="vanilla-layout" />
+    <!-- jQuery Flex Slider -->
+    <h:outputScript name="js/jquery.flexslider-min.js" library="vanilla-layout" />
+    <!-- Owl Carousel -->
+    <h:outputScript name="js/owl.carousel.min.js" library="vanilla-layout" />
+    <!-- Counter JS -->
+    <h:outputScript name="js/waypoints.min.js" library="vanilla-layout" />
+    <h:outputScript name="js/jquery.counterup.min.js" library="vanilla-layout" />
+    <!-- Back to top -->
+    <h:outputScript name="js/back-to-top.js" library="vanilla-layout" />
+    <!-- Form Validation -->
+    <h:outputScript name="js/validate.js" library="vanilla-layout" />
+    <!-- Subscribe Form JS -->
+    <h:outputScript name="js/subscribe.js" library="vanilla-layout" />
+    <!-- Main JS -->
+    <h:outputScript name="js/main.js" library="vanilla-layout" />
+</h:body>
+
+<span id="siteseal">
+    <h:outputScript asynctype="text/javascript" src="https://seal.godaddy.com/getSeal?sealID=TrHAZ1g17AwR1Z7xbgM7esnEjmwDXdzrg9h1JH87rFXNBJIbtjxBaHuHlqob"></h:outputScript></span>
+
+</html>
