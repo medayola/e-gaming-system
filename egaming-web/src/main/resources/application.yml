@@ -61,7 +61,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: development
+    active: staging
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -139,7 +139,7 @@ captcha:
 spring:
   profiles: leToya
   datasource:
-    url: jdbc:mysql://10.211.55.4:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
+    url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
     username: hawkdbuser
     password: hawk
 # Captcha KEYS
