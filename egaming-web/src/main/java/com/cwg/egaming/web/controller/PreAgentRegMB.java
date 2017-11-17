@@ -38,7 +38,6 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
     private static final Logger LOGGER = LoggerFactory.getLogger(PreAgentRegMB.class);
     private static final String ENTITY_URL = "/app/agent";
     private static final String SELF_ENTITY_URL = "/ss/registration";
-    private static final String PAYMENT_ENTITY_URL= "/ss/option3";
 
 
 
@@ -146,8 +145,13 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
     /****************************************************
      * Page Initialization Activity
      ***************************************************/
-    public void initNew() {
+    public void initNew(CustomFormDto customFormDto) {
         try {
+            if(customFormDto.isDefaultTemplate()) {
+                addWarnMessage("This Application does not have a defined Form");
+                return;
+            }
+
             if (agentOperationService != null) {
                 LOGGER.info("Search for records with the email or phone number {}", appUserDto.getEmail());
 
@@ -324,7 +328,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-           LOGGER.info("Will finish this this night!");
+//           LOGGER.info("Will finish this this night!");
         }
     }
 
@@ -395,7 +399,9 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                 .build();
 
         addToSession(entity.getId(),customerProductDetailsDto);
-        redirect("/pay/option2?cref="+entity.getId());
+        redirect(new StringBuilder(PUBLIC_PAYMENT_SELECTION_PAGE)
+                .append(entity.getId())
+                .toString());
     }
 
     /*************************************************
@@ -489,8 +495,8 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
             int index = file.getFileName().lastIndexOf('.');
             String path = getWebAppFilePath(companyLogoPath);
 
-            if (preAgentRegDto.getProfileName() == null || preAgentRegDto.getProfileName().isEmpty()
-                    || preAgentRegDto.getRcNo() == null || preAgentRegDto.getRcNo().isEmpty()) {
+            if (preAgentRegDto.getProfileName() == null || preAgentRegDto.getProfileName().isEmpty()) {
+//                    || preAgentRegDto.getRcNo() == null || preAgentRegDto.getRcNo().isEmpty()) {
                 addErrorMessage("Please Enter Company Profile and Registered Number! ");
                 return;
             }

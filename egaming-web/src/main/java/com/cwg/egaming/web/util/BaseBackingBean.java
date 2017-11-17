@@ -21,13 +21,14 @@ import java.util.Map;
 public class BaseBackingBean {
 	protected String ID = "id";
 	protected String ACTION_NAME = "action";
-	protected String CURRENT_URL = "CURRENT_URL";
+	protected String DEFAULT_URL = "/";
 
 	protected String APP_BASE = "/app/";
 	protected String APP_PUBLIC = APP_BASE + "/";
 	protected String SELF_URL = "/self";
 	protected String PAYMENT_PROCESSOR = APP_BASE+"pay/pay-payment-processor";
 	protected String PUBLIC_PAYMENT_PROCESSOR = "/pay/pay-payment-processor";
+	protected String PUBLIC_PAYMENT_SELECTION_PAGE = "/pay/option2?cref=";
 	protected String LOGIN_URL = "/account/sign-in";
 
 

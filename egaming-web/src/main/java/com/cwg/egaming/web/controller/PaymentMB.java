@@ -116,9 +116,11 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
                    addErrorMessage("The Selected Payment Processing Channel could not complete the transaction");
                    return;
                }
+
                LOGGER.info("Found objectMap {}", responseStatusDto.get());
                addToSession(getCurrentSession(), responseStatusDto.get());
                redirect("/pay/payment-receipt?transactionId=" + responseStatusDto.get().getPayDirectResponseDto().getResponseEntity().getBody().getServiceNumber());
+
            } catch (InvalidPaymentProcessorException e) {
                e.printStackTrace();
                addErrorMessage("The Chosen Payment Processor Service is currently unavailable");

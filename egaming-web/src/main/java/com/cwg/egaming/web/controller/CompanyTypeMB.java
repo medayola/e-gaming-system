@@ -35,10 +35,8 @@ public class CompanyTypeMB extends BaseBackingBean implements Serializable {
     private  static final String ENTITY_URL = "/app/setting/company";
 
 
-    @Autowired
-    CompanyTypeOperationService companyTypeOperationService;
-    @Autowired
-    AgentOperationService agentOperationService;
+    @Autowired CompanyTypeOperationService companyTypeOperationService;
+    @Autowired AgentOperationService agentOperationService;
 
     @Getter@Setter private CompanyTypeDto companyType;
     @Getter@Setter private CompanyTypeDto selectedCompanyType;

@@ -199,15 +199,15 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
                     .getApplicationFormById(
                             EncDec.INSTANCE.decodeAndDecrypt(applicationFormId));
 
-            if(!applicationFormDtoOptional.isPresent()) {redirect("/"); return;}
+            if(!applicationFormDtoOptional.isPresent()) {redirect(DEFAULT_URL); return;}
             this.customApplicationDto = applicationFormDtoOptional.get();
             this.applicationFormDto = customApplicationDto.getApplicationFormDto();
 
-            LOGGER.info("Mo dey bi oooo {}", applicationFormDto);
+            LOGGER.info("*** Retrieved Application Form {}", applicationFormDto);
             makePayment();
         }catch (Exception ex) {
             LOGGER.error("Invalid Request: {}", ex.getLocalizedMessage());
-            redirect("/");
+            redirect(DEFAULT_URL);
         }
     }
 
@@ -324,7 +324,7 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
             Optional<ApplicationFormDto> applicationFormDto
                     = documentOperationService.saveApplicationForm(Optional.of(ApplicationFormDto.builder()
                     .policyTypeId(this.policyTypeDto.getId())
-                    .amount(this.policyTypeDto.getApplicationFee())
+                    .amount(amount)
                     .documentTypeName(this.policyTypeDto.getName())
                     .referenceCode(UUID.randomUUID().toString())
                     .build()), formData, getCurrentAppUserDto());
@@ -333,6 +333,13 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
                 addInfoMessage("All "+formData.size()
                         +" records were successfully submitted");
                 this.policyTypeDto.setName("");
+
+                // Initiate the make payment
+                LOGGER.info("***Encrypt the application form id {}***", applicationFormDto.get().getId() );
+                applicationFormId = encryptAndEncodeItem(applicationFormDto.get().getId());
+                LOGGER.info("***Initialize the Application Form Details ***");
+                initApplicationForm();
+
             }else addErrorMessage("Your submission was not successful! Please contact your Administrator");
         } catch (InvalidCartContentException e) {
             e.printStackTrace();
@@ -393,7 +400,7 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
 
                 ProductDetailDto productDetailDto = ProductDetailDto.builder()
                         .productId(applicationFormDto.getId())
-                        .productCode(applicationFormDto.getReferenceCode())
+                        .productCode(applicationFormDto.getPolicyTypeId())
                         .productDescription(applicationFormDto.getDocumentTypeName())
                         .productName(applicationFormDto.getDocumentTypeName())
                         .productPrice(applicationFormDto.getAmount())
@@ -405,8 +412,10 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
                         .build();
 
                 addToSession(applicationFormDto.getId(), cpdd);
-                redirect("/pay/option?cref="+applicationFormDto.getId()); // Encode and encrypt the form id
-            }else redirect("/");
+                redirect(new StringBuilder(PUBLIC_PAYMENT_SELECTION_PAGE).append(applicationFormDto.getId())
+                        .toString()); // Encode and encrypt the form id
+
+            }else redirect(DEFAULT_URL);
             LOGGER.info("Application Form Id: {}", applicationFormDto);
         } catch (Exception e) {
             e.printStackTrace();
