@@ -70,6 +70,8 @@ public interface DocumentOperationService {
 
     boolean validateAttachedDocument(List<CustomAttachmentDto> customAttachmentDtos);
 
+    int validateAttachedDocument(List<CustomAttachmentDto> customAttachmentDtos, int totalRequiredDocument);
+
 
     /*****************************************************************************************************************/
     /******************************************   IMPLEMENTING DOCUMENTS CYCLE METHODS *************************************************/

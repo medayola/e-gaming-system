@@ -370,6 +370,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
             List<UploadedDocument> uploadedDocumentList = new ArrayList<>();
 
             for(CustomAttachmentDto cad: customAttachmentDtoList) {
+                if(cad.getFileName() == null) continue;
 
                 Attachment attachment = attachmentService.dto2Entity(cad.getAttachmentDto());
 
@@ -482,7 +483,18 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
             return (customAttachmentDtos.size() == validUploadCount);
         }
 
-        /*****************************************************************************************************************/
+    @Override
+    public int validateAttachedDocument(List<CustomAttachmentDto> customAttachmentDtos, int totalRequiredDocument) {
+        int validUploadCount = 0;
+
+        for(CustomAttachmentDto cad : customAttachmentDtos)
+            if(cad.getFileName() != null && cad.getAttachmentDto().isRequiredDoc())
+                validUploadCount++;
+
+        return (totalRequiredDocument - validUploadCount);
+    }
+
+    /*****************************************************************************************************************/
         /******************************************   IMPLEMENTING DOCUMENTS CYCLE METHODS *************************************************/
     @Override
     public Optional<List<DocumentCategoryDto>> searchForDocumentCategory(String searchValue) {

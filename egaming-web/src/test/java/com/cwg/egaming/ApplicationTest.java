@@ -1,5 +1,6 @@
 package com.cwg.egaming;
 
+import com.cwg.egaming.domain.dto.FormFieldTypeDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.dto.ResponseStatusDto;
 import com.cwg.egaming.service.dto.model.AbstractPayloadDto;
@@ -14,10 +15,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.math.BigDecimal;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * @Author: Josiah Adetayo
@@ -149,6 +147,18 @@ public class ApplicationTest extends AbstractApplicationTest {
     @Test
     public void selectRelationalOperatorTypeTest() {
         LOGGER.info("Selected Operator Type {}", utilOperationService.getRelationalOperatorType("gt="));
+    }
+
+    @Test
+    public void listFormFieldTypesTest() {
+       Optional<List<FormFieldTypeDto>>  formFieldTypeDtos = templateOperationService.getFormFieldTypes();
+
+       if(formFieldTypeDtos.isPresent())
+           formFieldTypeDtos.get().forEach(formFieldTypeDto ->
+                LOGGER.info("Name {}, Description {}",
+                        formFieldTypeDto.getComponentName(),
+                        formFieldTypeDto.getDisplayName())
+           );
     }
 
 }

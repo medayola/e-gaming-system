@@ -94,7 +94,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private String userComment;
     @Getter private String fullFilePath;
     @Getter private String companyLogo;
-    //@Getter private String faIcon;
+    @Getter private int totalRequiredDocumentCount;
 
     private String filePath;
     private int REVIEW_TYPE;
@@ -302,8 +302,10 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                 }
 
                 // Validate attached document
-                if (!documentOperationService.validateAttachedDocument(customAttachmentDtoList)) {
-                    addErrorMessage("Please Attach the missing file(s)!");
+                int documentUploadCount = documentOperationService
+                        .validateAttachedDocument(customAttachmentDtoList, totalRequiredDocumentCount);
+                if (documentUploadCount > 0) {
+                    addErrorMessage("Please Attach the "+ documentUploadCount +"missing file(s)!");
                     return;
                 }
 
@@ -471,12 +473,20 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
     }
 
     public void onDocumentTypeSelected() {
+        totalRequiredDocumentCount = 0;
+
         Optional<List<CustomAttachmentDto>> customAttachmentDtoListOptional =
                 documentOperationService.retrieveAttachmentByTypeId((policyId != null)?
                         policyId:"");
 
         this.customAttachmentDtoList = customAttachmentDtoListOptional.isPresent()?
                 customAttachmentDtoListOptional.get():new ArrayList<>();
+
+        // Get the total attachment mark as required if any
+        this.customAttachmentDtoList.forEach(cad -> {
+            if(cad.getAttachmentDto().isRequiredDoc()) totalRequiredDocumentCount++;
+        });
+
     }
 
 

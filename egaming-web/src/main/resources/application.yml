@@ -99,7 +99,7 @@ spring.jpa.open-in-view: true
 spring:
   profiles: development
   datasource:
-    url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
+    url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false&zeroDateTimeBehavior=convertToNull
     username: dev
     password: test@4$
 # Captcha KEYS
