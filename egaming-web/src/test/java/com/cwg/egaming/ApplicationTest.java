@@ -146,4 +146,9 @@ public class ApplicationTest extends AbstractApplicationTest {
         notificationService.sendSms(genericSmsDto);
     }
 
+    @Test
+    public void selectRelationalOperatorTypeTest() {
+        LOGGER.info("Selected Operator Type {}", utilOperationService.getRelationalOperatorType("gt="));
+    }
+
 }

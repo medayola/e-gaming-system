@@ -221,6 +221,19 @@ public class UtilOperationServiceImpl implements UtilOperationService {
         return (long)(amount * 100);
     }
 
+    @Override
+    public String getRelationalOperatorType(String type) {
+        if(type == null) return AppConstant.RelationalOperator.EQUALS.getOperatorType();
+        switch(type) {
+            case "gt=": return AppConstant.RelationalOperator.GREATERTHANOREQUAL.getOperatorType();
+            case "lt=": return AppConstant.RelationalOperator.LESSTHANOREQUAL.getOperatorType();
+            case "gt": return AppConstant.RelationalOperator.GREATERTHAN.getOperatorType();
+            case "ls": return AppConstant.RelationalOperator.LESSTHAN.getOperatorType();
+            case "!=": return AppConstant.RelationalOperator.NOTEQUALS.getOperatorType();
+        }
+        return AppConstant.RelationalOperator.EQUALS.getOperatorType();
+    }
+
     private static String encode(long num) {
         StringBuilder sb = new StringBuilder();
 

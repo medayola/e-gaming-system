@@ -816,11 +816,11 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         if(!ruleList.isPresent()) return new BigDecimal(0.0);
         FeeCalculatorRuleDto fcrd = ruleList.get().get(0);
         String tempLabel = formControlList.get(fcrd.getFormLabel());
-        tempLabel = (tempLabel != null)?tempLabel.replaceAll("_"," "):"";
-        LOGGER.info("Value: {}", tempLabel);
+        tempLabel = (tempLabel != null)?tempLabel.replaceAll("_|\""," "):"";
+        LOGGER.info("Value: {}", tempLabel.trim());
         // build the feeCalculatorRequest
         FeeCalculatorRequest fcr = FeeCalculatorRequest.builder()
-                .label(tempLabel)
+                .label(tempLabel.trim())
                 .build();
 
         return computeFee(executeFeeCalculatorRulesEngine(ruleList.get(), fcr), formGroupList);
@@ -911,9 +911,11 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         try {
             List<Rule> rules = new ArrayList<>();
             feeCalculatorRuleDtos.stream().forEach(fcr -> {
-                rules.add(new Rule(fcr.getRuleName(), fcr.getRuleExpression(), fcr.getRuleOutcome(),
+                rules.add(new Rule(fcr.getRuleName(), rebuildExpression(fcr.getRuleExpression()), fcr.getRuleOutcome(),
                         (int)fcr.getRulePriority(), fcr.getRuleNamespace(), fcr.getRuleDescription()));
             });
+
+            LOGGER.info("feeCalculatorRequest {}", feeCalculatorRequest);
 
             Engine engine = new Engine(rules, true);
             String outcome = engine.getBestOutcome(feeCalculatorRequest);
@@ -972,6 +974,16 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         }
 
         return 0;
+    }
+
+    private String rebuildExpression(String expression) {
+        String[] operator = expression.split(" ");
+        if(operator.length > 1) {
+            String replaceableOperator = operator[1].trim();
+            return expression.replaceAll(replaceableOperator,
+                    utilOperationService.getRelationalOperatorType(replaceableOperator));
+        }
+        return expression;
     }
 
     /****** Implemented as factory *****/

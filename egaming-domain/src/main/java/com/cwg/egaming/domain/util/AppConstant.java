@@ -260,4 +260,22 @@ public interface AppConstant {
             return this.formFieldType;
         }
     }
+
+    enum RelationalOperator {
+        EQUALS("=="),
+        GREATERTHANOREQUAL(">="),
+        LESSTHANOREQUAL("<="),
+        GREATERTHAN(">"),
+        LESSTHAN("<"),
+        NOTEQUALS("!=");
+
+
+        private String operatorType;
+
+        RelationalOperator(String value) { operatorType = value; }
+
+        public String getOperatorType() {
+           return operatorType;
+        }
+    }
 }

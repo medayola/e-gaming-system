@@ -39,6 +39,8 @@ public interface UtilOperationService {
 
     long convertToKobo(final double amount);
 
+    String getRelationalOperatorType(String type);
+
     /**
      *
      * @param params

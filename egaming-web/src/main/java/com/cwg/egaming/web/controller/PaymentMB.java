@@ -41,10 +41,8 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
     private  static  final Logger LOGGER = LoggerFactory.getLogger(PaymentMB.class);
     private  static final String ENTITY_URL = "/pay";
 
-    @Autowired
-    private PaymentOperationService paymentOperationService;
-    @Autowired
-    private UtilOperationService utilOperationService;
+    @Autowired private PaymentOperationService paymentOperationService;
+    @Autowired private UtilOperationService utilOperationService;
 
     @Getter@Setter private CustomPaymentDto customPaymentDto;
     @Getter@Setter private CustomPaymentDto selectedCustomPaymentDto;
