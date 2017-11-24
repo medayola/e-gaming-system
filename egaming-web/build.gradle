@@ -106,14 +106,6 @@ dependencies {
     compile("org.assertj:assertj-core")
     compile("org.springframework:spring-test")
 
-    /**************************************************************************/
-    /**************************** retrofit *******************************/
-    /**************************************************************************/
-
-    compile 'com.squareup.retrofit2:retrofit:2.1.0'
-    compile 'com.squareup.retrofit2:converter-gson:2.1.0'
-    compile 'com.squareup.retrofit2:converter-jackson:2.1.0'
-    compile 'com.squareup.okhttp3:logging-interceptor:3.3.0'
     compile group: 'com.itextpdf.tool', name: 'xmlworker', version: '5.5.6'
 
 }
