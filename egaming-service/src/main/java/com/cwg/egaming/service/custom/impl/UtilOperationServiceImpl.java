@@ -3,11 +3,15 @@ package com.cwg.egaming.service.custom.impl;
 import com.cwg.egaming.domain.AppUser;
 import com.cwg.egaming.domain.AppUserType;
 import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
+import com.cwg.egaming.domain.dto.PaymentMethodDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.UtilOperationService;
+import com.cwg.egaming.service.custom.util.MessageDigestGenerator;
 import com.cwg.egaming.service.dto.FeeBuilderDto;
 import com.cwg.egaming.service.dto.FormGroup;
+import com.cwg.egaming.service.dto.retrofit.client.InterSwitchGetTranStatusResponse;
+import com.cwg.egaming.service.dto.retrofit.service.InterswitchService;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.gen.AppUserService;
 import com.cwg.egaming.service.gen.AppUserTypeService;
@@ -38,6 +42,7 @@ public class UtilOperationServiceImpl implements UtilOperationService {
     @Autowired AppUserService appUserService;
     @Autowired Gson gson;
     @Autowired private AppUserTypeService appUserTypeService;
+    @Autowired private InterswitchService interswitchService;
 
 
     private static final long BASE = 7;
@@ -160,7 +165,45 @@ public class UtilOperationServiceImpl implements UtilOperationService {
     public boolean selectSwitchResponseStrategy(Optional<PaymentInvoiceDto> paymentInvoiceDto,
                                                 String strippedAmount, String requestSwitch,
                                                 Map<String, String> parameterMap) {
-        LOGGER.info("Processing response from {} with response code {}",
+        LOGGER.info("*** [Inside Switch Strategy] Processing response from {} with response code {} ***",
+                requestSwitch,
+                parameterMap.get("status"));
+
+        switch(requestSwitch.toLowerCase()) {
+            case "remita": {
+
+                // Retrieve the Remita transactionId
+                String transId = parameterMap.get("rrr");
+                String orderId = parameterMap.get("orderId");
+                String amount = parameterMap.get("amount");
+                // To care for the requery timeout issue
+                String status = parameterMap.get("status");
+
+                // Check if the transactionId was found
+                transId = (transId != null)?transId:"";
+                orderId = (orderId != null)?orderId:"";
+
+                if((!transId.isEmpty() && !orderId.isEmpty())
+                        && (status.equals("00") || status.equals("01"))
+                        || (status.equals("021")))
+                    return true;
+
+            }
+
+        }
+        LOGGER.info("*** Payment Processor returned an unsuccessful status!***");
+        return false;
+    }
+
+    // This is a temporary measure. The Strategy Pattern will be applied in a later version
+    @Override
+    public boolean selectSwitchResponseStrategy(Optional<PaymentInvoiceDto> paymentInvoiceDto,
+                                                Optional<PaymentMethodDto> paymentMethodDto,
+                                                String strippedAmount,
+                                                String requestSwitch,
+                                                Map<String, String> parameterMap) {
+
+        LOGGER.info("*** [Inside Switch Strategy] Processing response from {} with response code {} ***",
                 requestSwitch,
                 parameterMap.get("status"));
 
@@ -170,9 +213,9 @@ public class UtilOperationServiceImpl implements UtilOperationService {
                 // Retreive the transactionId for Remita
                 String transactionId = parameterMap.get("rrr");
                 String orderId = parameterMap.get("orderId");
-                String amount = parameterMap.get("amount");
                 // To care for the requery timeout issue
                 String status = parameterMap.get("status");
+                String amount = parameterMap.get("amount");
 
                 // Check if the transactionId was found
                 transactionId = (transactionId != null)?transactionId:"";
@@ -182,6 +225,63 @@ public class UtilOperationServiceImpl implements UtilOperationService {
                         && (status.equals("00") || status.equals("01"))
                         || (status.equals("021")))
                     return true;
+
+            }
+            case "interswitch": {
+
+                LOGGER.debug("(Interswitch) Verifying switch payment status for {} ", requestSwitch);
+
+                //ERROR_NO_RESPONSE
+                boolean shouldCheckResponse = true;
+
+                int MAX_RETRY = 3;
+                int attempt = 0;
+
+                InterSwitchGetTranStatusResponse interSwitchGetTranStatusResponse = null;
+                while(shouldCheckResponse){
+
+                    LOGGER.debug("*** Attempting to connect with interswitch trial {} ", attempt );
+                    interSwitchGetTranStatusResponse =
+                            interswitchService
+                                    .getInterswitchTranStatus(paymentMethodDto.get().getClientId(),
+                                            paymentInvoiceDto.get().getSwitchTransactionId(),
+                                            strippedAmount,
+                                            MessageDigestGenerator
+                                                    .computeHash(paymentMethodDto.get().getClientId() +
+                                                            paymentInvoiceDto.get().getSwitchTransactionId()
+                                                            + paymentMethodDto.get().getMacKey()));
+
+                    //if no response continue
+                    if(interSwitchGetTranStatusResponse.getResponseCode()
+                            .equals(InterswitchService.ERROR_NO_RESPONSE)){
+
+                        //increase the attempt here
+                        if(attempt >= MAX_RETRY){
+                            LOGGER.debug("max connection attempt reached");
+                            break;
+                        }
+                        LOGGER.debug("will retry to get the transaction status from interswitch " +
+                                "as previous attempt failed");
+                        attempt ++;
+                        continue;
+                    }
+                    LOGGER.debug("response was gotten will perform a break");
+                    break;
+
+                }
+
+                LOGGER.info("Response Description: {}\nResponse Code: {}"
+                        ,interSwitchGetTranStatusResponse.getResponseDescription()
+                        ,interSwitchGetTranStatusResponse.getResponseCode());
+
+                /*return SwitchResponseDto.builder()
+                        .responseDescription()
+                        .isSuccessful(interSwitchGetTranStatusResponse.getResponseCode().equalsIgnoreCase("00"))
+                        .switchName(requestSwitch)
+                        .parsedResponse(interSwitchGetTranStatusResponse)
+                        .build();*/
+
+                return interSwitchGetTranStatusResponse.getResponseCode().equalsIgnoreCase("00");
 
             }
 

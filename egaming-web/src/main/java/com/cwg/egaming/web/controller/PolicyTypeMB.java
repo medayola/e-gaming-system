@@ -68,6 +68,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     // Document/Attachment Specification
     @Getter@Setter private AttachmentDto attachmentDto;
     @Getter@Setter private List<AttachmentDto> attachmentDtoList;
+    @Getter@Setter private int documentSize;
 
     @Value("${default.document.type.logo}")
     private String defaultDocumentTypeLogo;
@@ -246,6 +247,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
             try {
                 // Save New Attachment Record
                 LOGGER.info("*** (Policy Type) Saving Attachment for {} ***", policyType.getName());
+                attachmentDto.setFileSize(attachmentDto.getFileSize() * documentSize);
 
                 //Build the CustomAttachmentDto
                 CustomAttachmentDto cad = CustomAttachmentDto.builder()
@@ -273,6 +275,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
             try {
 
                 LOGGER.info("*** Updating Attachment for ***");
+                attachmentDto.setFileSize(attachmentDto.getFileSize() * documentSize);
 
                 //Build the CustomAttachmentDto
                 CustomAttachmentDto cad = CustomAttachmentDto.builder()
@@ -369,6 +372,9 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     public void onEditAttachmentDtoSelected(AttachmentDto attachmentDto) {
         LOGGER.info("*** Editing Attachment with name {} ***", attachmentDto.getName());
         this.attachmentDto = attachmentDto;
+        // Get the selected File Size
+        this.documentSize = (this.attachmentDto.getFileSize() >= 1048576)?1048576:1024;
+        this.attachmentDto.setFileSize(this.attachmentDto.getFileSize() / documentSize);
         newAndEditBtn = false;
     }
 
@@ -443,6 +449,8 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
                 for(CustomAttachmentDto caDto :  listOptional.get())
                     this.attachmentDtoList.add(caDto.getAttachmentDto());
             }
+            // Set the default document size
+            documentSize = 1024;
         }
     }
 

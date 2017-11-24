@@ -136,7 +136,7 @@
                                             </p:column>
 
                                             <p:column headerText="File Size" sortBy="#{entity.fileSize}">
-                                                <h:outputText value="#{entity.fileSize}"/>
+                                                <h:outputText value="#{(entity.fileSize) / (((entity.fileSize) ge 1048576)?1048576:1024)} #{((entity.fileSize) ge 1048576)?'MB':'KB'}"/>
                                             </p:column>
 
                                             <p:column headerText="File Type" sortBy="#{entity.extension}">
@@ -241,11 +241,24 @@
                                                  style="margin-bottom:5px;"/>
 
                                     <p:outputLabel value="Maximum File Size:" for="fileSizeId" style="font-weight: bold"/>
-                                    <p:inputText id="fileSizeId" value="#{policyTypeMB.attachmentDto.fileSize}"
-                                                 rows="3" placeholder="i.e. 1024"
-                                                 required="true"
-                                                 requiredMessage="Please enter the file size"
-                                                 style="margin-bottom:5px;"/>
+                                    <p:panelGrid columns="2" styleClass="form-group ui-panelgrid-blank"  layout="grid">
+                                        <p:inputText id="fileSizeId" value="#{policyTypeMB.attachmentDto.fileSize}"
+                                                     placeholder="i.e. 1"
+                                                     required="true"
+                                                     requiredMessage="Please enter the file size"
+                                                     style="margin-bottom:5px;"/>
+
+                                        <p:selectOneMenu id="fileSizeCmbId"
+                                                         value="#{policyTypeMB.documentSize}"
+                                                         required="true"
+                                                         requiredMessage="Please Select a File Size"
+                                                         style="margin-bottom:5px;">
+                                            <f:selectItem itemLabel="KB" itemValue="1024"/>
+                                            <f:selectItem itemLabel="MB" itemValue="1048576"/>
+                                            <f:ajax event="change"
+                                                    update="fileSizeCmbId"/>
+                                        </p:selectOneMenu>
+                                    </p:panelGrid>
 
                                     <p:outputLabel value="File Type" for="fileExtId" style="font-weight: bold"/>
                                     <p:selectOneMenu id="fileExtId"
@@ -274,6 +287,7 @@
                                                      icon="fa fa-plus"
                                                      disabled="#{not (p:ifAllGranted('ROLE_CREATE_ATTACHMENT'))}"
                                                      update="@form:attachPanelist"
+                                                     process="@form:attachPanelist"
                                                      rendered="#{policyTypeMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
 

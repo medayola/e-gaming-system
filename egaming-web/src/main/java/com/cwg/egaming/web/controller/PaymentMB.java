@@ -98,26 +98,41 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
     *  Event Action Implementations
     ********************************************/
    public void onPaymentOptionSelected(PaymentOptionDto paymentOptionDto) {
-       if (paymentOperationService != null) {
+       if (Optional.ofNullable(paymentOperationService).isPresent()) {
            selectedPaymentOptionDto = paymentOptionDto;
            LOGGER.info("*** Initializing New Payment Object *** {}", selectedPaymentOptionDto);
 
            try {
-//               Optional<Map<String, List<FormField>>> objectMap = paymentOperationService
-//                       .processPaymentViaPaymentProcessor(customerProductDetailsDto,
-//                               selectedPaymentOptionDto, getCurrentAppUserDTO());
-               Optional<ResponseStatusDto> responseStatusDto = paymentOperationService
-                       .processPaymentViaPaymentProcessor(customerProductDetailsDto,selectedPaymentOptionDto,
-                               0,getCurrentAppUserDTO());
-               //LOGGER.info(" am here {} ", getCurrentAppUserDTO());
-               if(!responseStatusDto.isPresent()) {
-                   addErrorMessage("The Selected Payment Processing Channel could not complete the transaction");
-                   return;
-               }
+               if(selectedPaymentOptionDto.getCategory().equalsIgnoreCase(AppConstant.PaymentCategory.API_LEVEL)) {
 
-               LOGGER.info("Found objectMap {}", responseStatusDto.get());
-               addToSession(getCurrentSession(), responseStatusDto.get());
-               redirect("/pay/payment-receipt?transactionId=" + responseStatusDto.get().getPayDirectResponseDto().getResponseEntity().getBody().getServiceNumber());
+                   Optional<ResponseStatusDto> responseStatusDto = paymentOperationService
+                           .processPaymentViaPaymentProcessor(customerProductDetailsDto,selectedPaymentOptionDto,
+                                   0,getCurrentAppUserDTO());
+                   //LOGGER.info(" am here {} ", getCurrentAppUserDTO());
+                   if(!responseStatusDto.isPresent()) {
+                       addErrorMessage("The Selected Payment Processing Channel could not complete the transaction");
+                       return;
+                   }
+                   LOGGER.info("Found objectMap {}", responseStatusDto.get());
+                   addToSession(getCurrentSession(), responseStatusDto.get());
+
+                   redirect("/pay/payment-receipt?transactionId=" +
+                           responseStatusDto.get().getPayDirectResponseDto().getResponseEntity().getBody().getServiceNumber());
+
+               }else if(selectedPaymentOptionDto.getCategory().equalsIgnoreCase(AppConstant.PaymentCategory.WEB_LEVEL)) {
+                   Optional<Map<String, List<FormField>>> objectMap = paymentOperationService
+                           .processPaymentViaPaymentProcessor(customerProductDetailsDto,
+                                   selectedPaymentOptionDto, getCurrentAppUserDTO());
+
+                   if(!objectMap.isPresent()) {
+                       addErrorMessage("The Selected Payment Processing Channel could not complete the transaction");
+                       return;
+                   }
+                   LOGGER.info("Found objectMap {}", objectMap);
+                   addToSession(getCurrentSession(), objectMap);
+                   redirect(PUBLIC_PAYMENT_PROCESSOR);
+
+               }
 
            } catch (InvalidPaymentProcessorException e) {
                e.printStackTrace();
@@ -126,7 +141,6 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
 
        }
    }
-
 
 
     /*************************************************
@@ -149,7 +163,10 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
             LOGGER.info("the payment Option retrieved {}:" ,paymentOptionDtoListOptional.get());
         } catch (ModelNotFoundException e) {
             e.printStackTrace();
-            redirect("/");
+            redirect(DEFAULT_URL);
+        }catch (NullPointerException e) {
+            e.printStackTrace();
+            redirect(DEFAULT_URL);
         }
 
     }
@@ -182,19 +199,19 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
 
         //internal transaction id sent out
         String switch_trans_id = parameterMap.get("tn"); //Get this from the switch response
-        LOGGER.info("Retrieve the selected SwitchBillPayment {}", switch_trans_id);
+        LOGGER.info("Retrieve the Encrypted Payment Details from Switch {}", switch_trans_id);
 
         try {
             if (switch_trans_id == null) {
                 LOGGER.error("invalid application call");
-                redirect("/");
+                redirect(DEFAULT_URL);
                 return;
             }
 
             LOGGER.debug("decoding transaction id");
             switch_trans_id = EncDec.INSTANCE.decodeAndDecrypt(switch_trans_id);
 
-            LOGGER.info("Retrieve the selected SwitchBillPayment {}", switch_trans_id);
+            LOGGER.info("*** Retrieved Decrypted Payment Details {} ***", switch_trans_id);
             // Retrieve the actual transaction id
             String[] retValue = switch_trans_id.split(":");
 
@@ -205,7 +222,7 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
             }
 
             String trans_id = retValue[0];// Get the transaction id
-            LOGGER.info("Retrieve the selected Transaction ID {}", trans_id);
+            LOGGER.info("*** Retrieve the selected Transaction ID {} ***", trans_id);
             // Retrieve the paid amount
             String amount_paid = retValue[1];
             //if any parameter is null redirect to home page
@@ -217,7 +234,7 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
             }
 
             // Retrieve the selected SwitchBillPayment
-            LOGGER.info("Retrieve the selected SwitchBillPayment {} amount {} ", trans_id, amount_paid);
+            LOGGER.info("*** Retrieve the selected Payment amount {} ***", amount_paid);
             Optional<PaymentInvoiceDto> paymentInvoice = paymentOperationService
                     .findPaymentInvoiceBySwitchId(trans_id);
 
@@ -232,21 +249,23 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
             PaymentInvoiceDto paymentInvoiceDto = paymentInvoice.get();
             paymentInvoiceDto.setSwitchResponse(switchResponseParams);
 
+            Optional<PaymentMethodDto> paymentMethodDto = paymentOperationService
+                    .retrieveOnePaymentMethodByPaymentOption(paymentInvoiceDto.getPaymentOptionId());
+            LOGGER.info("Payment method {}", paymentMethodDto);
+            if(!paymentMethodDto.isPresent()) return;
+
             //validate payment if it went through
             String strippedAmount = amount_paid.replace(".", "");
-            LOGGER.info("amount paid is {} ", strippedAmount);
+            LOGGER.info("*** Amount paid is {} ***", strippedAmount);
             LOGGER.info("about to validate switch call back");
 
             boolean switchResponseStatus = utilOperationService.selectSwitchResponseStrategy(
-                    Optional.of(paymentInvoiceDto),
+                    Optional.of(paymentInvoiceDto), paymentMethodDto,
                     strippedAmount, paymentInvoiceDto.getRequestSwitch(), parameterMap);
             LOGGER.debug("check if the response was successful");
             if (switchResponseStatus) {
 
-                Optional<PaymentMethodDto> paymentMethodDto = paymentOperationService
-                        .retrieveOnePaymentMethodByPaymentOption(paymentInvoiceDto.getPaymentOptionId());
-                LOGGER.info("Payment method {}", paymentMethodDto);
-                if(!paymentMethodDto.isPresent()) return;
+
                 // Get the status response
                 Optional<ResponseStatusDto> responseStatusDto = paymentOperationService.getTransactionStatus(
                         paymentMethodDto.get().getName().toLowerCase(), parameterMap);

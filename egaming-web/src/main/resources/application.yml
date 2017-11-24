@@ -51,6 +51,10 @@ application.user.permission.url: /app/account/user/permission?i=
 
 # token expiration settings
 token.expiration.days: 2
+---
+#test url -- https://sandbox.interswitchng.com/
+interswitch.get.transaction.status.base.url:  https://sandbox.interswitchng.com/
+interswitch.get.transaction.status.api.url: webpay
 
 ---
 ### Async service settings
@@ -121,6 +125,13 @@ captcha:
     key: 6Ldh1ywUAAAAACrhhdXCAkxEgjaeCIihXEfM1pFG
   public:
     key: 6Ldh1ywUAAAAAIQYGZ55UmioVfC0NfhHxrVtkNg1
+# EMBEDDED SERVER CONFIGURATION
+server.session.cookie.secure: true
+#live url
+interswitch.get.transaction.status.base.url:  https://webpay.interswitchng.com/
+interswitch.get.transaction.status.api.url: paydirect
+#live code
+#interswitch.product.code: 6117
 ---
 spring:
   profiles: meday

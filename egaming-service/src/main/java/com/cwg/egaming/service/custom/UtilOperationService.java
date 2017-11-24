@@ -2,6 +2,7 @@ package com.cwg.egaming.service.custom;
 
 import com.cwg.egaming.domain.AppUser;
 import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
+import com.cwg.egaming.domain.dto.PaymentMethodDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.dto.FeeBuilderDto;
@@ -60,5 +61,22 @@ public interface UtilOperationService {
                                          String strippedAmount,
                                          String requestSwitch,
                                          Map<String, String> parameterMap);
+
+    /**
+     *
+     * @param paymentInvoiceDto
+     * @param paymentMethodDto
+     * @param strippedAmount
+     * @param requestSwitch
+     * @param parameterMap
+     * @return
+     */
+    boolean selectSwitchResponseStrategy(Optional<PaymentInvoiceDto> paymentInvoiceDto,
+                                         Optional<PaymentMethodDto> paymentMethodDto,
+                                         String strippedAmount,
+                                         String requestSwitch,
+                                         Map<String, String> parameterMap);
+
+
 
 }

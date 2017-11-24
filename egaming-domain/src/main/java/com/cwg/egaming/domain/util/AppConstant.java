@@ -85,6 +85,11 @@ public interface AppConstant {
         String REMITA = "14EB22783A8A4820925CB047F39ABA6E";
     }
 
+    interface PaymentCategory {
+        String API_LEVEL = "API";
+        String WEB_LEVEL = "WEB";
+    }
+
     interface AttachmentType {
         String SYSTEM = "0C53F6226D224D879A6ED70669B2F2CA";
     }

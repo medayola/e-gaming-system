@@ -451,17 +451,17 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
             throws InvalidPaymentProcessorException {
 
 
-        LOGGER.info(" am here {} ", currentAppUserDto);
+        LOGGER.info("*** Current AppUser {} ***", currentAppUserDto);
 
-        if(customerProductDetailsDto == null || selectedPaymentOptionDto == null ) return Optional.empty();
+        if(!Optional.ofNullable(customerProductDetailsDto).isPresent()|| !Optional.ofNullable(selectedPaymentOptionDto).isPresent() ) return Optional.empty();
         LOGGER.info("Name {} ", customerProductDetailsDto.getCustomerDetails().getCustomerName());
-        LOGGER.info("Email{}", customerProductDetailsDto.getCustomerDetails().getCustomerEmail());
+        LOGGER.info("Email {}", customerProductDetailsDto.getCustomerDetails().getCustomerEmail());
         LOGGER.info("Payment Name {} ", selectedPaymentOptionDto.getName());
 
         // Generate the transaction ID
         String trans_id = utilOperationService.generateReferenceNumber(2);
         PaymentOption paymentOption = paymentOptionService.dto2Entity(selectedPaymentOptionDto);
-        if(paymentOption == null) return Optional.empty();
+        if(!Optional.ofNullable(paymentOption).isPresent()) return Optional.empty();
 
         LOGGER.info("*************Am here ***************");
 

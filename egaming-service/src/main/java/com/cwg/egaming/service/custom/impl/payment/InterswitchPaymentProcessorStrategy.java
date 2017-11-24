@@ -31,25 +31,25 @@ public class InterswitchPaymentProcessorStrategy implements PaymentProcessorStra
         Map<String, Object> params = new HashMap<>();
 
         String hash = MessageDigestGenerator.computeHash(
-                new StringBuilder(abstractPayloadDto.getClientId())
-                        .append(abstractPayloadDto.getProductId())
-                        .append(abstractPayloadDto.getPayerName()) // Product Description
+                new StringBuilder(abstractPayloadDto.getTransactionId())
+                        .append(abstractPayloadDto.getClientId())
+                        .append(abstractPayloadDto.getClientSecret()) // 101
                         .append(utilOperationService.convertToKobo(abstractPayloadDto.getAmount().doubleValue()))
-                        .append(abstractPayloadDto.getCurrencyCode())
-                        .append(abstractPayloadDto.getTransactionId())
                         .append(abstractPayloadDto.getCallbackURL())
-                        .append(abstractPayloadDto.getClientSecret())
+                        .append(abstractPayloadDto.getMacKey())
                         .toString());
 
         // Build the key value parameters
-        params.put("clientId", abstractPayloadDto.getClientId());
-        params.put("productId", abstractPayloadDto.getProductId());
-        params.put("productDescription", abstractPayloadDto.getPayerName());
+        params.put("product_id", abstractPayloadDto.getClientId());
+        params.put("cust_id", abstractPayloadDto.getPayerName());
+        params.put("pay_item_id", abstractPayloadDto.getClientSecret());
         params.put("amount", utilOperationService.convertToKobo(abstractPayloadDto.getAmount().doubleValue()));
         params.put("currency", abstractPayloadDto.getCurrencyCode());
-        params.put("transactionId", abstractPayloadDto.getTransactionId());
-        params.put("clientHash", hash);
-        params.put("returnURL", abstractPayloadDto.getCallbackURL());
+        params.put("txn_ref", abstractPayloadDto.getTransactionId());
+        params.put("merchant_name","Computer Warehouse Group Plc");
+        params.put("web_site","www.gaminginenugu.com");
+        params.put("hash", hash);
+        params.put("site_redirect_url", abstractPayloadDto.getCallbackURL());
 
         LOGGER.info("Generated Hash Value: {}",hash);
 
