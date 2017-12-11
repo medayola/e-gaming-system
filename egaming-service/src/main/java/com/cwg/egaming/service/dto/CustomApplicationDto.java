@@ -7,6 +7,7 @@ import lombok.Builder;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.time.ZonedDateTime;
 
 /**
@@ -33,8 +34,27 @@ public class CustomApplicationDto implements Serializable{
     // Company name/logo
     private String companyName;
     private String logo;
+    private boolean paymentStatus;
+    private BigDecimal amountPaid;
 
     public CustomApplicationDto(){}
 
-
+    @Override
+    public String toString() {
+        return "CustomApplicationDto{" +
+                "applicationFormDto=" + applicationFormDto +
+                ", documentHolderDto=" + documentHolderDto +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", email='" + email + '\'' +
+                ", phoneNumber='" + phoneNumber + '\'' +
+                ", address='" + address + '\'' +
+                ", applicationDate=" + applicationDate +
+                ", applicationStatus='" + applicationStatus + '\'' +
+                ", companyName='" + companyName + '\'' +
+                ", logo='" + logo + '\'' +
+                ", paymentStatus=" + paymentStatus +
+                ", amountPaid=" + amountPaid +
+                '}';
+    }
 }

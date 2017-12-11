@@ -97,14 +97,14 @@
                                 <h:outputText value="#{(not empty entity.firstName)?entity.firstName.concat(' ').concat(entity.lastName):'Needs Approval'}"/>
                             </p:column>
 
-                            <p:column headerText="Email" sortBy="#{entity.email}">
-                                <h:outputText value="#{(not empty entity.email)?entity.email:'Needs Approval'}"/>
-                            </p:column>
-
                             -->
 
                             <p:column headerText="Amount" sortBy="#{entity.applicationFormDto.amount}">
                                 <h:outputText value="#{entity.applicationFormDto.amount}"/>
+                            </p:column>
+
+                            <p:column headerText="Payment Status" sortBy="#{entity.paymentStatus}">
+                                <h:outputText value="#{(entity.paymentStatus)?'PAID':'UNPAID'}"/>
                             </p:column>
 
                             <p:column headerText="Review" style="width: 7%; text-align: center;">

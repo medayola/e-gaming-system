@@ -5,10 +5,7 @@ import com.cwg.egaming.domain.*;
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
-import com.cwg.egaming.service.custom.DocumentOperationService;
-import com.cwg.egaming.service.custom.PolicyOperationService;
-import com.cwg.egaming.service.custom.UserOperationService;
-import com.cwg.egaming.service.custom.UtilOperationService;
+import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
 import com.cwg.egaming.service.exception.InvalidCartContentException;
 import com.cwg.egaming.service.exception.InvalidDocumentDetailsException;
@@ -23,6 +20,7 @@ import org.springframework.stereotype.Service;
 
 import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -68,6 +66,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
         @Autowired CartLineItemService cartLineItemService;
         @Autowired UserOperationService userOperationService;
         @Autowired PolicyOperationService policyOperationService;
+        @Autowired PaymentOperationService paymentOperationService;
 
         private List<ApplicationForm> applicationForms;
 
@@ -767,7 +766,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                     .findByApplicationStatusId(getAgentRegStatus(statusId));
 
             return (!applicationFormList.isEmpty())?
-                    Optional.of(convertToCustomApplicationDto(applicationFormList)):Optional.empty();
+                    Optional.of(convertToCustomApplicationDto(applicationFormList, true)):Optional.empty();
         }
 
     @Override
@@ -1288,6 +1287,37 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
 
             return customApplicationDtoList;
         }
+
+        private List<CustomApplicationDto> convertToCustomApplicationDto(List<ApplicationForm> applicationFormList,
+                                                                         boolean requiresPaymentStatus) {
+
+            // Create the CustomApplicationDto List
+            List<CustomApplicationDto> customApplicationDtoList = new ArrayList<>();
+
+            for(ApplicationForm applicationForm : applicationFormList) {
+
+                //Build custom dto
+                CustomApplicationDto cad = convertToCustomApplicationDto(applicationForm);
+                if(requiresPaymentStatus) {
+                    Optional<PaymentInvoiceDto> paymentInvoiceDto =
+                            paymentOperationService.findPaymentInvoiceByApplicatinFormId(cad.getApplicationFormDto().getId());
+
+                    if(paymentInvoiceDto.isPresent()) {
+                        LOGGER.info("Setting Payment Status {}",paymentInvoiceDto.get().getPaymentStatusId());
+                        cad.setPaymentStatus(paymentInvoiceDto.get().getPaymentStatusId()
+                                .equals(AppConstant.PaymentStatus.PAID));
+
+                        cad.setAmountPaid(cad.getApplicationFormDto().getAmount());
+                    }
+                }
+                // Add the CustomApplicationFormDto to the List
+                customApplicationDtoList.add(cad);
+            }
+
+            return customApplicationDtoList;
+        }
+
+
 
         private CustomApplicationDto convertToCustomApplicationDto (ApplicationForm applicationForm) {
             // Fetch the Document Holder/Applicant details and Check for referenced entity nullability

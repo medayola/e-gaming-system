@@ -99,6 +99,23 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
     }
 
     @Override
+    public Optional<List<PolicyTypeDto>> retrievePolicyTypeWithFormDefinitionByName(String policyTypeName) {
+        if(!Optional.ofNullable(policyTypeName).isPresent()) return Optional.empty();
+
+        List<PolicyTypeDto> policyTypeDtoList = new ArrayList<>();
+        // 1. Fetch all the Forms defined for the policy type
+        List<FormElementDefinition> formElementDefinitionList = formElementDefinitionService.findAll();
+        // 2. Iterate through and build the policy type list
+        formElementDefinitionList.stream().forEach(fed -> {
+            PolicyType policyType = fed.getPolicyType();
+            if(policyType.getName().contains(policyTypeName))
+                policyTypeDtoList.add(policyTypeService.entity2DTO(policyType));
+        });
+
+        return Optional.of(policyTypeDtoList);
+    }
+
+    @Override
     public Optional<List<PolicyTypeDto>> searchForPolicyType(String searchValue) {
         List<PolicyType> policyTypeList = policyTypeService.getRepository().searchForEntityList(searchValue);
 

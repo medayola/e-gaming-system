@@ -1,7 +1,10 @@
 package com.cwg.egaming;
 
 import com.cwg.egaming.domain.dto.FormFieldTypeDto;
+import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
 import com.cwg.egaming.domain.util.AppConstant;
+import com.cwg.egaming.service.dto.CustomApplicationDto;
+import com.cwg.egaming.service.dto.CustomDocumentCategory;
 import com.cwg.egaming.service.dto.ResponseStatusDto;
 import com.cwg.egaming.service.dto.model.AbstractPayloadDto;
 import com.cwg.egaming.service.dto.service.GenericSmsDto;
@@ -161,4 +164,16 @@ public class ApplicationTest extends AbstractApplicationTest {
            );
     }
 
+    @Test
+    public void checkPaymentInvoiceByApplicationFormIdTest(){
+
+        Optional<List<CustomApplicationDto>> documentCategoryDtoOptional
+                = documentOperationService
+                .getCustomApplicationFormsByStatus(""+ AppConstant.RegistrationStatus.PENDING);;
+
+        if(documentCategoryDtoOptional.isPresent())
+            documentCategoryDtoOptional.get().forEach(customDocumentCategory ->
+            LOGGER.info("*** details: {} ***", customDocumentCategory));
+        else LOGGER.error("No result found");
+    }
 }

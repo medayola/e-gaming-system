@@ -115,6 +115,8 @@ public interface PaymentOperationService {
 
     Optional<PaymentInvoiceDto> findPaymentInvoiceBySwitchId(String switchId);
 
+    Optional<PaymentInvoiceDto> findPaymentInvoiceByApplicatinFormId(String applicationFormId);
+
     Optional<PaymentDto> findPaymentByInvoiceId(String invoiceId);
 
     Optional<PaymentInvoiceDto> findOnePaymentInvoiceById(String invoiceId);
@@ -156,28 +158,6 @@ public interface PaymentOperationService {
     Optional<PaymentInvoiceDto> getPaymentInvoiceByUserId(String userId);
 
     BigDecimal calculatePremium(List<FormGroup> formGroupList, String policyTypeId);
-
-
-
-//
-//
-//    /**************************************************************************************/
-//    /*********                    PaymentItem      *******************/
-//    /**************************************************************************************/
-//    Optional<PaymentItemDto> createPaymentItem(Optional<PaymentItemDto> paymentItemDto,
-//                                                   CurrentAppUserDto currentAppUserDto)
-//            throws ModelAlreadyExistException;
-//
-//    Optional<PaymentItemDto> updatePaymentItem(Optional<PaymentItemDto> paymentItemDto,
-//                                                   CurrentAppUserDto currentAppUserDto)
-//            throws ModelAlreadyExistException;
-//
-//    Optional<PaymentItemDto> retrieveOnePaymentItem(String paymentItemId);
-//
-//    Optional<List<PaymentItemDto>> retrieveAllPaymentItem();
-//
-//    Optional<PaymentItemDto> deletePaymentItem(Optional<PaymentItemDto> paymentItemDto)
-//            throws ModelNotFoundException;
 
 }
 

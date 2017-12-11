@@ -28,6 +28,8 @@ public interface PolicyOperationService {
 
     Optional<List<PolicyTypeDto>> retrievePolicyTypeWithFormDefinition();
 
+    Optional<List<PolicyTypeDto>> retrievePolicyTypeWithFormDefinitionByName(String policyTypeName);
+
     Optional<PolicyTypeDto> createPolicyType(PolicyTypeDto policyTypeDto, CurrentAppUserDto currentAppUserDto)
             throws ModelAlreadyExistException;
 
