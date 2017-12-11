@@ -34,6 +34,8 @@ public interface UtilOperationService {
 
     String generateProductNumber(long counter);
 
+    String getTranRef();
+
     String buildFeeLabel(FeeBuilderDto feeBuilderDto);
 
     String getHomePageUrl(String appUserTypeId);

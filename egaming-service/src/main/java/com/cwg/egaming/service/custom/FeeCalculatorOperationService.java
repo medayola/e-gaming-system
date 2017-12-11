@@ -63,6 +63,8 @@ public interface FeeCalculatorOperationService {
 
     Optional<List<FeeCalculatorDto>> retrieveFeeCalculatorByRuleId(String ruleId);
 
+    Optional<List<FeeCalculatorDto>> retrieveFeeCalculatorByDocumentType(String documentTypeId);
+
     Optional<FeeCalculatorDto> addFee(Optional<FeeCalculatorDto> feeCalculatorDto,
                                       CurrentAppUserDto currentAppUserDto)
             throws ModelAlreadyExistException;

@@ -1,0 +1,158 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <style>
+        * { margin: 0; padding: 0; }
+        body { font: 14px/1.4 Georgia, serif; }
+
+        div { border: 0; font: 14px Georgia, Serif; overflow: hidden; resize: none; }
+        table { border-collapse: collapse; }
+        table td, table th { border: 1px solid black; padding: 2px; }
+
+        .header_in { color: #fff; text-align: center;
+             font: bold 15px Helvetica, Sans-Serif;
+            letter-spacing: 10px; padding: 0px 0px; }
+
+        div.header { height: 35px; width: 100%; margin: 20px 0; background: #222; }
+		
+		.identity { style: width: 100%; overflow: hidden; }
+
+        .address { width: 250px; height: 150px; float: left; }
+        .customer { overflow: hidden; }
+
+        .logo { text-align: right; float: right; position: relative; margin-top: 25px; border: 1px solid #fff; max-width: 540px; max-height: 100px; overflow: hidden; }
+        .logo:hover, .logo.edit { border: 1px solid #000; margin-top: 0px; max-height: 125px; }
+        .logoctr { display: none; }
+        .logo:hover .logoctr, .logo.edit .logoctr { display: block; text-align: right; line-height: 25px; background: #eee; padding: 0 5px; }
+        .logohelp { text-align: left; display: none; font-style: italic; padding: 10px 5px;}
+        .logohelp input { margin-bottom: 5px; }
+        .edit .logohelp { display: block; }
+        .edit .save-logo, .edit .cancel-logo { display: inline; }
+        .edit .image, .save-logo, .cancel-logo, .edit .change-logo, .edit .delete-logo { display: none; }
+        .customer-title { font-size: 20px; font-weight: bold; float: left; }
+
+        .meta { margin-top: 1px; width: 300px; float: right; }
+        .meta td { text-align: left;  }
+        .meta td.meta-head { text-align: left; background: #eee; }
+        .meta td div { width: 100%; height: 20px; text-align: left; }
+
+        .items { clear: both; width: 100%; margin: 10px 0 0 0; border: 1px solid black; }
+        .items th { background: #eee; }
+        .items div { width: 80px; height: 50px; }
+        .items tr.item-row td { border: 0; vertical-align: top; }
+        .items td.description { width: 300px; }
+        .items td.item-name { width: 175px; }
+        .items td.description div, .items td.item-name div { width: 100%; }
+        .items td.total-line { border-right: 0; text-align: right; }
+        .items td.total-value { border-left: 0; padding: 10px; }
+        .items td.total-value div { height: 20px; background: none; }
+        .items td.balance { background: #eee; }
+        .items td.blank { border: 0; }
+		
+		.signature {
+			border: 0;
+			border-bottom: 1px solid #000;
+			}
+
+        .terms { text-align: center; margin: 20px 0 0 0; }
+        .terms h5 { text-transform: uppercase; font: 13px Helvetica, Sans-Serif; letter-spacing: 10px; border-bottom: 1px solid black; padding: 0 0 8px 0; margin: 0 0 8px 0; }
+        .terms div { width: 100%; text-align: center;}
+
+        div:hover, div:focus, .items td.total-value div:hover, .items td.total-value div:focus, .delete:hover { background-color:#EEFF88; }
+
+        .delete-wpr { position: relative; }
+        .delete { display: block; color: #000; text-decoration: none; position: absolute; background: #EEEEEE; font-weight: bold; padding: 0px 3px; border: 1px solid; top: -6px; left: -22px; font-family: Verdana; font-size: 12px; }
+    </style>
+</head>
+<body>
+<div style="margin: 0 auto; width :100%;min-height:321px;">
+    <div class="header">
+        <h1  class="header_in">DEMAND NOTICE</h1>
+    </div>
+    <div class="identity">
+		<div style="overflow: hidden; width: 100%">
+			<div style="float: left; width: 10%">
+				<img class="image" src="resources/files/logo.png" alt="logo" width="100" height="100" style="float: left" />
+			</div>
+
+            <div style="float: left; width: 90%">
+				<p style="text-align: center; font-weight: bold; font-size: 12px">
+                    <span style="font-size: 2.4em">GOVERNMENT OF ENUGU STATE</span><br/>
+                    <span style="font-size: 0.9em">MINISTRY OF FINANCE AND ECONOMIC DEVELOPMENT</span><br/>
+                    <span style="font-size: 1.2em">ENUGU STATE GAMING COMMISSION</span><br/>
+                    <span style="font-size: 0.9em">28 OPARA AVENUE, FORMER CCB BUILDING LEFT WING FIRST FLOOR</span><br />
+                    <span style="font-size: 0.9em">Enquiries: 08037741254, 08036675769</span>
+				</p>
+            </div>
+		</div>
+		
+
+   
+        <div style="clear:both"></div>
+
+        <div class="customer">
+		
+            <div class="meta">
+                <table class="meta">
+                    <tr>
+                        <td class="meta-head">Customer Reference</td>
+                        <td>${tin}</td>
+                    </tr>
+                    <tr>
+                        <td class="meta-head">Year of Billing</td>
+                        <td><div>${year_of_billing}</div></td>
+                    </tr>
+                    <tr>
+                        <td class="meta-head">Bill Issue Date</td>
+                        <td><div>${bill_issue_date}</div></td>
+                    </tr>
+					 <tr>
+                        <td class="meta-head">Bill Number</td>
+                        <td><div>${bill_number}</div></td>
+                    </tr>
+					 
+
+                </table>
+            </div>
+        </div>
+		
+			<div>
+               <b> Dear Sir/Ma, <br/>
+				This is to inform you that the understated Fees are due for payment. Prompt payment would be appreciated. </b><br/><br/>
+				
+            </div>
+			<div>
+                <strong>Business Name:</strong> ${business_name}<br/>
+
+                <strong>Address:</strong> ${address}
+			</div>
+
+        <table class="items">
+
+            <tr>
+                <th>Item</th>
+                <th colspan="2">Description</th>
+                <th colspan="2">Amount</th>
+            </tr>
+
+            <tr id='replace'></tr>
+
+            <tr>
+                <td colspan="5"></td>
+            </tr>
+            <tr>
+                <td colspan="2" class="blank"> </td>
+                <td colspan="1" class="total-line">Total</td>
+                <td colspan="2" class="total-value">${total_amount}<div class="total"></div></td>
+            </tr>
+
+        </table>
+
+        <div style="width: 100%">
+            <p style="font-weight: bold; font-size: 12px; text-align: center">PAYMENT INSTRUCTIONS:<br/>
+                Visit any participating bank branch and pay via paydirect to Enugu State Gaming Commission (IGR) Account.</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

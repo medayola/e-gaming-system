@@ -19,6 +19,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.swing.text.html.Option;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -251,6 +253,31 @@ public class FeeCalculatorOperationServiceImpl implements FeeCalculatorOperation
         if(!feeCalculators.isPresent() || feeCalculators.get().isEmpty()) return Optional.empty();
 
         return Optional.of((List<FeeCalculatorDto>)feeCalculatorService.entities2DTOs(feeCalculators.get()));
+    }
+
+    @Override
+    public Optional<List<FeeCalculatorDto>> retrieveFeeCalculatorByDocumentType(String documentTypeId) {
+        //Perform documentTypeId null validation
+        if(documentTypeId == null) return Optional.empty();
+
+        List<FeeCalculator> feeCalculatorDtos = new ArrayList<>();
+
+        //Retrieve the FeeCalculatorRule tied to documentType
+        LOGGER.debug("*** Retrieving Rule(s) set for Document Type {} ***", documentTypeId);
+        Optional<List<FeeCalculatorRuleDto>> ruleDtoList = retrieveFeeCalculatorRuleByPolicyType(documentTypeId);
+        LOGGER.debug("Retrieved Rule(s) found {}",ruleDtoList.isPresent()?"No record":ruleDtoList.get().size());
+
+        //Iterate through the FeeCalculatorRule
+        ruleDtoList.get().stream().forEach(ruleDto -> {
+            Optional<List<FeeCalculator>> feeCalculators = feeCalculatorService
+                    .getRepository().findByFeeCalculatorRule_Id(ruleDto.getId());
+
+            // Add the retrieved list if found
+            if(feeCalculators.isPresent() || !feeCalculators.get().isEmpty())
+                feeCalculatorDtos.addAll(feeCalculators.get());
+        });
+
+        return Optional.of((List<FeeCalculatorDto>)feeCalculatorService.entities2DTOs(feeCalculatorDtos));
     }
 
     @Override

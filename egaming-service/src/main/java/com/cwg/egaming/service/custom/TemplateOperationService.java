@@ -36,5 +36,6 @@ public interface TemplateOperationService {
                                            AppConstant.FormOperationType formOperationType,
                                            CurrentAppUserDto currentAppUserDto) throws InvalidFormTemplate;
 
+    Optional<String> getDefaultTemplate(String filePath);
 
 }

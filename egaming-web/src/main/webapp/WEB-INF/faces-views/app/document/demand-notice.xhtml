@@ -78,26 +78,27 @@
                                         to be submitted
                                     </div>
                                     <div style="border-bottom: solid thin #CECECE; width: 100%; height: 2px;"></div>
-                                    <div style="width: 100%; overflow: hidden; font-size: 1.4em">
+                                    <div style="width: 100%; overflow: hidden; font-size: 1.4em; display: none">
                                         Amount Payable
                                         <span class="pull-right">
                                             &#8358;
-                                            <h:outputLabel
+                                            <h:outputLabel rendered="false"
                                                     value="#{demandNoticeMB.computeAmountPayable(fileOperationManagerMB.formDataList)}">
                                                 <f:convertNumber pattern="###,###.00" />
                                             </h:outputLabel>
 
                                         </span>
                                     </div>
+                                    #{demandNoticeMB.computeAmountPayable(fileOperationManagerMB.formDataList)}
                                     <div style="margin: 1% 0; padding-top: 1%; border-top: solid thin #CECECE; overflow: hidden; width: 100%">
                                         <div  class="pull-right">
-                                            <p:commandButton id="addBtnId"
-                                                             actionListener="#{demandNoticeMB.onSubmitFormData(fileOperationManagerMB.formDataList)}"
-                                                             value=" Submit "
-                                                             icon="fa fa-money"
-                                                             update="@form"
-                                                             disabled="#{fileOperationManagerMB.formDataList.size() le 0}"
-                                                             style="margin-bottom:10px; height: 35px; background: #FE9933"/>
+                                            <p:commandLink ajax="false"
+                                                           actionListener="#{fileOperationManagerMB.downloadPdf(demandNoticeMB.generatedFileName)}"
+                                                           onclick="PrimeFaces.monitorDownload(start, stop);"
+                                                           style="margin-bottom:10px; height: 50px; background: #FE9933; color: #FFFFFF; width: 150px">
+                                                <i class="fa fa-download" aria-hidden="true"></i> Download Bill
+                                                <p:fileDownload value="#{fileOperationManagerMB.streamedFile}" />
+                                            </p:commandLink>
 
                                         </div>
                                     </div>

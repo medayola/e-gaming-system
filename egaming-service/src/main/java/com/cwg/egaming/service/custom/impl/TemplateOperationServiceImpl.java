@@ -17,9 +17,12 @@ import com.cwg.egaming.service.gen.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -46,8 +49,12 @@ public class TemplateOperationServiceImpl implements TemplateOperationService {
     @Autowired
     private PolicyTypeService policyTypeService;
 
+    @Value("${receipt.template.file}")
+    private String defaultTemplateFile;
+
     // Control flag for switching between new and existing forms
     private boolean defaultFormTemplate;
+
 
     @Override
     public Optional<FormElementTemplateDto> getFormElementTemplate() {
@@ -213,4 +220,22 @@ public class TemplateOperationServiceImpl implements TemplateOperationService {
         return customFormDtos;
     }
 
+    @Override
+    public Optional<String> getDefaultTemplate(String filePath) {
+        StringBuilder fileContent = new StringBuilder("");
+
+        LOGGER.info("Template Path: {}", filePath+defaultTemplateFile);
+        try (FileInputStream fis = new FileInputStream(filePath+defaultTemplateFile)) {
+            int length = 0;
+            while ((length = fis.read()) != -1) {
+                fileContent.append((char) length);
+            }
+        } catch (IOException ioe) {
+            ioe.getStackTrace();
+            return Optional.empty();
+        }
+        LOGGER.info("***Template File Uploaded Successfully ***");
+
+        return Optional.of(fileContent.toString());
+    }
 }

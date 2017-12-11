@@ -158,6 +158,20 @@ public class UtilOperationServiceImpl implements UtilOperationService {
         return toJsonStr.toString();
     }
 
+    @Override
+    public String getTranRef() {
+        Random random = new Random();
+        String letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        Integer n = 1000000 + random.nextInt(9999999);
+        String tansValue = "";
+        for(int i = 3; i > 0; --i) {
+            tansValue += letters.charAt(random.nextInt(26));
+        }
+        tansValue += n.toString();
+        LOGGER.debug(tansValue);
+        return tansValue;
+    }
+
 
 
     // This is a temporary measure. The Strategy Pattern will be applied in a later version

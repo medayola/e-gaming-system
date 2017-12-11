@@ -1,6 +1,7 @@
 package com.cwg.egaming.web.controller;
 
 import com.cwg.egaming.domain.dto.ApplicationFormDto;
+import com.cwg.egaming.domain.dto.FeeCalculatorDto;
 import com.cwg.egaming.domain.dto.FormDataDto;
 import com.cwg.egaming.domain.dto.PolicyTypeDto;
 import com.cwg.egaming.domain.util.AppConstant;
@@ -8,7 +9,9 @@ import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
 import com.cwg.egaming.service.exception.InvalidCartContentException;
+import com.cwg.egaming.service.gen.FeeCalculatorService;
 import com.cwg.egaming.web.util.BaseBackingBean;
+import com.itextpdf.text.DocumentException;
 import lombok.Getter;
 import lombok.Setter;
 import org.primefaces.event.SelectEvent;
@@ -23,12 +26,11 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import java.io.File;
+import java.io.IOException;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.time.ZonedDateTime;
+import java.util.*;
 
 /**
  *	AttachmentController by JCodeGenTool v1.2
@@ -43,10 +45,13 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
     private  static  final Logger LOGGER = LoggerFactory.getLogger(DemandNoticeMB.class);
     private static final String ENTITY_URL = "/app/applications";
     private static final String DOCUMENT_TYPE = "Demand Notice"; // Temporary implementation
+    private static final String DEMAND_NOTICE[] = {"name","address","company"};
 
     @Autowired private PolicyOperationService policyTypeService;
     @Autowired private DocumentOperationService documentOperationService;
+    @Autowired private DocumentGeneratorService documentGeneratorService;
     @Autowired private ReviewerOperationService reviewerOperationService;
+    @Autowired private FeeCalculatorOperationService feeCalculatorOperationService;
     @Autowired private TemplateOperationService templateOperationService;
     @Autowired private PaymentOperationService paymentOperationService;
     @Autowired private UtilOperationService utilOperationService;
@@ -63,6 +68,7 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
     @Getter@Setter private List<CustomApplicationDto> customApplicationDtoList;
     @Getter@Setter private String applicationFormId;
     @Getter@Setter private String reviewType;
+    @Getter@Setter private String generatedFileName;
 
 
     //====================================================//
@@ -299,10 +305,69 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
 
         });*/
 
-        formData.forEach(formDataDto -> {
-                    LOGGER.info("{}",formDataDto.getFormDataEntry());
+        Optional<List<FeeCalculatorDto>> calculatorDtos
+                = feeCalculatorOperationService.retrieveFeeCalculatorByDocumentType(this.policyTypeDto.getId());
+        List<DemandNoticeDto> demandNoticeDtoList = new ArrayList<>();
+
+        if(calculatorDtos.isPresent() && !calculatorDtos.get().isEmpty()) {
+
+            formData.forEach(formDataDto -> {
+                Map<String,Object> lineItems = new HashMap<>();
+
+                DemandNoticeDto demandNoticeDto = DemandNoticeDto.builder()
+                        .billIssueDate(AppConstant.dateFormatNoDate2.format(ZonedDateTime.now()))
+                        .billNumber(utilOperationService.getTranRef())
+                        .cutomerReferenceNumber(utilOperationService.getTranRef())
+                        .yearOfBilling(AppConstant.dateFormatYearOnly.format(ZonedDateTime.now()))
+                        .build();
+
+                List<FormGroup> formGroupList
+                        = utilOperationService.generateFormGroupObjectFromJson(formDataDto.getFormDataEntry());
+                formGroupList.forEach(formGroup -> {
+
+                    formGroup.getFormControls().forEach(fc -> {
+                        calculatorDtos.get().forEach(feeCalculatorDto -> {
+                            if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[0]))
+                                demandNoticeDto.setBusinessName(""+fc.getValue());
+                            else if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[1]))
+                                demandNoticeDto.setAddress(""+fc.getValue());
+                            else if(fc.getLabel().equalsIgnoreCase(feeCalculatorDto.getFormFieldLabel()))
+                                lineItems.put(feeCalculatorDto.getFormFieldLabel()
+                                        ,(fc.getValue() != null)?
+                                                fc.getValue().toString().replaceAll("\"",""):0);
+                        });
+                    });
+                    demandNoticeDto.setLineItems(lineItems);
+                });
+
+                demandNoticeDtoList.add(demandNoticeDto );
+
+            });
+
+        }
+
+        demandNoticeDtoList.forEach(demandNoticeDto -> {
+            LOGGER.info("\nTaxpayer: {}\nAddress: {}\nYear of Billing: {}\nCustomer Reference: {}" +
+                    "\nIssue Date: {}\nBill Number: {}", demandNoticeDto.getBusinessName(),
+                    demandNoticeDto.getAddress(),
+                    demandNoticeDto.getYearOfBilling(),
+                    demandNoticeDto.getCutomerReferenceNumber(),
+                    demandNoticeDto.getBillIssueDate(),
+                    demandNoticeDto.getBillNumber());
+            LOGGER.info("======================================================================");
+            demandNoticeDto.getLineItems().entrySet().forEach(stringObjectEntry -> LOGGER.info("{}:  {}",
+                    stringObjectEntry.getKey(), stringObjectEntry.getValue())
+            );
+            LOGGER.info("======================================================================\n\n");
         });
 
+        try {
+            generatedFileName = documentGeneratorService.generateBill(getWebAppFilePath("/"), demandNoticeDtoList);
+        } catch (IOException e) {
+            e.printStackTrace();
+        } catch (DocumentException e) {
+            e.printStackTrace();
+        }
         LOGGER.info("Total Amount {}", amount);
         return amount;
     }

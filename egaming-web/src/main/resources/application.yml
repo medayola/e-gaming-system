@@ -24,7 +24,7 @@ logging:
 ---
 # report settings
 report.output.path: /
-receipt.template.file: /
+receipt.template.file: receipt_template.html
 demand.notice.logo.filename: nsukka-white-logo2.png
 
 # images and logos

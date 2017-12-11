@@ -93,4 +93,7 @@ dependencies {
     compile 'com.squareup.retrofit2:converter-gson:2.1.0'
     compile 'com.squareup.retrofit2:converter-jackson:2.1.0'
     compile 'com.squareup.okhttp3:logging-interceptor:3.3.0'
+
+    compile "com.itextpdf:itextpdf:5.5.9"
+    compile "com.itextpdf.tool:xmlworker:5.5.9"
 }

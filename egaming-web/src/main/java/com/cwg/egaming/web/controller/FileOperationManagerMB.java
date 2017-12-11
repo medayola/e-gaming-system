@@ -75,6 +75,29 @@ public class FileOperationManagerMB extends BaseBackingBean implements Serializa
         }
     }
 
+    public void downloadPdf(String fileName) {
+        LOGGER.info("You Have selected the file  Name {}", fileName);
+
+        String filePath
+                = new StringBuilder(getWebAppFilePath("/"))
+                .append("resources/files/")
+                .append(fileName)
+                .toString();
+
+        try {
+
+            InputStream stream = new FileInputStream(filePath);
+
+            LOGGER.info("About Downloading Bill {} ", filePath);
+
+            streamedFile = new DefaultStreamedContent(stream,"application/pdf", fileName);
+
+        }catch(Exception ex) {
+            ex.printStackTrace();
+            return;
+        }
+    }
+
     public void uploadFile(FileUploadEvent event) {
         file = event.getFile();
 

@@ -33,6 +33,8 @@ public interface AppConstant {
 
     DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("MMM d yyyy  HH:mm a");
     DateTimeFormatter dateFormatNoDate = DateTimeFormatter.ofPattern("MMM d, yyyy");
+    DateTimeFormatter dateFormatNoDate2 = DateTimeFormatter.ofPattern("yyyy-MM-d");
+    DateTimeFormatter dateFormatYearOnly = DateTimeFormatter.ofPattern("yyyy");
 
     DecimalFormat decimalFormat = new DecimalFormat("#,###.00");
 
