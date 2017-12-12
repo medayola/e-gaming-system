@@ -65,7 +65,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: development
+    active: staging
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
