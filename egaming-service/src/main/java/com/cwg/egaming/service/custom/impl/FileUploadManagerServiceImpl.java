@@ -252,10 +252,10 @@ public class FileUploadManagerServiceImpl implements FileUploadManagerService {
 				// Create the column headings
 				HSSFRow headerRow = workSheet.createRow((short) rowNum);
 
-				fg.getFormControls().forEach(formControl ->
+				fg.getFormControls().forEach(formControl -> {
 						headerRow.createCell((short) colNum++)
-								.setCellValue(new HSSFRichTextString(formControl.getLabel()))
-				);
+								.setCellValue(new HSSFRichTextString(formControl.getLabel()));
+				});
 			});
 
 			String fileStr = new StringBuffer(filePath)

@@ -20,10 +20,14 @@ public class DemandNoticeDto implements Serializable {
 
     private String businessName;
     private String address;
+    private String phone;
+    private String mobile;
+    private String email;
     private String yearOfBilling;
-    private String cutomerReferenceNumber;
+    private String customerReferenceNumber;
     private String billIssueDate;
     private String billNumber;
+    private String code;
     private Map<String,Object> lineItems;
 
     public DemandNoticeDto() { }
@@ -33,10 +37,14 @@ public class DemandNoticeDto implements Serializable {
         return "DemandNoticeDto{" +
                 "businessName='" + businessName + '\'' +
                 ", address='" + address + '\'' +
+                ", phone='" + phone + '\'' +
+                ", mobile='" + mobile + '\'' +
+                ", email='" + email + '\'' +
                 ", yearOfBilling='" + yearOfBilling + '\'' +
-                ", cutomerReferenceNumber='" + cutomerReferenceNumber + '\'' +
+                ", customerReferenceNumber='" + customerReferenceNumber + '\'' +
                 ", billIssueDate='" + billIssueDate + '\'' +
                 ", billNumber='" + billNumber + '\'' +
+                ", code='" + code + '\'' +
                 ", lineItems=" + lineItems +
                 '}';
     }

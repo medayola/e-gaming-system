@@ -45,7 +45,7 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
     private  static  final Logger LOGGER = LoggerFactory.getLogger(DemandNoticeMB.class);
     private static final String ENTITY_URL = "/app/applications";
     private static final String DOCUMENT_TYPE = "Demand Notice"; // Temporary implementation
-    private static final String DEMAND_NOTICE[] = {"name","address","company"};
+    private static final String DEMAND_NOTICE[] = {"name","address","phone","mobile","email","company","code"};
 
     @Autowired private PolicyOperationService policyTypeService;
     @Autowired private DocumentOperationService documentOperationService;
@@ -317,7 +317,7 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
                 DemandNoticeDto demandNoticeDto = DemandNoticeDto.builder()
                         .billIssueDate(AppConstant.dateFormatNoDate2.format(ZonedDateTime.now()))
                         .billNumber(utilOperationService.getTranRef())
-                        .cutomerReferenceNumber(utilOperationService.getTranRef())
+                        .customerReferenceNumber(utilOperationService.getTranRef())
                         .yearOfBilling(AppConstant.dateFormatYearOnly.format(ZonedDateTime.now()))
                         .build();
 
@@ -331,6 +331,14 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
                                 demandNoticeDto.setBusinessName(""+fc.getValue());
                             else if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[1]))
                                 demandNoticeDto.setAddress(""+fc.getValue());
+                            else if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[2]))
+                                demandNoticeDto.setPhone(""+fc.getValue());
+                            else if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[3]))
+                                demandNoticeDto.setMobile(""+fc.getValue());
+                            else if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[4]))
+                                demandNoticeDto.setEmail(""+fc.getValue());
+                            else if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[6]))
+                                demandNoticeDto.setCode(""+fc.getValue());
                             else if(fc.getLabel().equalsIgnoreCase(feeCalculatorDto.getFormFieldLabel()))
                                 lineItems.put(feeCalculatorDto.getFormFieldLabel()
                                         ,(fc.getValue() != null)?
@@ -351,7 +359,7 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
                     "\nIssue Date: {}\nBill Number: {}", demandNoticeDto.getBusinessName(),
                     demandNoticeDto.getAddress(),
                     demandNoticeDto.getYearOfBilling(),
-                    demandNoticeDto.getCutomerReferenceNumber(),
+                    demandNoticeDto.getCustomerReferenceNumber(),
                     demandNoticeDto.getBillIssueDate(),
                     demandNoticeDto.getBillNumber());
             LOGGER.info("======================================================================");

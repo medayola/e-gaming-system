@@ -199,12 +199,13 @@ public class DocumentGeneratorServiceImpl implements DocumentGeneratorService {
             LOGGER.info("logo {}",logo);
             String str = bill_template;
 
-            str = str.replace("${business_name}", cbd.getBusinessName())
-                    .replace("${address}",  cbd.getAddress() != null?cbd.getAddress():"")
+            str = str.replace("${business_name}", cbd.getBusinessName().replaceAll("\"",""))
+                    .replace("${address}",  cbd.getAddress() != null?cbd.getAddress().replaceAll("\"",""):"")
                     .replace("${year_of_billing}", cbd.getYearOfBilling())
-                    .replace("${tin}", cbd.getCutomerReferenceNumber())
+                    .replace("${tin}", cbd.getCustomerReferenceNumber())
                     .replace("${bill_issue_date}", cbd.getBillIssueDate())
                     .replace("${bill_number}", cbd.getBillNumber())
+                    .replace("${item_code}", cbd.getCode().replaceAll("\"",""))
                     .replace("${logo}", logo);
 
             // Create the Line Item
@@ -216,13 +217,15 @@ public class DocumentGeneratorServiceImpl implements DocumentGeneratorService {
             int rowNo = 1;
 
             for (Map.Entry<String, Object> bli : billLineItems.entrySet()) {
-                lineItems += "<tr class=\"item-row\">" +
-                        "<td class=\"item-name\"><div class=\"delete-wpr\"><div>"
-                        + (rowNo++)+ ".</div><a class=\"delete\" href=\"javascript:;\" title=\"Remove row\"></a></div></td>"
-                        + "<td class=\"description\" colspan=\"2\"><div>" + bli.getKey() + "</div></td>"
-                        + "<td><span class=\"price\" colspan=\"2\" style='float: right'>" +
-                        AppConstant.decimalFormat.format(Double.parseDouble(""+bli.getValue())) + "</span></td>"
-                        + "</tr>";
+                if(Double.parseDouble(""+bli.getValue()) <= 0) {
+                    lineItems += "<tr class=\"item-row\">" +
+                            "<td class=\"item-name\"><div class=\"delete-wpr\"><div>"
+                            + (rowNo++) + ".</div><a class=\"delete\" href=\"javascript:;\" title=\"Remove row\"></a></div></td>"
+                            + "<td class=\"description\" colspan=\"2\"><div>" + bli.getKey() + "</div></td>"
+                            + "<td><span class=\"price\" colspan=\"2\" style='float: right'>" +
+                            AppConstant.decimalFormat.format(Double.parseDouble("" + bli.getValue())) + "</span></td>"
+                            + "</tr>";
+                }
 
                 subTotalAmount += Double.parseDouble(""+bli.getValue());
             }
