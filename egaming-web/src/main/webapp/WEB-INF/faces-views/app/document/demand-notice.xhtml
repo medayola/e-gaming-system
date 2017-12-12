@@ -92,7 +92,7 @@
                                     #{demandNoticeMB.computeAmountPayable(fileOperationManagerMB.formDataList)}
                                     <div style="margin: 1% 0; padding-top: 1%; border-top: solid thin #CECECE; overflow: hidden; width: 100%">
                                         <div  class="pull-right">
-                                            <p:commandLink ajax="false"
+                                            <p:commandLink ajax="false" styleClass="btn btn-primary"
                                                            actionListener="#{fileOperationManagerMB.downloadPdf(demandNoticeMB.generatedFileName)}"
                                                            onclick="PrimeFaces.monitorDownload(start, stop);"
                                                            style="margin-bottom:10px; height: 50px; background: #FE9933; color: #FFFFFF; width: 150px">

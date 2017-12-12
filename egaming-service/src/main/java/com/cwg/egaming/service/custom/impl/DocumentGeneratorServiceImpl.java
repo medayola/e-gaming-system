@@ -48,14 +48,14 @@ public class DocumentGeneratorServiceImpl implements DocumentGeneratorService {
     @Autowired private DocumentService documentService;
     @Autowired private TemplateOperationService templateOperationService;
 
-    /*@Value("${report.output.path}")
-    private String backgroundImage;*/
+    @Value("${profile.image.path}")
+    private String imagePath;
 
     @Value("${file.upload.path}")
     private String certificateOutputPath;
 
-    /*@Value("${default.certificate.template}")
-    private String defaultCertificateTemplate;*/
+    @Value("${demand.notice.logo.filename}")
+    private String companyLogo;
 
     @Override
     public String generatePdf(String filePath, DocumentDto documentDto, boolean sendCertificate)
@@ -163,12 +163,19 @@ public class DocumentGeneratorServiceImpl implements DocumentGeneratorService {
         String fileName = new StringBuffer(AppConstant.dateFormatNoDate2.format(ZonedDateTime.now()))
                 .append("_bill.pdf").toString();
 
-        Document document = new Document();
-        PdfCopy copy = new PdfCopy(document, new FileOutputStream(new StringBuilder(filePath)
+        String logo = new StringBuilder(filePath)
+                .append(imagePath.substring(1))
+                .append(File.separator)
+                .append(companyLogo)
+                .toString();
+
+        String baseFilePath = new StringBuilder(filePath)
                 .append(certificateOutputPath.substring(1))
                 .append(File.separator)
-                .append(fileName)
-                .toString()));
+                .toString();
+
+        Document document = new Document();
+        PdfCopy copy = new PdfCopy(document, new FileOutputStream(baseFilePath + fileName));
 
         document.open();
         document.add(new Chunk(""));
@@ -176,10 +183,7 @@ public class DocumentGeneratorServiceImpl implements DocumentGeneratorService {
         PdfReader reader;
 
         Optional<String> billTemplateOptional
-                = templateOperationService.getDefaultTemplate(new StringBuilder(filePath)
-                .append(certificateOutputPath.substring(1))
-                .append(File.separator)
-                .toString());
+                = templateOperationService.getDefaultTemplate(baseFilePath);
 
         if(!billTemplateOptional.isPresent()) {
             LOGGER.error("*** A problem occurred while retrieving the template file ***");
@@ -192,6 +196,7 @@ public class DocumentGeneratorServiceImpl implements DocumentGeneratorService {
         for (DemandNoticeDto cbd : demandNoticeDtoList) {
 
             LOGGER.info("cbd {}",cbd);
+            LOGGER.info("logo {}",logo);
             String str = bill_template;
 
             str = str.replace("${business_name}", cbd.getBusinessName())
@@ -199,7 +204,8 @@ public class DocumentGeneratorServiceImpl implements DocumentGeneratorService {
                     .replace("${year_of_billing}", cbd.getYearOfBilling())
                     .replace("${tin}", cbd.getCutomerReferenceNumber())
                     .replace("${bill_issue_date}", cbd.getBillIssueDate())
-                    .replace("${bill_number}", cbd.getBillNumber());
+                    .replace("${bill_number}", cbd.getBillNumber())
+                    .replace("${logo}", logo);
 
             // Create the Line Item
             Map<String, Object> billLineItems = cbd.getLineItems();

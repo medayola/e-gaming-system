@@ -25,7 +25,7 @@ logging:
 # report settings
 report.output.path: /
 receipt.template.file: receipt_template.html
-demand.notice.logo.filename: nsukka-white-logo2.png
+demand.notice.logo.filename: logo.png
 
 # images and logos
 profile.image.path: /resources/images
@@ -65,7 +65,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: staging
+    active: development
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
