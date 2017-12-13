@@ -326,6 +326,17 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                 Optional.of(paymentOptionService.entity2DTO(foundPaymentO));
     }
 
+    @Override
+    public Optional<PaymentOptionDto> retrieveOnePaymentOptionByName(String paymentOptionName) {
+        if (!Optional.ofNullable(paymentOptionName).isPresent()) return Optional.empty();
+
+        LOGGER.info("*** Retrieving PaymentOption by Name {}***", paymentOptionName);
+        Optional<List<PaymentOption>> foundPaymentOption = paymentOptionService.getRepository().findByName(paymentOptionName);
+        LOGGER.info("*** Finished Payment Option retrieval by name ***");
+
+        return (foundPaymentOption.isPresent() && !foundPaymentOption.get().isEmpty()) ?
+                Optional.of(paymentOptionService.entity2DTO(foundPaymentOption.get().get(0))) : Optional.empty();
+    }
 
     @Override
     public Optional<List<PaymentOptionDto>> retrieveAllPaymentOption() {
@@ -559,8 +570,6 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
             // Build the AbstractPayLoad
             AbstractPayloadDto abstractPayloadDto = AbstractPayloadDto.builder()
                     .transactionId(trans_id)
-                   // .productId(customerProductDetailsDto.getProductDetails().getProductCode()) //6204
-                   // .paymentProcessorType(paymentMethod.getName())
                     .payerEmail(customerProductDetailsDto.getCustomerDetails().getCustomerEmail()) // Will get this from the consumer details
                     .payerName(customerProductDetailsDto.getCustomerDetails().getCustomerName()) // Will get this from the consumer details
                     .payerPhone(customerProductDetailsDto.getCustomerDetails().getCustomerPhone()) // Will get this from the consumer details
@@ -590,16 +599,18 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
 
            PaymentInvoice paymentInvoice1= paymentInvoiceService.saveNew(paymentInvoice, currentAppUserDto);
 
-            LOGGER.info("payload generated {} ", abstractPayloadDto);
+            LOGGER.info("\n***payload generated {} \n", abstractPayloadDto);
             // Build the complete payload here
 
             if(paymentInvoice1 !=null){
                 ResponseStatusDto responseStatusDto = paydirectPaymentProcessorStrategy
                         .getTransactionStatus(abstractPayloadDto);
 
-                LOGGER.info(" response status dto {} ", responseStatusDto.getPayDirectResponseDto());
+                LOGGER.info("\n*** Response status dto {} ***\n\n", responseStatusDto.getPayDirectResponseDto());
 
-                if(responseStatusDto != null){
+                if(responseStatusDto != null &&
+                        Boolean.parseBoolean(responseStatusDto.getPayDirectResponseDto().getRequestSuccessful())){
+
                     paymentInvoice1.setSwitchResponse(gson.toJson(responseStatusDto.getPayDirectResponseDto()));
 
                     return (paymentInvoiceService.saveUpdate(paymentInvoice1, currentAppUserDto) != null) ?

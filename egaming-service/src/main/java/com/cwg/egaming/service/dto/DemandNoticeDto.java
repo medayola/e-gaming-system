@@ -1,10 +1,12 @@
 package com.cwg.egaming.service.dto;
 
+import com.cwg.egaming.domain.dto.PolicyTypeDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Map;
 
 /**
@@ -28,6 +30,8 @@ public class DemandNoticeDto implements Serializable {
     private String billIssueDate;
     private String billNumber;
     private String code;
+    private PolicyTypeDto policyTypeDto;
+    private BigDecimal totalAmount;
     private Map<String,Object> lineItems;
 
     public DemandNoticeDto() { }
@@ -45,6 +49,8 @@ public class DemandNoticeDto implements Serializable {
                 ", billIssueDate='" + billIssueDate + '\'' +
                 ", billNumber='" + billNumber + '\'' +
                 ", code='" + code + '\'' +
+                ", policyTypeDto=" + policyTypeDto +
+                ", totalAmount=" + totalAmount +
                 ", lineItems=" + lineItems +
                 '}';
     }

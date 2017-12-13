@@ -2,9 +2,7 @@ package com.cwg.egaming.web.controller;
 
 
 import com.cwg.egaming.domain.dto.*;
-import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.custom.DocumentOperationService;
-import com.cwg.egaming.service.custom.PaydirectService;
 import com.cwg.egaming.service.custom.PaymentOperationService;
 import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.service.dto.CustomApplicationDto;
@@ -25,7 +23,6 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.time.ZonedDateTime;
 import java.util.*;
 

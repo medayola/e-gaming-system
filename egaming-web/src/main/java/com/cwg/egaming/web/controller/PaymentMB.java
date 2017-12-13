@@ -314,9 +314,5 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
 
     }
 
-    public void initPaymentReceipt() {
-
-    }
-
 
 }
