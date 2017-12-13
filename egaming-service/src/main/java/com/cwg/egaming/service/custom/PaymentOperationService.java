@@ -78,6 +78,8 @@ public interface PaymentOperationService {
 
     Optional<PaymentOptionDto> retrieveOnePaymentOption(String paymentOptionId);
 
+    Optional<PaymentOptionDto> retrieveOnePaymentOptionByName(String paymentOptionName);
+
     Optional<List<PaymentOptionDto>> retrieveAllPaymentOption();
 
     Optional<PaymentOptionDto> deletePaymentOption(Optional<PaymentOptionDto> paymentOptionDto)

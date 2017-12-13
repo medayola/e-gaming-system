@@ -8,6 +8,7 @@ import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
+import com.cwg.egaming.service.exception.BillGenerationException;
 import com.cwg.egaming.service.exception.InvalidCartContentException;
 import com.cwg.egaming.service.gen.FeeCalculatorService;
 import com.cwg.egaming.web.util.BaseBackingBean;
@@ -49,9 +50,8 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
 
     @Autowired private PolicyOperationService policyTypeService;
     @Autowired private DocumentOperationService documentOperationService;
-    @Autowired private DocumentGeneratorService documentGeneratorService;
     @Autowired private ReviewerOperationService reviewerOperationService;
-    @Autowired private FeeCalculatorOperationService feeCalculatorOperationService;
+    @Autowired private DemandNoticeOperationService demandNoticeOperationService;
     @Autowired private TemplateOperationService templateOperationService;
     @Autowired private PaymentOperationService paymentOperationService;
     @Autowired private UtilOperationService utilOperationService;
@@ -181,28 +181,6 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
         LOGGER.info("*** Finished Retrieving Application with status {} ", formFound);
     }
 
-    public void saveReview(int actionType, String actionName) {
-        LOGGER.info("ActionType (1 - Approved, 2 - Decline) {}\n{} ", actionType, userComment);
-
-        fullFilePath = (fullFilePath != null) ? (getWebAppFilePath(fileUploadTempPath)
-                + File.separator + getCurrentAppUserDto().getCurrentUserId()) : fullFilePath;
-
-        LOGGER.info("Application Form Details {} and user comments {}",
-                this.customApplicationDto.getApplicationFormDto(), userComment);
-        Optional<ApplicationFormDto> applicationFormDto = null;
-        try {
-            applicationFormDto = reviewerOperationService.saveApplicationFormReview(
-                    this.customApplicationDto.getApplicationFormDto(), actionType, userComment, fullFilePath, getCurrentAppUserDto());
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        if (applicationFormDto.isPresent()) {
-            addInfoMessage("Your Review has been successfully submitted");
-            redirect(ENTITY_URL + "/list?rt=" + actionName);
-        }
-    }
-
 
     /********************************************
      *  Page Action Implementations
@@ -295,7 +273,7 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
         }
     }
 
-    public BigDecimal computeAmountPayable(List<FormDataDto> formData) {
+    public void computeAmountPayable(List<FormDataDto> formData) {
         amount = new BigDecimal(0);
         /*formData.forEach(formDataDto -> {
             amount = amount.add(paymentOperationService.calculatePremium(
@@ -305,59 +283,21 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
 
         });*/
 
-        Optional<List<FeeCalculatorDto>> calculatorDtos
-                = feeCalculatorOperationService.retrieveFeeCalculatorByDocumentType(this.policyTypeDto.getId());
-        List<DemandNoticeDto> demandNoticeDtoList = new ArrayList<>();
 
-        if(calculatorDtos.isPresent() && !calculatorDtos.get().isEmpty()) {
+        Optional<List<DemandNoticeDto>> demandNoticeDtoList
+                = demandNoticeOperationService.buildDemandNotice(Optional.of(formData),
+                                                                 Optional.of(this.policyTypeDto));
 
-            formData.forEach(formDataDto -> {
-                Map<String,Object> lineItems = new HashMap<>();
-
-                DemandNoticeDto demandNoticeDto = DemandNoticeDto.builder()
-                        .billIssueDate(AppConstant.dateFormatNoDate2.format(ZonedDateTime.now()))
-                        .billNumber(utilOperationService.getTranRef())
-                        .customerReferenceNumber(utilOperationService.getTranRef())
-                        .yearOfBilling(AppConstant.dateFormatYearOnly.format(ZonedDateTime.now()))
-                        .build();
-
-                List<FormGroup> formGroupList
-                        = utilOperationService.generateFormGroupObjectFromJson(formDataDto.getFormDataEntry());
-                formGroupList.forEach(formGroup -> {
-
-                    formGroup.getFormControls().forEach(fc -> {
-                        calculatorDtos.get().forEach(feeCalculatorDto -> {
-                            if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[0]))
-                                demandNoticeDto.setBusinessName(""+fc.getValue());
-                            else if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[1]))
-                                demandNoticeDto.setAddress(""+fc.getValue());
-                            else if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[2]))
-                                demandNoticeDto.setPhone(""+fc.getValue());
-                            else if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[3]))
-                                demandNoticeDto.setMobile(""+fc.getValue());
-                            else if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[4]))
-                                demandNoticeDto.setEmail(""+fc.getValue());
-                            else if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[6]))
-                                demandNoticeDto.setCode(""+fc.getValue());
-                            else if(fc.getLabel().equalsIgnoreCase(feeCalculatorDto.getFormFieldLabel()))
-                                lineItems.put(feeCalculatorDto.getFormFieldLabel()
-                                        ,(fc.getValue() != null)?
-                                                fc.getValue().toString().replaceAll("\"",""):0);
-                        });
-                    });
-                    demandNoticeDto.setLineItems(lineItems);
-                });
-
-                demandNoticeDtoList.add(demandNoticeDto );
-
-            });
-
+        if(!demandNoticeDtoList.isPresent()) {
+            addErrorMessage("Bad Record(s) were uploaded");
+            return;
         }
 
-        demandNoticeDtoList.forEach(demandNoticeDto -> {
-            LOGGER.info("\nTaxpayer: {}\nAddress: {}\nYear of Billing: {}\nCustomer Reference: {}" +
+        demandNoticeDtoList.get().forEach(demandNoticeDto -> {
+            LOGGER.info("\nTaxpayer: {}\nAddress: {}\nEmail: {}\nYear of Billing: {}\nCustomer Reference: {}" +
                     "\nIssue Date: {}\nBill Number: {}", demandNoticeDto.getBusinessName(),
                     demandNoticeDto.getAddress(),
+                    demandNoticeDto.getEmail(),
                     demandNoticeDto.getYearOfBilling(),
                     demandNoticeDto.getCustomerReferenceNumber(),
                     demandNoticeDto.getBillIssueDate(),
@@ -370,19 +310,25 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
         });
 
         try {
-            generatedFileName = documentGeneratorService.generateBill(getWebAppFilePath("/"), demandNoticeDtoList);
+            Optional<String> fileName = demandNoticeOperationService.generateDemandNotice(Optional.of(getWebAppFilePath("/")),
+                    demandNoticeDtoList, getCurrentAppUserDto());
+
+            if( !fileName.isPresent()) {
+                addErrorMessage("Sorry your Bill could not be generated due to server unavailable");
+                return;
+            }
+
+            generatedFileName = fileName.get();
+//                    documentGeneratorService.generateBill(getWebAppFilePath("/"), demandNoticeDtoList.get());
         } catch (IOException e) {
             e.printStackTrace();
         } catch (DocumentException e) {
             e.printStackTrace();
+        } catch (BillGenerationException e) {
+            addErrorMessage(e.getMessage());
+            e.printStackTrace();
         }
-        LOGGER.info("Total Amount {}", amount);
-        return amount;
-    }
 
-    public void onApplicationFormDtoSelected(ApplicationFormDto applicationFormDto) {
-        this.selectedApplicationFormDto = applicationFormDto;
-        redirectToPage(reviewType);
     }
 
     private void buildFormComponent(ApplicationFormDto applicationFormDto) {
