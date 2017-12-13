@@ -225,7 +225,7 @@
                             </div>
                         </p:panel>
 
-                        <!--Form Attachements Section -->
+                        <!--Form Attachments Section -->
                         <p:panel id="policyAttachmentId" header="Attachment" style="overflow: hidden"
                                  rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
                             <div class="card card-w-title half_box">
@@ -233,6 +233,7 @@
                                 <p:panelGrid id="roleAttach1" columns="1" styleClass="form-group ui-panelgrid-blank"
                                              rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
                                              layout="grid">
+
                                     <p:outputLabel value="Attachment Name:" for="acSimple11" style="font-weight: bold"/>
                                     <p:inputText id="acSimple11" value="#{policyTypeMB.attachmentDto.name}"
                                                  placeholder="i.e. Attachment Name"
@@ -286,19 +287,20 @@
                                                      value="Add Attachment"
                                                      icon="fa fa-plus"
                                                      disabled="#{not (p:ifAllGranted('ROLE_CREATE_ATTACHMENT'))}"
-                                                     update="@form:attachPanelist"
-                                                     process="@form:attachPanelist"
+                                                     update="@form:policyAttachmentId @form:attachPanelist"
+                                                     process="@form:policyAttachmentId @form:attachPanelist"
                                                      rendered="#{policyTypeMB.newAndEditBtn}"
-                                                     style="margin-bottom:10px;"/>
+                                                     style="margin-bottom:10px;" />
 
                                     <p:commandButton id="updateBtnId1"
                                                      actionListener="#{policyTypeMB.saveUpdatedAttachment}"
                                                      value="Save Update"
                                                      icon="fa fa-pencil"
                                                      disabled="#{not (p:ifAllGranted('ROLE_MODIFY_ATTACHMENT'))}"
-                                                     update="@form:attachPanelist"
+                                                     update="@form:policyAttachmentId @form:attachPanelist"
+                                                     process="@form:policyAttachmentId @form:attachPanelist"
                                                      rendered="#{not policyTypeMB.newAndEditBtn}"
-                                                     style="margin-bottom:10px;"/>
+                                                     style="margin-bottom:10px;" />
                                 </div>
                             </div>
 

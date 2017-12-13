@@ -217,7 +217,6 @@ public class DocumentGeneratorServiceImpl implements DocumentGeneratorService {
             int rowNo = 1;
 
             for (Map.Entry<String, Object> bli : billLineItems.entrySet()) {
-                LOGGER.info("Double Amount: {}", Double.parseDouble(""+bli.getValue()));
                 if(Double.parseDouble(""+bli.getValue()) > 0.0) {
                     lineItems += "<tr class=\"item-row\">" +
                             "<td class=\"item-name\"><div class=\"delete-wpr\"><div>"
