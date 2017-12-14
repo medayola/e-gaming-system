@@ -274,15 +274,6 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
     }
 
     public void computeAmountPayable(List<FormDataDto> formData) {
-        amount = new BigDecimal(0);
-        /*formData.forEach(formDataDto -> {
-            amount = amount.add(paymentOperationService.calculatePremium(
-                    utilOperationService.generateFormGroupObjectFromJson(formDataDto.getFormDataEntry()),
-                    this.policyTypeDto.getId()
-            ));
-
-        });*/
-
 
         Optional<List<DemandNoticeDto>> demandNoticeDtoList
                 = demandNoticeOperationService.buildDemandNotice(Optional.of(formData),
@@ -310,21 +301,27 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
         });
 
         try {
-            Optional<String> fileName = demandNoticeOperationService.generateDemandNotice(Optional.of(getWebAppFilePath("/")),
+            Optional<String> fileName
+                    = demandNoticeOperationService.generateDemandNotice(Optional.of(getWebAppFilePath("/")),
                     demandNoticeDtoList, getCurrentAppUserDto());
 
-            if( !fileName.isPresent()) {
+            if(!fileName.isPresent()) {
                 addErrorMessage("Sorry your Bill could not be generated due to server unavailable");
                 return;
             }
 
             generatedFileName = fileName.get();
-//                    documentGeneratorService.generateBill(getWebAppFilePath("/"), demandNoticeDtoList.get());
+
         } catch (IOException e) {
+            addErrorMessage("The upload was not successful. Please contact your administrator");
             e.printStackTrace();
         } catch (DocumentException e) {
+            addErrorMessage(e.getMessage());
             e.printStackTrace();
         } catch (BillGenerationException e) {
+            addErrorMessage(e.getMessage());
+            e.printStackTrace();
+        }catch (InvalidCartContentException e) {
             addErrorMessage(e.getMessage());
             e.printStackTrace();
         }
@@ -387,12 +384,6 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
         }
     }
 
-    public void makeOfflinePayment() {
-        addWarnMessage("The Bank Service is Currently Unavailable at this time!");
-        formFound = false;
-    }
-
-
     public void filterList() {
 
         if(searchEntry == null || searchEntry.isEmpty()) {
@@ -403,4 +394,5 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
         Optional<List<PolicyTypeDto>> aPolicyTypeDto = policyTypeService.searchForPolicyType(searchEntry);
         this.policyTypeDtoList = aPolicyTypeDto.get();
     }
+
 }

@@ -85,6 +85,7 @@ public class UserOperationServiceImpl implements UserOperationService {
                 AppUser appUser = buildNewAppUser(customUserDto.getAppUser());
                 AppUserDetail appUserDetail = buildNewAppUserDetail(customUserDto.getAppUserDetail());
                 AppUserType appUserType = appUserTypeService.dto2Entity(customUserDto.getSelectedAppUserType());
+
                 List<AppGroup> appGroupList = (customUserDto.getSelectedAppGroupList() != null)?
                         (List<AppGroup>) appGroupService.dtos2Entities(customUserDto.getSelectedAppGroupList())
                         :new ArrayList<>();
@@ -115,10 +116,10 @@ public class UserOperationServiceImpl implements UserOperationService {
                         token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);*/
 
                 //send sms Notification
-                sendUserAccountSMSNotification(
+                /*sendUserAccountSMSNotification(
                     AppConstant.UserAccountManagementNotificationType.FIRST_TIME_LOGIN.getUserAccountType(),
                     appUserDetail.getFirstName(), entity.get(),
-                    token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);
+                    token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);*/
 
                 //Passing Parameters for Notification
                 return Optional.of(CustomUserDto.builder().appUser(appUserService.entity2DTO(entity.get())).build());
@@ -191,9 +192,13 @@ public class UserOperationServiceImpl implements UserOperationService {
         String searchValue = (customUserDto.getAppUser().getEmail() != null
                 && !customUserDto.getAppUser().getEmail().isEmpty())?customUserDto.getAppUser().getEmail():
                 customUserDto.getAppUserDetail().getPhoneNumber();
-        // Check for the user existence
+
+        if(customUserDto.getAppUser().getEmail() == null) customUserDto.getAppUser().setEmail(searchValue);
+
+        // Check for the user existence by Email or Phone Number
         Optional<AppUser> appUser = utilOperationService.verifyEntityExistence(
                 searchValue, AppConstant.EntityType.USER_EMAIL_OR_PHONE);
+
         if(appUser.isPresent()) return appUser;
 
         Optional<CustomUserDto> customUserDto1;

@@ -1,5 +1,6 @@
 package com.cwg.egaming.service.dto;
 
+import com.cwg.egaming.domain.dto.FormDataDto;
 import com.cwg.egaming.domain.dto.PolicyTypeDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -31,6 +32,7 @@ public class DemandNoticeDto implements Serializable {
     private String billNumber;
     private String code;
     private PolicyTypeDto policyTypeDto;
+    private FormDataDto formDataDto;
     private BigDecimal totalAmount;
     private Map<String,Object> lineItems;
 

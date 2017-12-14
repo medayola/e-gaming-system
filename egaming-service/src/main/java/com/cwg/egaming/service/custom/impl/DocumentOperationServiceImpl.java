@@ -821,8 +821,6 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                     :Optional.empty();
         }
 
-
-
         @Override
         public Optional<ApplicationFormDto> saveApplicationForm(Optional<CartDto> cartDto,
                                                                 CurrentAppUserDto currentAppUserDto)
@@ -1019,7 +1017,8 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
     public Optional<ApplicationFormDto> saveApplicationForm(Optional<ApplicationFormDto> applicationFormDto,
                                                             List<FormDataDto> formData,
                                                             CurrentAppUserDto currentAppUserDto) throws InvalidCartContentException {
-        if(!applicationFormDto.isPresent() || !Optional.ofNullable(formData).isPresent()
+
+            if(!applicationFormDto.isPresent() || !Optional.ofNullable(formData).isPresent()
                 || Optional.ofNullable(formData).get().isEmpty())
             throw new InvalidCartContentException("No Content");
 
@@ -1029,6 +1028,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
 
         Optional<AgentRegStatus> agentRegStatus = agentRegStatusService.getRepository()
                 .findAgentRegStatusByStatusCodeEquals(AppConstant.RegistrationStatus.PENDING);
+
         String applicationStatus = agentRegStatus.get().getId();
         LOGGER.info("*** PENDING APPLICATION STATUS {}", applicationStatus);
 
@@ -1073,6 +1073,84 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
         }
 
         return Optional.empty();
+    }
+
+    @Override
+    public Optional<ApplicationFormDto> saveApplicationForm(List<DemandNoticeDto> demandNoticeDtoList,
+                                                            CurrentAppUserDto currentAppUserDto)
+            throws InvalidCartContentException {
+
+        if(demandNoticeDtoList == null || demandNoticeDtoList.isEmpty())
+            throw new InvalidCartContentException("No details to process");
+
+        // 1. Retrieve the Form Element Definition for the submitted demand notice
+        Optional<FormElementDefinition> elementDefinition = formElementDefinitionService.getRepository()
+                .findByPolicyType_Id(demandNoticeDtoList.get(0).getPolicyTypeDto().getId());
+
+        // 2. Create an application list object to deal with batch submission
+        List<ApplicationForm> applicationFormList = new ArrayList<>();
+
+        Optional<AgentRegStatus> agentRegStatus = agentRegStatusService.getRepository()
+                .findAgentRegStatusByStatusCodeEquals(AppConstant.RegistrationStatus.PENDING);
+
+        String applicationStatus = agentRegStatus.get().getId();
+        LOGGER.info("*** PENDING APPLICATION STATUS {}", applicationStatus);
+
+        demandNoticeDtoList.forEach(demandNoticeDto -> {
+
+            // 3. Do a check for existing user
+            Optional<AppUser> appUser = Optional.empty();
+            try {  appUser = userOperationService.createQuickUser(CustomUserDto.builder()
+                    .appUser(AppUserDto.builder()
+                            .email(checkForNotAvailable(demandNoticeDto.getEmail()))
+                            .build())
+                    .appUserDetail(AppUserDetailDto.builder()
+                            .phoneNumber(checkForNotAvailable(demandNoticeDto.getPhone()))
+                            .build())
+                    .build(), currentAppUserDto);
+            }
+            catch (ModelAlreadyExistException e) {
+                LOGGER.error("ModelAlreadyExistException: {}", e.getLocalizedMessage());
+            }
+
+            // Check for user creation here. TODO:
+            // 4. Build and Save the Corresponding Form Data
+            FormData formData1 = saveFormData(FormData.builder()
+                    .formDataEntry(demandNoticeDto.getFormDataDto().getFormDataEntry())
+                    .formElementDefinition(elementDefinition.get())
+                    .formReferenceNumber(demandNoticeDto.getBillNumber())
+                    .build(), currentAppUserDto);
+
+            // Collect the Application Form and link to Form Data
+            applicationFormList.add(ApplicationForm.builder()
+                    .documentTypeName(demandNoticeDto.getPolicyTypeDto().getName())
+                    .amount(demandNoticeDto.getTotalAmount())
+                    .applicationStatusId(applicationStatus)
+                    .documentHolder(getDocumentHolder(appUser, currentAppUserDto))
+                    .formData(formData1)
+                    .policyType(policyTypeService.findByID(demandNoticeDto.getPolicyTypeDto().getId()))
+                    .referenceCode(demandNoticeDto.getBillNumber())
+                    .build());
+        });
+
+        // 4. Save the application form
+        try {
+            List<ApplicationForm> savedApplicationList
+                    = applicationFormService.saveNew(applicationFormList, currentAppUserDto);
+
+            if(Optional.ofNullable(savedApplicationList).isPresent() && !savedApplicationList.isEmpty())
+                return Optional.of(applicationFormService.entity2DTO(savedApplicationList.get(0)));
+
+        } catch (Exception e) {
+            LOGGER.error("*** Saving the application form from Demand Notice along with: {}", e.getLocalizedMessage());
+            throw new InvalidCartContentException("Could not Save all  Details");
+        }
+
+        return Optional.empty();
+    }
+
+    private String checkForNotAvailable(String email_phone) {
+            return (email_phone != null && !email_phone.matches("NA|N/A|na|n/a" ))?email_phone:null;
     }
 
     @Override

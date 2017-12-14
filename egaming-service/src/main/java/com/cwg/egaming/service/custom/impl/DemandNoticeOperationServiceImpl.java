@@ -1,9 +1,6 @@
 package com.cwg.egaming.service.custom.impl;
 
-import com.cwg.egaming.domain.dto.FeeCalculatorDto;
-import com.cwg.egaming.domain.dto.FormDataDto;
-import com.cwg.egaming.domain.dto.PaymentOptionDto;
-import com.cwg.egaming.domain.dto.PolicyTypeDto;
+import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.*;
@@ -15,6 +12,7 @@ import com.itextpdf.text.DocumentException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -37,28 +35,38 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
     private UtilOperationService utilOperationService;
     private PaymentOperationService paymentOperationService;
     private DocumentGeneratorService documentGeneratorService;
+    private DocumentOperationService documentOperationService;
 
     @Autowired
     public DemandNoticeOperationServiceImpl(FeeCalculatorOperationService feeCalculatorOperationService,
                                             UtilOperationService utilOperationService,
                                             PaymentOperationService paymentOperationService,
-                                            DocumentGeneratorService documentGeneratorService) {
+                                            DocumentGeneratorService documentGeneratorService,
+                                            DocumentOperationService documentOperationService) {
 
         this.feeCalculatorOperationService = feeCalculatorOperationService;
         this.utilOperationService = utilOperationService;
         this.paymentOperationService = paymentOperationService;
         this.documentGeneratorService = documentGeneratorService;
+        this.documentOperationService = documentOperationService;
     }
 
     @Override
     public Optional<String> generateDemandNotice(Optional<String> filePath,
                                                  Optional<List<DemandNoticeDto>> demandNoticeDto,
                                                  CurrentAppUserDto currentAppUserDto)
-            throws BillGenerationException, IOException, DocumentException {
+            throws BillGenerationException, IOException, DocumentException, InvalidCartContentException {
 
+        if(!filePath.isPresent() || !demandNoticeDto.isPresent()) return Optional.empty();
+
+        // Step 1. Generate the Payment Reference(s) and update the demand notice
         Optional<List<DemandNoticeDto>> demandNoticeDtoList
                 = generatePaymentReferences(demandNoticeDto.get(), currentAppUserDto);
 
+        // Step 2. Create user profile and application
+        createApplicationFormDetails(demandNoticeDtoList, currentAppUserDto);
+
+        // Step 3. Generate the downloadable Bill and return the Bill file name (PDF)
         return Optional.of(documentGeneratorService.generateBill(filePath.get(), demandNoticeDtoList.get()));
     }
 
@@ -84,6 +92,7 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
                         .customerReferenceNumber(utilOperationService.getTranRef())
                         .yearOfBilling(AppConstant.dateFormatYearOnly.format(ZonedDateTime.now()))
                         .policyTypeDto(documentTypeDto.get())
+                        .formDataDto(formDataDto)
                         .totalAmount(new BigDecimal(0))
                         .build();
 
@@ -93,7 +102,6 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
 
                     formGroup.getFormControls().forEach(fc -> {
                         calculatorDtos.get().forEach(feeCalculatorDto -> {
-                            LOGGER.info("Current Label: {}", fc.getLabel());
                             if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[0]))
                                 demandNoticeDto.setBusinessName(checkAndRemoveQuote(fc.getValue()));
                             else if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[1]))
@@ -171,6 +179,13 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
         });
 
         return Optional.of(demandNoticeDtoList);
+    }
+
+    @Async
+    void createApplicationFormDetails(Optional<List<DemandNoticeDto>> demandNoticeDtoList,
+                                              CurrentAppUserDto currentAppUserDto) throws InvalidCartContentException {
+       documentOperationService.saveApplicationForm(
+                demandNoticeDtoList.get(), currentAppUserDto);
     }
 
     private CustomerProductDetailsDto buildCustomerProductDetails(DemandNoticeDto demandNoticeDto) {
