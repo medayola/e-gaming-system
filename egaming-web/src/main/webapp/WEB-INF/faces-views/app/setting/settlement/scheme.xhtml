@@ -43,6 +43,7 @@
         <h:form id="settlementSchemeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_SCHEME')}">
             <div class="ui-fluid">
                 <div class="ui-g">
+
                     <!-- LEFT PANE -->
                     <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
                         <div style="width: 100%" class="clearfix">
@@ -60,7 +61,6 @@
                             <p:dataTable id="permID" var="entity"
                                          value="#{settlementSchemeMB.settlementSchemeList}"
                                          selection="#{settlementSchemeMB.selectedSettlementScheme}"
-                                         rendered="#{p:ifAllGranted('ROLE_LIST_SETTLEMENT_SCHEME')}"
                                          reflow="true"
                                          rowKey="#{entity.id}"
                                          paginatorPosition="bottom"
@@ -113,7 +113,7 @@
                         </div>
 
                         <div class="chat">
-                            <p:outputPanel id="payeePanelist" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
+                            <p:outputPanel id="payeePanelist" rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_SCHEME')}">
                                 <p:panel header="Beneficiary Settlement Info for #{settlementSchemeMB.selectedSettlementScheme.name}"
                                          style="margin: 2% 0px"
                                          rendered="#{not settlementSchemeMB.toggle}">
@@ -131,7 +131,7 @@
                                                  reflow="true"
                                                  rowKey="#{entity.id}"
                                                  paginatorPosition="bottom"
-                                                 rendered="#{p:ifAllGranted('ROLE_LIST_ATTACHMENT')}"
+                                                 rendered="#{p:ifAllGranted('ROLE_LIST_SETTLEMENT_SCHEME')}"
                                                  paginator="true" rows="10">
 
                                         <f:facet name="header">
@@ -150,21 +150,25 @@
                                             <h:outputText value="#{entity.settlementAmount}" />
                                         </p:column>
 
+                                        <p:column headerText="Revenue" sortBy="#{entity.settlementAmount}">
+                                            <h:outputText value="#{entity.settlementAmount}" />
+                                        </p:column>
+
                                         <p:column headerText="Status" sortBy="#{entity.beneficiarySettlementSchemeStatusName}">
                                             <h:outputText value="#{entity.beneficiarySettlementSchemeStatusName}"/>
                                         </p:column>
 
                                         <p:column headerText="Action" width="10%">
-                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_ATTACHMENT')}">
+                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_SETTLEMENT_SCHEME')}">
                                                 <span class="fa fa-pencil" style="margin: 0 5%;"></span>
                                                 <p:ajax listener="#{settlementSchemeMB.onEditBeneficiarySettlementSchemeDtoSelected(entity)}" event="click"
                                                         update="@form:newAttachment"/>
                                             </h:commandLink>
-                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_ATTACHMENT')}">
+                                            <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_SETTLEMENT_SCHEME')}">
                                                 <span class="fa fa-trash" style="margin: 0 5%;"></span>
                                                 <p:ajax listener="#{settlementSchemeMB.onDeleteBeneficiarySettlementSchemeDtoSelected(entity)}"
                                                         event="click"
-                                                        update="attachment_id"/>
+                                                        update="payeePanelist attachment_id"/>
                                             </h:commandLink>
                                         </p:column>
                                     </p:dataTable>
@@ -172,9 +176,12 @@
                             </p:outputPanel>
                         </div>
                     </div>
+
+
+
                     <!-- RIGHT PANE -->
                     <div class="ui-g-12 ui-md-4 chat">
-                        <p:outputPanel id="groupPanelId" rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}">
+                        <p:outputPanel id="groupPanelId" rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_SCHEME')}">
                             <p:panel id="newPanel" header="Add/Edit Revenue Scheme"
                                      rendered="#{settlementSchemeMB.toggle and p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_SCHEME')}">
                             <div class="card card-w-title half_box">
@@ -261,7 +268,7 @@
                             <div class="card card-w-title half_box">
 
                                 <p:panelGrid id="roleAttach1" columns="1" styleClass="form-group ui-panelgrid-blank"
-                                             rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+                                             rendered="#{p:ifAllGranted('ROLE_MANAGE_SETTLEMENT_SCHEME')}"
                                              layout="grid">
 
                                     <p:outputLabel value="Scheme Name:" for="acSimple11" style="font-weight: bold"/>
@@ -271,6 +278,16 @@
                                                  readonly="true"
                                                  requiredMessage="Please enter the Scheme Name"
                                                  style="margin-bottom:5px;"/>
+
+
+                                    <p:outputLabel value="Scheme Amount:" for="acSimple14" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple14" value="#{settlementSchemeMB.beneficiarySettlementSchemeDto.settlementAmount}"
+                                                 placeholder="i.e. Scheme Amount"
+                                                 required="true"
+                                                 rendered="true"
+                                                 requiredMessage="Please enter the Scheme Amount"
+                                                 style="margin-bottom:5px;"/>
+
 
                                     <p:outputLabel value="Beneficiary:" for="selBeneficiary" style="font-weight: bold"/>
                                     <p:selectOneMenu id="selBeneficiary"
@@ -314,17 +331,6 @@
                                                requiredMessage="Please enter a valid number between 1.0 and 100.0"
                                                 style="margin-bottom:5px; width: 45%"/>
 
-                                    <p:outputLabel value="Sharing Amount:" for="amountId" style="font-weight: bold" rendered="false"/>
-                                    <p:inputText id="amountId" value="#{settlementSchemeMB.beneficiarySettlementSchemeDto.settlementSchemeName}"
-                                                 placeholder="i.e. Scheme Name"
-                                                 required="true"
-                                                 rendered="false"
-                                                 requiredMessage="Please enter the Scheme Name"
-                                                 style="margin-bottom:5px;"/>
-
-
-
-
                                 </p:panelGrid>
 
                                 <div  class="pull-right">
@@ -332,8 +338,8 @@
                                                      actionListener="#{settlementSchemeMB.saveSettlementConfig}"
                                                      value="Save Beneficiary Settlement"
                                                      icon="fa fa-plus"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_ATTACHMENT'))}"
-                                                     update="@form:payeePanelist @form:groupPanelId"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_CREATE_SETTLEMENT_SCHEME'))}"
+                                                     update="groupPanelId payeePanelist"
                                                      rendered="#{settlementSchemeMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
 
@@ -341,8 +347,8 @@
                                                      actionListener="#{settlementSchemeMB.saveUpdatedSettlementConfig}"
                                                      value="Update Beneficiary Settlement"
                                                      icon="fa fa-pencil"
-                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_ATTACHMENT'))}"
-                                                     update="@form:payeePanelist @form:groupPanelId"
+                                                     disabled="#{not (p:ifAllGranted('ROLE_MODIFY_SETTLEMENT_SCHEME'))}"
+                                                     update="@form:payeePanelist @form:groupPanelId newAttachment"
                                                      rendered="#{not settlementSchemeMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
                                 </div>

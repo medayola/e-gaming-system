@@ -630,6 +630,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         if(switchId == null) return Optional.empty();
 
         Optional<PaymentInvoice> paymentInvoice = paymentInvoiceService.getRepository().findBySwitchTransactionId(switchId);
+
         return (paymentInvoice.isPresent())?
                 Optional.of(paymentInvoiceService.entity2DTO(paymentInvoice.get())):Optional.empty();
     }
@@ -659,12 +660,12 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     public Optional<PaymentInvoiceDto> findOnePaymentInvoiceById(String invoiceId) {
         if(invoiceId == null) return Optional.empty();
 
-      //  PaymentInvoice paymentInvoice = paymentInvoiceService.findByID(invoiceId);
+        PaymentInvoice paymentInvoice = paymentInvoiceService.findByID(invoiceId);
 
-        Optional<PaymentInvoice> paymentInvoice = paymentInvoiceService.getRepository().findBySwitchTransactionId(invoiceId);
+//        Optional<PaymentInvoice> paymentInvoice = paymentInvoiceService.getRepository().findBySwitchTransactionId(invoiceId);
 
-        return (paymentInvoice.isPresent())?
-                Optional.of(paymentInvoiceService.entity2DTO(paymentInvoice.get())):Optional.empty();
+        return (Optional.ofNullable(paymentInvoice).isPresent())?
+                Optional.of(paymentInvoiceService.entity2DTO(paymentInvoice)):Optional.empty();
     }
 
     @Override

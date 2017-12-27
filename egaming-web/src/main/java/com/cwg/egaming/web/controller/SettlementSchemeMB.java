@@ -57,19 +57,19 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
     @Getter@Setter private Map<String, Object> revenueSourceMap;
 
     /************************************************
-    * Programmatic Page Flow Implementation
-    * @param pageType
-    ************************************************/
+     * Programmatic Page Flow Implementation
+     * @param pageType
+     ************************************************/
     public void redirectToPage( final String pageType ){
         switch (pageType){
             case "LIST": redirect(ENTITY_URL + "/list");
-            break;
+                break;
         }
     }
 
     /****************************************************
-    * Page Initialization Activity
-    ***************************************************/
+     * Page Initialization Activity
+     ***************************************************/
     public void initList(){
         if(payeeSharingFormulaOperationService != null) {
             Optional<List<SettlementSchemeDto>> settlementSchemeOptional =
@@ -93,7 +93,7 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
         if (payeeSharingFormulaOperationService != null) {
             Optional<SettlementSchemeDto> settlementSchemeDto =
                     payeeSharingFormulaOperationService.retrieveOneSettlementScheme(
-                    EncDec.INSTANCE.decodeAndDecrypt(settlementSchemeId));
+                            EncDec.INSTANCE.decodeAndDecrypt(settlementSchemeId));
 
             this.settlementScheme = (settlementSchemeDto.isPresent()) ?settlementSchemeDto.get()
                     : SettlementSchemeDto.builder().build();
@@ -120,8 +120,8 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
     }
 
     /********************************************
-    *  Page Action Implementations
-    ********************************************/
+     *  Page Action Implementations
+     ********************************************/
     public void saveNewEntity(){
         if(payeeSharingFormulaOperationService != null && this.settlementScheme != null){
             try {
@@ -167,7 +167,7 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
         if(payeeSharingFormulaOperationService != null && this.beneficiarySettlementSchemeDto != null){
             try {
                 // Save New Attachment Record
-                  LOGGER.info("*** Saving Beneficiary Settlement Scheme for {} ***", selectedSettlementScheme.getName());
+                LOGGER.info("*** Saving Beneficiary Settlement Scheme for {} ***", beneficiarySettlementSchemeDto.getBeneficiaryName());
 
                 Optional<BeneficiarySettlementSchemeDto> entity = payeeSharingFormulaOperationService
                         .createBeneficiarySettlementScheme(Optional.of(beneficiarySettlementSchemeDto),
@@ -175,6 +175,10 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
 
                 if(entity.isPresent()){
                     addInfoMessage("The Beneficiary Settlement Scheme Details was Successfully Added!");
+                    this.selectedSettlementScheme = SettlementSchemeDto.builder()
+                            .id(entity.get().getSettlementSchemeId())
+                            .name(entity.get().getSettlementSchemeName())
+                            .build();
                     // Re-Initialize the BeneficiarySettlementScheme Object
                     initNewAndListBeneficiarySettlementScheme();
                     // Add the new Object to the list
@@ -199,6 +203,10 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
 
                 if(entity.isPresent()){
                     addInfoMessage("The Beneficiary Settlement Scheme Details was Successfully Updated!");
+                    this.selectedSettlementScheme = SettlementSchemeDto.builder()
+                            .id(entity.get().getSettlementSchemeId())
+                            .name(entity.get().getSettlementSchemeName())
+                            .build();
                     // Re-Initialize the Attachment Object
                     initNewAndListBeneficiarySettlementScheme();
                     newAndEditBtn = true;
@@ -211,9 +219,9 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
     }
 
     /*************************************************
-    * Event Handlers
-    * @param settlementScheme
-    **************************************************/
+     * Event Handlers
+     * @param settlementScheme
+     **************************************************/
     public void onEditSettlementSchemeDtoSelected(SettlementSchemeDto settlementScheme) {
         LOGGER.info("*** Editing Settlement Scheme with name {} ***", settlementScheme.getName());
         this.settlementScheme = settlementScheme;
@@ -266,8 +274,8 @@ public class SettlementSchemeMB extends BaseBackingBean implements Serializable 
 
             if(cad.isPresent())  {
                 // Remove the selected Object from the list
-                this.beneficiarySettlementSchemeDtoList.remove(beneficiarySettlementSchemeDto);
-                addInfoMessage("The Beneficiary " + beneficiarySettlementSchemeDto.getBeneficiaryName()
+                this.beneficiarySettlementSchemeDtoList.remove(bSettlementSchemeDto);
+                addInfoMessage("The Beneficiary " + bSettlementSchemeDto.getBeneficiaryName()
                         +" was successfully removed from the scheme!");
             }
             else addErrorMessage("Selected Beneficiary Settlement Scheme COULD NOT be deleted");
