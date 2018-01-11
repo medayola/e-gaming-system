@@ -25,7 +25,7 @@ logging:
 # report settings
 report.output.path: /
 receipt.template.file: receipt_template.html
-demand.notice.logo.filename: logo.png
+demand.notice.logo.filename: logo1.png
 
 # images and logos
 profile.image.path: /resources/images
@@ -65,7 +65,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: development
+    active: olamide
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -134,7 +134,7 @@ interswitch.get.transaction.status.api.url: paydirect
 #interswitch.product.code: 6117
 ---
 spring:
-  profiles: meday
+  profiles: olamide
   datasource:
     url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false
     username: root

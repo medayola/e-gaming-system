@@ -179,7 +179,7 @@ public class UserDataMB extends BaseBackingBean implements Serializable {
                     "\n" +
                     "            <div id=\"header\" style = \"width: 100%;height:30%;\">\n" +
                     "                <div style = \"width: 25%; float:left;\">\n" +
-                    "                    <img src=\"/"+logoPath+"/logo.png\" alt=\"LDCIPimage\" width=\"100\" height=\"70\"/>\n" +
+                    "                    <img src=\"/"+logoPath+"/logo1.png\" alt=\"LDCIPimage\" width=\"100\" height=\"70\"/>\n" +
                     "                </div>\n" +
                     "                <div style =\"width: 50%; float:left\">\n" +
                     "                    <p style = \"text-align: center; font-weight: bold; margin-top:8%;\">LAGOS STATE DIGITALIZED COMPULSORY INSURANCE</p>\n" +
@@ -337,7 +337,7 @@ public class UserDataMB extends BaseBackingBean implements Serializable {
                    "\n" +
                    "    <div id=\"header\" style = \"width: 100%;height:30%;\">\n" +
                    "        <div style = \"width: 25%; float:left;\">\n" +
-                   "            <img src=\""+logoPath+"/logo.png\" alt=\"LDCIPimage\" width=\"100\" height=\"70\"/>\n" +
+                   "            <img src=\""+logoPath+"/logo1.png\" alt=\"LDCIPimage\" width=\"100\" height=\"70\"/>\n" +
                    "        </div>\n" +
                    "        <div style =\"width: 50%; float:left\">\n" +
                    "            <p style = \"text-align: center; font-weight: bold; margin-top:8%;\">LAGOS STATE DIGITALIZED COMPULSORY INSURANCE</p>\n" +
