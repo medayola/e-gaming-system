@@ -27,22 +27,34 @@ public class PayeeSharingFormulaOperationServiceImpl implements PayeeSharingForm
     private  static  final Logger LOGGER = LoggerFactory.getLogger(PayeeSharingFormulaOperationServiceImpl.class);
 
     //Inject Dependent Service(s)
-    @Autowired
     private SettlementStrategyService settlementStrategyService;
-    @Autowired
     private SettlementSchemeService settlementSchemeService;
-    @Autowired
     private BeneficiaryTypeService beneficiaryTypeService;
-    @Autowired
     private BeneficiaryService beneficiaryService;
-    @Autowired
     private BeneficiarySettlementSchemeService beneficiarySchemeService;
-    @Autowired
     private BeneficiarySettlementSchemeStatusService schemeStatusService;
-    @Autowired private BankService bankService;
-    @Autowired private SettlementSchemeRevenueTypeService schemeRevenueTypeService;
+    private BankService bankService;
+    private SettlementSchemeRevenueTypeService schemeRevenueTypeService;
 
+    @Autowired
+    public PayeeSharingFormulaOperationServiceImpl(SettlementStrategyService settlementStrategyService,
+                                                   SettlementSchemeService settlementSchemeService,
+                                                   BeneficiaryTypeService beneficiaryTypeService,
+                                                   BeneficiaryService beneficiaryService,
+                                                   BeneficiarySettlementSchemeService beneficiarySchemeService,
+                                                   BeneficiarySettlementSchemeStatusService schemeStatusService,
+                                                   BankService bankService,
+                                                   SettlementSchemeRevenueTypeService schemeRevenueTypeService) {
 
+        this.settlementStrategyService = settlementStrategyService;
+        this.settlementSchemeService = settlementSchemeService;
+        this.beneficiaryTypeService = beneficiaryTypeService;
+        this.beneficiaryService = beneficiaryService;
+        this.beneficiarySchemeService = beneficiarySchemeService;
+        this.schemeStatusService = schemeStatusService;
+        this.bankService = bankService;
+        this.schemeRevenueTypeService = schemeRevenueTypeService;
+    }
 
     @Override
     public Optional<SettlementStrategyDto> createSettlementStrategy(Optional<SettlementStrategyDto> settlementStrategyDto,
@@ -326,6 +338,8 @@ public class PayeeSharingFormulaOperationServiceImpl implements PayeeSharingForm
                 .poolAccountNumber(settlementSchemeDto.get().getPoolAccountNumber())
                 .settlementStrategy(settlementStrategyService.findByID(
                         settlementSchemeDto.get().getSettlementStrategyId()))
+                .settlementSchemeRevenueType(schemeRevenueTypeService.findByID(
+                        settlementSchemeDto.get().getSettlementSchemeRevenueTypeId()))
                 .build();
 
 
@@ -354,6 +368,8 @@ public class PayeeSharingFormulaOperationServiceImpl implements PayeeSharingForm
         updatedSettlementScheme.setPoolAccountNumber(settlementSchemeDto.get().getPoolAccountNumber());
         updatedSettlementScheme.setSettlementStrategy(settlementStrategyService.findByID(
                 settlementSchemeDto.get().getSettlementStrategyId()));
+        updatedSettlementScheme.setSettlementSchemeRevenueType(schemeRevenueTypeService.findByID(
+                settlementSchemeDto.get().getSettlementSchemeRevenueTypeId()));
 
         LOGGER.info("***** About Updating Settlement Scheme Details ******");
         SettlementScheme bt = null;

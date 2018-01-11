@@ -2,7 +2,9 @@ package com.cwg.egaming.service.custom.rs;
 
 import com.cwg.egaming.domain.dto.PaymentDto;
 import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
+import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.custom.PaymentOperationService;
+import com.cwg.egaming.service.custom.SettlementAndSplittingOperationService;
 import com.cwg.egaming.service.dto.PaymentUpdateRequestDto;
 import com.cwg.egaming.service.dto.api.ApiError;
 import com.cwg.egaming.service.dto.api.ApiErrors;
@@ -14,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -40,8 +43,15 @@ public class PaymentCallbackAPI extends ApiBase {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PaymentCallbackAPI.class);
 
-    @Autowired private PaymentOperationService paymentOperationService;
+    private PaymentOperationService paymentOperationService;
+    private SettlementAndSplittingOperationService splittingOperationService;
 
+    @Autowired
+    public PaymentCallbackAPI(PaymentOperationService paymentOperationService,
+                              SettlementAndSplittingOperationService splittingOperationService) {
+        this.paymentOperationService = paymentOperationService;
+        this.splittingOperationService = splittingOperationService;
+    }
 
     @ResponseStatus(HttpStatus.OK)
     @RequestMapping(value = ApiBase.UPDATE_PAYMENT_REFERENCE)
@@ -66,6 +76,8 @@ public class PaymentCallbackAPI extends ApiBase {
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
 
+        Optional<PaymentDto> paymentDto;
+
         try {
             //internal transaction id sent out
             String switch_trans_id = requestDto.getTransactionId(); //Get this from the switch response
@@ -89,8 +101,11 @@ public class PaymentCallbackAPI extends ApiBase {
             }
 
 
-                Optional<PaymentDto> paymentDto = paymentOperationService.processAndSaveSuccessfulSwitchResponse(
+            paymentDto = paymentOperationService.processAndSaveSuccessfulSwitchResponse(
                         paymentInvoiceDto, requestDto, null);
+
+            // Make a call to process the settlement details
+            processSettlementDetails(paymentDto);
 
         }catch (Exception ex) {
             ex.printStackTrace();
@@ -153,5 +168,39 @@ public class PaymentCallbackAPI extends ApiBase {
                         "(?<=[A-Za-z])(?=[^A-Za-z])"),
                 " "
         );
+    }
+
+    @Async
+    protected void processSettlementDetails(Optional<PaymentDto> paymentDto) {
+
+        if(!paymentDto.isPresent()) {
+            LOGGER.error("*** Please do reconciliation for the above payment as it's not found! ***");
+            return;
+        }
+
+        String paymentReference = getPaymentReference(paymentDto);
+
+        if(paymentReference.isEmpty()){
+            LOGGER.error("*** No matching Invoice for the Payment {} ***", paymentDto);
+            return;
+        }
+
+        LOGGER.info("*** Registering the settlement details ***");
+        splittingOperationService
+                .performSplit(paymentDto.get().getAmountPaid(), paymentReference,
+                        AppConstant.SettlementOptions.SPLIT_AND_SETTLE, null);
+        LOGGER.info("*** Finished registering the settlement details ***");
+    }
+
+    private String getPaymentReference(Optional<PaymentDto> paymentDto){
+        if(!paymentDto.isPresent()) {
+            LOGGER.error("Please do reconciliation for the above payment as it's not found!");
+            return "";
+        }
+
+        Optional<PaymentInvoiceDto> paymentInvoiceDto
+                = paymentOperationService.findOnePaymentInvoiceById(paymentDto.get().getPaymentInvoiceId());
+
+        return paymentInvoiceDto.isPresent()?paymentInvoiceDto.get().getBillTransactionRef() : "";
     }
 }

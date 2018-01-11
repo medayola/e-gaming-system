@@ -103,31 +103,6 @@ public class SettlementAndSplittingOperationServiceImpl implements SettlementAnd
         return null;
     }
 
-    /*@Override
-    public void performSplit(BigDecimal rate, String transactionId, CurrentAppUserDto currentAppUserDto) {
-
-        if(rate == null || transactionId == null) {
-            LOGGER.info("Splitting failed for the transaction {}", transactionId);
-            return;
-        }
-
-        // Get the Revenue Source for the Scheme
-        Optional<SettlementSchemeRevenueType> revenueType = getRevenueType(transactionId);
-
-        LOGGER.info("*** Fetching all registered settlement service");
-        //List<SettlementScheme> settlementServiceList = settlementSvrService.findAll();
-//        if(settlementServiceList.isEmpty()) return;
-        if(!revenueType.isPresent()) return;
-        LOGGER.info("*** Get the default registered settlement service");
-//        SettlementScheme settlementService = settlementServiceList.get(0);
-        Optional<SettlementScheme> settlementService
-                = settlementSvrService.getRepository().findBySettlementSchemeRevenueType_Id(revenueType.get().getId());
-
-        if(!settlementService.isPresent()) return;
-        //Perform Split here
-        splitAndAllocateBeneficiaryRevenue(rate, settlementService.get().getId(), transactionId, currentAppUserDto);
-    }*/
-
     @Async
     @Override
     public void splitAndAllocateBeneficiaryRevenue(BigDecimal amount,
@@ -245,6 +220,9 @@ public class SettlementAndSplittingOperationServiceImpl implements SettlementAnd
     }
 
     private Optional<SettlementSchemeRevenueType> getRevenueType(String transactionId) {
+
+        if(transactionId == null || transactionId.isEmpty()) return Optional.empty();
+
         // Retrieve the DocumentType associated with transaction
         Optional<ApplicationFormDto> applicationFormDto
                 = documentOperationService.getApplicationForm(transactionId);

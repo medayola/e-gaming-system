@@ -50,11 +50,7 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
 
     @Autowired private PolicyOperationService policyTypeService;
     @Autowired private DocumentOperationService documentOperationService;
-    @Autowired private ReviewerOperationService reviewerOperationService;
     @Autowired private DemandNoticeOperationService demandNoticeOperationService;
-    @Autowired private TemplateOperationService templateOperationService;
-    @Autowired private PaymentOperationService paymentOperationService;
-    @Autowired private UtilOperationService utilOperationService;
 
     @Getter@Setter private PolicyTypeDto policyTypeDto;
     @Getter@Setter private PolicyTypeDto selectedPolicyTypeDto;
@@ -74,9 +70,7 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
     //====================================================//
     @Getter@Setter private boolean formFound;
     @Getter@Setter private String userComment;
-    @Getter private String fullFilePath;
     @Getter@Setter private CustomFormDto customFormDto;
-    private DynaFormRow row;
     @Getter@Setter private List<FormGroup> formGroupList;
     @Getter@Setter private boolean newAndEditBtn = true;
     @Getter@Setter private String searchEntry;
@@ -90,22 +84,11 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
      * Programmatic Page Flow Implementation
      * @param pageType
      ************************************************/
-    /************************************************
-     * Programmatic Page Flow Implementation
-     * @param pageType
-     ************************************************/
     public void redirectToPage(final String pageType) {
         switch (pageType) {
             case "LIST":
                 redirect(ENTITY_URL + "/list");
                 break;
-            case "FINAL_REVIEW": {
-                String entityId = (selectedApplicationFormDto != null)
-                        ? EncDec.INSTANCE.encryptAndEncode(selectedApplicationFormDto.getId())
-                        : "";
-                redirect(ENTITY_URL + "/final-review?r=" + entityId);
-            }
-            break;
         }
     }
 
@@ -132,55 +115,6 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
             this.policyTypeDto = PolicyTypeDto.builder().build();
         }
     }
-
-    public void initAllApplications() {
-        try {
-            Optional<List<CustomApplicationDto>> applicationFormDtoOptional = documentOperationService
-                    .getAllCustomApplicationForms();
-
-            this.customApplicationDtoList = applicationFormDtoOptional.isPresent()?
-                    applicationFormDtoOptional.get()
-                    :new ArrayList<>();
-
-            LOGGER.info("Applications {}", customApplicationDtoList.size());
-        }catch (Exception ex) {
-            LOGGER.error("Invalid Request: {}", ex.getLocalizedMessage());
-            redirect("/");
-        }
-    }
-
-    public void initApplicationForm() {
-        try {
-            Optional<CustomApplicationDto> applicationFormDtoOptional = documentOperationService
-                    .getApplicationFormById(
-                            EncDec.INSTANCE.decodeAndDecrypt(applicationFormId));
-
-            if(!applicationFormDtoOptional.isPresent()) {redirect(DEFAULT_URL); return;}
-            this.customApplicationDto = applicationFormDtoOptional.get();
-            this.applicationFormDto = customApplicationDto.getApplicationFormDto();
-
-            LOGGER.info("*** Application Form {}", applicationFormDto);
-            makePayment();
-        }catch (Exception ex) {
-            LOGGER.error("Invalid Request: {}", ex.getLocalizedMessage());
-            redirect(DEFAULT_URL);
-        }
-    }
-
-    public void retrieveApplication() {
-        LOGGER.info("*** Retrieving Application with reference {} ", searchEntry);
-        Optional<CustomApplicationDto> applicationDtoOptional =
-                documentOperationService.getCustomApplicationFormByReference(searchEntry);
-
-        customApplicationDto = applicationDtoOptional.isPresent()?applicationDtoOptional.get():
-                CustomApplicationDto.builder().build();
-
-        // Reset the searchEntry
-        searchEntry = "";
-        formFound = applicationDtoOptional.isPresent();
-        LOGGER.info("*** Finished Retrieving Application with status {} ", formFound);
-    }
-
 
     /********************************************
      *  Page Action Implementations
@@ -239,40 +173,6 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
         this.policyTypeDto = aPolicyType;
     }
 
-    public void onSubmitFormData(List<FormDataDto> formData) {
-        if(formData == null || formData.isEmpty()) {
-            addErrorMessage("There are no record to submit");
-            return;
-        }
-
-        LOGGER.info("*** SubmitData {} ***", formData.size());
-        try {
-            Optional<ApplicationFormDto> applicationFormDto
-                    = documentOperationService.saveApplicationForm(Optional.of(ApplicationFormDto.builder()
-                    .policyTypeId(this.policyTypeDto.getId())
-                    .amount(amount)
-                    .documentTypeName(this.policyTypeDto.getName())
-                    .referenceCode(UUID.randomUUID().toString())
-                    .build()), formData, getCurrentAppUserDto());
-
-            if(applicationFormDto.isPresent()) {
-                addInfoMessage("The list of  "+formData.size()
-                        +" records were successfully submitted");
-                this.policyTypeDto.setName("");
-
-                // Initiate the make payment
-                LOGGER.info("***Encrypt the application form id {}***", applicationFormDto.get().getId() );
-                applicationFormId = encryptAndEncodeItem(applicationFormDto.get().getId());
-                LOGGER.info("***Initialize the Application Form Details ***");
-                initApplicationForm();
-
-            }else addErrorMessage("Your submission was not successful! Please contact your Administrator");
-        } catch (InvalidCartContentException e) {
-            e.printStackTrace();
-            addErrorMessage("Your Request contains some INVALID details!");
-        }
-    }
-
     public void computeAmountPayable(List<FormDataDto> formData) {
 
         Optional<List<DemandNoticeDto>> demandNoticeDtoList
@@ -328,62 +228,6 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
 
     }
 
-    private void buildFormComponent(ApplicationFormDto applicationFormDto) {
-        LOGGER.info("*** Build Dynamic Form Data entries  for {}", applicationFormDto.getDocumentTypeName());
-
-        Optional<FormDataDto> formDataDto = templateOperationService.getFormDataById(applicationFormDto.getFormDataId());
-        formGroupList = new ArrayList<>();
-        if(!formDataDto.isPresent()) return;
-        formGroupList = utilOperationService.generateFormGroupObjectFromJson( formDataDto.get().getFormDataEntry());
-        buildForm();
-    }
-
-    private void buildForm() {
-        formGroupList.forEach(fg -> {
-            fg.setModel(new DynaFormModel());
-            fg.getFormControls().forEach(frm -> {
-                row = fg.getModel().createRegularRow();
-                row.addLabel(""); // Allow dynamic setting on the form page for the application
-                row.addControl(frm, frm.getFieldType());
-            });
-        });
-    }
-
-    public void makePayment(){
-        try {
-            if(applicationFormDto != null && !paymentOperationService.checkPaymentExistenceByInvoiceId(
-                    applicationFormDto.getId(), AppConstant.PaymentStatus.PAID)) {
-                CustomerDetailDto customerDetailDto = CustomerDetailDto.builder()
-                        .customerId(customApplicationDto.getDocumentHolderDto().getId())
-                        .customerName(customApplicationDto.getFirstName()+" "+customApplicationDto.getLastName())
-                        .customerPhone(customApplicationDto.getPhoneNumber())
-                        .customerEmail((customApplicationDto.getEmail() != null)?customApplicationDto.getEmail():"")
-                        .build();
-
-                ProductDetailDto productDetailDto = ProductDetailDto.builder()
-                        .productId(applicationFormDto.getId())
-                        .productCode(applicationFormDto.getPolicyTypeId())
-                        .productDescription(applicationFormDto.getDocumentTypeName())
-                        .productName(applicationFormDto.getDocumentTypeName())
-                        .productPrice(applicationFormDto.getAmount())
-                        .build();
-
-                CustomerProductDetailsDto cpdd = CustomerProductDetailsDto.builder()
-                        .customerDetails(customerDetailDto)
-                        .productDetails(productDetailDto)
-                        .build();
-
-                addToSession(applicationFormDto.getId(), cpdd);
-                redirect(new StringBuilder(PUBLIC_PAYMENT_SELECTION_PAGE).append(applicationFormDto.getId())
-                        .toString()); // Encode and encrypt the form id
-
-            }else redirect(DEFAULT_URL);
-            LOGGER.info("The Application Form Id: {}", applicationFormDto);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
     public void filterList() {
 
         if(searchEntry == null || searchEntry.isEmpty()) {
@@ -393,6 +237,10 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
 
         Optional<List<PolicyTypeDto>> aPolicyTypeDto = policyTypeService.searchForPolicyType(searchEntry);
         this.policyTypeDtoList = aPolicyTypeDto.get();
+    }
+
+    public static void main(String[] args) {
+        LOGGER.info("{}",EncDec.INSTANCE.encryptAndEncode("88413EA86B0F4B53A7492899019FACA5"));
     }
 
 }

@@ -161,7 +161,7 @@ public interface DocumentOperationService {
                                                      CurrentAppUserDto currentAppUserDto)
             throws InvalidCartContentException;
 
-    Optional<ApplicationFormDto> saveApplicationForm(List<DemandNoticeDto> demandNoticeDtoList,
+    Optional<List<ApplicationFormDto>> saveApplicationForm(List<DemandNoticeDto> demandNoticeDtoList,
                                                      CurrentAppUserDto currentAppUserDto)
             throws InvalidCartContentException;
 
