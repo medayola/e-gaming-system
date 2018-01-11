@@ -1076,7 +1076,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
     }
 
     @Override
-    public Optional<ApplicationFormDto> saveApplicationForm(List<DemandNoticeDto> demandNoticeDtoList,
+    public Optional<List<ApplicationFormDto>> saveApplicationForm(List<DemandNoticeDto> demandNoticeDtoList,
                                                             CurrentAppUserDto currentAppUserDto)
             throws InvalidCartContentException {
 
@@ -1139,7 +1139,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                     = applicationFormService.saveNew(applicationFormList, currentAppUserDto);
 
             if(Optional.ofNullable(savedApplicationList).isPresent() && !savedApplicationList.isEmpty())
-                return Optional.of(applicationFormService.entity2DTO(savedApplicationList.get(0)));
+                return Optional.of((List<ApplicationFormDto>)applicationFormService.entities2DTOs(savedApplicationList));
 
         } catch (Exception e) {
             LOGGER.error("*** Saving the application form from Demand Notice along with: {}", e.getLocalizedMessage());

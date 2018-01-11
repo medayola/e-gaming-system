@@ -51,6 +51,8 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
         this.documentOperationService = documentOperationService;
     }
 
+
+
     @Override
     public Optional<String> generateDemandNotice(Optional<String> filePath,
                                                  Optional<List<DemandNoticeDto>> demandNoticeDto,
@@ -59,12 +61,12 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
 
         if(!filePath.isPresent() || !demandNoticeDto.isPresent()) return Optional.empty();
 
-        // Step 1. Generate the Payment Reference(s) and update the demand notice
+        // Step 1. Create user profile and application
         Optional<List<DemandNoticeDto>> demandNoticeDtoList
-                = generatePaymentReferences(demandNoticeDto.get(), currentAppUserDto);
+                = createApplicationFormDetails(demandNoticeDto, currentAppUserDto);
 
-        // Step 2. Create user profile and application
-        createApplicationFormDetails(demandNoticeDtoList, currentAppUserDto);
+        // Step 2. Generate the Payment Reference(s) and update the demand notice
+        demandNoticeDtoList = generatePaymentReferences(demandNoticeDtoList.get(), currentAppUserDto);
 
         // Step 3. Generate the downloadable Bill and return the Bill file name (PDF)
         return Optional.of(documentGeneratorService.generateBill(filePath.get(), demandNoticeDtoList.get()));
@@ -181,11 +183,17 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
         return Optional.of(demandNoticeDtoList);
     }
 
-    @Async
-    void createApplicationFormDetails(Optional<List<DemandNoticeDto>> demandNoticeDtoList,
+    private Optional<List<DemandNoticeDto>> createApplicationFormDetails(Optional<List<DemandNoticeDto>> demandNoticeDtoList,
                                               CurrentAppUserDto currentAppUserDto) throws InvalidCartContentException {
-       documentOperationService.saveApplicationForm(
+       Optional<List<ApplicationFormDto>> applicationFormDtoList = documentOperationService.saveApplicationForm(
                 demandNoticeDtoList.get(), currentAppUserDto);
+
+       demandNoticeDtoList.get().forEach(demandNoticeDto -> {
+           demandNoticeDto.setApplicationFormDto(
+                   getMatchedApplicationForm(demandNoticeDto.getBillNumber(), applicationFormDtoList).get());
+       });
+
+       return demandNoticeDtoList;
     }
 
     private CustomerProductDetailsDto buildCustomerProductDetails(DemandNoticeDto demandNoticeDto) {
@@ -198,7 +206,7 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
                 .build();
 
         ProductDetailDto productDetailDto = ProductDetailDto.builder()
-                .productId(demandNoticeDto.getCode())
+                .productId(demandNoticeDto.getApplicationFormDto().getId())
                 .productCode(demandNoticeDto.getCode())
                 .productDescription(demandNoticeDto.getPolicyTypeDto().getDescription())
                 .productName(demandNoticeDto.getPolicyTypeDto().getName())
@@ -210,6 +218,16 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
                 .customerDetails(customerDetailDto)
                 .productDetails(productDetailDto)
                 .build();
+
+    }
+
+    private Optional<ApplicationFormDto> getMatchedApplicationForm(String billNumber,
+                                                         Optional<List<ApplicationFormDto>> applicationFormDtoList) {
+
+        LOGGER.debug("*** Fetching the appropriate application form object for {}***", billNumber);
+        return applicationFormDtoList.get()
+                .stream()
+                .filter(formDto -> formDto.getReferenceCode().equalsIgnoreCase(billNumber)).findFirst();
 
     }
 
