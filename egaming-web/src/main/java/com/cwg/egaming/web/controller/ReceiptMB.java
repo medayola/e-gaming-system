@@ -90,7 +90,7 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
        if (paymentOperationService != null) {
            LOGGER.info("*** Retrieving Payment Receipt {} ***", transactionId);
            Optional<PaymentInvoiceDto> paymentInvoiceDto = paymentOperationService
-                   .findOnePaymentInvoiceById(transactionId);
+                   .findPaymentInvoiceBySwitchId(transactionId);
 
            if(!paymentInvoiceDto.isPresent()){redirect("/"); return;}
            LOGGER.info("*** Retrieving Payment Receipt 1 {} ***", paymentInvoiceDto.get());

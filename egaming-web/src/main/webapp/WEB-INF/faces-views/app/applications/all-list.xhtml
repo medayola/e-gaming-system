@@ -70,6 +70,24 @@
                             <f:facet name="left">
                                 <span style="font-size: 18px; font-weight: bold;">Pending Application List</span>
                             </f:facet>
+                            <f:facet name="right">
+                                <p:outputPanel style="width: 100px">
+                                    <h:commandLink>
+                                        <p:graphicImage name="/images/excel.png" width="30" style="margin-right: 5%" />
+                                        <p:dataExporter type="xls" target="usersListId" fileName="ApplicantList" />
+                                    </h:commandLink>
+
+                                    <h:commandLink>
+                                        <p:graphicImage name="/images/pdf.png" width="30" style="margin-right: 5%"/>
+                                        <p:dataExporter type="pdf" target="usersListId" fileName="ApplicantList"/>
+                                    </h:commandLink>
+
+                                    <h:commandLink>
+                                        <p:graphicImage name="/images/csv.png" width="30"/>
+                                        <p:dataExporter type="csv" target="usersListId" fileName="ApplicantList" />
+                                    </h:commandLink>
+                                </p:outputPanel>
+                            </f:facet>
                         </p:toolbar>
                         <!-- End of Toolbar -->
 
@@ -95,12 +113,16 @@
                                 <h:outputText value="#{entity.firstName} #{entity.lastName}"/>
                             </p:column>
 
-                            <p:column headerText="Email" sortBy="#{entity.email}">
+                            <p:column headerText="Email" sortBy="#{entity.email}" exportable="false" >
                                 <h:outputText value="#{entity.email}"/>
                             </p:column>
 
                             <p:column headerText="Amount" sortBy="#{entity.applicationFormDto.amount}">
                                 <h:outputText value="#{entity.applicationFormDto.amount}"/>
+                            </p:column>
+
+                            <p:column headerText="Payment Status" sortBy="#{entity.paymentStatus}">
+                                <h:outputText value="#{(entity.paymentStatus)?'PAID':'UNPAID'}"/>
                             </p:column>
 
                             <p:column headerText="Application Date" sortBy="#{entity.applicationDate}">
@@ -111,6 +133,7 @@
                             </p:column>
 
                             <p:column headerText="Status" style="width: 10%; text-align: center; "
+                                      exportable="false"
                                       sortBy="#{entity.applicationStatus}">
                                 <i class="fa #{entity.applicationStatus eq 'APPROVED'?'fa-check':entity.applicationStatus eq 'PENDING'?'fa-file':'fa-close'}"></i>
                                 <h:outputText value="  #{entity.applicationStatus}" />

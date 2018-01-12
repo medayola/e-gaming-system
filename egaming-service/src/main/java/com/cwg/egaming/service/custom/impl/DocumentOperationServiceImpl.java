@@ -756,7 +756,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
             List<ApplicationForm> applicationFormList = applicationFormService.findAll();
 
             return (!applicationFormList.isEmpty())?
-                    Optional.of(convertToCustomApplicationDto(applicationFormList)):Optional.empty();
+                    Optional.of(convertToCustomApplicationDto(applicationFormList, true)):Optional.empty();
         }
 
         @Override
