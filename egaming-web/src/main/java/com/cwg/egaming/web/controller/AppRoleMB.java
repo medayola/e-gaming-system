@@ -32,8 +32,7 @@ public class AppRoleMB extends BaseBackingBean implements Serializable {
     private  static  final Logger LOGGER = LoggerFactory.getLogger(AppRoleMB.class);
     private  static final String ENTITY_URL = "/app/account/authority";
 
-    @Autowired
-    AppRoleService appRoleService;
+    @Autowired AppRoleService appRoleService;
 
     @Getter@Setter private AppRole appRole;
     @Getter@Setter private AppRole selectedAppRole;

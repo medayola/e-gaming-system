@@ -35,17 +35,26 @@
     <h:outputStylesheet name="css/styles.css" library="vanilla-layout" />
 
 
-
-
 </h:head>
 <f:metadata>
-    <!-- Osato I will ask -->
-    <f:viewAction action="#{policyTypeMB.initList}" />
     <f:viewAction action="#{documentCategoryMB.initCustomCategoryList}" />
-
 </f:metadata>
 <h:body styleClass="homepage">
     <!-- Preloader -->
+    <!-- Preloader -->
+    <div class="loader-wrapper">
+        <div class="sk-cube-grid">
+            <div class="sk-cube sk-cube1"></div>
+            <div class="sk-cube sk-cube2"></div>
+            <div class="sk-cube sk-cube3"></div>
+            <div class="sk-cube sk-cube4"></div>
+            <div class="sk-cube sk-cube5"></div>
+            <div class="sk-cube sk-cube6"></div>
+            <div class="sk-cube sk-cube7"></div>
+            <div class="sk-cube sk-cube8"></div>
+            <div class="sk-cube sk-cube9"></div>
+        </div>
+    </div>
 
 
     <!-- Page Wrapper -->
@@ -97,7 +106,6 @@
                 <!-- Main Navigation Section -->
                 <nav id="navbar" class="collapse navbar-collapse main-menu">
                     <div class="container">
-
                         <div id='cssmenu'>
                             <ul>
                                 <li> <a href="/ss/index"> Home </a></li>
@@ -136,36 +144,6 @@
                                 <li><a href="/account/sign-in"> LOGIN</a> </li>
                             </ul>
                         </div>
-                        <!--<ul class="main-menu">-->
-                            <!--<li class="active"> <a href="/"> Home </a></li>-->
-                            <!--<li><a href="/ss/about"> About</a></li>-->
-                            <!--<li><a href="/ss/profile"> Organization Profile </a></li>-->
-                            <!--<li class="dropdown"><a href="#" data-toggle="dropdown"> Legislation-->
-                                <!--<i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>-->
-                                <!--<ul>-->
-                                    <!--<li> <a href="#"> Enugu Gaming Laws</a> </li>-->
-                                    <!--<li> <a href="#"> Rules &amp; Regulations for Betting </a> </li>-->
-                                    <!--<li> <a href="#"> Rules &amp; Regulations for Promotions</a> </li>-->
-                                    <!--<li> <a href="#"> Rules &amp; Regulations for Proprietors / Agents </a> </li>-->
-                                <!--</ul>-->
-                            <!--</li>-->
-                            <!--<li class="dropdown"><a href="#" data-toggle="dropdown"> Register-->
-                                <!--<i class="fa fa-chevron-down dropdown-toggle"> </i>  </a>-->
-                                <!--<ul>-->
-                                    <!--<ui:repeat value="#{policyTypeMB.policyTypeList}" var="entity">-->
-                                        <!--<li> <a href="/ss/registration?t=#{policyTypeMB.encodeId(entity.id)}"> #{entity.name}</a> </li>-->
-                                    <!--</ui:repeat>-->
-                                    <!--&lt;!&ndash;<li> <a href="/ss/registration?t=8BA8785B_848D"> Proprietor</a> </li>-->
-                                    <!--<li> <a href="/ss/registration?t=8F794BCC_339F"> Agent</a> </li>&ndash;&gt;-->
-                                <!--</ul>-->
-                            <!--</li>-->
-                            <!--<li><a href="http://104.237.155.165/news/"> NEWS </a> </li>-->
-                            <!--&lt;!&ndash;<li><a href="/account/signup"> SIGN UP </a> </li>&ndash;&gt;-->
-                            <!--<li><a href="#"> CAREERS </a> </li>-->
-
-                            <!--<li><a href="/ss/contact"> CONTACT </a> </li>-->
-                            <!--<li><a href="/account/sign-in"> LOGIN </a> </li>-->
-                        <!--</ul>-->
                     </div>
                 </nav>
             </div>
@@ -385,9 +363,7 @@ left wing, first floor, Enugu. </p>
     <!-- Page Wrapper -->
 
     <!-- Jquery Library -->
-    <!-- Jquery Library -->
-    <h:outputScript src="js/jquery.min.js"/>
-
+    <h:outputScript name="js/jquery.min.js" library="vanilla-layout" />
     <!-- Bootstrap core JavaScript -->
     <h:outputScript name="js/bootstrap.min.js" library="vanilla-layout" />
     <!-- jQuery Flex Slider -->
@@ -405,6 +381,9 @@ left wing, first floor, Enugu. </p>
     <h:outputScript name="js/subscribe.js" library="vanilla-layout" />
     <!-- Main JS -->
     <h:outputScript name="js/main.js" library="vanilla-layout" />
+
+    <h:outputScript name="js/script.js" library="vanilla-layout" />
+
     <!-- Map handler -->
     <h:outputScript name="text/javascript" library="https://maps.googleapis.com/maps/api/js"/>
 
@@ -413,7 +392,6 @@ left wing, first floor, Enugu. </p>
 
     <!--  Map Functions -->
     <h:outputScript name="js/maps.js" library="vanilla-layout"/>
-
 </h:body>
 
 </html>

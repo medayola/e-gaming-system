@@ -129,14 +129,13 @@
                             <p:column headerText="Action" width="10%">
 
                                 <h:commandLink type="button"
-                                               disabled="#{not p:ifAllGranted('ROLE_MODIFY_USER')}"
-                                               process="@this" >
-
+                                               disabled="#{not p:ifAllGranted('ROLE_MODIFY_USER')}" process="@this" >
                                     <span class="fa fa-pencil" style="margin: 0 5%;"></span>
                                     <p:ajax event="click" update="@form:editUserScr"
                                             listener="#{appUserMB.onCustomUserDtoSelected(entity)}"
                                             oncomplete="PF('editUserDialog').show()"/>
                                 </h:commandLink>
+
                                 <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_PERMISSION')}">
                                     <span class="fa fa-trash" style="margin: 0 5%;"></span>
                                     <p:ajax listener="#{appUserMB.onDeleteCustomUserDtoSelected(entity)}"
@@ -218,6 +217,7 @@
 
                             <div style="width: 100%; border-top: solid thin #eeeeee; overflow: hidden">
                                 <span class="pull-right" style="padding-top: 3%">
+
                                     <p:commandButton id="cancelBtn" value=" Close "
                                                      style="background-color: #e13131"
                                                      type="button"
@@ -331,6 +331,7 @@
 
                             <div style="width: 100%; border-top: solid thin #eeeeee; overflow: hidden">
                                 <span class="pull-right" style="padding-top: 3%">
+
                                     <p:commandButton id="cancelEditBtn" value=" Close "
                                                      style="background-color: #e13131"
                                                      type="button"

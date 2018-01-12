@@ -243,6 +243,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     }
 
     public void saveAttachment(){
+        LOGGER.info("*** (Policy Type)");
         if(documentOperationService != null && this.attachmentDto != null){
             try {
                 // Save New Attachment Record
@@ -448,6 +449,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
             if(listOptional.isPresent()) {
                 for(CustomAttachmentDto caDto :  listOptional.get())
                     this.attachmentDtoList.add(caDto.getAttachmentDto());
+
             }
             // Set the default document size
             documentSize = 1024;
