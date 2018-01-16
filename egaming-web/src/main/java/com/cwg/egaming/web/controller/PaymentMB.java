@@ -10,6 +10,7 @@ import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.PaymentOperationService;
 import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.service.dto.CustomPaymentDto;
+import com.cwg.egaming.service.dto.CustomPaymentOptionDto;
 import com.cwg.egaming.service.dto.CustomerProductDetailsDto;
 import com.cwg.egaming.service.dto.ResponseStatusDto;
 import com.cwg.egaming.service.dto.model.FormField;
@@ -49,6 +50,7 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
 
     @Getter@Setter private CustomerProductDetailsDto customerProductDetailsDto;
     @Getter@Setter private List<CustomPaymentDto> paymentMethodList;
+    @Getter@Setter private List<CustomPaymentOptionDto> customPaymentOptionDtos;
     @Getter@Setter private List<PaymentMethodDto> paymentMethodListDto;
     @Getter@Setter private List<PaymentOptionDto> paymentOptionDtoList;
     @Getter@Setter private PaymentMethodDto selectedPaymentMethodListDto;
@@ -79,18 +81,34 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
    public void initPaymentProcessor () {
        if (paymentOperationService != null) {
            LOGGER.info("*** Retrieving Payment Method  ***");
-           Optional<List<PaymentMethodDto>> paymentMethodDtoOptional =
+           /*Optional<List<PaymentMethodDto>> paymentMethodDtoOptional =
                    paymentOperationService.retrieveAllPaymentMethod();
 
            this.paymentMethodListDto = (paymentMethodDtoOptional.isPresent()) ? paymentMethodDtoOptional.get()
                    : new ArrayList<>();
 
            LOGGER.info("*** Retrieved {} Payment Method***",
-                   this.paymentMethodListDto.size());
+                   this.paymentMethodListDto.size());*/
 
            customerProductDetailsDto = (CustomerProductDetailsDto) getFromSession(cartCode);
            LOGGER.info("Policy {}", customerProductDetailsDto);
-//           paymentOperationService.processPaymentViaPaymentProcessor(customerProductDetailsDto, )
+
+           try {
+               Optional<List<CustomPaymentOptionDto>> customPaymentDtoOptional =
+                       paymentOperationService.retrievePaymentOptionByAllPaymentMethod(
+                               customerProductDetailsDto.getProductDetails().getProductCode());
+
+               customPaymentOptionDtos = (customPaymentDtoOptional.isPresent()) ? customPaymentDtoOptional.get()
+                       : new ArrayList<>();
+
+           }catch (ModelNotFoundException mnf){
+               addErrorMessage(mnf.getArgumentSupplied());
+           }catch (Exception ex){
+               redirect(DEFAULT_URL);
+           }
+
+
+
        }
    }
 
@@ -159,10 +177,11 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
             this.paymentOptionDtoList = (paymentOptionDtoListOptional.isPresent())?paymentOptionDtoListOptional.get()
                     : new ArrayList<>();
 
-            LOGGER.info("*** Retrieved {} Payment Option***", this.paymentOptionDtoList.size());
+            LOGGER.info("*** Retrieved {} Payment Option ***", this.paymentOptionDtoList.size());
             LOGGER.info("the payment Option retrieved {}:" ,paymentOptionDtoListOptional.get());
         } catch (ModelNotFoundException e) {
             e.printStackTrace();
+            addErrorMessage("Expired Session");
             redirect(DEFAULT_URL);
         }catch (NullPointerException e) {
             e.printStackTrace();

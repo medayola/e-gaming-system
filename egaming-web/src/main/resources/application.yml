@@ -25,7 +25,7 @@ logging:
 # report settings
 report.output.path: /
 receipt.template.file: receipt_template.html
-demand.notice.logo.filename: enugu_logo.jp
+demand.notice.logo.filename: enugu_logo.jpg
 
 # images and logos
 profile.image.path: /resources/images
@@ -65,7 +65,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: production
+    active: development
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -126,7 +126,7 @@ captcha:
   public:
     key: 6Ldh1ywUAAAAAIQYGZ55UmioVfC0NfhHxrVtkNg1
 # EMBEDDED SERVER CONFIGURATION
-server.session.cookie.secure: true
+#server.session.cookie.secure: true
 #live url
 interswitch.get.transaction.status.base.url:  https://webpay.interswitchng.com/
 interswitch.get.transaction.status.api.url: paydirect

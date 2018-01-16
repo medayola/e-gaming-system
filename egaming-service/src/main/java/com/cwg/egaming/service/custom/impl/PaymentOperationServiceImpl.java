@@ -392,6 +392,38 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     }
 
     @Override
+    public Optional<List<CustomPaymentOptionDto>> retrievePaymentOptionByAllPaymentMethod(String itemCode)
+            throws ModelNotFoundException {
+        LOGGER.info("*** Fetching using itemcode {} ***", itemCode);
+
+        if (itemCode == null) return Optional.empty();
+
+        LOGGER.info("*** Retrieving  all Payment Methods  ***");
+        Optional<List<PaymentMethodDto>> paymentMethodDto = retrieveAllPaymentMethod();
+        LOGGER.info("*** Retrieved Payment Methods {} ***", paymentMethodDto);
+
+        if(!paymentMethodDto.isPresent() || paymentMethodDto.get().isEmpty())
+            throw new ModelNotFoundException("No Payment Gateway was found","No Payment Gateway was found");
+
+        List<CustomPaymentOptionDto> customPaymentOptionDtoList = new ArrayList<>();
+        LOGGER.info("*** Retrieving  all Payment Options  ***");
+        paymentMethodDto.get().forEach(paymentMethodDto1 -> {
+            Optional<List<PaymentOption>> foundPaymentOption
+                    = paymentOptionService.getRepository().findByPaymentMethod_IdAndDocumentTypeId(
+                    paymentMethodDto1.getId(), itemCode);
+
+            customPaymentOptionDtoList.add(CustomPaymentOptionDto.builder()
+                    .paymentMethodDto(paymentMethodDto1)
+                    .paymentOptionDtos((List<PaymentOptionDto>) paymentOptionService.entities2DTOs(foundPaymentOption.get()))
+                    .build());
+        });
+        LOGGER.info("*** Finished Payment Options Retrieval ***");
+
+
+        return Optional.of(customPaymentOptionDtoList);
+    }
+
+    @Override
     public Optional<CustomPaymentDto> retrieveUserDetails(Optional<CustomPaymentDto> customPaymentDto) throws ModelNotFoundException {
 
         LOGGER.info("trying to fetch the user details:{}"+ customPaymentDto.get().getFirstName());

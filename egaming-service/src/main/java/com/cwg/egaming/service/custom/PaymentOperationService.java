@@ -82,6 +82,9 @@ public interface PaymentOperationService {
 
     Optional<List<PaymentOptionDto>> retrieveAllPaymentOption();
 
+    Optional<List<CustomPaymentOptionDto>> retrievePaymentOptionByAllPaymentMethod(String itemCode)
+            throws ModelNotFoundException;
+
     Optional<PaymentOptionDto> deletePaymentOption(Optional<PaymentOptionDto> paymentOptionDto)
             throws ModelNotFoundException;
 
