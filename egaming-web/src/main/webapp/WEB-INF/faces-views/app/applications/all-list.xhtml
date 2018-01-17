@@ -125,12 +125,12 @@
                                 <h:outputText value="#{(entity.paymentStatus)?'PAID':'UNPAID'}"/>
                             </p:column>
 
-                            <p:column headerText="Application Date" sortBy="#{entity.applicationDate}">
+                           <!-- <p:column headerText="Application Date" sortBy="#{entity.applicationDate}">
                                 <h:outputText value="#{entity.applicationDate}">
                                     <f:convertDateTime pattern="MMM, dd yyyy"
                                                        binding="#{customDateTimeConverter}" />
                                 </h:outputText>
-                            </p:column>
+                            </p:column>-->
 
                             <p:column headerText="Status" style="width: 10%; text-align: center; "
                                       exportable="false"
