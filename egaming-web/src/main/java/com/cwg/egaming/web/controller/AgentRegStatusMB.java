@@ -132,5 +132,12 @@ public class AgentRegStatusMB extends BaseBackingBean implements Serializable {
 
     public void onRowUnselect(UnselectEvent event) {
         selectedAgentRegStatus = null;
+
+
+
+    }
+
+    public static void main(String[] args) {
+        System.out.println(EncDec.INSTANCE.encryptAndEncode("88413EA86B0F4B53A7492899019FACA5"));
     }
 }

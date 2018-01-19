@@ -45,7 +45,7 @@
                     <div class="card" style="overflow: hidden;">
 
                         <div style="width: 100%; margin-bottom: 1%; overflow: hidden;">
-                            <h1 style="float: left"><i class="fa fa-university"></i> Agent Registration </h1>
+                            <h1 style="float: left"><i class="fa fa-university"></i> Operator Registration </h1>
                             <div class="pull-right search-item " style="width: 40%">
                                 <p:inputText placeholder="Filter by Profile Name" styleClass="pull-right"
                                              style="width: 50%"
@@ -56,10 +56,10 @@
                             </div>
 
                             <div style="clear: both; display: block; margin-bottom: 5px; padding: 5px;" >
-                                This page helps you manage all the agents registered on the system.
+                                This page helps you manage all the Operators registered on the system.
                                 <br /><br />
                                 On this Page you can:
-                                <br /> 1. <strong>View</strong> the list of registered agent(s).
+                                <br /> 1. <strong>View</strong> the list of registered Operator(s).
                                 <br />2. Click on  <p:graphicImage name="/images/excel.png" width="15" />   to download the list in <strong>excel</strong> format.
                                 <br />  3. Click on <p:graphicImage name="/images/pdf.png" width="15" />   to download the list in <strong>pdf</strong> format.
                                 <br /> 4. Click on    <p:graphicImage name="/images/csv.png" width="15"/>   to download the list in <strong>csv</strong> format.
@@ -69,7 +69,7 @@
 
                         <p:toolbar>
                             <f:facet name="left">
-                                <span style="font-size: 18px; font-weight: bold;">Agent Registration List</span>
+                                <span style="font-size: 18px; font-weight: bold;">Operator Registration List</span>
                             </f:facet>
                             <f:facet name="right">
                                 <p:outputPanel style="width: 100px">
@@ -104,9 +104,9 @@
                                 <h:outputText value="#{entity.profileName}"/>
                             </p:column>
 
-                            <p:column headerText="RC No." sortBy="#{entity.rcNo}">
+                           <!-- <p:column headerText="RC No." sortBy="#{entity.rcNo}">
                                 <h:outputText value="#{entity.rcNo}"/>
-                            </p:column>
+                            </p:column>-->
 
                             <p:column headerText="Address" sortBy="#{entity.address}">
                                 <h:outputText value="#{entity.address}"/>
@@ -120,9 +120,9 @@
                                 <h:outputText value="#{entity.phoneNumber}"/>
                             </p:column>
 
-                            <p:column headerText="Staff Strength" sortBy="#{entity.staffStrength}">
+                           <!-- <p:column headerText="Staff Strength" sortBy="#{entity.staffStrength}">
                                 <h:outputText value="#{entity.staffStrength}"/>
-                            </p:column>
+                            </p:column>-->
 
                             <p:column headerText="Status" sortBy="#{entity.registrationStatus}">
                                 <h:outputText value="#{entity.registrationStatus}"/>
