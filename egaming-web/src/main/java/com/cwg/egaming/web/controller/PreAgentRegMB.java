@@ -53,6 +53,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
 //    @Getter@Setter private PolicyTypeDto policyTypeDto;
     @Getter@Setter private PreAgentRegDto selectedPreAgentRegDto;
     @Getter@Setter private List<PreAgentRegDto> preAgentRegDtoList;
+    @Getter@Setter private List<AgentTypeDto> agentTypeList;
 
     @Getter@Setter private AgentRegStatusDto agentRegStatusDto;
     @Getter@Setter private AgentRegStatusDto selectedAgentRegStatusDto;
@@ -684,6 +685,19 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
         }
 
         this.preAgentRegDtoList = agentRegDtoList.get();
+    }
+
+    public void filterByOperator() {
+
+
+        if(searchEntry == null || searchEntry.isEmpty()) {
+            initReviewalList();
+            return;
+        }
+
+        Optional<List<AgentTypeDto>> agentType = agentOperationService.searchAgentType(searchEntry);
+
+        this.agentTypeList = agentType.get();
     }
 
 }

@@ -642,9 +642,20 @@ public class AgentOperationServiceImpl implements AgentOperationService {
     public Optional<List<AgentTypeDto>> searchAgentType(String searchValue) {
         List<AgentType> agentTypeList = agentTypeService.getRepository().searchForEntityList(searchValue);
 
-        return (agentTypeList.isEmpty())?Optional.empty():
+        return (agentTypeList.isEmpty()) ? Optional.empty() :
                 Optional.of((List<AgentTypeDto>) agentTypeService.entities2DTOs(agentTypeList));
     }
+
+    @Override
+    public Optional<List<AgentTypeDto>>searchPreAgentType(String searchValue) {
+        List<AgentType> agentTypeList = agentTypeService.getRepository().searchForEntityList(searchValue);
+
+        return (agentTypeList.isEmpty()) ? Optional.empty() :
+                Optional.of((List<AgentTypeDto>) agentTypeService.entities2DTOs(agentTypeList));
+
+    }
+
+
 
     @Override
     public Optional<PreAgentRegDto> retrieveOneAgentByEmailOrPhone(String email) {

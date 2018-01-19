@@ -52,7 +52,19 @@
                                              value="#{preAgentRegMB.searchEntry}">
                                     <p:ajax listener="#{preAgentRegMB.filterList}" update="usersListId"
                                             event="keyup" />
+
                                 </p:inputText>
+
+
+                                <div class="pull-left search-item " style="width: 40%">
+                                    <p:inputText placeholder="Filter by Operator" styleClass="pull-right"
+                                                 style="width: 50%"
+                                                 value="#{preAgentRegMB.searchEntry}">
+                                        <p:ajax listener="#{preAgentRegMB.filterByOperator}" update="usersListId"
+                                                event="keyup" />
+
+                                    </p:inputText>
+                                </div>
                             </div>
 
                             <div style="clear: both; display: block; margin-bottom: 5px; padding: 5px;" >
