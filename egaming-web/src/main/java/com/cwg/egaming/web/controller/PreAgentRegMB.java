@@ -54,6 +54,9 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private PreAgentRegDto selectedPreAgentRegDto;
     @Getter@Setter private List<PreAgentRegDto> preAgentRegDtoList;
     @Getter@Setter private List<AgentTypeDto> agentTypeList;
+    @Getter@Setter private List<CustomAgentDto> customAgentDtos;
+    @Getter@Setter private CustomAgentDto selectedCustomAgentDtos;
+
 
     @Getter@Setter private AgentRegStatusDto agentRegStatusDto;
     @Getter@Setter private AgentRegStatusDto selectedAgentRegStatusDto;
@@ -214,6 +217,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
         try {
             if (agentOperationService != null) {
                 Optional<List<PreAgentRegDto>> preAgentRegDtoListOptional;
+                Optional<List<CustomAgentDto>> preCustomAgentDtoListOptional = Optional.empty();
 
                 switch (reviewType) {
                     case "REVIEW":
@@ -237,17 +241,23 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                         ;
                         break;
                     default:
-                        preAgentRegDtoListOptional = agentOperationService
-                                .retrieveAllAgentRegistration();
+                        preCustomAgentDtoListOptional = agentOperationService
+                                .retrieveAllCustomAgentRegistration();
 
                 }
 
-                this.preAgentRegDtoList = (preAgentRegDtoListOptional.isPresent()) ?
+                this.customAgentDtos = (preCustomAgentDtoListOptional.isPresent()) ?
+                        preCustomAgentDtoListOptional.get() : new ArrayList<>();
+
+                /*this.preAgentRegDtoList = (preAgentRegDtoListOptional.isPresent()) ?
                         preAgentRegDtoListOptional.get() : new ArrayList<>();
+
+                */
 
             }
         } catch (Exception ex) {
             LOGGER.error("\n*** Could not Load Page. ***\nCause: {}", ex.getLocalizedMessage());
+            ex.printStackTrace();
             redirect("/welcome");
         }
     }

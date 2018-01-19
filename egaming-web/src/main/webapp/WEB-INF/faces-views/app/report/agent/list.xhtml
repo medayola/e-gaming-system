@@ -104,40 +104,40 @@
                         </p:toolbar>
                         <!-- End of Toolbar -->
 
-                        <p:dataTable id="usersListId" var="entity" value="#{preAgentRegMB.preAgentRegDtoList}" reflow="true"
-                                     selection="#{preAgentRegMB.selectedPreAgentRegDto}"
+                        <p:dataTable id="usersListId" var="entity" value="#{preAgentRegMB.customAgentDtos}" reflow="true"
+                                     selection="#{preAgentRegMB.selectedCustomAgentDtos}"
                                      rowKey="#{entity.id}" paginator="true"
                                      paginatorPosition="bottom"
                                      rows="10"
                                      rendered="#{p:ifAllGranted('ROLE_LIST_AGENT')}"
                                      style="margin-bottom:0">
 
-                            <p:column headerText="Profile Name" sortBy="#{entity.profileName}">
-                                <h:outputText value="#{entity.profileName}"/>
+                            <p:column headerText="Profile Name" sortBy="#{entity.preAgentRegDto.profileName}">
+                                <h:outputText value="#{entity.preAgentRegDto.profileName}"/>
                             </p:column>
 
-                           <!-- <p:column headerText="RC No." sortBy="#{entity.rcNo}">
-                                <h:outputText value="#{entity.rcNo}"/>
-                            </p:column>-->
-
-                            <p:column headerText="Address" sortBy="#{entity.address}">
-                                <h:outputText value="#{entity.address}"/>
+                           <p:column headerText="Operator" sortBy="#{entity.agentTypeDto.name}">
+                                <h:outputText value="#{entity.agentTypeDto.name}"/>
                             </p:column>
 
-                            <p:column headerText="Email" sortBy="#{entity.email}">
-                                <h:outputText value="#{entity.email}"/>
+                            <p:column headerText="Address" sortBy="#{entity.preAgentRegDto.address}">
+                                <h:outputText value="#{entity.preAgentRegDto.address}"/>
                             </p:column>
 
-                            <p:column headerText="Phone" sortBy="#{entity.phoneNumber}">
-                                <h:outputText value="#{entity.phoneNumber}"/>
+                            <p:column headerText="Email" sortBy="#{entity.preAgentRegDto.email}">
+                                <h:outputText value="#{entity.preAgentRegDto.email}"/>
                             </p:column>
 
-                           <!-- <p:column headerText="Staff Strength" sortBy="#{entity.staffStrength}">
-                                <h:outputText value="#{entity.staffStrength}"/>
-                            </p:column>-->
+                            <p:column headerText="Phone" sortBy="#{entity.preAgentRegDto.phoneNumber}">
+                                <h:outputText value="#{entity.preAgentRegDto.phoneNumber}"/>
+                            </p:column>
 
-                            <p:column headerText="Status" sortBy="#{entity.registrationStatus}">
-                                <h:outputText value="#{entity.registrationStatus}"/>
+                            <p:column headerText="Category" sortBy="#{entity.companyTypeDto.name}">
+                                <h:outputText value="#{entity.companyTypeDto.name}"/>
+                            </p:column>
+
+                            <p:column headerText="Status" sortBy="#{entity.preAgentRegDto.registrationStatus}">
+                                <h:outputText value="#{entity.preAgentRegDto.registrationStatus}"/>
                             </p:column>
 
                         </p:dataTable>

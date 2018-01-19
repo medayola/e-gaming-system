@@ -2,6 +2,7 @@ package com.cwg.egaming.service.custom;
 
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
+import com.cwg.egaming.service.dto.CustomAgentDto;
 import com.cwg.egaming.service.dto.CustomAttachmentDto;
 import com.cwg.egaming.service.dto.FormGroup;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
@@ -18,6 +19,8 @@ public interface AgentOperationService {
     Optional<PreAgentRegDto> retrieveOneAgentRegistration(String agentId);
 
     Optional<List<PreAgentRegDto>> retrieveAllAgentRegistration();
+
+    Optional<List<CustomAgentDto>> retrieveAllCustomAgentRegistration();
 
     Optional<List<PreAgentRegDto>> retrieveAllAgentRegistrationByStatus(int statusCode);
 

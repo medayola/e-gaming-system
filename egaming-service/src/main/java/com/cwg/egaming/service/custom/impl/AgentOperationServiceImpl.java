@@ -7,6 +7,7 @@ import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.AgentOperationService;
 import com.cwg.egaming.service.custom.DocumentOperationService;
 import com.cwg.egaming.service.custom.ReviewerOperationService;
+import com.cwg.egaming.service.dto.CustomAgentDto;
 import com.cwg.egaming.service.dto.CustomAttachmentDto;
 import com.cwg.egaming.service.dto.CustomUserDto;
 import com.cwg.egaming.service.dto.FormGroup;
@@ -68,6 +69,34 @@ public class AgentOperationServiceImpl implements AgentOperationService {
 
         // Return as Optional List
         return Optional.of(preAgentRegDtos);
+    }
+
+    @Override
+    public Optional<List<CustomAgentDto>> retrieveAllCustomAgentRegistration() {
+        List<CustomAgentDto> customAgentDtos = new ArrayList<>();
+
+        List<PreAgentReg> preAgentRegList = preAgentRegService.findAll();
+        LOGGER.info("Total Retrieved agents  {}", preAgentRegList.size());
+
+        if(preAgentRegList == null || preAgentRegList.isEmpty())
+            return Optional.empty();
+
+        for (PreAgentReg preAgentReg: preAgentRegList){
+            CompanyType companyType = preAgentReg.getCompanyType();
+            LOGGER.info("{}", companyType);
+            AgentType agentType = (companyType.getCreatedBy().equalsIgnoreCase("SYSTEM"))?
+                    companyType.getAgentType()
+                    :agentTypeService.findByID(AppConstant.StakeholderType.STAKEHOLDER_ID[2]);
+
+            // Build Custom Agent Dto and to list
+            customAgentDtos.add(CustomAgentDto.builder()
+                    .preAgentRegDto(preAgentRegService.entity2DTO(preAgentReg))
+                    .companyTypeDto(companyTypeService.entity2DTO(companyType))
+                    .agentTypeDto(agentTypeService.entity2DTO(agentType))
+                    .build());
+
+        }
+       return (!customAgentDtos.isEmpty()) ? Optional.of(customAgentDtos):Optional.empty();
     }
 
     @Override
