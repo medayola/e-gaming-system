@@ -93,12 +93,6 @@
                                 <h:outputText value="#{entity.email}"/>
                             </p:column>
 
-                            <!--<p:column headerText="Applicant" sortBy="#{entity.lastName}">
-                                <h:outputText value="#{(not empty entity.firstName)?entity.firstName.concat(' ').concat(entity.lastName):'Needs Approval'}"/>
-                            </p:column>
-
-                            -->
-
                             <p:column headerText="Amount" sortBy="#{entity.applicationFormDto.amount}">
                                 <h:outputText value="#{entity.applicationFormDto.amount}"/>
                             </p:column>
@@ -115,15 +109,6 @@
                                                  process="@this"/>
 
                             </p:column>
-                            <!--<p:column headerText="Review" style="width: 7%; text-align: center;">
-
-                                <p:commandButton disabled="#{not p:ifAllGranted('ROLE_MANAGE_APPLICATION')}"
-                                                 rendered="#{not empty entity.email and not empty entity.firstName}"
-                                                 icon="fa fa-external-link"
-                                                 actionListener="#{applicationFormMB.onApplicationFormDtoSelected(entity.applicationFormDto)}"
-                                                 process="@this"/>
-                            </p:column>
-                            -->
 
                         </p:dataTable>
 
