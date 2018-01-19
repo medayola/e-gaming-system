@@ -1105,6 +1105,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                             .email(checkForNotAvailable(demandNoticeDto.getEmail()))
                             .build())
                     .appUserDetail(AppUserDetailDto.builder()
+                            .firstName(demandNoticeDto.getBusinessName())
                             .phoneNumber(checkForNotAvailable(demandNoticeDto.getPhone()))
                             .build())
                     .build(), currentAppUserDto);
@@ -1182,7 +1183,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                 e.printStackTrace();
             }
             return holder;
-        }
+    }
 
         @Override
         public Optional<ApplicationFormDto> updateApplicationForm(Optional<ApplicationFormDto> applicationFormDto,
@@ -1432,6 +1433,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                     .companyName(selectedAgent.isPresent()?selectedAgent.get().getPreAgentReg().getProfileName():"")
                     .logo(selectedAgent.isPresent()?selectedAgent.get().getPreAgentReg().getCompanyLogo():"")
                     .applicationStatus(agentRegStatus.getName())
+                    .applicationDate(applicationForm.getCreatedDate())
                     .build();
         }
 
