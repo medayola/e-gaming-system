@@ -1,5 +1,7 @@
 package com.cwg.egaming.web.controller;
 
+import com.cwg.egaming.domain.AgentType;
+import com.cwg.egaming.domain.dto.AgentTypeDto;
 import com.cwg.egaming.domain.dto.ApplicationFormDto;
 import com.cwg.egaming.domain.dto.FormDataDto;
 import com.cwg.egaming.domain.dto.PolicyTypeDto;
@@ -11,6 +13,7 @@ import com.cwg.egaming.service.exception.InvalidCartContentException;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
 import lombok.Setter;
+import org.dozer.DozerBeanMapper;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.event.UnselectEvent;
 import org.primefaces.extensions.model.dynaform.DynaFormModel;
@@ -438,4 +441,19 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
         Optional<List<PolicyTypeDto>> aPolicyTypeDto = policyTypeService.searchForPolicyType(searchEntry);
         this.policyTypeDtoList = aPolicyTypeDto.get();
     }
+
+
+    /*public static void main(String[] args) {
+        DozerBeanMapper dozerBeanMapper = new DozerBeanMapper();
+        AgentTypeDto agentTypeDto = AgentTypeDto.builder()
+                .name("Test Man")
+                .description("A test...")
+                .build();
+
+        AgentType agentType = dozerBeanMapper.map(agentTypeDto, AgentType.class);
+
+        System.err.println("Converted Agent "
+                +agentType.getName()
+                +agentType.getDescription());
+    }*/
 }

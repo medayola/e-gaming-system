@@ -13,6 +13,7 @@ import com.cwg.egaming.service.dto.FormGroup;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.exception.ModelNotFoundException;
 import com.cwg.egaming.service.gen.*;
+import org.dozer.DozerBeanMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,6 +42,9 @@ public class AgentOperationServiceImpl implements AgentOperationService {
     @Autowired private CompanyTypeService companyTypeService;
     @Autowired private ApplicationFormSelectedAgentService selectedAgentService;
     @Autowired private ReviewerOperationService reviewerOperationService;
+
+
+   @Autowired DozerBeanMapper dozerBeanMapper;
 
 
     @Value("${fa.icon}")

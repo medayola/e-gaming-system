@@ -6,6 +6,7 @@ import com.cwg.egaming.domain.dto.FormDataDto;
 import com.cwg.egaming.domain.dto.PolicyTypeDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
+import com.cwg.egaming.domain.util.ID;
 import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
 import com.cwg.egaming.service.exception.BillGenerationException;
@@ -237,10 +238,6 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
 
         Optional<List<PolicyTypeDto>> aPolicyTypeDto = policyTypeService.searchForPolicyType(searchEntry);
         this.policyTypeDtoList = aPolicyTypeDto.get();
-    }
-
-    public static void main(String[] args) {
-        LOGGER.info("{}",EncDec.INSTANCE.encryptAndEncode("88413EA86B0F4B53A7492899019FACA5"));
     }
 
 }

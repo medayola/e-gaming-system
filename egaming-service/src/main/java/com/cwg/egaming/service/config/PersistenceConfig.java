@@ -3,6 +3,7 @@ package com.cwg.egaming.service.config;
 
 import com.cwg.egaming.domain.util.AppConstant;
 import com.zaxxer.hikari.HikariDataSource;
+import org.dozer.DozerBeanMapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.context.annotation.Bean;
@@ -76,4 +77,5 @@ public class PersistenceConfig {
 
         return ds;
     }
+
 }
