@@ -45,11 +45,11 @@ public class AgentOperationServiceImpl implements AgentOperationService {
     @Autowired private ReviewerOperationService reviewerOperationService;
 
 
-   @Autowired DozerBeanMapper dozerBeanMapper;
-
-
     @Value("${fa.icon}")
     private String fontAwesomeIcon;
+
+    @Value("${agent.selector}")
+    private String AGENT_SELECTOR;
 
     @Override
     public Optional<PreAgentRegDto> retrieveOneAgentRegistration(String agentId) {
@@ -88,7 +88,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
         for (PreAgentReg preAgentReg: preAgentRegList){
             CompanyType companyType = preAgentReg.getCompanyType();
             LOGGER.info("{}", companyType);
-            AgentType agentType = (companyType.getCreatedBy().equalsIgnoreCase("SYSTEM"))?
+            AgentType agentType = (!companyType.getCreatedBy().equalsIgnoreCase(AGENT_SELECTOR))?
                     companyType.getAgentType()
                     :agentTypeService.findByID(AppConstant.StakeholderType.STAKEHOLDER_ID[2]);
 

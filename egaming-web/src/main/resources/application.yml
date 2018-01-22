@@ -44,6 +44,7 @@ evaluating.office: 'Gaming Commission'
 
 # user font-awesome
 fa.icon: fa-user,fa-umbrella,fa-suitcase,fa-user
+agent.selector: SYSTEM
 
 # app user permission
 application.user.permission.url: /app/account/user/permission?i=
@@ -65,7 +66,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: production
+    active: development
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver

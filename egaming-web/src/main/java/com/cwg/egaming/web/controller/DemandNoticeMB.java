@@ -240,4 +240,7 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
         this.policyTypeDtoList = aPolicyTypeDto.get();
     }
 
+    public static void main(String[] args) {
+        LOGGER.info("{}",EncDec.INSTANCE.encryptAndEncode("88413EA86B0F4B53A7492899019FACA5"));
+    }
 }

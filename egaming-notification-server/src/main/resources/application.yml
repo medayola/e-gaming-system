@@ -20,6 +20,8 @@ async.queue.capacity: 11
 async.name.prefix: egms-
 # user font-awesome
 fa.icon:
+agent.selector: SYSTEM
+
 # images and logos
 profile.image.path: /resources/images
 company.logo.path: /resources/images/logo

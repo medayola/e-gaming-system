@@ -103,6 +103,7 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
                 formGroupList.forEach(formGroup -> {
 
                     formGroup.getFormControls().forEach(fc -> {
+//                        fc.isRequired()
                         calculatorDtos.get().forEach(feeCalculatorDto -> {
                             if(fc.getLabel().toLowerCase().contains(DEMAND_NOTICE[0]))
                                 demandNoticeDto.setBusinessName(checkAndRemoveQuote(fc.getValue()));
