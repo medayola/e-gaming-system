@@ -105,7 +105,7 @@ public class PaymentMethodMB extends BaseBackingBean implements Serializable {
                                 getCurrentAppUserDto());
                 if (entity.isPresent()) {
                     addInfoMessage("The New Payment Method Details was Successfully saved!");
-                    redirectToPage("strategy");
+                    redirectToPage("method");
                 } else addErrorMessage("Error Creating new Payment Method!");
             } catch (ModelAlreadyExistException maee) {
                 maee.printStackTrace();

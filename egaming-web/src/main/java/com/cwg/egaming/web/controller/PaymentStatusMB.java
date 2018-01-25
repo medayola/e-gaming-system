@@ -2,6 +2,7 @@ package com.cwg.egaming.web.controller;
 
 
 import com.cwg.egaming.domain.PaymentStatus;
+import com.cwg.egaming.domain.dto.CompanyTypeDto;
 import com.cwg.egaming.domain.dto.PaymentStatusDto;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.PaymentOperationService;
@@ -104,7 +105,7 @@ public class PaymentStatusMB extends BaseBackingBean implements Serializable {
                                 getCurrentAppUserDto());
                 if(entity.isPresent()){
                     addInfoMessage("The New Payment Status Details was Successfully saved!");
-                    redirectToPage("strategy");
+                    redirectToPage("status");
                 }else addErrorMessage("Error Creating new Payment Status!");
             } catch (ModelAlreadyExistException maee) {
                 maee.printStackTrace();
@@ -169,13 +170,18 @@ public class PaymentStatusMB extends BaseBackingBean implements Serializable {
         }
     }
 
-    public void filterList() {
-
-        if (searchEntry == null || searchEntry.isEmpty()) {
-            initList();
-            return;
-        }
-    }
+//    public void filterList() {
+//
+//        if (searchEntry == null || searchEntry.isEmpty()) {
+//            initList();
+//            return;
+//        }
+//
+//
+//        Optional<List<PaymentStatusDto>> paymentStatus = paymentOperationService.searchPaymentStatus(searchEntry);
+//
+//        this.paymentStatusList = paymentStatus.get();
+//    }
 
 
     public void enableFields() {

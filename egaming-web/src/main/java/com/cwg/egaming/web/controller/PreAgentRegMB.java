@@ -710,4 +710,8 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
         this.agentTypeList = agentType.get();
     }
 
+    public static void main(String[] args) {
+        System.out.println(EncDec.INSTANCE.encryptAndEncode("88413EA86B0F4B53A7492899019FACA5"));
+    }
+
 }
