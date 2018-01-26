@@ -17,7 +17,7 @@ import java.util.Optional;
  */
 public interface FeeCalculatorRuleRepository extends JpaRepository<FeeCalculatorRule, String> {
 
-    Optional<List<FeeCalculatorRule>> findByPolicyType_Id(String policyTyprId);
+    Optional<List<FeeCalculatorRule>> findByPolicyType_Id(String policyTypeId);
 
     @Query("select a from FeeCalculatorRule a " +
                   "where a.ruleName LIKE concat('%',?1,'%') ")

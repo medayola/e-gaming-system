@@ -19,7 +19,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import javax.swing.text.html.Option;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -71,6 +70,16 @@ public class FeeCalculatorOperationServiceImpl implements FeeCalculatorOperation
         }
         LOGGER.info("*** Finished Saving Fee Calculator Strategy Details ***");
         return (fcs != null)?Optional.of(feeCalculatorStrategyService.entity2DTO(fcs)):Optional.empty();
+    }
+
+    @Override
+    public Optional<List<FeeCalculatorStrategyDto>> searchForFeeCalculatorStrategy(String searchValue) {
+        Optional<List<FeeCalculatorStrategy>> feeCalculatorStrategyList = feeCalculatorStrategyService.getRepository()
+                .searchForEntityList(searchValue);
+
+        return (!feeCalculatorStrategyList.isPresent() || feeCalculatorStrategyList.get().isEmpty())?Optional.empty():
+                Optional.of((List<FeeCalculatorStrategyDto>) feeCalculatorStrategyService.entities2DTOs(
+                        feeCalculatorStrategyList.get()));
     }
 
     @Override

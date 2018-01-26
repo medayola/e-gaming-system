@@ -155,5 +155,8 @@ public class FeeCalculatorStrategyMB extends BaseBackingBean implements Serializ
             initList();
             return;
         }
+        Optional<List<FeeCalculatorStrategyDto>> calculatorStrategyDtos = feeCalculatorOperationService.searchForFeeCalculatorStrategy(searchEntry);
+
+        this.feeCalculatorStrategyDtoList = calculatorStrategyDtos.get();
     }
 }
