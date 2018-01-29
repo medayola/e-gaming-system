@@ -14,4 +14,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface PaymentStatusRepository extends JpaRepository<PaymentStatus, String> {
 
 
+//    @Query("select c from PaymentStatus c " +
+//            "where c.name like concat('%',?1,'%')")
+//    List<PaymentStatus> searchForEntityList(final String queryValue);
+//    List<PaymentStatus> findByNameContaining(final String queryValue);
 } 

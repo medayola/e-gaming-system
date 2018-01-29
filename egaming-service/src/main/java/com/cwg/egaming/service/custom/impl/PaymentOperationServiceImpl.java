@@ -72,7 +72,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     @Override
     public Optional<PaymentStatusDto> createPaymentStatus(Optional<PaymentStatusDto> paymentStatusDto,
                                                           CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException {
-        if(!paymentStatusDto.isPresent() || paymentStatusDto.get().getId() == null)
+        if(!paymentStatusDto.isPresent())
             throw new ModelAlreadyExistException("Invalid Status Entry", "Invalid Status was selected!");
 
         LOGGER.info("trying to fetch the paymentStatus:{}"+ paymentStatusDto.get().getId());
@@ -147,6 +147,15 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         return (deletePaymentS == null) ? Optional.of(paymentStatusService.entity2DTO(paymentStatus)) :
                 Optional.empty();
     }
+
+//    @Override
+//    public Optional<List<PaymentStatusDto>> searchPaymentStatus(String searchValue) {
+//       // List<PaymentStatus> paymentStatusList = paymentStatusService.getRepository().searchForEntityList(searchValue);
+//        List<PaymentStatus> paymentStatusList= paymentStatusService.getRepository().findByNameContaining(searchValue);
+//
+//        return (paymentStatusList.isEmpty())?Optional.empty():
+//                Optional.of((List<PaymentStatusDto>) paymentStatusService.entities2DTOs(paymentStatusList));
+//    }
 
 
     @Override

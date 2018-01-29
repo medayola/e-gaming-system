@@ -21,6 +21,8 @@ public interface PaymentStatusService extends AbstractService<PaymentStatus, Str
 
 	 PaymentStatusRepository getRepository();
 
+
+
 	 PaymentStatus getNewWithDefaults();
 
 	 PaymentStatusDto entity2DTO(PaymentStatus entity);

@@ -37,7 +37,7 @@ public interface PaymentOperationService {
 
     Optional<PaymentStatusDto> deletePaymentStatus(Optional<PaymentStatusDto> paymentStatusDto)
             throws ModelNotFoundException;
-
+//   Optional<List<PaymentStatusDto>>searchPaymentStatus(String searchValue);
 
 
 
