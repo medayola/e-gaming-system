@@ -176,6 +176,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                 .processingFeeFlatRateAmount(paymentMethodDto.get().getProcessingFeeFlatRateAmount())
                 .switchLogo(paymentMethodDto.get().getSwitchLogo())
                 .additionalProcessingFeeFlag(paymentMethodDto.get().getAdditionalProcessingFeeFlag())
+                .processingFeePercentage(paymentMethodDto.get().getProcessingFeePercentage())
                 .build();
         LOGGER.info("***** About Saving Payment Method ******");
         PaymentMethod PM = null;
@@ -202,6 +203,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         updatedPaymentM.setClientId(paymentMethodDto.get().getClientId());
         updatedPaymentM.setClientSecret(paymentMethodDto.get().getClientSecret());
         updatedPaymentM.setPaymentProcessorUrl(paymentMethodDto.get().getPaymentProcessorUrl());
+        updatedPaymentM.setProcessingFeePercentage(paymentMethodDto.get().getProcessingFeePercentage());
         LOGGER.info("***** About Updating Payment Method Details ******");
         PaymentMethod paymentMethod = null;
         try {
