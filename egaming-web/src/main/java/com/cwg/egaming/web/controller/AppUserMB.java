@@ -155,6 +155,8 @@ public class AppUserMB extends BaseBackingBean implements Serializable {
             userDto = customUserDtoOptional.get();
             appUserProfilePicture = userDto.getAppUserDetail().getProfilePicture();
             selectedAppUserTypeDto = userDto.getSelectedAppUserType();
+
+            LOGGER.info("User Profile Dob {}", userDto.getAppUserDetail().getDateOfBirth());
         }
     }
 

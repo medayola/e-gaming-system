@@ -6,6 +6,7 @@ import com.cwg.egaming.domain.dto.PolicyTypeDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.PolicyOperationService;
+import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.exception.UserNotFoundException;
 import com.cwg.egaming.service.gen.DocumentCategoryService;
@@ -35,6 +36,7 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
     @Autowired private FormElementDefinitionService formElementDefinitionService;
     @Autowired private DocumentCycleService documentCycleService;
     @Autowired private DocumentCategoryService documentCategoryService;
+    @Autowired private UtilOperationService utilOperationService;
 
     @Override
     public Optional<List<PolicyTypeDto>> retrieveAllPolicyType() {
@@ -200,5 +202,13 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
             return Optional.of(policyTypeService.entity2DTO(policyType));
         else
             return Optional.empty();
+    }
+
+    @Override
+    public String generateCertificateNumber(String projectOwner) {
+        return new StringBuilder(projectOwner)
+                .append('-')
+                .append(utilOperationService.generateProductNumber(System.nanoTime()))
+                .toString();
     }
 }

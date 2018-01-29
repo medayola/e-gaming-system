@@ -161,19 +161,5 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
     }
 
 
-    /********************************************
-    *  Event Action Implementations
-    ********************************************/
-   public void onPaymentOptionSelected(PaymentOptionDto paymentOptionDto) {
-
-   }
-
-
-
-    /*************************************************
-        * Event Handlers
-        * @param paymentMethodDto
-        **************************************************/
-
 
 }

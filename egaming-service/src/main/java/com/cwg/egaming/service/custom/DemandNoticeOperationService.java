@@ -3,8 +3,10 @@ package com.cwg.egaming.service.custom;
 import com.cwg.egaming.domain.dto.FormDataDto;
 import com.cwg.egaming.domain.dto.PolicyTypeDto;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
+import com.cwg.egaming.service.dto.CustomFormGroup;
 import com.cwg.egaming.service.dto.DemandNoticeDto;
 import com.cwg.egaming.service.exception.BillGenerationException;
+import com.cwg.egaming.service.exception.DataUploadException;
 import com.cwg.egaming.service.exception.InvalidCartContentException;
 import com.itextpdf.text.DocumentException;
 
@@ -24,6 +26,11 @@ public interface DemandNoticeOperationService {
             throws BillGenerationException, IOException, DocumentException, InvalidCartContentException;
 
     Optional<List<DemandNoticeDto>> buildDemandNotice(Optional<List<FormDataDto>>
-                                                              dataDtoList, Optional<PolicyTypeDto> documentTypeDto);
+                                                              dataDtoList, Optional<PolicyTypeDto> documentTypeDto)
+            throws DataUploadException;
+
+    List<CustomFormGroup> validateDataEntries(Optional<List<FormDataDto>> dataDtoList);
+
+
 
 }

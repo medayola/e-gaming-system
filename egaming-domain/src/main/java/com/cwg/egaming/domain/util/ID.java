@@ -19,11 +19,6 @@ public class ID {
 
 	static Logger log = LoggerFactory.getLogger(ID.class);
 
-//	public static void main(String[] args) {
-//		String name = "Josiah";
-//		System.out.println("Name: "+getHexString(name.getBytes()));
-//	}
-
 	static {
 		long time = System.currentTimeMillis();
 		long nanoTime = System.nanoTime();

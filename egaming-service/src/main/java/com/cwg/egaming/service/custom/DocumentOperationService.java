@@ -187,6 +187,8 @@ public interface DocumentOperationService {
      *******************************************************************************************/
     Optional<List<DocumentDto>> retrieveDocumentByHolder(String holderId);
 
+    Optional<List<DocumentSearchResultDto>> retrieveDocumentByHolderId(String holderId);
+
     Optional<DocumentDto> createDocument(Optional<ApplicationFormDto> applicationFormDto,
                                          CurrentAppUserDto currentAppUserDto) throws InvalidDocumentDetailsException;
 

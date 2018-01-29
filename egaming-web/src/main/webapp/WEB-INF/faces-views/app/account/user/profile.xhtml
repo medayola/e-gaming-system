@@ -138,7 +138,10 @@
                                                      mode="inline2"/>
 
                                         <p:calendar id="inline" value="#{appUserMB.userDto.appUserDetail.dateOfBirth}"
-                                                    mode="inline"/>
+                                                    mode="inline">
+                                            <f:convertDateTime pattern="MM-dd-yyyy HH:mm"
+                                                               binding="#{customDateTimeConverter}" />
+                                        </p:calendar>
 
                                     </p:panelGrid>
                                 </p:outputPanel>

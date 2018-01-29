@@ -96,4 +96,8 @@ dependencies {
 
     compile "com.itextpdf:itextpdf:5.5.9"
     compile "com.itextpdf.tool:xmlworker:5.5.9"
+
+    // https://mvnrepository.com/artifact/net.glxn/qrgen
+    compile group: 'net.glxn', name: 'qrgen', version: '1.4'
+
 }

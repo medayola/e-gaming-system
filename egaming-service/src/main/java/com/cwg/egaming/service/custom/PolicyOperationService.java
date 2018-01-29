@@ -39,4 +39,6 @@ public interface PolicyOperationService {
     Optional<PolicyTypeDto> deletePolicyType(PolicyTypeDto policyTypeDto)
             throws UserNotFoundException;
 
+    String generateCertificateNumber(String projectOwner);
+
 }

@@ -42,16 +42,30 @@ public class DocumentMB extends BaseBackingBean implements Serializable {
     @Value("${secured.payment.receipt.url}")
     private String receiptUrl;
 
-    private String certificateUrl = "/app/document/policy_certificate?trn=";
+    @Value("${license.url}")
+    private String certificateUrl; // = "/app/document/policy_certificate?trn=";
+
+    @Value("${demand.notice.logo.filename}")
+    private String companyLogo;
+
+    @Value("${qr.license.validator.url}")
+    private String qrValidatorUrl;
 
     @Getter@Setter private DocumentDto documentDto;
     @Getter@Setter private DocumentDto selectedDocumentDto;
     @Getter@Setter private List<DocumentDto> documentDtoList;
     @Getter@Setter private List<DocumentDto> selectedDocumentDtoList;
+
+    @Getter@Setter private List<DocumentSearchResultDto> documentSearchDtoList;
+    @Getter@Setter private List<DocumentSearchResultDto> selectedDocumentSearchDtoList;
+
     @Getter@Setter private String  documentId;
     @Getter@Setter private DocumentSearchResultDto  documentSearchResultDto;
     @Getter@Setter private boolean newAndEditBtn = true;
     @Getter@Setter private String searchEntry;
+    @Getter@Setter private String companyLogoName;
+
+    @Getter@Setter private String qrUrl;
 
 
     /************************************************
@@ -80,10 +94,17 @@ public class DocumentMB extends BaseBackingBean implements Serializable {
     ***************************************************/
     public void initList(){
         if(documentOperationService != null) {
-            Optional<List<DocumentDto>> documentDtoOptional = documentOperationService
+            Optional<List<DocumentSearchResultDto>> documentDtoOptional = documentOperationService
+                    .retrieveDocumentByHolderId(getCurrentAppUserDto().getCurrentUserId());
+
+            this.documentSearchDtoList = (documentDtoOptional.isPresent())? documentDtoOptional.get():new ArrayList<>();
+
+            /*Optional<List<DocumentDto>> documentDtoOptional = documentOperationService
                     .retrieveDocumentByHolder(getCurrentAppUserDto().getCurrentUserId());
 
             this.documentDtoList = (documentDtoOptional.isPresent())? documentDtoOptional.get():new ArrayList<>();
+            */
+
         }
     }
 
@@ -135,7 +156,7 @@ public class DocumentMB extends BaseBackingBean implements Serializable {
     public void onDocumentSelected(DocumentDto documentDto) {
         LOGGER.info("*** Selected Document with title {}", documentDto.getDocumentTitle());
         this.documentDto = documentDto;
-        redirect(receiptUrl + documentDto.getApplicationFormId());
+        redirect(receiptUrl + encryptAndEncodeItem(documentDto.getDocumentNumber()));
     }
 
     public void onCertificateSelected(DocumentDto documentDto, int ACTION_TYPE) {
@@ -146,10 +167,23 @@ public class DocumentMB extends BaseBackingBean implements Serializable {
 
     public void retrievePolicy() {
         LOGGER.info("*** User Entered  policy number {}", searchEntry);
-        Optional<DocumentSearchResultDto> documentDtoOptional = documentOperationService.retrieveDocumentByDocumentNumber(searchEntry);
+        Optional<DocumentSearchResultDto> documentDtoOptional
+                = documentOperationService.retrieveDocumentByDocumentNumber(searchEntry);
 
         this.documentSearchResultDto = documentDtoOptional.isPresent()?documentDtoOptional.get():null;
     }
+
+    public void retrieveDocumentById() {
+        LOGGER.info("*** Document encrypted Number {}", documentId);
+        Optional<DocumentSearchResultDto> documentDtoOptional
+                = documentOperationService.retrieveDocumentByDocumentNumber(decryptAndDecodeItem(documentId));
+
+        this.documentSearchResultDto = documentDtoOptional.isPresent()?documentDtoOptional.get():null;
+        companyLogoName = companyLogo;
+        qrUrl = qrValidatorUrl + documentId;
+    }
+
+
 
     public void onRowSelect(SelectEvent event) {}
 

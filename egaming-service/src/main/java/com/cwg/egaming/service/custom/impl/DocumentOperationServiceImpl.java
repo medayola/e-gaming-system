@@ -4,6 +4,7 @@ package com.cwg.egaming.service.custom.impl;
 import com.cwg.egaming.domain.*;
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
+import com.cwg.egaming.domain.util.ID;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
@@ -1245,7 +1246,31 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                     Optional.of((List<DocumentDto>)documentService.entities2DTOs(documentList)):Optional.empty();
         }
 
-        @Override
+    @Override
+    public Optional<List<DocumentSearchResultDto>> retrieveDocumentByHolderId(String holderId) {
+        if(!Optional.ofNullable(holderId).isPresent()) return Optional.empty();
+
+        // Temporary Fix
+        List<Document> documentList = documentService.getRepository().findByDocumentHolder_Id(holderId);
+
+        if(documentList.isEmpty()) return Optional.empty();
+
+        List<DocumentSearchResultDto> searchResultDtos = new ArrayList<>();
+
+        documentList.forEach(document ->
+            searchResultDtos.add(DocumentSearchResultDto.builder()
+                    .documentDto(documentService.entity2DTO(document))
+                    .firstName(document.getDocumentHolder().getAppUser().getAppUserDetail().getFirstName())
+                    .lastName(document.getDocumentHolder().getAppUser().getAppUserDetail().getLastName())
+                    .phone(document.getDocumentHolder().getAppUser().getAppUserDetail().getPhoneNumber())
+                    .email(document.getDocumentHolder().getAppUser().getEmail())
+                    .build())
+        );
+
+        return (!searchResultDtos.isEmpty())? Optional.of(searchResultDtos) : Optional.empty();
+    }
+
+    @Override
         public Optional<DocumentDto> createDocument(Optional<ApplicationFormDto> applicationFormDto,
                                                     CurrentAppUserDto currentAppUserDto) throws InvalidDocumentDetailsException {
             if(!applicationFormDto.isPresent()) throw new InvalidDocumentDetailsException("No Application Form Content");
@@ -1255,13 +1280,15 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
             // 2. Retrieve the Application Form
             ApplicationForm applicationForm = applicationFormService.dto2Entity(applicationFormDto.get());
 
+
             // 3. Build the document
             Document document = Document.builder()
                     .id(applicationForm.getId())
                     .applicationForm(applicationForm)
                     .amount(applicationFormDto.get().getAmount())
                     .documentHolder(applicationForm.getDocumentHolder())
-                    .documentNumber(UUID.randomUUID().toString().substring(0,16)) // Call the policy number generator
+                    .documentNumber(policyOperationService.generateCertificateNumber(
+                            applicationFormDto.get().getDocumentTypeName().substring(0,4))) // Call the policy number generator
                     .documentReference(applicationFormDto.get().getReferenceCode())
                     .documentTitle(applicationFormDto.get().getDocumentTypeName())
                     .issuedDate(ZonedDateTime.now())
