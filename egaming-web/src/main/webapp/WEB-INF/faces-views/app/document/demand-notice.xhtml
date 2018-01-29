@@ -41,6 +41,7 @@
     <ui:define name="content">
 
         <h:form id="policyTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_USER_DOCUMENT')}">
+
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
@@ -64,12 +65,13 @@
 
                         </p>
 
-                        <div class="chat" style="margin-bottom: 2%">
+                        <div class="chat" style="margin-bottom: 2%;">
                             <p:outputPanel id="basePanel" autoUpdate="true">
                                 <p:panel header="Uploaded Record for :: #{demandNoticeMB.policyTypeDto.name}"
                                          closable="true"
                                          style="margin:0 auto; width: 60%; font-size: larger"
                                          rendered="#{fileOperationManagerMB.formDataList.size() gt 0 and not empty demandNoticeMB.policyTypeDto.name}" >
+
                                     <div style="padding: 1% 0">
                                         There are a total of
                                         <span style="font-weight: bolder; color: #EC3333">
@@ -83,7 +85,7 @@
                                         <span class="pull-right">
                                             &#8358;
                                             <h:outputLabel rendered="false"
-                                                    value="#{demandNoticeMB.computeAmountPayable(fileOperationManagerMB.formDataList)}">
+                                                           value="#{demandNoticeMB.computeAmountPayable(fileOperationManagerMB.formDataList)}">
                                                 <f:convertNumber pattern="###,###.00" />
                                             </h:outputLabel>
 
@@ -93,6 +95,7 @@
                                     <div style="margin: 1% 0; padding-top: 1%; border-top: solid thin #CECECE; overflow: hidden; width: 100%">
                                         <div  class="pull-right">
                                             <p:commandLink ajax="false" styleClass="btn btn-primary"
+                                                           rendered="#{empty demandNoticeMB.records}"
                                                            actionListener="#{fileOperationManagerMB.downloadPdf(demandNoticeMB.generatedFileName)}"
                                                            onclick="PrimeFaces.monitorDownload(start, stop);"
                                                            style="margin-bottom:10px; height: 50px; background: #FE9933; color: #FFFFFF; width: 150px">
@@ -105,6 +108,27 @@
 
                                 </p:panel>
                             </p:outputPanel>
+                        </div>
+
+
+
+                        <div class="chat" style="margin-bottom: 2%; display: #{not empty demandNoticeMB.records?'display':'none'}">
+                            <p:messages id="messages" showDetail="false" closable="true" autoUpdate="true" />
+
+                            <p:dataTable id="cars" var="car" value="#{demandNoticeMB.records}" widgetVar="carsTable"
+                                         rows="5"
+                                         paginator="true"
+                                         paginatorPosition="bottom"
+                                         paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                        >
+                                <p:columns value="#{demandNoticeMB.columns}" var="column" columnIndexVar="colIndex" >
+                                    <f:facet name="header">
+                                        <h:outputText value="#{column.header}" />
+                                    </f:facet>
+                                    <h:outputText value="#{car[colIndex]}" />
+                                </p:columns>
+
+                            </p:dataTable>
                         </div>
 
                         <div class="chat">

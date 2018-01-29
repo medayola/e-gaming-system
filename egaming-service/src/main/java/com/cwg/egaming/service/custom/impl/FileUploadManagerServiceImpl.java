@@ -446,7 +446,8 @@ public class FileUploadManagerServiceImpl implements FileUploadManagerService {
 										(cell.getCellType() == Cell.CELL_TYPE_BLANK)?"N/A":"";
 
 				//Build the object
-				nameValueString += separator + "\"" +headerList.get(i-1) + "\"::" + "\"" + cellValue[i-1] + "\"";
+				nameValueString += separator + "\"" +headerList.get(i-1) + "\"::" + "" + cellValue[i-1] + "";
+//				nameValueString += separator + "\"" +headerList.get(i-1) + "\"::" + "\"" + cellValue[i-1] + "\"";
 
 				if(i == 1)
 					separator = ";;";

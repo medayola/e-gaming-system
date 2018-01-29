@@ -8,6 +8,7 @@ import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.service.custom.util.MessageDigestGenerator;
+import com.cwg.egaming.service.dto.CustomFormGroup;
 import com.cwg.egaming.service.dto.FeeBuilderDto;
 import com.cwg.egaming.service.dto.FormGroup;
 import com.cwg.egaming.service.dto.retrofit.client.InterSwitchGetTranStatusResponse;
@@ -97,6 +98,84 @@ public class UtilOperationServiceImpl implements UtilOperationService {
         // convert java object to JSON format,
         // and returned as JSON formatted string
         return new Gson().toJson(fg);
+    }
+
+    @Override
+    public List<CustomFormGroup> validateFormGroupEntries(List<FormGroup> fg) {
+        List<CustomFormGroup> errorList = new ArrayList<>();
+
+        if(fg == null || fg.isEmpty()) return errorList;
+
+        fg.forEach(formGroup -> {
+            formGroup.getFormControls().forEach(formControl -> {
+
+               if(formControl.isRequired()) {
+                   if(formControl.getValue() != null) {
+
+                       String data = formControl.getValue().toString();
+                       if(!data.isEmpty()) {
+                            if (formControl.getFieldType().equals("email")
+                                    && !data.matches("^[_A-Za-z0-9-\\\\+]+(\\\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\\\\.[A-Za-z0-9]+)*(\\\\.[A-Za-z]{2,})$"))
+                                addErrorItems(formControl.getLabel() + " has Invalid Entry", formGroup, errorList);
+                            else if(formControl.getFieldType().equals("mobile") && !data.matches("[0-9]?[1-9][0-9]\\d{8}"))
+                                addErrorItems(formControl.getLabel() + " has Invalid Entry", formGroup, errorList);
+                            else if((formControl.getFieldType().equals("currency")
+                                    || (formControl.getFieldType().equals("numeric")))
+                                    && !data.matches("\\d+"))
+                                addErrorItems(formControl.getLabel() + " has invalid Numeric Entry "+ formControl.getValue(), formGroup, errorList);
+
+                       }else
+                           addErrorItems(formControl.getLabel() + " Cannot be empty", formGroup, errorList);
+                   }else
+                       addErrorItems(formControl.getLabel() + " Cannot be empty", formGroup, errorList);
+
+               }
+            });
+        });
+
+        return errorList;
+    }
+
+    @Override
+    public String[] createDynamicColumns(List<CustomFormGroup> customFormGroups) {
+
+        List<String> columnName = new ArrayList<>();
+
+        customFormGroups.get(0)
+                .getFormGroup()
+                .getFormControls()
+                .forEach(fc ->
+            columnName.add(fc.getLabel())
+        );
+
+        return columnName.toArray(new String[columnName.size()]);
+    }
+
+    @Override
+    public List<Object[]> createDynamicRecords(List<CustomFormGroup> customFormGroups) {
+
+        List<Object[]> records = new ArrayList<>();
+
+        customFormGroups.forEach(cfg -> {
+            List<String> record = new ArrayList<>();
+
+            cfg.getFormGroup().getFormControls().forEach(fc -> {
+                record.add(""+fc.getValue());
+            });
+
+            records.add(record.toArray());
+        });
+
+
+        return records;
+    }
+
+    private void addErrorItems(String message, FormGroup fg, List<CustomFormGroup> cfgList) {
+        cfgList.add(CustomFormGroup.builder()
+                .message(message)
+                .formGroup(fg)
+                .build());
+
     }
 
     @Override

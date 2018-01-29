@@ -5,6 +5,7 @@ import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
 import com.cwg.egaming.domain.dto.PaymentMethodDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
+import com.cwg.egaming.service.dto.CustomFormGroup;
 import com.cwg.egaming.service.dto.FeeBuilderDto;
 import com.cwg.egaming.service.dto.FormGroup;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
@@ -27,6 +28,12 @@ public interface UtilOperationService {
     List<FormGroup> generateFormGroupObjectFromJson(final String jsonString);
 
     String generateJsonObjectFromFormGroup(final List<FormGroup> fg);
+
+    List<CustomFormGroup> validateFormGroupEntries(final List<FormGroup> fg);
+
+    String[] createDynamicColumns(List<CustomFormGroup> customFormGroups);
+
+    List<Object[]> createDynamicRecords(List<CustomFormGroup> customFormGroups);
 
     String generateReferenceNumber(int counter);
 

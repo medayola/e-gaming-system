@@ -1,0 +1,122 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <f:metadata>
+        <f:viewParam name="lno" value="#{documentMB.documentId}"/>
+        <f:viewAction action="#{documentMB.retrieveDocumentById}"/>
+    </f:metadata>
+
+    <ui:define name="title">
+        License
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="appUserTypeForm" prependId="false" rendered="true">
+            <div class="fadeInDownBig animated" style="width: 50%; margin: 0 auto">
+                <div style="background-color: #7f8486; width: 98%; border-radius: 10px 10px 0px 0px; padding: 1%;">
+                    <i class="fa fa-info-circle" aria-hidden="true"></i>
+                    <span style="padding-left: 5px">EGMS Issued Document</span>
+                </div>
+                <p:outputPanel id="receiptPan" style="display: block;" class="card card-w-title" >
+                    <div class="ui-fluid">
+                        <div class="ui-g">
+                            <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
+                                <div style="float: left; width: 25%">
+                                    <h:graphicImage id="idCompanyLogo13"
+                                                    value="/resources/images/logo1.png"
+                                                    styleClass="img-responsive"
+                                                    style="width: 100px; height: 100px;" />
+                                </div>
+                                <div style="float: left">
+                                    <p style="text-align: center; padding: 0; margin: 0">
+                                        <span style="font-size: x-large; display: block; font-weight: bolder">
+                                            GOVERNMENT OF ENUGU STATE
+                                        </span>
+                                        <span style="font-size: small; display: block;">
+                                            MINISTRY OF FINANCE AND ECONOMIC DEVELOPMENT
+                                        </span>
+                                        <span style="font-size: medium; display: block;">
+                                            ENUGU STATE GAMING COMMISSION
+                                        </span>
+                                        <span style="font-size: xx-small; display: block;">
+                                            28 OPARA AVENUE, FORMER CCB BUILDING LEFT WING FIRST FLOOR
+                                        </span>
+
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
+                                <p style="width: 100%; text-align: center; padding: 0">
+                                    <span style="font-size: x-large; display: block; font-weight: bolder">
+                                        #{documentMB.documentSearchResultDto.documentDto.documentTitle}
+                                    </span>
+                                </p>
+                            </div>
+
+                            <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
+                                <div style="float: left; width: 75%">
+                                    <p style="width: 100%; text-align: left; padding: 0">
+                                        This License/Permit is issued to
+                                        <span style="font-size: large; display: block; font-weight: bolder">
+                                        #{documentMB.documentSearchResultDto.firstName} #{documentMB.documentSearchResultDto.lastName}
+                                    </span>
+                                    </p>
+                                    <p style="width: 100%; text-align: left; padding: 0">
+                                        Issued Date:
+                                        <span style="font-size: medium; display: block; font-weight: bolder">
+                                            <h:outputText
+                                                value="#{documentMB.documentSearchResultDto.documentDto.issuedDate}">
+                                                <f:convertDateTime pattern="MMM, dd yyyy"
+                                                                   binding="#{customDateTimeConverter}" />
+                                            </h:outputText>
+                                        </span>
+                                        Expiry Date:
+                                        <span style="font-size: medium; display: block; font-weight: bolder">
+                                            <h:outputText
+                                                    value="#{documentMB.documentSearchResultDto.documentDto.expiryDate}">
+                                                <f:convertDateTime pattern="MMM, dd yyyy"
+                                                                   binding="#{customDateTimeConverter}" />
+                                            </h:outputText>
+                                        </span>
+                                    </p>
+                                </div>
+
+                                <div style="float: left">
+                                    <p:barcode value="${documentMB.qrUrl}" type="qr"/>
+                                </div>
+
+                            </div>
+
+                            <div style="overflow: hidden;">
+                                <p style="padding: 5px; background-color: #eeeeee;" >
+                                    You can validate this document by using a QR Code Reader/Scanner to scanner the
+                                    QR Code on this document to ascertain it's validity.
+                                </p>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </p:outputPanel>
+                <p:outputPanel style="display: block; overflow: hidden;" class="card card-w-title" >
+                    <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
+                        <p:commandButton value="Print License" type="button" icon="ui-icon-print" styleClass="pull-right"
+                                         style="display:block; margin-bottom: 20px; width: 20%; height: 50px; background-color: #ee6600">
+                            <p:printer target="receiptPan" />
+                        </p:commandButton>
+                    </div>
+                </p:outputPanel>
+            </div>
+
+        </h:form>
+    </ui:define>
+</ui:composition>

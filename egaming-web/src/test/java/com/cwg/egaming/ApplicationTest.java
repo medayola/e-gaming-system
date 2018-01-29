@@ -1,5 +1,8 @@
 package com.cwg.egaming;
 
+import com.cwg.egaming.domain.Document;
+import com.cwg.egaming.domain.dto.ApplicationFormDto;
+import com.cwg.egaming.domain.dto.DocumentDto;
 import com.cwg.egaming.domain.dto.FormFieldTypeDto;
 import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
 import com.cwg.egaming.domain.util.AppConstant;
@@ -8,6 +11,7 @@ import com.cwg.egaming.service.dto.CustomDocumentCategory;
 import com.cwg.egaming.service.dto.ResponseStatusDto;
 import com.cwg.egaming.service.dto.model.AbstractPayloadDto;
 import com.cwg.egaming.service.dto.service.GenericSmsDto;
+import com.cwg.egaming.service.exception.InvalidDocumentDetailsException;
 import com.cwg.egaming.service.exception.ModelNotFoundException;
 import com.cwg.egaming.web.WebAppServer;
 import org.junit.Test;
@@ -175,5 +179,23 @@ public class ApplicationTest extends AbstractApplicationTest {
             documentCategoryDtoOptional.get().forEach(customDocumentCategory ->
             LOGGER.info("*** details: {} ***", customDocumentCategory));
         else LOGGER.error("No result found");
+    }
+
+    @Test
+    public void generateDocumentTest() {
+
+        Optional<CustomApplicationDto> customApplicationDto
+                = documentOperationService.getApplicationFormById("4F1402A773B349B0BD25D0BABC2B4BF3");
+
+        if(customApplicationDto.isPresent()) {
+            ApplicationFormDto applicationFormDto = customApplicationDto.get().getApplicationFormDto();
+            try {
+                Optional<DocumentDto> documentDto
+                        = documentOperationService.createDocument(Optional.of(applicationFormDto), null);
+                LOGGER.info("Document Created {}", documentDto.isPresent());
+            } catch (InvalidDocumentDetailsException e) {
+                e.printStackTrace();
+            }
+        }
     }
 }

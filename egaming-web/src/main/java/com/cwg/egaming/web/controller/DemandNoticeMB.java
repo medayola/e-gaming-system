@@ -1,25 +1,22 @@
 package com.cwg.egaming.web.controller;
 
 import com.cwg.egaming.domain.dto.ApplicationFormDto;
-import com.cwg.egaming.domain.dto.FeeCalculatorDto;
 import com.cwg.egaming.domain.dto.FormDataDto;
 import com.cwg.egaming.domain.dto.PolicyTypeDto;
-import com.cwg.egaming.domain.util.AppConstant;
-import com.cwg.egaming.domain.util.EncDec;
-import com.cwg.egaming.domain.util.ID;
-import com.cwg.egaming.service.custom.*;
+import com.cwg.egaming.service.custom.DemandNoticeOperationService;
+import com.cwg.egaming.service.custom.DocumentOperationService;
+import com.cwg.egaming.service.custom.PolicyOperationService;
+import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.service.dto.*;
 import com.cwg.egaming.service.exception.BillGenerationException;
+import com.cwg.egaming.service.exception.DataUploadException;
 import com.cwg.egaming.service.exception.InvalidCartContentException;
-import com.cwg.egaming.service.gen.FeeCalculatorService;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import com.itextpdf.text.DocumentException;
+import com.sun.tools.doclets.internal.toolkit.SerializedFormWriter;
 import lombok.Getter;
 import lombok.Setter;
-import org.primefaces.event.SelectEvent;
-import org.primefaces.event.UnselectEvent;
-import org.primefaces.extensions.model.dynaform.DynaFormModel;
-import org.primefaces.extensions.model.dynaform.DynaFormRow;
+import org.primefaces.atlantis.view.data.datatable.ColumnsView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,12 +24,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.time.ZonedDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 /**
  *	AttachmentController by JCodeGenTool v1.2
@@ -45,13 +42,14 @@ import java.util.*;
 public class DemandNoticeMB extends BaseBackingBean implements Serializable{
 
     private  static  final Logger LOGGER = LoggerFactory.getLogger(DemandNoticeMB.class);
-    private static final String ENTITY_URL = "/app/applications";
+    private static final String ENTITY_URL = "/app/document";
     private static final String DOCUMENT_TYPE = "Demand Notice"; // Temporary implementation
     private static final String DEMAND_NOTICE[] = {"name","address","phone","mobile","email","company","code"};
 
     @Autowired private PolicyOperationService policyTypeService;
     @Autowired private DocumentOperationService documentOperationService;
     @Autowired private DemandNoticeOperationService demandNoticeOperationService;
+    @Autowired private UtilOperationService utilOperationService;
 
     @Getter@Setter private PolicyTypeDto policyTypeDto;
     @Getter@Setter private PolicyTypeDto selectedPolicyTypeDto;
@@ -66,6 +64,9 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
     @Getter@Setter private String applicationFormId;
     @Getter@Setter private String reviewType;
     @Getter@Setter private String generatedFileName;
+
+    @Getter@Setter private List<ColumnModel> columns;
+    @Getter@Setter private List<Object[]> records;
 
 
     //====================================================//
@@ -176,32 +177,46 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
 
     public void computeAmountPayable(List<FormDataDto> formData) {
 
-        Optional<List<DemandNoticeDto>> demandNoticeDtoList
-                = demandNoticeOperationService.buildDemandNotice(Optional.of(formData),
-                                                                 Optional.of(this.policyTypeDto));
+        List<CustomFormGroup> customFormGroups
+                = demandNoticeOperationService.validateDataEntries(Optional.of(formData));
 
-        if(!demandNoticeDtoList.isPresent()) {
-            addErrorMessage("Bad Record(s) were uploaded");
+        if(!customFormGroups.isEmpty()) {
+            addErrorMessage("Some Errors were found in the uploaded entries!");
+            for(CustomFormGroup msg : customFormGroups)
+                addErrorMessage(msg.getMessage());
+            columns = new ArrayList<>();
+            createDynamicRecords(customFormGroups);
+
             return;
         }
 
-        demandNoticeDtoList.get().forEach(demandNoticeDto -> {
-            LOGGER.info("\nTaxpayer: {}\nAddress: {}\nEmail: {}\nYear of Billing: {}\nCustomer Reference: {}" +
-                    "\nIssue Date: {}\nBill Number: {}", demandNoticeDto.getBusinessName(),
-                    demandNoticeDto.getAddress(),
-                    demandNoticeDto.getEmail(),
-                    demandNoticeDto.getYearOfBilling(),
-                    demandNoticeDto.getCustomerReferenceNumber(),
-                    demandNoticeDto.getBillIssueDate(),
-                    demandNoticeDto.getBillNumber());
-            LOGGER.info("======================================================================");
-            demandNoticeDto.getLineItems().entrySet().forEach(stringObjectEntry -> LOGGER.info("{}:  {}",
-                    stringObjectEntry.getKey(), stringObjectEntry.getValue())
-            );
-            LOGGER.info("======================================================================\n\n");
-        });
-
         try {
+
+            Optional<List<DemandNoticeDto>> demandNoticeDtoList
+                    = demandNoticeOperationService.buildDemandNotice(Optional.of(formData),
+                                                                     Optional.of(this.policyTypeDto));
+
+            if(!demandNoticeDtoList.isPresent()) {
+                addErrorMessage("Bad Record(s) were uploaded");
+                return;
+            }
+
+            demandNoticeDtoList.get().forEach(demandNoticeDto -> {
+                LOGGER.info("\nTaxpayer: {}\nAddress: {}\nEmail: {}\nYear of Billing: {}\nCustomer Reference: {}" +
+                        "\nIssue Date: {}\nBill Number: {}", demandNoticeDto.getBusinessName(),
+                        demandNoticeDto.getAddress(),
+                        demandNoticeDto.getEmail(),
+                        demandNoticeDto.getYearOfBilling(),
+                        demandNoticeDto.getCustomerReferenceNumber(),
+                        demandNoticeDto.getBillIssueDate(),
+                        demandNoticeDto.getBillNumber());
+                LOGGER.info("======================================================================");
+                demandNoticeDto.getLineItems().entrySet().forEach(stringObjectEntry -> LOGGER.info("{}:  {}",
+                        stringObjectEntry.getKey(), stringObjectEntry.getValue())
+                );
+                LOGGER.info("======================================================================\n\n");
+            });
+
             Optional<String> fileName
                     = demandNoticeOperationService.generateDemandNotice(Optional.of(getWebAppFilePath("/")),
                     demandNoticeDtoList, getCurrentAppUserDto());
@@ -213,7 +228,13 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
 
             generatedFileName = fileName.get();
 
-        } catch (IOException e) {
+        } catch (DataUploadException d) {
+            addErrorMessage(d.getMessage());
+            for(String msg : d.getErrorMessages())
+                addErrorMessage(msg);
+            LOGGER.error("DataUploadError: {}\n{}", d.getMessage(),d.getErrorMessages());
+
+        }catch (IOException e) {
             addErrorMessage("The upload was not successful. Please contact your administrator");
             e.printStackTrace();
         } catch (DocumentException e) {
@@ -225,6 +246,9 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
         }catch (InvalidCartContentException e) {
             addErrorMessage(e.getMessage());
             e.printStackTrace();
+        }catch (NumberFormatException nf) {
+            addErrorMessage("Please Check your uploaded file. There is either a missing value or " +
+                    "a Non-Numeric value was entered in a Number column ");
         }
 
     }
@@ -241,6 +265,18 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
     }
 
     public static void main(String[] args) {
-        LOGGER.info("{}",EncDec.INSTANCE.encryptAndEncode("88413EA86B0F4B53A7492899019FACA5"));
+//        LOGGER.info("{}",EncDec.INSTANCE.encryptAndEncode("88413EA86B0F4B53A7492899019FACA5"));
+        LOGGER.info("Valid {}", "09995968698".matches("[0-9]?[1-9][0-9]\\d{8}"));
     }
+
+    private void createDynamicRecords(List<CustomFormGroup> customFormGroups) {
+        String[] columnHeaders = utilOperationService.createDynamicColumns(customFormGroups);
+        records = utilOperationService.createDynamicRecords(customFormGroups);
+
+        for(String header : columnHeaders)
+            columns.add(new ColumnModel(header.toUpperCase(), header));
+
+    }
+
+
 }

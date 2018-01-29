@@ -6,6 +6,7 @@ import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
 import com.cwg.egaming.service.exception.BillGenerationException;
+import com.cwg.egaming.service.exception.DataUploadException;
 import com.cwg.egaming.service.exception.InvalidCartContentException;
 import com.cwg.egaming.service.exception.InvalidPaymentProcessorException;
 import com.itextpdf.text.DocumentException;
@@ -74,7 +75,8 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
 
     @Override
     public Optional<List<DemandNoticeDto>> buildDemandNotice(Optional<List<FormDataDto>> dataDtoList,
-                                                             Optional<PolicyTypeDto> documentTypeDto) {
+                                                             Optional<PolicyTypeDto> documentTypeDto)
+            throws DataUploadException {
 
         if(!dataDtoList.isPresent() || dataDtoList.get().isEmpty() || !documentTypeDto.isPresent())
             return Optional.empty();
@@ -82,6 +84,7 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
         Optional<List<FeeCalculatorDto>> calculatorDtos
                 = feeCalculatorOperationService.retrieveFeeCalculatorByDocumentType(documentTypeDto.get().getId());
         List<DemandNoticeDto> demandNoticeDtoList = new ArrayList<>();
+        List<String> errorList = new ArrayList<>();
 
         if(calculatorDtos.isPresent() && !calculatorDtos.get().isEmpty()) {
 
@@ -100,6 +103,11 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
 
                 List<FormGroup> formGroupList
                         = utilOperationService.generateFormGroupObjectFromJson(formDataDto.getFormDataEntry());
+
+                /*List<String> errorList1 = utilOperationService.validateFormGroupEntries(formGroupList);
+
+                errorList.addAll(errorList1);*/
+
                 formGroupList.forEach(formGroup -> {
 
                     formGroup.getFormControls().forEach(fc -> {
@@ -138,10 +146,35 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
 
         }
 
+        if(!errorList.isEmpty()) {
+            LOGGER.error("Upload Error: {}", errorList);
+            throw new DataUploadException("Upload Failed", errorList);
+        }
+
         return Optional.of(demandNoticeDtoList);
     }
 
 
+    @Override
+    public List<CustomFormGroup> validateDataEntries(Optional<List<FormDataDto>> dataDtoList) {
+
+        List<CustomFormGroup> customFormGroupList = new ArrayList<>();
+
+        // Check for List Nullability and Empty List
+        if(!dataDtoList.isPresent() || dataDtoList.get().isEmpty()) {
+            customFormGroupList.add(CustomFormGroup.builder().message("No Data Entries were found!").build());
+            return customFormGroupList;
+        }
+
+        dataDtoList.get().forEach(formDataDto -> {
+            List<FormGroup> formGroupList
+                    = utilOperationService.generateFormGroupObjectFromJson(formDataDto.getFormDataEntry());
+
+            customFormGroupList.addAll(utilOperationService.validateFormGroupEntries(formGroupList));
+        });
+
+        return customFormGroupList;
+    }
 
     /**
      * Utility method(s)
