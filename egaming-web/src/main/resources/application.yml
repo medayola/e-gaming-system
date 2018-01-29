@@ -71,7 +71,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: olamide
+    active: development
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -199,6 +199,7 @@ captcha:
     key: 6Le7lTcUAAAAAPdUlnC4ESA4Mb1Pgt81S79jFFVC
 
 notification.server.url: http://159.253.147.227:8779
+
 # QR code validation URL for License
 qr.license.validator.url: http://104.237.155.165:8557/ss/verify-license?lno=
 ---
