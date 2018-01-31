@@ -367,14 +367,37 @@ public class UtilOperationServiceImpl implements UtilOperationService {
                         ,interSwitchGetTranStatusResponse.getResponseDescription()
                         ,interSwitchGetTranStatusResponse.getResponseCode());
 
-                /*return SwitchResponseDto.builder()
-                        .responseDescription()
-                        .isSuccessful(interSwitchGetTranStatusResponse.getResponseCode().equalsIgnoreCase("00"))
-                        .switchName(requestSwitch)
-                        .parsedResponse(interSwitchGetTranStatusResponse)
-                        .build();*/
 
                 return interSwitchGetTranStatusResponse.getResponseCode().equalsIgnoreCase("00");
+
+            }
+            case "quickteller": {
+
+                LOGGER.debug("(QuickTeller) Verifying switch payment status for {} ", requestSwitch);
+
+                parameterMap.forEach((key, value) ->
+                        LOGGER.info("{} : {}", key, value)
+                );
+
+                // Retreive the transactionId for Quickteller
+                String transactionId = parameterMap.get("customerId");
+                // To care for the requery timeout issue
+                String status = parameterMap.get("responseCode");
+                String amount = parameterMap.get("amount");
+
+                // Check if the transactionId was found
+                transactionId = (transactionId != null)?transactionId:"";
+                LOGGER.info("{} = {} \n{} = {}", transactionId, paymentInvoiceDto.get().getSwitchTransactionId(),
+                                amount, strippedAmount);
+
+                if(!transactionId.isEmpty() && (amount != null && !amount.isEmpty()))
+                    if (transactionId.equals(paymentInvoiceDto.get().getSwitchTransactionId())
+                            && amount.equals(strippedAmount))
+                        return status.equals("00");
+                    else
+                        LOGGER.error("Invalid Transaction Id/Amount");
+                else
+                        LOGGER.error("Empty Transaction/Amount");
 
             }
 

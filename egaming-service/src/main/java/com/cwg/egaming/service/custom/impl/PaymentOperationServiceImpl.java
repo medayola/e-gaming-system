@@ -505,13 +505,15 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
 
         LOGGER.info("*** Current AppUser {} ***", currentAppUserDto);
 
-        if(!Optional.ofNullable(customerProductDetailsDto).isPresent()|| !Optional.ofNullable(selectedPaymentOptionDto).isPresent() ) return Optional.empty();
+        if(!Optional.ofNullable(customerProductDetailsDto).isPresent()||
+                !Optional.ofNullable(selectedPaymentOptionDto).isPresent() ) return Optional.empty();
+
         LOGGER.info("Name {} ", customerProductDetailsDto.getCustomerDetails().getCustomerName());
         LOGGER.info("Email {}", customerProductDetailsDto.getCustomerDetails().getCustomerEmail());
         LOGGER.info("Payment Name {} ", selectedPaymentOptionDto.getName());
 
         // Generate the transaction ID
-        String trans_id = utilOperationService.generateReferenceNumber(2);
+        String trans_id = utilOperationService.generateReferenceNumber(1);
         PaymentOption paymentOption = paymentOptionService.dto2Entity(selectedPaymentOptionDto);
         if(!Optional.ofNullable(paymentOption).isPresent()) return Optional.empty();
 

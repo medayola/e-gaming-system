@@ -51,7 +51,7 @@
 
                             <p:menuitem id="view_license" value="View License" icon="fa fa-eye"
                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_USER_DOCUMENT')}"
-                                        actionListener="#{navigationMB.redirectToPage('document/my-license')}" ajax="false" />
+                                        actionListener="#{navigationMB.redirectToPage('document/my-policy')}" ajax="false" />
 
                         </p:submenu>
 
@@ -154,7 +154,7 @@
                                          rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
                                          ajax="false" />
                              <p:menuitem id="om_payment_method" value="Payment Method" icon="fa fa-fw fa-bank"
-                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
+
                                          actionListener="#{navigationMB.redirectToPage('setting/payment/method')}"
                                          ajax="false" />
                              <p:menuitem id="om_payment_Option" value="Payment Options" icon="fa fa-fw fa-calculator"
