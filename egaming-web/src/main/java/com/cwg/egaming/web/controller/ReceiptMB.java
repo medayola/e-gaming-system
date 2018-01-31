@@ -23,6 +23,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.time.ZonedDateTime;
 import java.util.*;
 
@@ -45,6 +46,7 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
     @Autowired Gson gson;
 
     @Getter@Setter private CustomPaymentDto customPaymentDto;
+    @Getter@Setter private CustomApplicationDto customApplicationDto;
     @Getter@Setter private ReceiptDto receiptDto;
 
     @Getter@Setter private CustomerProductDetailsDto customerProductDetailsDto;
@@ -84,7 +86,7 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
     /***************************************************
     * Page Initialization Activity
     **************************************************/
-   public void initReceipt () {
+   public void initCustomerReference () {
 
 
        if (paymentOperationService != null) {
@@ -93,22 +95,7 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
                    .findPaymentInvoiceBySwitchId(transactionId);
 
            if(!paymentInvoiceDto.isPresent()){redirect("/"); return;}
-           LOGGER.info("*** Retrieving Payment Receipt 1 {} ***", paymentInvoiceDto.get());
-//           Optional<PaymentDto> paymentDto = paymentOperationService
-//                   .findPaymentByInvoiceId(paymentInvoiceDto.get().getId());
-//           LOGGER.info("*** Retrieving Payment Receipt 2{} ***", paymentDto.get());
-//           List<PremiumDetailsDto> premiumDetailsDtos =
-//                   buildPremiumDetails(paymentInvoiceDto.get().getBillTransactionRef());
-//
-//           BigDecimal totalAmount = premiumDetailsDtos
-//                   .stream()
-//                   .map(PremiumDetailsDto::getAmount)
-//                   .reduce(BigDecimal::add)
-//                   .get();
-//           // This for demo please
-//           BigDecimal subTotal = totalAmount;
-
-
+           LOGGER.info("*** Retrieving Generated Customer Reference {} ***", paymentInvoiceDto.get());
 
            PayDirectResponseDto payDirectResponseDto=gson.fromJson(paymentInvoiceDto.get().getSwitchResponse()
                    ,PayDirectResponseDto.class);
@@ -142,7 +129,65 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
        }
    }
 
-    private List<PremiumDetailsDto> buildPremiumDetails(String id) {
+    public void initReceipt () {
+
+        if (paymentOperationService != null) {
+            LOGGER.info("*** Retrieving Payment Invoice {} ***", transactionId);
+            Optional<PaymentInvoiceDto> paymentInvoiceDto = paymentOperationService
+                    .findPaymentInvoiceBySwitchId(transactionId);
+
+            if(!paymentInvoiceDto.isPresent()){redirect("/"); return;}
+            LOGGER.info("*** Retrieving Payment Invoice {} ***", paymentInvoiceDto.get());
+           Optional<PaymentDto> paymentDto = paymentOperationService
+                   .findPaymentByInvoiceId(paymentInvoiceDto.get().getId());
+
+           LOGGER.info("*** Retrieving Payment Receipt {} ***", paymentDto.get());
+            Optional<CustomApplicationDto> applicationFormDto = documentOperationService.getApplicationFormById(
+                    paymentInvoiceDto.get().getBillTransactionRef());
+
+            if(!applicationFormDto.isPresent()) {redirect(DEFAULT_URL); return;}
+            this.customApplicationDto = applicationFormDto.get();
+
+            buildReceipt(applicationFormDto.get().getApplicationFormDto(),
+                    paymentDto.get(),
+                    paymentInvoiceDto.get().getBillTransactionRef().replaceAll("[^\\d]", ""));
+
+        }
+    }
+
+    private void buildReceipt(ApplicationFormDto applicationFormDto, PaymentDto paymentDto, String receiptNo) {
+
+        List<PremiumDetailsDto> premiumDetailsDtos = buildPremiumDetails(applicationFormDto);
+
+        BigDecimal totalAmount = premiumDetailsDtos
+                .stream()
+                .map(PremiumDetailsDto::getAmount)
+                .reduce(BigDecimal::add)
+                .get();
+
+        // This for demo please
+        BigDecimal subTotal = totalAmount;
+
+        try {
+            receiptDto = ReceiptDto.builder()
+                    .receiptNo(receiptNo)
+                    .receiptDate(paymentDto.getPaymentDate())
+                    .recipientName(customApplicationDto.getFirstName()+ " " + customApplicationDto.getLastName())
+                    .recipientAddress(customApplicationDto.getAddress())
+                    .recipientEmail(customApplicationDto.getEmail())
+                    .recipientPhone(customApplicationDto.getPhoneNumber())
+                    .subTotalAmount(subTotal)
+                    .totalAmount(totalAmount)
+                    .charges(new BigDecimal(0))
+                    .premiumDetailsDtoList(premiumDetailsDtos)
+                    .build();
+        }catch (Exception exx){
+            exx.printStackTrace();
+            redirect("/");
+        }
+    }
+
+    /*private List<PremiumDetailsDto> buildPremiumDetails(String id) {
         Optional<List<CartLineItemDto>> cartLineItemDtos = paymentOperationService.getCartDetails(Optional.of(id));
         // Iterate through the list an build the PremiumDetails
         if(!cartLineItemDtos.isPresent() || cartLineItemDtos.get().isEmpty()) return new ArrayList<>();
@@ -156,6 +201,20 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
                 .expiryDate(ZonedDateTime.now().plusYears(1).toLocalDate() )
                 .amount(cartLineItemDto.getProductPrice())
                 .build()));
+
+        return premiumDetailsDtos;
+    }*/
+
+    private List<PremiumDetailsDto> buildPremiumDetails(ApplicationFormDto applicationFormDto) {
+        if(applicationFormDto == null) return new ArrayList<>();
+        List<PremiumDetailsDto> premiumDetailsDtos = new ArrayList<>();
+
+        premiumDetailsDtos.add(PremiumDetailsDto.builder()
+                .productType(applicationFormDto.getDocumentTypeName())
+                .productionDate(new Date())
+                .productNo(applicationFormDto.getReferenceCode())
+                .amount(applicationFormDto.getAmount())
+                .build());
 
         return premiumDetailsDtos;
     }

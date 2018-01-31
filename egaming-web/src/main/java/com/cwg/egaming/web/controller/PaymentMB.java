@@ -134,10 +134,14 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
                    LOGGER.info("Found objectMap {}", responseStatusDto.get());
                    addToSession(getCurrentSession(), responseStatusDto.get());
 
-                   redirect("/pay/payment-receipt?transactionId=" +
+                   redirect("/pay/customer-reference?transactionId=" +
                            responseStatusDto.get().getPayDirectResponseDto().getResponseEntity().getBody().getServiceNumber());
 
                }else if(selectedPaymentOptionDto.getCategory().equalsIgnoreCase(AppConstant.PaymentCategory.WEB_LEVEL)) {
+                   // Update the Payment with the item Code
+                   customerProductDetailsDto.getProductDetails().setProductCode(selectedPaymentOptionDto.getName());
+
+                   // Process the payment
                    Optional<Map<String, List<FormField>>> objectMap = paymentOperationService
                            .processPaymentViaPaymentProcessor(customerProductDetailsDto,
                                    selectedPaymentOptionDto, getCurrentAppUserDTO());
@@ -305,9 +309,9 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
 
                     Optional<PaymentDto> payment = paymentOperationService.processAndSaveSuccessfulSwitchResponse(
                             Optional.of(paymentInvoiceDto),
-                            amount_paid, parameterMap, getCurrentAppUserDto());
+                            amount_paid, parameterMap, getCurrentAppUserDTO());
                     if (payment.isPresent()) {
-                        redirect("/pay/payment-receipt?transactionId=" + paymentInvoiceDto.getId());
+                        redirect("/pay/payment-receipt?transactionId=" + paymentInvoiceDto.getSwitchTransactionId());
                     } else {
                         redirect("/failed");
                         return;
@@ -316,9 +320,7 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
 
                 } else {
                     LOGGER.debug("payment has already been logged redirecting to receipt page");
-                   /* redirect("/app/pay/payment-receipt?transactionId=" + paymentOptional.get()
-                            .getId());*/
-//                redirect("/failed");
+
                 }
 
             } else {
