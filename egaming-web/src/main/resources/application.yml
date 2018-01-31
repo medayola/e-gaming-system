@@ -26,6 +26,7 @@ logging:
 report.output.path: /
 receipt.template.file: receipt_template.html
 demand.notice.logo.filename: enugu_logo.jpg
+demand.notice.coalogo.filename: enugu.arm.jpg
 
 # images and logos
 profile.image.path: /resources/images
@@ -71,7 +72,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: development
+    active: olamide
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -153,6 +154,10 @@ captcha:
     key: 6Le9SiMUAAAAAGG0_Ppay-7zRY7K5bE6Q8KGN3rD
   public:
     key: 6Le9SiMUAAAAAEp1flBOH8p8gHd-7gWDSMrho3gB
+
+notification.server.url: http://159.253.147.227:8779
+# QR code validation URL for License
+qr.license.validator.url: http://104.237.155.165:8557/ss/verify-license?lno=
 
 ---
 spring:
