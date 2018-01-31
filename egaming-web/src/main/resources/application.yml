@@ -19,7 +19,7 @@ logging:
   level:
     org.apache: INFO
     org.apache.tomcat.util: OFF
-    org.springframework.web: INFO
+    org.springframework.web: DEBUG
     org.springframework.security: INFO
 ---
 # report settings
