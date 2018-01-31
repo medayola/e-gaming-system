@@ -1,7 +1,5 @@
 package com.cwg.egaming.service.custom.impl;
 
-import com.cwg.egaming.domain.Address;
-import com.cwg.egaming.domain.AppUser;
 import com.cwg.egaming.domain.dto.DocumentDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.custom.DocumentGeneratorService;
@@ -32,8 +30,10 @@ import org.springframework.stereotype.Service;
 
 import java.io.*;
 import java.time.ZonedDateTime;
-import java.util.*;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 /**
  * @Author: Josiah Adetayo
@@ -56,6 +56,9 @@ public class DocumentGeneratorServiceImpl implements DocumentGeneratorService {
 
     @Value("${demand.notice.logo.filename}")
     private String companyLogo;
+
+    @Value("${demand.notice.coalogo.filename}")
+    private  String coaLogo;
 
     @Override
     public String generatePdf(String filePath, DocumentDto documentDto, boolean sendCertificate)
@@ -169,6 +172,13 @@ public class DocumentGeneratorServiceImpl implements DocumentGeneratorService {
                 .append(companyLogo)
                 .toString();
 
+
+        String coa = new StringBuilder(filePath)
+                .append(imagePath.substring(1))
+                .append(File.separator)
+                .append(coaLogo)
+                .toString();
+
         String baseFilePath = new StringBuilder(filePath)
                 .append(certificateOutputPath.substring(1))
                 .append(File.separator)
@@ -206,7 +216,8 @@ public class DocumentGeneratorServiceImpl implements DocumentGeneratorService {
                     .replace("${bill_issue_date}", cbd.getBillIssueDate())
                     .replace("${bill_number}", cbd.getBillNumber())
                     .replace("${item_code}", cbd.getCode().replaceAll("\"",""))
-                    .replace("${logo}", logo);
+                    .replace("${logo}", logo)
+                    .replace("${coaLogo}", coa);
 
             // Create the Line Item
             Map<String, Object> billLineItems = cbd.getLineItems();

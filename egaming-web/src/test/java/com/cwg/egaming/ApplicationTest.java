@@ -1,13 +1,10 @@
 package com.cwg.egaming;
 
-import com.cwg.egaming.domain.Document;
 import com.cwg.egaming.domain.dto.ApplicationFormDto;
 import com.cwg.egaming.domain.dto.DocumentDto;
 import com.cwg.egaming.domain.dto.FormFieldTypeDto;
-import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.dto.CustomApplicationDto;
-import com.cwg.egaming.service.dto.CustomDocumentCategory;
 import com.cwg.egaming.service.dto.ResponseStatusDto;
 import com.cwg.egaming.service.dto.model.AbstractPayloadDto;
 import com.cwg.egaming.service.dto.service.GenericSmsDto;
@@ -185,7 +182,7 @@ public class ApplicationTest extends AbstractApplicationTest {
     public void generateDocumentTest() {
 
         Optional<CustomApplicationDto> customApplicationDto
-                = documentOperationService.getApplicationFormById("4F1402A773B349B0BD25D0BABC2B4BF3");
+                = documentOperationService.getApplicationFormById("61A43EC7627745F19F0BC76E643ABAFA");
 
         if(customApplicationDto.isPresent()) {
             ApplicationFormDto applicationFormDto = customApplicationDto.get().getApplicationFormDto();
