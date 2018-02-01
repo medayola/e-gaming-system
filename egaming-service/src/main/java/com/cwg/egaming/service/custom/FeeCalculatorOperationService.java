@@ -28,6 +28,9 @@ public interface FeeCalculatorOperationService {
             Optional<FeeCalculatorStrategyDto> feeCalculatorStrategyDto,
             CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException;
 
+    Optional<List<FeeCalculatorStrategyDto>> searchForFeeCalculatorStrategy(String searchValue);
+
+
     Optional<FeeCalculatorStrategyDto> retrieveOneFeeCalculatorStrategy(String feeCalculatorId);
 
     Optional<List<FeeCalculatorStrategyDto>> retrieveAllFeeCalculatorStrategy();
