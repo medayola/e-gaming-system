@@ -172,7 +172,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                         .companyLogo(defaultCompanyLogo)
                         .bankId(getDefaultBank())
                         .phoneNumber(appUserDto.getEmail())
-                        .selectedDate(new Date())
+//                        .selectedDate(new Date())
                         .build();
 
                 if(preAgentRegDtoOptional.isPresent())
