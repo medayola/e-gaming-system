@@ -69,16 +69,18 @@ public class PaydirectPaymentProcessorStrategy implements PaymentProcessorStrate
         try{
             Date date= new Date();
 
-
             SimpleDateFormat sdfr = new SimpleDateFormat("dd/MM/yyyy");
 
-            String transactionId=abstractPayloadDto.getTransactionId();
+            String transactionId = abstractPayloadDto.getTransactionId();
 
+            String email  = abstractPayloadDto.getPayerEmail();
+
+            email = (email != null || !email.isEmpty())? email : "john@yahoo.com";
 
             //step 1: compute hash
             String message = new StringBuilder(abstractPayloadDto.getClientId())
                     .append(transactionId)
-                    .append(abstractPayloadDto.getPayerEmail()) // Product Description
+                    .append(email) // Product Description
                     .append(abstractPayloadDto.getClientSecret())
                     .append(abstractPayloadDto.getAmount())
                     .append(abstractPayloadDto.getPayerAddress()).toString();
@@ -96,7 +98,7 @@ public class PaydirectPaymentProcessorStrategy implements PaymentProcessorStrate
                     .dateExpired(AppConstant.dateFormat.format(ZonedDateTime.now().plusDays(3)))
                     .firstName(abstractPayloadDto.getPayerName())
                     .lastName(abstractPayloadDto.getPayerName())
-                    .email(abstractPayloadDto.getPayerEmail())
+                    .email(email)
                     .itemCode(abstractPayloadDto.getItemCode())
                     .location(abstractPayloadDto.getPayerAddress())
                     .paymentDate(AppConstant.dateFormat.format(ZonedDateTime.now()))

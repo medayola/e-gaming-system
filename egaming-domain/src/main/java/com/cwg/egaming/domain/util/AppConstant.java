@@ -1,6 +1,8 @@
 package com.cwg.egaming.domain.util;
 
+import java.text.DateFormat;
 import java.text.DecimalFormat;
+import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
 
 /**
@@ -35,6 +37,7 @@ public interface AppConstant {
     DateTimeFormatter dateFormatNoDate = DateTimeFormatter.ofPattern("MMM d, yyyy");
     DateTimeFormatter dateFormatNoDate2 = DateTimeFormatter.ofPattern("yyyy-MM-d");
     DateTimeFormatter dateFormatYearOnly = DateTimeFormatter.ofPattern("yyyy");
+    DateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
 
     DecimalFormat decimalFormat = new DecimalFormat("#,###.00");
 
