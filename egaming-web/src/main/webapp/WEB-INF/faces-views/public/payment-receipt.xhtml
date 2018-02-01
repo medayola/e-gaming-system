@@ -25,20 +25,20 @@
             <div class="fadeInDownBig animated" style="width: 70%; margin: 0 auto">
                 <div style="background-color: #d9ffb3; width: 98%; border-radius: 10px 10px 0px 0px; padding: 1%;">
                     <i class="fa fa-info-circle" aria-hidden="true"></i>
-                    <span style="padding-left: 5px">Generated Payment Reference</span>
+                    <span style="padding-left: 5px">Payment Transaction Successful</span>
                 </div>
                 <p:outputPanel id="receiptPan" style="display: block;" class="card card-w-title" >
                     <div class="ui-fluid">
                         <div class="ui-g">
                             <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
                                 <div style="float: left">
-                                    <h:graphicImage id="idCompanyLogo" rendered="false"
-                                                    value="/resources/images/lasaco.png"                                               styleClass="img-responsive"
+                                    <h:graphicImage id="idCompanyLogo"
+                                                    value="/resources/images/logo1.png"                                               styleClass="img-responsive"
                                                     style="width: 100px; height: 100px;" />
                                 </div>
                                 <div style="float: right">
                                     <h:graphicImage id="idCompanyLogo1"
-                                                    value="/resources/images/logo1.png" styleClass="img-responsive"
+                                                    value="/resources/images/naicomLogo.png"                                               styleClass="img-responsive"
                                                     style="width: 100px; height: 100px;" />
                                 </div>
                             </div>
@@ -48,6 +48,7 @@
                                 <div class="ui-g-6 ui-md-6" >
                                     <div class="ui-g-4 ui-md-4">
                                         <span style="display: block"><strong>Date</strong></span>
+                                        <span style="display: block"><strong>Reciept Number</strong></span>
                                     </div>
                                     <div class="ui-g-8 ui-md-8">
                                         <span style="display: block">
@@ -56,7 +57,7 @@
                                                                    binding="#{customDateTimeConverter}" />
                                             </h:outputText>
                                         </span>
-
+                                        <span style="display: block">#{receiptMB.receiptDto.receiptNo}</span>
                                     </div>
 
                                 </div>
@@ -66,6 +67,14 @@
                                 <div class="ui-g-6 ui-md-6" >
                                     <span style="display: block; font-weight: bold">CUSTOMER NAME</span>
                                     <span style="display: block">#{receiptMB.receiptDto.recipientName}</span>
+                                    <br />
+                                    <br />
+                                    <span style="display: block; font-weight: bold">CUSTOMER ADDRESS</span>
+                                    <span style="display: block; width: 50%">#{receiptMB.receiptDto.recipientAddress}</span>
+                                </div>
+                                <div class="ui-g-6 ui-md-6" >
+                                    <span style="display: block; font-weight: bold">EMAIL</span>
+                                    <span style="display: block">#{receiptMB.receiptDto.recipientEmail}</span>
                                     <br />
                                     <br />
                                     <span style="display: block; font-weight: bold">PHONE NUMBER</span>
@@ -80,7 +89,12 @@
                             <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
                                 <table border="0" cellpadding="5px"
                                        style="border-collapse: collapse; width: 100%;">
-
+                                    <tr
+                                            style="border-bottom: solid 1px #000000; border-top: solid 1px #000000;">
+                                        <td style="font-weight: bold">Application No</td>
+                                        <td style="font-weight: bold">License/Permit</td>
+                                        <td style="font-weight: bold">Amount</td>
+                                    </tr>
                                     <ui:repeat value="#{receiptMB.receiptDto.premiumDetailsDtoList}" var="entity">
                                         <tr>
                                             <td style="padding-top: 5px"><h:outputText
@@ -91,13 +105,6 @@
                                                     value="#{entity.amount}">
                                                 <f:convertNumber type="currency" currencySymbol="NGN " />
                                             </h:outputText></td>
-                                            <td><h:outputText
-                                                    value="#{entity.duration}" /></td>
-                                            <td><h:outputText
-                                                    value="#{entity.expiryDate}">
-                                                    <f:convertDateTime pattern="MMM, dd yyyy"
-                                                                   binding="#{customDateTimeConverter}" />
-                                            </h:outputText></td>
                                         </tr>
                                     </ui:repeat>
                                 </table>
@@ -105,37 +112,37 @@
 
                             <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
                                 <p style="margin-top: 25px; padding: 5px; background-color: #eeeeee;" >
-                                    Thank you for registering. Kindly take the Reference Number to the Bank</p>
+                                    Thank you for paying your Rate or License/Permit Fees.</p>
                                 <br />
-
                                 <table border="0" cellpadding="5px"
                                        style="border-collapse: collapse; width: 100%;">
-
                                     <tr>
-                                        <td style="font-weight: bold; width: 20%;border-bottom: solid 1px #000000; border-top: solid 1px #000000">Reference Number: </td>
-                                        <td style="border-bottom: solid 1px #000000; border-top: solid 1px #000000">
-                                            <h:outputText style="font-weight: bold"
-                                                    value="#{receiptMB.receiptDto.receiptNo}">
+                                        <td width="25%"></td>
+                                        <td width="25%"></td>
+                                        <td style="font-weight: bold; width: 20%">Subtotal: </td>
+                                        <td>
+                                            <h:outputText
+                                                    value="#{receiptMB.receiptDto.subTotalAmount}">
+                                                <f:convertNumber type="currency" currencySymbol="NGN " />
                                             </h:outputText>
                                         </td>
                                     </tr>
-
-                                </table>
-
-                                <table border="0" cellpadding="5px"
-                                       style="border-collapse: collapse; width: 100%;">
-
                                     <tr>
-
-                                        <td style="font-weight: bold; width: 20%;border-bottom: solid 1px #000000; border-top: solid 1px #000000">Amount: </td>
+                                        <td width="25%"></td>
+                                        <td width="25%"></td>
+                                        <td style="font-weight: bold; width: 20%">Charges: </td>
+                                        <td>NGN 0</td>
+                                    </tr>
+                                    <tr>
+                                        <td width="25%"></td>
+                                        <td width="25%"></td>
+                                        <td style="font-weight: bold; width: 20%;border-bottom: solid 1px #000000; border-top: solid 1px #000000">Total Amount: </td>
                                         <td style="border-bottom: solid 1px #000000; border-top: solid 1px #000000">
-                                            <h:outputText>
-                                                value="#{receiptMB.receiptDto.totalAmount}">
+                                            <h:outputText
+                                                    value="#{receiptMB.receiptDto.totalAmount}">
                                                 <f:convertNumber type="currency" currencySymbol="NGN " />
-                                            </h:outputText>  #{receiptMB.receiptDto.totalAmount}
-                                            <span style="color: #FF0000">(Not Paid)</span>
+                                            </h:outputText> (Paid)
                                         </td>
-
                                     </tr>
 
                                 </table>
@@ -150,13 +157,21 @@
                 </p:outputPanel>
                 <p:outputPanel style="display: block; overflow: hidden;" class="card card-w-title" >
                     <div class="chat ui-g-12 ui-md-12" style="overflow: hidden;">
-                        <p:commandButton value="Print Reciept" type="button" icon="ui-icon-print" styleClass="pull-right"
+                        <p:commandButton value="Print Reciept"
+                                         type="button"
+                                         icon="ui-icon-print"
+                                         styleClass="pull-right"
                                          style="display:block; margin-bottom: 20px; width: 20%; height: 50px; background-color: #ee6600">
                             <p:printer target="receiptPan" />
                         </p:commandButton>
+
+
                     </div>
                 </p:outputPanel>
+
+
             </div>
+
 
         </h:form>
     </ui:define>

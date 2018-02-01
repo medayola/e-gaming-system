@@ -166,6 +166,25 @@ public class PaymentOption  implements java.io.Serializable, AbstractEntity<Stri
     	setLastModifiedDate(ZonedDateTime.now());
     	setStatus(AppConstant.SEEN_ENTITY);
     }
+
+    @Override
+    public boolean equals(Object object) {
+        System.err.println("Object "+object);
+        if (this == object) return true;
+        if (object == null || getClass() != object.getClass()) return false;
+        if (!super.equals(object)) return false;
+
+        AppUser that = (AppUser) object;
+
+        return id != null ? id.equals(that.getId()) : that.getId() == null;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = super.hashCode();
+        result = 31 * result + (id != null ? id.hashCode() : 0);
+        return result;
+    }
 }
 
 

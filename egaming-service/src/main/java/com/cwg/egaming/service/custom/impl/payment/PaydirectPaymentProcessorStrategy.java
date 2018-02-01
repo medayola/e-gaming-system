@@ -38,9 +38,6 @@ public class PaydirectPaymentProcessorStrategy implements PaymentProcessorStrate
     @Inject
     PaymentMethodService paymentMethodService;
 
-    @Inject
-    UtilOperationService utilOperationService;
-
     @Override
     public Map<String, Object> buildPayLoad(AbstractPayloadDto abstractPayloadDto) {
         return null;

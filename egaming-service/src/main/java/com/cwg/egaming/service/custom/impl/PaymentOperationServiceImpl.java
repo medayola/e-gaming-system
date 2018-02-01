@@ -507,13 +507,15 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
 
         LOGGER.info("*** Current AppUser {} ***", currentAppUserDto);
 
-        if(!Optional.ofNullable(customerProductDetailsDto).isPresent()|| !Optional.ofNullable(selectedPaymentOptionDto).isPresent() ) return Optional.empty();
+        if(!Optional.ofNullable(customerProductDetailsDto).isPresent()||
+                !Optional.ofNullable(selectedPaymentOptionDto).isPresent() ) return Optional.empty();
+
         LOGGER.info("Name {} ", customerProductDetailsDto.getCustomerDetails().getCustomerName());
         LOGGER.info("Email {}", customerProductDetailsDto.getCustomerDetails().getCustomerEmail());
         LOGGER.info("Payment Name {} ", selectedPaymentOptionDto.getName());
 
         // Generate the transaction ID
-        String trans_id = utilOperationService.generateReferenceNumber(2);
+        String trans_id = utilOperationService.generateReferenceNumber(1);
         PaymentOption paymentOption = paymentOptionService.dto2Entity(selectedPaymentOptionDto);
         if(!Optional.ofNullable(paymentOption).isPresent()) return Optional.empty();
 
@@ -623,13 +625,8 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                     .payerAddress(customerProductDetailsDto.getCustomerDetails().getCustomerAddress())
                     .itemCode(paymentOption.getName())
                     .clientSecret(paymentMethod.getClientSecret())
-                   // .macKey(paymentMethod.getMacKey())
-                  //  .extras(paymentMethod.getExtraRequirement())
                     .amount(amount)
                     .callbackURL(paymentMethod.getPaymentProcessorUrl())
-                   // .currencyCode("566")
-                   // .callbackURL(paymentMethod.getCallBackUrl()
-                           // + "?tn=" + EncDec.INSTANCE.encryptAndEncode(trans_id + ":" + amount))
                     .build();
 
             PaymentInvoice paymentInvoice = PaymentInvoice.builder()
@@ -640,12 +637,12 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                     .paymentStatus(paymentStatusService.findByID(AppConstant.PaymentStatus.NOT_PAID))
                     .build();
 
-           PaymentInvoice paymentInvoice1= paymentInvoiceService.saveNew(paymentInvoice, currentAppUserDto);
+           PaymentInvoice paymentInvoice1 = paymentInvoiceService.saveNew(paymentInvoice, currentAppUserDto);
 
             LOGGER.info("\n***payload generated {} \n", abstractPayloadDto);
             // Build the complete payload here
 
-            if(paymentInvoice1 !=null){
+            if(paymentInvoice1 != null){
                 ResponseStatusDto responseStatusDto = paydirectPaymentProcessorStrategy
                         .getTransactionStatus(abstractPayloadDto);
 

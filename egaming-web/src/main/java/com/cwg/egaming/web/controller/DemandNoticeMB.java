@@ -13,10 +13,9 @@ import com.cwg.egaming.service.exception.DataUploadException;
 import com.cwg.egaming.service.exception.InvalidCartContentException;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import com.itextpdf.text.DocumentException;
-import com.sun.tools.doclets.internal.toolkit.SerializedFormWriter;
+
 import lombok.Getter;
 import lombok.Setter;
-import org.primefaces.atlantis.view.data.datatable.ColumnsView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
