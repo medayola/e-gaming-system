@@ -26,6 +26,7 @@ logging:
 report.output.path: /
 receipt.template.file: receipt_template.html
 demand.notice.logo.filename: enugu_logo.jpg
+demand.notice.coalogo.filename: enugu.arm.jpg
 
 # images and logos
 profile.image.path: /resources/images
@@ -71,7 +72,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: leToya
+    active: development
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver

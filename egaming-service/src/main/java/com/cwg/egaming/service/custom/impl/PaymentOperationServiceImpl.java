@@ -612,10 +612,18 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
             String paymentProcName = paymentMethod.getName();
             LOGGER.info("Payment Method Name {}", paymentProcName);
 
+            String email = customerProductDetailsDto.getCustomerDetails().getCustomerEmail();
+
+            LOGGER.info("Email 1: {}", email.length());
+
+            email = (email != null && !email.isEmpty())? email : "NA";
+
+            LOGGER.info("Email 2: {}", email);
+
             // Build the AbstractPayLoad
             AbstractPayloadDto abstractPayloadDto = AbstractPayloadDto.builder()
                     .transactionId(trans_id)
-                    .payerEmail(customerProductDetailsDto.getCustomerDetails().getCustomerEmail()) // Will get this from the consumer details
+                    .payerEmail(email) // Will get this from the consumer details
                     .payerName(customerProductDetailsDto.getCustomerDetails().getCustomerName()) // Will get this from the consumer details
                     .payerPhone(customerProductDetailsDto.getCustomerDetails().getCustomerPhone()) // Will get this from the consumer details
                    // .paymentType(paymentOption.getName()) // Would get this from the Bill Name
