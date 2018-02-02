@@ -171,9 +171,13 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                         PreAgentRegDto.builder()
                         .companyLogo(defaultCompanyLogo)
                         .bankId(getDefaultBank())
-//                        .email(appUserDto.getEmail())
                         .phoneNumber(appUserDto.getEmail())
+//                        .selectedDate(new Date())
                         .build();
+
+                if(preAgentRegDtoOptional.isPresent())
+                    this.preAgentRegDto.setSelectedDate(
+                        AppConstant.simpleDateFormat.parse(this.preAgentRegDto.getEstablishmentYear()+"-02-01"));
 
                 initializeDocumentTypeAndItsAttachment();
 
@@ -345,48 +349,6 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
         }
     }
 
-    /*public void saveNewEntity() {
-        if (agentOperationService != null && documentOperationService != null &&
-                this.preAgentRegDto != null) {
-
-            try {
-
-                if (preAgentRegDto.getSelectedDate() == null) preAgentRegDto.setSelectedDate( new Date());
-                LOGGER.info(" EstablishmentYear {}", preAgentRegDto.getSelectedDate());
-
-                if (boardMembers != null) {
-                    LOGGER.info(" Board Members {}", boardMembers);
-                    preAgentRegDto.setBoardMembers(agentOperationService.convertListToString(boardMembers));
-                }
-
-                // Validate attached document
-                if (!documentOperationService.validateAttachedDocument(customAttachmentDtoList)) {
-                    addErrorMessage("Please Attach the missing file(s)!");
-                    return;
-                }
-
-                LOGGER.info("*** About Registering the Agent {} *** ", preAgentRegDto.getProfileName());
-                Optional<PreAgentRegDto> entity = agentOperationService.registerNewAgent(this.filePath, preAgentRegDto,
-                        customAttachmentDtoList, getCurrentAppUserDTO());
-                LOGGER.info("*** Finished Registering the Agent {} ***", preAgentRegDto.getProfileName());
-
-                if (entity.isPresent()) {
-                    addInfoMessage("The New " + agentTypeDto.getName() + " Details (" +
-                            entity.get().getProfileName() + ") was Successfully registered!");
-
-                    if(policyType.getApplicationFee().longValue() >= 0L) initiatePayment(entity.get(), policyType);
-                    else redirect(SELF_ENTITY_URL + "?t="+ encryptAndEncodeItem(policyType.getId()) );
-
-                }
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-           LOGGER.info("Will finish this this night!");
-        }
-    }
-
-    */
     private void initiatePayment(PreAgentRegDto entity, PolicyTypeDto policyType) {
 
         CustomerDetailDto customerDetailDto= CustomerDetailDto.builder()
@@ -431,19 +393,12 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
         // Retrieve a list of the businessType/Bank
         List<BankDto> bankDtoList = agentOperationService.retrieveAllBank();
 
-//        List<CompanyTypeDto> companyTypeDtoList =
-//                agentOperationService.retrieveCompanyTypeByDocumentCategory(agentTypeDto.getName());
-//                        policyType.getDocumentCategoryName());
-
         Optional<List<PolicyTypeDto>> policyTypeDto = policyTypeService.retrieveAllPolicyType();
 
         Optional<List<AgentTypeDto>> agentTypeDtoList = agentOperationService.retrieveAllAgentType();
 
         for (BankDto bt : bankDtoList)
             bankDtoMap.put(bt.getName(), bt.getId());
-
-//        for (CompanyTypeDto ctd : companyTypeDtoList)
-//            companyTypeMap.put(ctd.getName(), ctd.getId());
 
         for (PolicyTypeDto bt : policyTypeDto.get())
             policyTypeMap.put(bt.getName(), bt.getId());
@@ -523,7 +478,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
             }
 
             String logoFileName = preAgentRegDto.getProfileName().replace(" ", "")
-                    .concat("_").concat(preAgentRegDto.getRcNo());
+                    .concat("_").concat(preAgentRegDto.getPhoneNumber());
 
             try {
                 Optional<String> fileName = fileUploadManagerService.saveSelectedImageFile(file.getInputstream(),

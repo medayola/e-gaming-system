@@ -18,12 +18,10 @@ public interface PaymentMethodRepository extends JpaRepository<PaymentMethod, St
 
 
     @Query("select p from PaymentMethod p  where p.status= 'D'")
-
     Optional <PaymentMethod> findAllPaymentMethod(final String queryValue);
 
 
     Optional<PaymentMethod> findByClientId( final String clientId);
-
 
 
 } 

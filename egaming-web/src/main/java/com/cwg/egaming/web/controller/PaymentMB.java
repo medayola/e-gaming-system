@@ -8,6 +8,7 @@ import com.cwg.egaming.domain.dto.PaymentOptionDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.PaymentOperationService;
+import com.cwg.egaming.service.custom.SettlementAndSplittingOperationService;
 import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.service.dto.CustomPaymentDto;
 import com.cwg.egaming.service.dto.CustomPaymentOptionDto;
@@ -24,6 +25,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
 import javax.faces.context.FacesContext;
@@ -42,8 +44,19 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
     private  static  final Logger LOGGER = LoggerFactory.getLogger(PaymentMB.class);
     private  static final String ENTITY_URL = "/pay";
 
-    @Autowired private PaymentOperationService paymentOperationService;
-    @Autowired private UtilOperationService utilOperationService;
+    private PaymentOperationService paymentOperationService;
+    private UtilOperationService utilOperationService;
+    private SettlementAndSplittingOperationService splittingOperationService;
+
+    @Autowired
+    public PaymentMB(PaymentOperationService paymentOperationService,
+                     UtilOperationService utilOperationService,
+                     SettlementAndSplittingOperationService splittingOperationService) {
+
+        this.paymentOperationService = paymentOperationService;
+        this.utilOperationService = utilOperationService;
+        this.splittingOperationService = splittingOperationService;
+    }
 
     @Getter@Setter private CustomPaymentDto customPaymentDto;
     @Getter@Setter private CustomPaymentDto selectedCustomPaymentDto;
@@ -286,12 +299,13 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
                     Optional.of(paymentInvoiceDto), paymentMethodDto,
                     strippedAmount, paymentInvoiceDto.getRequestSwitch(), parameterMap);
             LOGGER.debug("check if the response was successful");
-            if (switchResponseStatus) {
 
+            if (switchResponseStatus) {
 
                 // Get the status response
                 Optional<ResponseStatusDto> responseStatusDto = paymentOperationService.getTransactionStatus(
                         paymentMethodDto.get().getName().toLowerCase(), parameterMap);
+
                 if(!responseStatusDto.isPresent()) return;
                 else if(!responseStatusDto.get().isResponseCodeFlag()) {
                     LOGGER.info("Status Response {}", responseStatusDto.get().getResponseCode());
@@ -310,7 +324,9 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
                     Optional<PaymentDto> payment = paymentOperationService.processAndSaveSuccessfulSwitchResponse(
                             Optional.of(paymentInvoiceDto),
                             amount_paid, parameterMap, getCurrentAppUserDTO());
+
                     if (payment.isPresent()) {
+                        processSettlementDetails(Optional.ofNullable(paymentInvoiceDto), payment);
                         redirect("/pay/payment-receipt?transactionId=" + paymentInvoiceDto.getSwitchTransactionId());
                     } else {
                         redirect("/failed");
@@ -333,6 +349,24 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
             redirect("/failed");
         }
 
+    }
+
+    @Async
+    protected void processSettlementDetails(Optional<PaymentInvoiceDto> paymentInvoiceDto,
+                                            Optional<PaymentDto> paymentDto) {
+
+        if(!paymentInvoiceDto.isPresent() || !paymentDto.isPresent()) {
+            LOGGER.error("*** No matching Invoice for the Payment {} or {} ***", paymentInvoiceDto, paymentDto);
+            return;
+        }
+
+        String paymentReference = paymentInvoiceDto.get().getBillTransactionRef();
+
+        LOGGER.info("*** Registering the settlement details ***");
+        splittingOperationService
+                .performSplit(paymentDto.get().getAmountPaid(), paymentReference,
+                        AppConstant.SettlementOptions.SPLIT_AND_SETTLE, getCurrentAppUserDTO());
+        LOGGER.info("*** Finished registering the settlement details ***");
     }
 
 

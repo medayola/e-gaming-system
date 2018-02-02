@@ -14,7 +14,6 @@ import com.cwg.egaming.service.dto.FormGroup;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.exception.ModelNotFoundException;
 import com.cwg.egaming.service.gen.*;
-import org.dozer.DozerBeanMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +28,7 @@ import java.util.*;
 /**
  * Created by Abiodun.Ayeola on 5/26/2017.
  */
+
 @Service
 @Transactional
 public class AgentOperationServiceImpl implements AgentOperationService {

@@ -176,6 +176,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                 .processingFeeFlatRateAmount(paymentMethodDto.get().getProcessingFeeFlatRateAmount())
                 .switchLogo(paymentMethodDto.get().getSwitchLogo())
                 .additionalProcessingFeeFlag(paymentMethodDto.get().getAdditionalProcessingFeeFlag())
+                .processingFeePercentage(paymentMethodDto.get().getProcessingFeePercentage())
                 .build();
         LOGGER.info("***** About Saving Payment Method ******");
         PaymentMethod PM = null;
@@ -202,6 +203,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         updatedPaymentM.setClientId(paymentMethodDto.get().getClientId());
         updatedPaymentM.setClientSecret(paymentMethodDto.get().getClientSecret());
         updatedPaymentM.setPaymentProcessorUrl(paymentMethodDto.get().getPaymentProcessorUrl());
+        updatedPaymentM.setProcessingFeePercentage(paymentMethodDto.get().getProcessingFeePercentage());
         LOGGER.info("***** About Updating Payment Method Details ******");
         PaymentMethod paymentMethod = null;
         try {
@@ -610,10 +612,18 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
             String paymentProcName = paymentMethod.getName();
             LOGGER.info("Payment Method Name {}", paymentProcName);
 
+            String email = customerProductDetailsDto.getCustomerDetails().getCustomerEmail();
+
+            LOGGER.info("Email 1: {}", email.length());
+
+            email = (email != null && !email.isEmpty())? email : "NA";
+
+            LOGGER.info("Email 2: {}", email);
+
             // Build the AbstractPayLoad
             AbstractPayloadDto abstractPayloadDto = AbstractPayloadDto.builder()
                     .transactionId(trans_id)
-                    .payerEmail(customerProductDetailsDto.getCustomerDetails().getCustomerEmail()) // Will get this from the consumer details
+                    .payerEmail(email) // Will get this from the consumer details
                     .payerName(customerProductDetailsDto.getCustomerDetails().getCustomerName()) // Will get this from the consumer details
                     .payerPhone(customerProductDetailsDto.getCustomerDetails().getCustomerPhone()) // Will get this from the consumer details
                    // .paymentType(paymentOption.getName()) // Would get this from the Bill Name
@@ -623,13 +633,8 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                     .payerAddress(customerProductDetailsDto.getCustomerDetails().getCustomerAddress())
                     .itemCode(paymentOption.getName())
                     .clientSecret(paymentMethod.getClientSecret())
-                   // .macKey(paymentMethod.getMacKey())
-                  //  .extras(paymentMethod.getExtraRequirement())
                     .amount(amount)
                     .callbackURL(paymentMethod.getPaymentProcessorUrl())
-                   // .currencyCode("566")
-                   // .callbackURL(paymentMethod.getCallBackUrl()
-                           // + "?tn=" + EncDec.INSTANCE.encryptAndEncode(trans_id + ":" + amount))
                     .build();
 
             PaymentInvoice paymentInvoice = PaymentInvoice.builder()
@@ -640,12 +645,12 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                     .paymentStatus(paymentStatusService.findByID(AppConstant.PaymentStatus.NOT_PAID))
                     .build();
 
-           PaymentInvoice paymentInvoice1= paymentInvoiceService.saveNew(paymentInvoice, currentAppUserDto);
+           PaymentInvoice paymentInvoice1 = paymentInvoiceService.saveNew(paymentInvoice, currentAppUserDto);
 
             LOGGER.info("\n***payload generated {} \n", abstractPayloadDto);
             // Build the complete payload here
 
-            if(paymentInvoice1 !=null){
+            if(paymentInvoice1 != null){
                 ResponseStatusDto responseStatusDto = paydirectPaymentProcessorStrategy
                         .getTransactionStatus(abstractPayloadDto);
 
