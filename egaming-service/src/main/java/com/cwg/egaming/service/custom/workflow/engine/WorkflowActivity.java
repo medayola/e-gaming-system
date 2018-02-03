@@ -1,5 +1,7 @@
 package com.cwg.egaming.service.custom.workflow.engine;
 
+import com.cwg.egaming.service.dto.model.TaskResult;
+
 /**
  * @Author: Josiah Adetayo
  * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
@@ -7,5 +9,5 @@ package com.cwg.egaming.service.custom.workflow.engine;
  */
 public interface WorkflowActivity {
 
-    void doAction(Context context) throws Exception;
+    TaskResult executeTask(Context context) throws Exception;
 }

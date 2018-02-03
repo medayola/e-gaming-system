@@ -3,6 +3,7 @@ package com.cwg.egaming;
 import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.custom.impl.payment.PaydirectPaymentProcessorStrategy;
 import com.cwg.egaming.service.custom.workflow.engine.Context;
+import com.cwg.egaming.service.custom.workflow.engine.WorkflowActivity;
 import com.cwg.egaming.service.gen.AgentRegStatusService;
 import com.cwg.egaming.service.gen.ApplicationFormService;
 import com.cwg.egaming.service.gen.PaymentService;
@@ -19,7 +20,7 @@ public abstract class AbstractApplicationTest {
     @Autowired AgentRegStatusService agentRegStatusService;
     @Autowired ApplicationFormService applicationFormService;
     @Autowired Context context;
-//    @Autowired WorkflowActivity workflowActivity;
+    @Autowired  WorkflowActivity workflowActivity;
     @Autowired PaymentService paymentService;
     @Autowired SettlementAndSplittingOperationService splittingOperationService;
     @Autowired NotificationService notificationService;

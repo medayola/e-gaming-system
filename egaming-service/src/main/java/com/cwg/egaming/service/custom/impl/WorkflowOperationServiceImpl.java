@@ -3,14 +3,17 @@ package com.cwg.egaming.service.custom.impl;
 import com.cwg.egaming.domain.Workflow;
 import com.cwg.egaming.domain.WorkflowActions;
 import com.cwg.egaming.domain.WorkflowType;
+import com.cwg.egaming.domain.dto.ApplicationFormDto;
 import com.cwg.egaming.domain.dto.WorkflowDto;
 import com.cwg.egaming.domain.dto.WorkflowTypeDto;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.WorkflowOperationService;
+import com.cwg.egaming.service.dto.model.TaskResult;
 import com.cwg.egaming.service.gen.PolicyTypeService;
 import com.cwg.egaming.service.gen.WorkflowActionsService;
 import com.cwg.egaming.service.gen.WorkflowService;
 import com.cwg.egaming.service.gen.WorkflowTypeService;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,17 +28,26 @@ import java.util.Optional;
  * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
  * @Created: 5/26/17
  */
+@Slf4j
 @Service
 public class WorkflowOperationServiceImpl implements WorkflowOperationService {
 
-    private  static  final Logger LOGGER = LoggerFactory.getLogger(WorkflowOperationServiceImpl.class);
-
-    @Autowired private PolicyTypeService policyTypeService;
-    @Autowired private WorkflowTypeService workflowTypeService;
-    @Autowired private WorkflowService workflowService;
-    @Autowired private WorkflowActionsService workflowActionsService;
-
     private int stepValue;
+    private PolicyTypeService policyTypeService;
+    private WorkflowTypeService workflowTypeService;
+    private WorkflowService workflowService;
+    private WorkflowActionsService workflowActionsService;
+
+    @Autowired
+    public WorkflowOperationServiceImpl(PolicyTypeService policyTypeService,
+                                        WorkflowTypeService workflowTypeService,
+                                        WorkflowService workflowService,
+                                        WorkflowActionsService workflowActionsService) {
+        this.policyTypeService = policyTypeService;
+        this.workflowTypeService = workflowTypeService;
+        this.workflowService = workflowService;
+        this.workflowActionsService = workflowActionsService;
+    }
 
     @Override
     public Optional<List<WorkflowTypeDto>> getAllWorkFlowType() {
@@ -110,9 +122,9 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
                 .build();
 
         try {
-            LOGGER.info("*** About Saving New Workflow Details ***");
+            log.info("*** About Saving New Workflow Details ***");
             workflow = workflowService.saveNew(workflow, currentAppUserDto);
-            LOGGER.info("*** Finished Saving New Workflow Details ***");
+            log.info("*** Finished Saving New Workflow Details ***");
 
             Optional<WorkflowActions> workflowActions
                     = createWorkflowActions(Optional.ofNullable(workflow), workflowTypeDtos, currentAppUserDto);
@@ -137,9 +149,9 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
         updatedWorkflow.setName(workflowDto.get().getName());
 
         try {
-            LOGGER.info("*** About Updating Workflow Details ***");
+            log.info("*** About Updating Workflow Details ***");
             updatedWorkflow = workflowService.saveUpdate(updatedWorkflow, currentAppUserDto);
-            LOGGER.info("*** Finished Updating Workflow Details ***");
+            log.info("*** Finished Updating Workflow Details ***");
 
             Optional<WorkflowActions> workflowActions
                     = updateWorkflowActions(Optional.ofNullable(updatedWorkflow), workflowTypeDtos, currentAppUserDto);
@@ -152,6 +164,18 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
         }
     }
 
+
+    @Override
+    public Optional<TaskResult> runWorkflow(Optional<ApplicationFormDto> applicationFormDto) throws Exception {
+
+        return Optional.empty();
+    }
+
+
+    /***********************************************************************************
+     *                               Supporting Methods                                *
+     **********************************************************************************/
+
     private Optional<WorkflowActions> createWorkflowActions(Optional<Workflow> workflow,
                                                             Optional<List<WorkflowTypeDto>> workflowTypeDtos,
                                                             CurrentAppUserDto currentAppUserDto) {
@@ -162,7 +186,7 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
         List<WorkflowActions> workflowActionsList = new ArrayList<>();
 
         workflowTypeDtos.get().forEach(wrkType -> {
-            LOGGER.info("{}. {}", ++stepValue, wrkType.getName());
+            log.info("{}. {}", ++stepValue, wrkType.getName());
             workflowActionsList.add(WorkflowActions.builder()
                     .label(wrkType.getLabel())
                     .stepValue((long)stepValue)
@@ -172,9 +196,9 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
         });
 
         try {
-            LOGGER.info("**** Saving a total of {} Workflow Actions ****", workflowActionsList.size());
+            log.info("**** Saving a total of {} Workflow Actions ****", workflowActionsList.size());
             List<WorkflowActions> workflowActions = workflowActionsService.saveNew(workflowActionsList, currentAppUserDto);
-            LOGGER.info("**** Finished Saving Workflow Actions ****");
+            log.info("**** Finished Saving Workflow Actions ****");
             if(workflowActions != null && !workflowActions.isEmpty()) return Optional.of(workflowActions.get(0));
             return Optional.empty();
         } catch (Exception e) {
@@ -210,9 +234,9 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
         });
 
         try {
-            LOGGER.info("**** Updating Workflow Activity with a Total of {} ****", workflowActionsList.size());
+            log.info("**** Updating Workflow Activity with a Total of {} ****", workflowActionsList.size());
             List<WorkflowActions> workflowActions = workflowActionsService.saveNew(workflowActionsList, currentAppUserDto);
-            LOGGER.info("**** Finished Updating Workflow Actions ****");
+            log.info("**** Finished Updating Workflow Actions ****");
             if(workflowActions != null && !workflowActions.isEmpty()) return Optional.of(workflowActions.get(0));
             return Optional.empty();
         } catch (Exception e) {

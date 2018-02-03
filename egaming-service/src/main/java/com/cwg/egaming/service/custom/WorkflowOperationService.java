@@ -1,8 +1,10 @@
 package com.cwg.egaming.service.custom;
 
+import com.cwg.egaming.domain.dto.ApplicationFormDto;
 import com.cwg.egaming.domain.dto.WorkflowDto;
 import com.cwg.egaming.domain.dto.WorkflowTypeDto;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
+import com.cwg.egaming.service.dto.model.TaskResult;
 
 import java.util.List;
 import java.util.Optional;
@@ -37,6 +39,9 @@ public interface WorkflowOperationService {
     Optional<WorkflowDto> modifyWorkFlow(Optional<WorkflowDto> workflowDto,
                                              Optional<List<WorkflowTypeDto>> workflowTypeDtos,
                                              CurrentAppUserDto currentAppUserDto) throws Exception;
+
+
+    Optional<TaskResult> runWorkflow(Optional<ApplicationFormDto> applicationFormDto) throws Exception;
 
 
 }
