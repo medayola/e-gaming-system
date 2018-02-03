@@ -1,5 +1,6 @@
 package com.cwg.egaming.service.custom.impl;
 
+import com.cwg.egaming.domain.ApplicationForm;
 import com.cwg.egaming.domain.Workflow;
 import com.cwg.egaming.domain.WorkflowActions;
 import com.cwg.egaming.domain.WorkflowType;
@@ -8,15 +9,17 @@ import com.cwg.egaming.domain.dto.WorkflowDto;
 import com.cwg.egaming.domain.dto.WorkflowTypeDto;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.WorkflowOperationService;
+import com.cwg.egaming.service.custom.workflow.engine.ApplicationFormContext;
+import com.cwg.egaming.service.custom.workflow.engine.Context;
+import com.cwg.egaming.service.custom.workflow.engine.WorkflowActivity;
+import com.cwg.egaming.service.custom.workflow.factory.WorkflowActivityFactory;
 import com.cwg.egaming.service.dto.model.TaskResult;
-import com.cwg.egaming.service.gen.PolicyTypeService;
-import com.cwg.egaming.service.gen.WorkflowActionsService;
-import com.cwg.egaming.service.gen.WorkflowService;
-import com.cwg.egaming.service.gen.WorkflowTypeService;
+import com.cwg.egaming.service.gen.*;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -34,19 +37,28 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
 
     private int stepValue;
     private PolicyTypeService policyTypeService;
+    private ApplicationFormService applicationFormService;
     private WorkflowTypeService workflowTypeService;
     private WorkflowService workflowService;
     private WorkflowActionsService workflowActionsService;
+    private WorkflowActivityFactory workflowActivityFactory;
+    private Context context;
 
     @Autowired
     public WorkflowOperationServiceImpl(PolicyTypeService policyTypeService,
+                                        ApplicationFormService applicationFormService,
                                         WorkflowTypeService workflowTypeService,
                                         WorkflowService workflowService,
-                                        WorkflowActionsService workflowActionsService) {
+                                        WorkflowActionsService workflowActionsService,
+                                        WorkflowActivityFactory workflowActivityFactory,
+                                        Context context) {
         this.policyTypeService = policyTypeService;
+        this.applicationFormService = applicationFormService;
         this.workflowTypeService = workflowTypeService;
         this.workflowService = workflowService;
         this.workflowActionsService = workflowActionsService;
+        this.context = context;
+        this.workflowActivityFactory = workflowActivityFactory;
     }
 
     @Override
@@ -166,9 +178,31 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
 
 
     @Override
-    public Optional<TaskResult> runWorkflow(Optional<ApplicationFormDto> applicationFormDto) throws Exception {
+    public Optional<TaskResult> runWorkflow(Optional<ApplicationFormDto> applicationFormDto,
+                                            CurrentAppUserDto currentAppUserDto) throws Exception {
 
-        return Optional.empty();
+        if(!applicationFormDto.isPresent()) throw new Exception("No Application Form Details Supplied");
+
+        // Set the Context for the application form
+        context.setApplicationFormDto(applicationFormDto.get());
+
+        // Determine the Next application by getting the appropriate Workflow Type
+        WorkflowTypeDto workflowTypeDto =
+                ((ApplicationFormContext)context).getNewState(applicationFormDto.get().getApplicationStateId());
+
+        // Check if a workflow type is available
+        if(!Optional.ofNullable(workflowTypeDto).isPresent()) throw new Exception("No Workflow Category was Defined");
+
+        WorkflowActivity workflowActivity = workflowActivityFactory.getWorkflowActivity(workflowTypeDto.getName());
+
+        log.info("**** Before Context {} ***",context.getApplicationFormDto());
+        TaskResult taskResult = workflowActivity.executeTask(context);
+        log.info("**** After Context {} ***",context.getApplicationFormDto());
+
+        // Update the Application State
+        updateApplicationForm(context.getApplicationFormDto(), currentAppUserDto);
+
+        return Optional.of(taskResult);
     }
 
 
@@ -244,6 +278,19 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
         }
 
         return Optional.empty();
+    }
+
+    @Async
+    protected void updateApplicationForm(ApplicationFormDto applicationFormDto, CurrentAppUserDto currentAppUserDto) {
+        ApplicationForm applicationForm = applicationFormService.dto2Entity(applicationFormDto);
+        applicationForm.setApplicationStateId(context.getApplicationFormDto().getApplicationStateId());
+        applicationForm.setApplicationStateDescription(context.getApplicationFormDto().getApplicationStateDescription());
+        try {
+            applicationFormService.saveUpdate(applicationForm, currentAppUserDto);
+        } catch (Exception e) {
+            log.error("Failed Updating application state");
+            e.printStackTrace();
+        }
     }
 
 }

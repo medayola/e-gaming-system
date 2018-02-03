@@ -19,8 +19,8 @@ public abstract class AbstractApplicationTest {
 
     @Autowired AgentRegStatusService agentRegStatusService;
     @Autowired ApplicationFormService applicationFormService;
-    @Autowired Context context;
-    @Autowired  WorkflowActivity workflowActivity;
+//    @Autowired Context context;
+//    @Autowired  WorkflowActivity workflowActivity;
     @Autowired PaymentService paymentService;
     @Autowired SettlementAndSplittingOperationService splittingOperationService;
     @Autowired NotificationService notificationService;
@@ -28,5 +28,6 @@ public abstract class AbstractApplicationTest {
     @Autowired UtilOperationService utilOperationService;
     @Autowired TemplateOperationService templateOperationService;
     @Autowired DocumentOperationService documentOperationService;
+    @Autowired WorkflowOperationService workflowOperationService;
 
 }

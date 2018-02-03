@@ -41,7 +41,8 @@ public interface WorkflowOperationService {
                                              CurrentAppUserDto currentAppUserDto) throws Exception;
 
 
-    Optional<TaskResult> runWorkflow(Optional<ApplicationFormDto> applicationFormDto) throws Exception;
+    Optional<TaskResult> runWorkflow(Optional<ApplicationFormDto> applicationFormDto,
+                                     CurrentAppUserDto currentAppUserDto) throws Exception;
 
 
 }

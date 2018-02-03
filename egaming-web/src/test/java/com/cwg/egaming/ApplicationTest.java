@@ -8,6 +8,7 @@ import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.dto.CustomApplicationDto;
 import com.cwg.egaming.service.dto.ResponseStatusDto;
 import com.cwg.egaming.service.dto.model.AbstractPayloadDto;
+import com.cwg.egaming.service.dto.model.TaskResult;
 import com.cwg.egaming.service.dto.service.GenericSmsDto;
 import com.cwg.egaming.service.exception.InvalidDocumentDetailsException;
 import com.cwg.egaming.service.exception.ModelNotFoundException;
@@ -42,26 +43,41 @@ public class ApplicationTest extends AbstractApplicationTest {
         System.err.println("***This is a test ***");
     }
 
+//    @Test
+//    public void test_workflow() {
+//        ApplicationForm applicationForm = applicationFormService.findByID("AE2DD58DD0484CEAB1B14BDA7BA59B2E");
+//        ApplicationFormDto applicationFormDto = applicationFormService.entity2DTO(applicationForm);
+//        context.setApplicationFormDto(applicationFormDto);
+//
+//        // Perform the workflow Activity here
+//        try {
+//            LOGGER.info("**** Before Context {} ***",context.getApplicationFormDto());
+//            workflowActivity.executeTask(context);
+//            LOGGER.info("**** After Context {} ***",context.getApplicationFormDto());
+//
+//            ApplicationForm applicationForm1 = applicationFormService.dto2Entity(context.getApplicationFormDto());
+//            applicationForm1.setApplicationStateId(context.getApplicationFormDto().getApplicationStateId());
+//            applicationForm1.setApplicationStateDescription(context.getApplicationFormDto().getApplicationStateDescription());
+//            applicationForm1 = applicationFormService.saveUpdate(applicationForm1, null);
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//        Assert.notNull(context, "***State not Found  ***");
+//    }
+
     @Test
-    public void test_workflow() {
+    public void workflowServiceTest() {
         ApplicationForm applicationForm = applicationFormService.findByID("AE2DD58DD0484CEAB1B14BDA7BA59B2E");
         ApplicationFormDto applicationFormDto = applicationFormService.entity2DTO(applicationForm);
-        context.setApplicationFormDto(applicationFormDto);
-
-        // Perform the workflow Activity here
         try {
-            LOGGER.info("**** Before Context {} ***",context.getApplicationFormDto());
-            workflowActivity.executeTask(context);
-            LOGGER.info("**** After Context {} ***",context.getApplicationFormDto());
+            Optional<TaskResult> taskResultOptional
+                    = workflowOperationService.runWorkflow(Optional.of(applicationFormDto), null);
 
-            ApplicationForm applicationForm1 = applicationFormService.dto2Entity(context.getApplicationFormDto());
-            applicationForm1.setApplicationStateId(context.getApplicationFormDto().getApplicationStateId());
-            applicationForm1.setApplicationStateDescription(context.getApplicationFormDto().getApplicationStateDescription());
-            applicationForm1 = applicationFormService.saveUpdate(applicationForm1, null);
+            LOGGER.info("Result {}", taskResultOptional);
         } catch (Exception e) {
             e.printStackTrace();
         }
-        Assert.notNull(context, "***State not Found  ***");
+
     }
 
 //  //  @Test
