@@ -398,7 +398,9 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
                         .customerId(customApplicationDto.getDocumentHolderDto().getId())
                         .customerName(customApplicationDto.getFirstName()+" "+customApplicationDto.getLastName())
                         .customerPhone(customApplicationDto.getPhoneNumber())
-                        .customerEmail((customApplicationDto.getEmail() != null)?customApplicationDto.getEmail():"")
+                        .customerEmail((customApplicationDto.getEmail() != null
+                                && customApplicationDto.getEmail().contains("@"))?customApplicationDto.getEmail()
+                                :"na@empty.com")
                         .build();
 
                 ProductDetailDto productDetailDto = ProductDetailDto.builder()
