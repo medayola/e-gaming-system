@@ -345,7 +345,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-//           LOGGER.info("Will finish this this night!");
+
         }
     }
 
