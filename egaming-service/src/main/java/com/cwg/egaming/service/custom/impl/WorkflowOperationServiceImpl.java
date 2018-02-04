@@ -181,7 +181,6 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
 
         if(!applicationFormDto.isPresent()) throw new Exception("No Application Form Details Supplied");
 
-//        Context context = ;
         // Set the Context for the application form
         context.setApplicationFormDto(applicationFormDto.get());
 
