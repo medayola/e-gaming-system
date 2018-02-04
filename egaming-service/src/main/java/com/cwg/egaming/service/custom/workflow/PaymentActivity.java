@@ -19,7 +19,7 @@ import java.util.Optional;
  * @Created: 10/15/17
  */
 @Slf4j
-@Service
+@Service("PaymentActivity")
 public class PaymentActivity implements WorkflowActivity {
 
     private PaymentOperationService paymentOperationService;

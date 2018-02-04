@@ -42,7 +42,7 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
     private WorkflowService workflowService;
     private WorkflowActionsService workflowActionsService;
     private WorkflowActivityFactory workflowActivityFactory;
-    private Context context;
+    @Autowired private Context context;
 
     @Autowired
     public WorkflowOperationServiceImpl(PolicyTypeService policyTypeService,
@@ -50,14 +50,12 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
                                         WorkflowTypeService workflowTypeService,
                                         WorkflowService workflowService,
                                         WorkflowActionsService workflowActionsService,
-                                        WorkflowActivityFactory workflowActivityFactory,
-                                        Context context) {
+                                        WorkflowActivityFactory workflowActivityFactory) {
         this.policyTypeService = policyTypeService;
         this.applicationFormService = applicationFormService;
         this.workflowTypeService = workflowTypeService;
         this.workflowService = workflowService;
         this.workflowActionsService = workflowActionsService;
-        this.context = context;
         this.workflowActivityFactory = workflowActivityFactory;
     }
 
@@ -183,6 +181,7 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
 
         if(!applicationFormDto.isPresent()) throw new Exception("No Application Form Details Supplied");
 
+//        Context context = ;
         // Set the Context for the application form
         context.setApplicationFormDto(applicationFormDto.get());
 
@@ -195,9 +194,9 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
 
         WorkflowActivity workflowActivity = workflowActivityFactory.getWorkflowActivity(workflowTypeDto.getName());
 
-        log.info("**** Before Context {} ***",context.getApplicationFormDto());
+        log.info("**** Before Context Execution {} ***",context.getApplicationFormDto());
         TaskResult taskResult = workflowActivity.executeTask(context);
-        log.info("**** After Context {} ***",context.getApplicationFormDto());
+        log.info("**** After Context Execution {} ***",context.getApplicationFormDto());
 
         // Update the Application State
         updateApplicationForm(context.getApplicationFormDto(), currentAppUserDto);
@@ -283,8 +282,8 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
     @Async
     protected void updateApplicationForm(ApplicationFormDto applicationFormDto, CurrentAppUserDto currentAppUserDto) {
         ApplicationForm applicationForm = applicationFormService.dto2Entity(applicationFormDto);
-        applicationForm.setApplicationStateId(context.getApplicationFormDto().getApplicationStateId());
-        applicationForm.setApplicationStateDescription(context.getApplicationFormDto().getApplicationStateDescription());
+        applicationForm.setApplicationStateId(applicationFormDto.getApplicationStateId());
+        applicationForm.setApplicationStateDescription(applicationFormDto.getApplicationStateDescription());
         try {
             applicationFormService.saveUpdate(applicationForm, currentAppUserDto);
         } catch (Exception e) {

@@ -17,7 +17,7 @@ import java.util.Optional;
  * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
  * @Created: 10/17/17
  */
-@Service
+@Service("IssuanceActivity")
 public class IssuanceActivity implements WorkflowActivity {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(IssuanceActivity.class);
