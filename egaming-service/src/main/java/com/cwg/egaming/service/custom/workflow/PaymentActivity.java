@@ -2,6 +2,7 @@ package com.cwg.egaming.service.custom.workflow;
 
 import com.cwg.egaming.domain.dto.WorkflowTypeDto;
 import com.cwg.egaming.domain.util.AppConstant;
+import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.PaymentOperationService;
 import com.cwg.egaming.service.custom.workflow.engine.ApplicationFormContext;
 import com.cwg.egaming.service.custom.workflow.engine.Context;
@@ -30,7 +31,7 @@ public class PaymentActivity implements WorkflowActivity {
     }
 
     @Override
-    public TaskResult executeTask(Context context) throws Exception {
+    public TaskResult executeTask(Context context, CurrentAppUserDto currentAppUser) throws Exception {
 
         TaskResult taskResult = TaskResult.builder().build();
 

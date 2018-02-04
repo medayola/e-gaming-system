@@ -194,7 +194,7 @@ public class WorkflowOperationServiceImpl implements WorkflowOperationService {
         WorkflowActivity workflowActivity = workflowActivityFactory.getWorkflowActivity(workflowTypeDto.getName());
 
         log.info("**** Before Context Execution {} ***",context.getApplicationFormDto());
-        TaskResult taskResult = workflowActivity.executeTask(context);
+        TaskResult taskResult = workflowActivity.executeTask(context, currentAppUserDto);
         log.info("**** After Context Execution {} ***",context.getApplicationFormDto());
 
         // Update the Application State

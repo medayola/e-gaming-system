@@ -50,7 +50,8 @@ public class ApplicationFormContext implements Context {
 
         applicationStateValue = counter = 0;
 
-        if(!workflowTypeDto.isPresent() && workflowTypeDto.get().isEmpty()) return null;
+        //Check if workflow was defined for the given process/document type
+        if(!workflowTypeDto.isPresent() || workflowTypeDto.get().isEmpty()) return null;
         workflowTypeDto.get().forEach(wft -> {
             counter++;
             if(wft.getId().equals(currentState)) applicationStateValue = counter;
