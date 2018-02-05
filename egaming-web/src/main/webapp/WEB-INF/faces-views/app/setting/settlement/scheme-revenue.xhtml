@@ -1,0 +1,166 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Settlement Scheme Revenue Type</ui:define>
+
+    <ui:define name="viewname">Settlement Scheme Revenue Type</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{settlementSchemeRevenueTypeMB.initNew}"/>
+            <f:viewAction action="#{settlementSchemeRevenueTypeMB.initList}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="beneficiaryTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+            <div class="ui-fluid">
+                <div class="ui-g">
+                    <!-- LEFT PANE -->
+                    <div class="card ui-g-12 ui-md-8" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-group"></i> Settlement Scheme Revenue  Type</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by beneficiary Type Name"
+                                             value="#{settlementSchemeRevenueTypeMB.searchEntry}">
+                                    <p:ajax listener="#{settlementSchemeRevenueTypeMB.filterList}" update="permID"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
+                            This page allows you to manage the Settlement Revenue Type.
+                            <br /><br />Here you can :
+                            <br /> 1.<strong>View</strong> already defined Settlement Revenue Type
+                            <br />2.  Click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing Settlement Revenue Type
+                            <br />  3. Click on <span class="fa fa-trash"></span>   to <strong>Delete</strong> existing settlement Scheme Type
+                            <br /> 4. Click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new settlement Scheme Type
+                            <br /><br />
+                        </p>
+
+                        <div class="chat">
+                            <p:dataTable id="permID" var="entity"
+                                         value="#{settlementSchemeRevenueTypeMB.schemeRevenueTypeDtoList}"
+                                         selection="#{settlementSchemeRevenueTypeMB.selectedSchemeRevenueTypeDto}"
+                                         reflow="true"
+                                         rowKey="#{entity.id}"
+                                         paginatorPosition="bottom"
+                                         paginator="true" rows="10">
+
+                                <f:facet name="header">
+                                    Settlement Scheme Revenue Type List
+                                </f:facet>
+
+                                <p:column headerText="Settlement Revenue  Type" sortBy="#{entity.revenueSourceName}">
+                                    <h:outputText value="#{entity.revenueSourceName}"/>
+                                </p:column>
+
+                                <p:column headerText="Status" sortBy="#{entity.status}">
+                                    <h:outputText value="#{entity.status}"/>
+                                </p:column>
+
+
+
+                                <p:column headerText="Action" width="10%">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_BENEFICIARY_TYPE')}">
+                                        <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{settlementSchemeRevenueTypeMB.onEditSettlementSchemeDtoSelected(entity)}" event="click"
+                                                update="@form:newPanel"/>
+                                    </h:commandLink>
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_BENEFICIARY_TYPE')}">
+                                        <span class="fa fa-trash" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{settlementSchemeRevenueTypeMB.onDeleteSettlementSchemeTypeDtoSelected(entity)}"
+                                                event="click"
+                                                update="permID"/>
+                                    </h:commandLink>
+                                </p:column>
+
+                            </p:dataTable>
+                        </div>
+                    </div>
+                    <!-- RIGHT PANE -->
+                    <div class="ui-g-12 ui-md-4 chat">
+                        <p:panel id="newPanel" header="Add/Edit Settlement Scheme  Type"
+                                 rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+                            <div class="card card-w-title half_box">
+
+                                <p:panelGrid id="rolePanel1" columns="1" styleClass="form-group ui-panelgrid-blank"
+                                             layout="grid">
+                                    <p:outputLabel value="Settlement Scheme Type Name:" for="acSimple" style="font-weight: bold"/>
+                                    <p:inputText id="acSimple" value="#{settlementSchemeRevenueTypeMB.settlementSchemeRevenueTypeDto.revenueSourceName}"
+                                                 placeholder="i.e. Agent licence "
+                                                 required="true"
+                                                 requiredMessage="Please enter the Settlement Scheme"
+                                                 style="margin-bottom:5px;"/>
+
+                                    <p:outputLabel value="Document Type:" for="policyTypeId" style="font-weight: bold"/>
+                                    <p:selectOneMenu id="policyTypeId"
+                                                     value="#{settlementSchemeRevenueTypeMB.settlementSchemeRevenueTypeDto.revenueId}"
+                                                     required="true"
+                                                     placeholder="* Bank Type"
+                                                     style="width: 100%;"
+                                                     requiredMessage="Please Select document Type">
+                                        <f:selectItem itemLabel="Select Document  Type" itemValue=""/>
+                                        <f:selectItems value="#{settlementSchemeRevenueTypeMB.policyTypeMap}"/>
+                                        <f:ajax event="change" update="policyTypeId" />
+                                    </p:selectOneMenu>
+                                </p:panelGrid>
+
+                                <div  class="pull-right">
+                                    <p:commandButton id="addBtnId" actionListener="#{settlementSchemeRevenueTypeMB.saveNewEntity}"
+                                                     value="Add Scheme Revenue "
+                                                     icon="fa fa-plus"
+
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{settlementSchemeRevenueTypeMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+
+                                    <p:commandButton id="updateBtnId"
+                                                     actionListener="#{settlementSchemeRevenueTypeMB.saveUpdatedEntity}"
+                                                     value="Save Update"
+                                                     icon="fa fa-pencil"
+
+                                                     update="@form:permID @form:newPanel"
+                                                     rendered="#{not settlementSchemeRevenueTypeMB.newAndEditBtn}"
+                                                     style="margin-bottom:10px;"/>
+                                </div>
+                            </div>
+                        </p:panel>
+                    </div>
+
+
+                </div>
+            </div>
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>
