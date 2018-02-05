@@ -5,11 +5,9 @@ import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
-import com.cwg.egaming.service.custom.DocumentOperationService;
-import com.cwg.egaming.service.custom.NotificationService;
-import com.cwg.egaming.service.custom.ReviewerOperationService;
-import com.cwg.egaming.service.custom.UserOperationService;
+import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.CustomUserDto;
+import com.cwg.egaming.service.dto.model.TaskResult;
 import com.cwg.egaming.service.dto.service.GenericMailDto;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.gen.*;
@@ -43,6 +41,7 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
     @Autowired private UserOperationService userOperationService;
     @Autowired private DocumentOperationService documentOperationService;
     @Autowired private NotificationService notificationService;
+    @Autowired private WorkflowOperationService workflowOperationService;
 
     @Value("${scheme.name}")
     private String schemeName;
@@ -108,6 +107,12 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
         // Obtain the application status
         Optional<AgentRegStatus> agentRegStatus = getApplicantionStatus(applicationFormDto, reviewCode);
 
+        // Invoke the workflow
+        Optional<TaskResult> taskResultOptional
+                = workflowOperationService.runWorkflow(Optional.of(applicationFormDto), currentAppUserDto);
+
+        if(!taskResultOptional.isPresent()) throw new Exception("The Workflow could not be completed");
+
         // Update the application status
         Optional<ApplicationForm> applicationForm = updateApplicationStatus(applicationFormDto, agentRegStatus,
                 currentAppUserDto);
@@ -116,19 +121,20 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
             // Build and save the Comment Object
             Optional<Comment> comment = buildAndSaveReviewComment(reviewerComment, applicationForm.get(), currentAppUserDto);
             deleteUserTemFolder(filePath);
-            LOGGER.info("*** New Agent Status {} == Approved Status {}", agentRegStatus.get().getStatusCode(), AppConstant.RegistrationStatus.APPROVE );
-            //if(agentRegStatus.get().getStatusCode() == AppConstant.RegistrationStatus.APPROVE) {
-            sendApplicationApprovedNotice(AppConstant.NotificationTemplateType
-                            .APPROVED_POLICY_PAYMENT.name().replace("_"," "),
-                    EncDec.INSTANCE.encryptAndEncode(applicationForm.get().getId()),
-                    applicationForm.get(),
-                    agentRegStatus.get(),
-                    AppConstant.NotificationTemplateType.APPROVED_POLICY_PAYMENT);
-            //}
+            LOGGER.info("*** New Agent Status {} == Approved Status {}", agentRegStatus.get().getStatusCode(),
+                    AppConstant.RegistrationStatus.APPROVE );
+
+            if(applicationForm.get().getApplicationStateId().equals(AppConstant.ActivityType.APPROVE)) {
+                sendApplicationApprovedNotice(AppConstant.NotificationTemplateType
+                                .APPROVED_POLICY_PAYMENT.name().replace("_"," "),
+                        EncDec.INSTANCE.encryptAndEncode(applicationForm.get().getId()),
+                        applicationForm.get(),
+                        agentRegStatus.get(),
+                        AppConstant.NotificationTemplateType.APPROVED_POLICY_PAYMENT);
+            }
 
             return (comment.isPresent())? Optional.of(applicationFormService.entity2DTO(applicationForm.get()))
                     :Optional.empty();
-
         }
 
         return Optional.empty();
@@ -246,7 +252,7 @@ public class ReviewerOperationServiceImpl implements ReviewerOperationService {
         int newReviewStatusCode = agentRegStatus.getStatusCode() + reviewCode;
         Optional<AgentRegStatus> agentRegStatusOptional = agentRegStatusService
                 .getRepository().findAgentRegStatusByStatusCodeEquals(newReviewStatusCode);
-        LOGGER.info("*** Retrieved new application status {} ***", agentRegStatusOptional.get());
+        LOGGER.info("*** Retrieved new application status {} ***", agentRegStatusOptional.isPresent());
 
         return (agentRegStatusOptional.isPresent())?agentRegStatusOptional : Optional.of(agentRegStatus);
     }

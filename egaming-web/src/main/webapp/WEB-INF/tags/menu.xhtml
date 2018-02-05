@@ -32,13 +32,13 @@
                         <p:submenu id="um_customization21" label="Applications"  rendered="#{p:ifAllGranted('ROLE_MANAGE_APPLICATION')}"
                                    icon="fa fa-id-card-o">
 
-                            <p:menuitem id="view_apps" value="All Pending" icon="fa fa-recycle"
+                            <p:menuitem id="view_apps" value="Pending Review" icon="fa fa-recycle"
                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_APPLICATION')}"
                                         actionListener="#{navigationMB.redirectToPage('applications/list?rt=REVIEW')}" ajax="false" />
 
-                            <p:menuitem id="view_pending_apps" value="Pending" icon="fa fa-recycle"
+                            <p:menuitem id="view_pending_apps" value="Pending Approval" icon="fa fa-recycle"
                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_APPLICATION')}"
-                                        actionListener="#{navigationMB.redirectToPage('applications/list?rt=REVIEW')}" ajax="false" />
+                                        actionListener="#{navigationMB.redirectToPage('applications/list?rt=FINAL_REVIEW')}" ajax="false" />
 
                             <p:menuitem id="all_application" value="All Applications" icon="fa fa-pencil-square-o"
 

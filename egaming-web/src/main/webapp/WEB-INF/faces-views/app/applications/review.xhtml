@@ -13,6 +13,7 @@
     <f:view>
         <f:metadata>
             <f:viewParam name="r" value="#{applicationFormMB.applicationFormId}" required="false" />
+            <f:viewParam name="rt" value="#{applicationFormMB.reviewType}"/>
             <f:viewAction action="#{applicationFormMB.initReviewalProcess}"/>
         </f:metadata>
     </f:view>

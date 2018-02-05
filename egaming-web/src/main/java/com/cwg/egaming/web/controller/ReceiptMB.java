@@ -174,7 +174,8 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
                     .receiptDate(paymentDto.getPaymentDate())
                     .recipientName(customApplicationDto.getFirstName()+ " " + customApplicationDto.getLastName())
                     .recipientAddress(customApplicationDto.getAddress())
-                    .recipientEmail(customApplicationDto.getEmail())
+                    .recipientEmail((customApplicationDto.getEmail() != null
+                            && customApplicationDto.getEmail().contains("@"))? customApplicationDto.getEmail() : "")
                     .recipientPhone(customApplicationDto.getPhoneNumber())
                     .subTotalAmount(subTotal)
                     .totalAmount(totalAmount)

@@ -228,6 +228,7 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
 
     public void saveReview(int actionType, String actionName) {
         LOGGER.info("ActionType (1 - Approved, 2 - Decline) {}\nUser Comments {} ", actionType, userComment);
+        if(actionName.equalsIgnoreCase("FINAL_REVIEW")) actionType = 2;
 
         fullFilePath = (fullFilePath != null) ? (getWebAppFilePath(fileUploadTempPath)
                 + File.separator + getCurrentAppUserDto().getCurrentUserId()) : fullFilePath;
@@ -235,6 +236,7 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
         LOGGER.info("Application Form Details {} and user comments {}",
                 this.customApplicationDto.getApplicationFormDto(), userComment);
         Optional<ApplicationFormDto> applicationFormDto = null;
+
         try {
             applicationFormDto = reviewerOperationService.saveApplicationFormReview(
                     this.customApplicationDto.getApplicationFormDto(), actionType, userComment, fullFilePath, getCurrentAppUserDto());

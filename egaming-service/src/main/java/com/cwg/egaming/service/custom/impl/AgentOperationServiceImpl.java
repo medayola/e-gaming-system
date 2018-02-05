@@ -7,6 +7,7 @@ import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.AgentOperationService;
 import com.cwg.egaming.service.custom.DocumentOperationService;
 import com.cwg.egaming.service.custom.ReviewerOperationService;
+import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.service.dto.CustomAgentDto;
 import com.cwg.egaming.service.dto.CustomAttachmentDto;
 import com.cwg.egaming.service.dto.CustomUserDto;
@@ -43,6 +44,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
     @Autowired private CompanyTypeService companyTypeService;
     @Autowired private ApplicationFormSelectedAgentService selectedAgentService;
     @Autowired private ReviewerOperationService reviewerOperationService;
+    @Autowired private UtilOperationService utilOperationService;
 
 
     @Value("${fa.icon}")
@@ -483,7 +485,8 @@ public class AgentOperationServiceImpl implements AgentOperationService {
                 ApplicationFormDto applicationFormDto = ApplicationFormDto.builder()
                         .documentTypeName(policyTypeDto.getName())
                         .applicationStatusId(agentRegStatus.get().getId())
-                        .referenceCode(UUID.randomUUID().toString().substring(0,11)) // Get a Unique code gen
+                        .referenceCode(utilOperationService.generateReferenceNumber(
+                                UUID.randomUUID().toString().substring(0,13)).toUpperCase()) // Get a Unique code gen
                         .amount(policyTypeDto.getApplicationFee())
                         .policyTypeId(policyTypeDto.getId())
                         .build();

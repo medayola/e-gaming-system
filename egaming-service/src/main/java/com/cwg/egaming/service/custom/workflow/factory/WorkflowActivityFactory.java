@@ -29,7 +29,7 @@ public class WorkflowActivityFactory {
         switch(type.toLowerCase()) {
             case "payment": return bf.getBean("PaymentActivity", PaymentActivity.class);
             case "review": return bf.getBean("ReviewActivity", ReviewActivity.class);
-            case "approve": return bf.getBean("ApproveActivity", ApproveActivity.class);
+            case "approval": return bf.getBean("ApproveActivity", ApproveActivity.class);
             case "issuance": return bf.getBean("IssuanceActivity", IssuanceActivity.class);
         }
         return null; //"PaymentActivity",

@@ -10,6 +10,7 @@ import com.cwg.egaming.service.dto.FeeBuilderDto;
 import com.cwg.egaming.service.dto.FormGroup;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -38,6 +39,8 @@ public interface UtilOperationService {
     String generateReferenceNumber(int counter);
 
     String generateReferenceNumber(long counter);
+
+    String generateReferenceNumber(String uuid);
 
     String generateProductNumber(long counter);
 
@@ -85,7 +88,6 @@ public interface UtilOperationService {
                                          String strippedAmount,
                                          String requestSwitch,
                                          Map<String, String> parameterMap);
-
 
 
 }

@@ -1292,7 +1292,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                     .documentReference(applicationFormDto.get().getReferenceCode())
                     .documentTitle(applicationFormDto.get().getDocumentTypeName())
                     .issuedDate(ZonedDateTime.now())
-                    .expiryDate(ZonedDateTime.now().plusYears(policyType.getDocumentCycle().getDuration())) // implement strategy here
+                    .expiryDate(ZonedDateTime.now().plusDays(policyType.getDocumentCycle().getDuration())) // implement strategy here
                     .policyType(policyType)
                     .build();
 

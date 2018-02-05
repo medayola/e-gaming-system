@@ -2,10 +2,13 @@ package com.cwg.egaming.service.custom.impl;
 
 import com.cwg.egaming.domain.AppUser;
 import com.cwg.egaming.domain.AppUserType;
+import com.cwg.egaming.domain.dto.DocumentCycleDto;
 import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
 import com.cwg.egaming.domain.dto.PaymentMethodDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
+import com.cwg.egaming.service.custom.DocumentOperationService;
+import com.cwg.egaming.service.custom.PolicyOperationService;
 import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.service.custom.util.MessageDigestGenerator;
 import com.cwg.egaming.service.dto.CustomFormGroup;
@@ -26,6 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.text.MessageFormat;
+import java.time.ZonedDateTime;
 import java.util.*;
 
 /**
@@ -41,6 +45,7 @@ public class UtilOperationServiceImpl implements UtilOperationService {
 
     //Inject the appropriate service(s)
     @Autowired AppUserService appUserService;
+    @Autowired DocumentOperationService documentOperationService;
     @Autowired Gson gson;
     @Autowired private AppUserTypeService appUserTypeService;
     @Autowired private InterswitchService interswitchService;
@@ -209,6 +214,18 @@ public class UtilOperationServiceImpl implements UtilOperationService {
 
         LOGGER.info("Generated Form Ref Number {}",transValue);
         return transValue;
+    }
+
+    @Override
+    public String generateReferenceNumber(String uuid) {
+        String letterPrefix = uuid.replaceAll("-","")
+                .replaceAll("\\d+",""); // Removes all - and digits
+        String numberSuffix = uuid.replaceAll("\\D+",""); // Removes all non-digit
+
+        return new StringBuffer(letterPrefix)
+                .append("-")
+                .append(numberSuffix)
+                .toString();
     }
 
     @Override
@@ -467,5 +484,10 @@ public class UtilOperationServiceImpl implements UtilOperationService {
         e.printStackTrace(pw);
         return sw.toString(); // stack trace as a string
 
+    }
+
+    public static void main(String[] args) {
+        System.err.println(UUID.randomUUID().toString().replaceAll("\\D+",""));
+        System.err.println(UUID.randomUUID().toString().replaceAll("\\d+",""));
     }
 }
