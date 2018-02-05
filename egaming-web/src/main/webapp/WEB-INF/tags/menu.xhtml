@@ -47,11 +47,17 @@
 
                         </p:submenu>
 
-                        <p:submenu id="um_customization3" label=" My License" icon="fa fa-id-card-o">
+                        <p:submenu id="um_customization3" label=" Manage License" icon="fa fa-id-card-o">
 
-                            <p:menuitem id="view_license" value="View License" icon="fa fa-eye"
+                            <p:menuitem id="view_license" value="My License" icon="fa fa-eye"
                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_USER_DOCUMENT')}"
                                         actionListener="#{navigationMB.redirectToPage('document/my-license')}" ajax="false" />
+
+                            <p:menuitem id="view_all_license" value="View License" icon="fa fa-eye"
+                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_USER_DOCUMENT')}"
+                                        actionListener="#{navigationMB.redirectToPage('document/issued-license')}" ajax="false" />
+
+
 
                         </p:submenu>
 

@@ -222,8 +222,10 @@ public class UtilOperationServiceImpl implements UtilOperationService {
                 .replaceAll("\\d+",""); // Removes all - and digits
         String numberSuffix = uuid.replaceAll("\\D+",""); // Removes all non-digit
 
+        letterPrefix = letterPrefix.length() > 3?letterPrefix.substring(0, 3):letterPrefix;
+        numberSuffix = numberSuffix.length() > 11?numberSuffix.substring(0, 11):numberSuffix;
+
         return new StringBuffer(letterPrefix)
-                .append("-")
                 .append(numberSuffix)
                 .toString();
     }
@@ -484,10 +486,5 @@ public class UtilOperationServiceImpl implements UtilOperationService {
         e.printStackTrace(pw);
         return sw.toString(); // stack trace as a string
 
-    }
-
-    public static void main(String[] args) {
-        System.err.println(UUID.randomUUID().toString().replaceAll("\\D+",""));
-        System.err.println(UUID.randomUUID().toString().replaceAll("\\d+",""));
     }
 }

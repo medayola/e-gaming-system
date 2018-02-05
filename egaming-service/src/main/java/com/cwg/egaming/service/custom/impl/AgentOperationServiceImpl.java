@@ -486,7 +486,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
                         .documentTypeName(policyTypeDto.getName())
                         .applicationStatusId(agentRegStatus.get().getId())
                         .referenceCode(utilOperationService.generateReferenceNumber(
-                                UUID.randomUUID().toString().substring(0,13)).toUpperCase()) // Get a Unique code gen
+                                UUID.randomUUID().toString()).toUpperCase()) // Get a Unique code gen
                         .amount(policyTypeDto.getApplicationFee())
                         .policyTypeId(policyTypeDto.getId())
                         .build();

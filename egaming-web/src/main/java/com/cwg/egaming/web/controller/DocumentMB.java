@@ -93,20 +93,23 @@ public class DocumentMB extends BaseBackingBean implements Serializable {
     * Page Initialization Activity
     ***************************************************/
     public void initList(){
+        initList(1);
+    }
+
+    public void initList(int listType){
         if(documentOperationService != null) {
-            Optional<List<DocumentSearchResultDto>> documentDtoOptional = documentOperationService
-                    .retrieveDocumentByHolderId(getCurrentAppUserDto().getCurrentUserId());
+            Optional<List<DocumentSearchResultDto>> documentDtoOptional = (listType == 1)?
+                    documentOperationService.retrieveDocumentByHolderId(getCurrentAppUserDto().getCurrentUserId())
+                    :documentOperationService.retrieveAllIssuedDocument();
 
             this.documentSearchDtoList = (documentDtoOptional.isPresent())? documentDtoOptional.get():new ArrayList<>();
 
-            /*Optional<List<DocumentDto>> documentDtoOptional = documentOperationService
-                    .retrieveDocumentByHolder(getCurrentAppUserDto().getCurrentUserId());
-
-            this.documentDtoList = (documentDtoOptional.isPresent())? documentDtoOptional.get():new ArrayList<>();
-            */
-
         }
     }
+
+
+
+
 
 
     /********************************************

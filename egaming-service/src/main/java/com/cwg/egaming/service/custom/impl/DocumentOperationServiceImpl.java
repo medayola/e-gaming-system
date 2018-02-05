@@ -1271,6 +1271,25 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
     }
 
     @Override
+    public Optional<List<DocumentSearchResultDto>> retrieveAllIssuedDocument() {
+
+        List<DocumentSearchResultDto> searchResultDtos = new ArrayList<>();
+        List<Document> documentList = documentService.getRepository().findAll();
+
+        documentList.forEach(document ->
+                searchResultDtos.add(DocumentSearchResultDto.builder()
+                        .documentDto(documentService.entity2DTO(document))
+                        .firstName(document.getDocumentHolder().getAppUser().getAppUserDetail().getFirstName())
+                        .lastName(document.getDocumentHolder().getAppUser().getAppUserDetail().getLastName())
+                        .phone(document.getDocumentHolder().getAppUser().getAppUserDetail().getPhoneNumber())
+                        .email(document.getDocumentHolder().getAppUser().getEmail())
+                        .build())
+        );
+
+        return (!searchResultDtos.isEmpty())? Optional.of(searchResultDtos) : Optional.empty();
+    }
+
+    @Override
         public Optional<DocumentDto> createDocument(Optional<ApplicationFormDto> applicationFormDto,
                                                     CurrentAppUserDto currentAppUserDto) throws InvalidDocumentDetailsException {
             if(!applicationFormDto.isPresent()) throw new InvalidDocumentDetailsException("No Application Form Content");

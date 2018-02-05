@@ -1,0 +1,150 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/WEB-INF/template/template.xhtml">
+
+    <ui:define name="title">Document</ui:define>
+
+    <ui:define name="viewname">Document</ui:define>
+
+    <f:view>
+        <f:metadata>
+            <f:viewAction action="#{documentMB.initList(2)}"/>
+        </f:metadata>
+    </f:view>
+
+    <ui:define name="head">
+        <style type="text/css">
+            .form-elements .ui-grc-2{
+                margin-left: 80px;
+            }
+
+            @media (max-width:1024px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 20px;
+                }
+            }
+
+            @media (max-width:640px) {
+                .form-elements .ui-grc-2{
+                    margin-left: 0px;
+                }
+            }
+
+        </style>
+
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="appUserTypeForm" prependId="false" rendered="#{(p:ifAllGranted('ROLE_MANAGE_USER_DOCUMENT'))}">
+            <div class="ui-g">
+                <div class="ui-g-12">
+                    <div class="card" style="overflow: hidden;">
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-bank"></i>License</h1>
+                            <div class="pull-right search-item clearfix" style="width: 20%">
+                                <p:inputText placeholder="Filter"
+                                             value="#{userDataMB.searchEntry}">
+                                    <p:ajax listener="#{userDataMB.filterList}" update="datalist"
+                                            event="keyup" />
+                                </p:inputText>
+                            </div>
+                        </div>
+
+                        <p style="margin: 2% 0px; border-top: solid 1px #eeeeee; padding-top: 5px; ">
+                            You can view your Document(s)
+                            <br />
+                            <br />1. Click on <span class="fa fa-pencil" ></span>   to <strong>Edit</strong> an existing Document
+                            <br />  2. Click on <span class="fa fa-trash"></span>   to <strong>Delete</strong> an existing Document
+                            <br /> 3. Click on <span class="fa fa-plus"></span>   to <strong>Add</strong> a new Document
+
+                        </p>
+
+
+                        <div class="chat">
+                            <p:dataTable id="datalist" var="entity" value="#{documentMB.documentSearchDtoList}"
+                                         selection="#{documentMB.selectedDocumentSearchDtoList}"
+                                         reflow="true"
+                                         rowKey="#{entity.documentDto.id}"
+                                         paginatorPosition="bottom"
+                                         rendered="true"
+                                         paginator="true" rows="10">
+
+
+                                <f:facet name="header">
+                                    License List
+                                </f:facet>
+
+                                <p:column headerText="Document Name" sortBy="#{entity.documentDto.documentTitle}">
+                                    <h:outputText value="#{entity.documentDto.documentTitle}"/>
+                                </p:column>
+
+                                <p:column headerText="Document Number" sortBy="#{entity.documentDto.documentNumber}">
+                                    <h:outputText value="#{entity.documentDto.documentNumber}"/>
+                                </p:column>
+
+                                <p:column headerText="Owner" sortBy="#{entity.firstName}">
+                                    <h:outputText value="#{entity.firstName} #{entity.lastName}"/>
+                                </p:column>
+
+
+                                <p:column headerText="Issue Date" sortBy="#{entity.documentDto.issuedDate}">
+                                    <h:outputText value="#{entity.documentDto.issuedDate}">
+                                        <f:convertDateTime pattern="MMM, dd yyyy"
+                                                           binding="#{customDateTimeConverter}" />
+                                    </h:outputText>
+                                </p:column>
+
+
+                                <p:column  headerText="Share" style="width:100px;text-align: center" rendered="false">
+
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_SETTING_GENERAL')}">
+                                        <span class="fa fa-pencil" style="margin: 0 5%;"></span>
+                                        <p:ajax listener="#{userDataMB.sendPolicy(entity)}" event="click"
+                                                update="@form"/>
+                                    </h:commandLink>
+                                </p:column>
+
+                                <p:column  headerText="Certificate" style="width:100px;text-align: center" rendered="false">
+                                    <p:commandLink ajax="false"
+                                                   actionListener="#{transactionSearchMB.downloadCertificate(entity)}"
+                                    >
+                                        <i class="fa fa-download" aria-hidden="true"></i> Download
+                                        <p:fileDownload value="#{transactionSearchMB.streamedFile}" />
+                                    </p:commandLink>
+
+                                </p:column>
+
+                                <!--onclick="PrimeFaces.monitorDownload(start, stop);"-->
+
+                                <p:column  headerText="Receipt" style="width:100px;text-align: center">
+                                    <h:commandLink update="@form" id="receiptButton" ajax="false"
+                                                   actionListener="#{documentMB.onDocumentSelected(entity.documentDto)}">
+                                        <i class="fa fa-eye" aria-hidden="true"></i> View License
+                                    </h:commandLink>
+                                </p:column>
+
+                            </p:dataTable>
+
+                        </div>
+                    </div>
+                    <!-- RIGHT PANE -->
+
+
+
+                </div>
+            </div>
+
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" width="300">
+                <p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes GreenButton" icon="ui-icon-check" />
+                <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no RedButton" icon="ui-icon-close" />
+            </p:confirmDialog>
+        </h:form>
+
+
+    </ui:define>
+
+</ui:composition>
