@@ -1,0 +1,22 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:body>
+    <f:metadata>
+        <f:viewParam name="app-ref" value="#{applicationFormMB.applicationFormId}" required="false" />
+        <f:viewAction action="#{applicationFormMB.initApplicationForm}"/>
+    </f:metadata>
+
+    <div id="wrapper">
+        <form id="form1" action="" method="post">
+            Processing...
+        </form>
+
+    </div>
+</h:body>
+</ui:composition>
+
+
+

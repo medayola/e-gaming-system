@@ -6,8 +6,7 @@ import com.cwg.egaming.service.custom.WorkflowOperationService;
 import com.cwg.egaming.service.gen.WorkflowActionsService;
 import lombok.Getter;
 import lombok.Setter;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -19,25 +18,40 @@ import java.util.Optional;
  * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
  * @Created: 10/16/17
  */
+@Slf4j
 @Service
 public class ApplicationFormContext implements Context {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(ApplicationFormContext.class);
+    private WorkflowActionsService workflowActionsService;
+    private WorkflowOperationService workflowOperationService;
 
-    @Autowired private WorkflowActionsService workflowActionsService;
-    @Autowired private WorkflowOperationService workflowOperationService;
+    @Autowired
+    public ApplicationFormContext(WorkflowActionsService workflowActionsService,
+                                  WorkflowOperationService workflowOperationService) {
+        this.workflowActionsService = workflowActionsService;
+        this.workflowOperationService = workflowOperationService;
+    }
 
     @Getter@Setter private ApplicationFormDto applicationFormDto;
     private int applicationStateValue, counter;
 
+    /**
+     *  getNewState: Get the new states for the application and returns the appropriate WorkFlowType
+     * @param currentState
+     * @return
+     */
     public WorkflowTypeDto getNewState(String currentState) {
         if(!Optional.ofNullable(applicationFormDto).isPresent()) return null;
 
         Optional<List<WorkflowTypeDto>> workflowTypeDto
-                = workflowOperationService.getWorkFlowTypeByDocumentTypeId(applicationFormDto.getPolicyTypeId());
+                = workflowOperationService
+                .getWorkFlowTypeByDocumentTypeId(
+                        applicationFormDto.getPolicyTypeId());
+
         applicationStateValue = counter = 0;
 
-        if(!workflowTypeDto.isPresent() && workflowTypeDto.get().isEmpty()) return null;
+        //Check if workflow was defined for the given process/document type
+        if(!workflowTypeDto.isPresent() || workflowTypeDto.get().isEmpty()) return null;
         workflowTypeDto.get().forEach(wft -> {
             counter++;
             if(wft.getId().equals(currentState)) applicationStateValue = counter;

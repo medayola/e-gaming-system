@@ -29,6 +29,7 @@ public class BaseBackingBean {
 	protected String PAYMENT_PROCESSOR = APP_BASE+"pay/pay-payment-processor";
 	protected String PUBLIC_PAYMENT_PROCESSOR = "/pay/pay-payment-processor";
 	protected String PUBLIC_PAYMENT_SELECTION_PAGE = "/pay/option2?cref=";
+	protected String PUBLIC_PAYMENT_INITIALIZATION_PAGE = "/pay/build-payment?app-ref=";
 	protected String LOGIN_URL = "/account/sign-in";
 
 

@@ -6,6 +6,7 @@ import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
+import com.cwg.egaming.service.dto.model.TaskResult;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
 import lombok.Setter;
@@ -47,6 +48,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
     @Autowired private FileUploadManagerService fileUploadManagerService;
     @Autowired private UserOperationService userOperationService;
     @Autowired private PolicyOperationService policyTypeService;
+    @Autowired private WorkflowOperationService workflowOperationService;
 
     @Getter@Setter private PreAgentRegDto preAgentRegDto;
 
@@ -325,28 +327,51 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                 }
 
                 LOGGER.info("*** About Registering the Agent {} *** ", preAgentRegDto.getProfileName());
-                Optional<PreAgentRegDto> entity = agentOperationService.registerNewAgent(this.filePath, preAgentRegDto,
+                /*Optional<PreAgentRegDto> entity = agentOperationService.registerNewAgent(this.filePath, preAgentRegDto,
+                        formGroupList,
+                        customAttachmentDtoList,
+                        policyType,
+                        getCurrentAppUserDTO());*/
+                Optional<ApplicationFormDto> entity = agentOperationService.createNewApplication(this.filePath,
+                        preAgentRegDto,
                         formGroupList,
                         customAttachmentDtoList,
                         policyType,
                         getCurrentAppUserDTO());
-                LOGGER.info("*** Finished Registering the Agent {} ***", preAgentRegDto.getProfileName()
+
+                LOGGER.info("*** Finished Registering the Agent Application for {} ***", preAgentRegDto.getProfileName()
                         + entity.isPresent());
 
                 if (entity.isPresent()) {
-                    addInfoMessage("The New " + entity.get().getProfileName() + " Details (" +
-                            entity.get().getProfileName() + ") was Successfully registered!");
+                    addInfoMessage("The New " + preAgentRegDto.getProfileName() + " Application Details (" +
+                            policyType.getName() + ") was Successfully registered!");
 
-                    if(policyType.getApplicationFee().longValue() > 0L) initiatePayment(entity.get(), policyType);
+                    // Initiate the workflow
+                    Optional<TaskResult> taskResultOptional
+                            = workflowOperationService.runWorkflow(entity, getCurrentAppUserDTO());
+
+                    boolean proceed = (taskResultOptional.isPresent())?
+                            taskResultOptional.get().isNextUserFormRequired() : false;
+
+                    if(proceed) displayPaymentPage(entity);
                     else redirect(SELF_ENTITY_URL + "?t="+ encryptAndEncodeItem(policyType.getId()) );
+
+//                    if(policyType.getApplicationFee().longValue() > 0L) initiatePayment(entity.get(), policyType);
+//                    else redirect(SELF_ENTITY_URL + "?t="+ encryptAndEncodeItem(policyType.getId()) );
 
                 }else addErrorMessage("We're sorry Your details cannot be submitted at this time");
 
             } catch (Exception e) {
                 e.printStackTrace();
             }
-//           LOGGER.info("Will finish this this night!");
+
         }
+    }
+
+    private void displayPaymentPage(Optional<ApplicationFormDto> entity) {
+        redirect(new StringBuilder(PUBLIC_PAYMENT_INITIALIZATION_PAGE)
+                .append(encryptAndEncodeItem(entity.get().getId()))
+                .toString());
     }
 
     private void initiatePayment(PreAgentRegDto entity, PolicyTypeDto policyType) {

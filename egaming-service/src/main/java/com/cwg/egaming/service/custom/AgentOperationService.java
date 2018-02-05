@@ -48,6 +48,15 @@ public interface AgentOperationService {
                                               PolicyTypeDto policyTypeDto,
                                               CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException;
 
+    Optional<ApplicationFormDto> createNewApplication(String filePath,
+                                              PreAgentRegDto preAgentRegDto,
+                                              List<FormGroup> formGroupList,
+                                              List<CustomAttachmentDto> customAttachmentDtoList,
+                                              PolicyTypeDto policyTypeDto,
+                                              CurrentAppUserDto currentAppUserDto) throws ModelAlreadyExistException;
+
+
+
 
 
     String[] getStakeholderType(String stakeholderId);
