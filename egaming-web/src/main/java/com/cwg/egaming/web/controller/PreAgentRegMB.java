@@ -374,7 +374,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
                 .toString());
     }
 
-    private void initiatePayment(PreAgentRegDto entity, PolicyTypeDto policyType) {
+   /* private void initiatePayment(PreAgentRegDto entity, PolicyTypeDto policyType) {
 
         CustomerDetailDto customerDetailDto= CustomerDetailDto.builder()
                 .customerId(entity.getId())
@@ -402,7 +402,7 @@ public class PreAgentRegMB extends BaseBackingBean implements Serializable {
         redirect(new StringBuilder(PUBLIC_PAYMENT_SELECTION_PAGE)
                 .append(entity.getId())
                 .toString());
-    }
+    }*/
 
     /*************************************************
      * Event Handlers

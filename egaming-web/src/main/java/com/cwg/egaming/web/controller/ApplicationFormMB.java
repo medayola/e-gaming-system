@@ -144,13 +144,11 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
                 switch (reviewType) {
                     case "REVIEW":
                         applicationFormDtos = documentOperationService
-                                .getCustomApplicationFormsByStatus(""+ AppConstant.RegistrationStatus.PENDING);
-                        ;
+                                .getCustomApplicationFormsByStatus(""+ AppConstant.ActivityType.REVIEW);
                         break;
                     case "FINAL_REVIEW":
                         applicationFormDtos = documentOperationService
                                 .getCustomApplicationFormsByStatus(""+AppConstant.RegistrationStatus.REVIEW);
-                        ;
                         break;
                     default:
                         applicationFormDtos = documentOperationService.getAllCustomApplicationForms();

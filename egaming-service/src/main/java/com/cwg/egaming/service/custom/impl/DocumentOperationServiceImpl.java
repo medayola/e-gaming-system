@@ -764,7 +764,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
         public Optional<List<CustomApplicationDto>> getCustomApplicationFormsByStatus(String statusId) {
             if(statusId == null) return Optional.empty();
             List<ApplicationForm> applicationFormList = applicationFormService.getRepository()
-                    .findByApplicationStatusId(getAgentRegStatus(statusId));
+                    .findByApplicationStateId(statusId);
 
             return (!applicationFormList.isEmpty())?
                     Optional.of(convertToCustomApplicationDto(applicationFormList, true)):Optional.empty();
