@@ -1,5 +1,6 @@
 package com.cwg.egaming.service.custom.workflow.factory;
 
+import com.cwg.egaming.service.custom.workflow.ApproveActivity;
 import com.cwg.egaming.service.custom.workflow.IssuanceActivity;
 import com.cwg.egaming.service.custom.workflow.PaymentActivity;
 import com.cwg.egaming.service.custom.workflow.ReviewActivity;
@@ -28,7 +29,7 @@ public class WorkflowActivityFactory {
         switch(type.toLowerCase()) {
             case "payment": return bf.getBean("PaymentActivity", PaymentActivity.class);
             case "review": return bf.getBean("ReviewActivity", ReviewActivity.class);
-//            case "approval": return bf.getBean("ApproveActivity", ApproveActivity.class);
+            case "approve": return bf.getBean("ApproveActivity", ApproveActivity.class);
             case "issuance": return bf.getBean("IssuanceActivity", IssuanceActivity.class);
         }
         return null; //"PaymentActivity",
