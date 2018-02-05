@@ -757,7 +757,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                 // do stuff
                 LOGGER.debug(" key -> {}, value -> {}", key, value);
             }
-            if(!Optional.ofNullable(payment1).isPresent()) invokeWorkflow(payment1, currentAppUserDto);
+            if(Optional.ofNullable(payment1).isPresent()) invokeWorkflow(payment1, currentAppUserDto);
 
             return (payment1 != null)?Optional.of(paymentService.entity2DTO(payment1)):Optional.empty();
 
@@ -808,7 +808,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
             //LOGGER.debug("finished sending alert to user for bill payment");
 
             LOGGER.debug("Payment Record successfully created");
-            if(!Optional.ofNullable(savedPayment).isPresent()) invokeWorkflow(savedPayment, currentAppUserDto);
+            if(Optional.ofNullable(savedPayment).isPresent()) invokeWorkflow(savedPayment, currentAppUserDto);
 
             return (savedPayment != null)?Optional.of(paymentService.entity2DTO(savedPayment)):Optional.empty();
         } catch (Exception e) {
