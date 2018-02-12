@@ -40,7 +40,7 @@
 
     <ui:define name="content">
 
-        <h:form id="beneficiaryTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+        <h:form id="beneficiaryTypeForm" prependId="false" rendered="#{p:ifAllGranted('ROLE_MANAGE_REVENUE_TYPE')}">
             <div class="ui-fluid">
                 <div class="ui-g">
                     <!-- LEFT PANE -->
@@ -90,12 +90,12 @@
 
 
                                 <p:column headerText="Action" width="10%">
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_BENEFICIARY_TYPE')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_MODIFY_REVENUE_TYPE')}">
                                         <span class="fa fa-pencil" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{settlementSchemeRevenueTypeMB.onEditSettlementSchemeDtoSelected(entity)}" event="click"
                                                 update="@form:newPanel"/>
                                     </h:commandLink>
-                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_BENEFICIARY_TYPE')}">
+                                    <h:commandLink type="button" disabled="#{not p:ifAllGranted('ROLE_DELETE_REVENUE_TYPE')}">
                                         <span class="fa fa-trash" style="margin: 0 5%;"></span>
                                         <p:ajax listener="#{settlementSchemeRevenueTypeMB.onDeleteSettlementSchemeTypeDtoSelected(entity)}"
                                                 event="click"
@@ -138,7 +138,7 @@
                                     <p:commandButton id="addBtnId" actionListener="#{settlementSchemeRevenueTypeMB.saveNewEntity}"
                                                      value="Add Scheme Revenue "
                                                      icon="fa fa-plus"
-
+                                                     disabled="#{not p:ifAllGranted('ROLE_CREATE_REVENUE_TYPE')}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{settlementSchemeRevenueTypeMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>
@@ -147,7 +147,7 @@
                                                      actionListener="#{settlementSchemeRevenueTypeMB.saveUpdatedEntity}"
                                                      value="Save Update"
                                                      icon="fa fa-pencil"
-
+                                                     disabled="#{not p:ifAllGranted('ROLE_MODIFY_REVENUE_TYPE')}"
                                                      update="@form:permID @form:newPanel"
                                                      rendered="#{not settlementSchemeRevenueTypeMB.newAndEditBtn}"
                                                      style="margin-bottom:10px;"/>

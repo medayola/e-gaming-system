@@ -100,7 +100,7 @@ public class PaydirectPaymentProcessorStrategy implements PaymentProcessorStrate
                     .lastName(abstractPayloadDto.getPayerName())
                     .email(email)
                     .itemCode(abstractPayloadDto.getItemCode())
-                    .location(abstractPayloadDto.getPayerAddress())
+                    .location(abstractPayloadDto.getPayerAddress() != null?abstractPayloadDto.getPayerAddress():"")
                     .paymentDate(AppConstant.dateFormat.format(ZonedDateTime.now()))
                     .paymentMethodName("CASH")
                     .serviceNumber(transactionId)

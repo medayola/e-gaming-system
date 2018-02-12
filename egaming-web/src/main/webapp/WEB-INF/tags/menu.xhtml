@@ -155,6 +155,7 @@
 
                          <p:submenu id="om_payment_mgmt" label="Payment Management" icon="fa fa-fw fa-money"
                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}">
+
                              <p:menuitem id="om_payment_status" value="Payment Status " icon="fa fa-fw fa-columns"
                                          actionListener="#{navigationMB.redirectToPage('setting/payment/status')}"
                                          rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
@@ -175,19 +176,25 @@
                          <p:submenu id="om_components2" label="Sharing Management" icon="fa fa-fw fa-sitemap"
                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_SHARING_MANAGEMENT')}" >
                              <p:menuitem id="om_sample2" value="Manage Scheme" icon="fa fa-fw fa-gears"
+                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
                                          actionListener="#{navigationMB.redirectToPage('setting/settlement/scheme')}" ajax="false" />
+
                              <p:menuitem id="om_forms2" value="Manage Payee" icon="fa fa-fw fa-user"
+                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
                                          actionListener="#{navigationMB.redirectToPage('setting/settlement/payee')}" ajax="false" />
 
+                             <p:menuitem id="om_data3" value="Manage Revenue Type" icon="fa fa-fw fa-table"
+                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_REVENUE_TYPE')}"
+                                         actionListener="#{navigationMB.redirectToPage('setting/settlement/scheme-revenue')}" ajax="false" />
 
                             <p:menuitem id="om_forms5" value="Manage Payee Type" icon="fa fa-fw fa-users"
+                                        rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
                                          actionListener="#{navigationMB.redirectToPage('setting/settlement/payee-type')}" ajax="false" />
+
                              <p:menuitem id="om_data2" value="Manage Strategy" icon="fa fa-fw fa-table"
+                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_POLICY_TYPE')}"
                                          actionListener="#{navigationMB.redirectToPage('setting/settlement/strategy')}" ajax="false" />
 
-                             <p:menuitem id="om_data3" value="Manage Scheme Revenue Type" icon="fa fa-fw fa-table"
-
-                                         actionListener="#{navigationMB.redirectToPage('setting/settlement/scheme-revenue')}" ajax="false" />
                         </p:submenu>
 
                         <p:menuitem id="om_system" value="Manage Attachment" icon="fa fa-fw fa-paperclip"
