@@ -617,12 +617,16 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
             LOGGER.info("Payment Method Name {}", paymentProcName);
 
             String email = customerProductDetailsDto.getCustomerDetails().getCustomerEmail();
+            String address = customerProductDetailsDto.getCustomerDetails().getCustomerAddress();
 
             LOGGER.info("Email 1: {}", email.length());
+            LOGGER.info("Address: {}", address.length());
 
             email = (email != null && !email.isEmpty())? email : "NA";
+            address = (address != null && !address.isEmpty())? address : "NA";
 
             LOGGER.info("Email 2: {}", email);
+            LOGGER.info("Address After {}", address);
 
             // Build the AbstractPayLoad
             AbstractPayloadDto abstractPayloadDto = AbstractPayloadDto.builder()
@@ -634,7 +638,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                     .clientId(paymentMethod.getClientId())
                     .payerDescription(customerProductDetailsDto.getProductDetails().getProductDescription())
                     .channelName(paymentOption.getCategory())
-                    .payerAddress(customerProductDetailsDto.getCustomerDetails().getCustomerAddress())
+                    .payerAddress(address)
                     .itemCode(paymentOption.getName())
                     .clientSecret(paymentMethod.getClientSecret())
                     .amount(amount)
