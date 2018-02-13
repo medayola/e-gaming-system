@@ -623,7 +623,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
             LOGGER.info("Address: {}", address.length());
 
             email = (email != null && !email.isEmpty())? email : "NA";
-            address = (address != null && !address.isEmpty())? address : "NA";
+            address = (address != null && !address.isEmpty())? address : "Not Specified";
 
             LOGGER.info("Email 2: {}", email);
             LOGGER.info("Address After {}", address);

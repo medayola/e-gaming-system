@@ -2,7 +2,6 @@ package com.cwg.egaming.service.custom.impl.payment;
 
 import com.cwg.egaming.domain.PaymentMethod;
 import com.cwg.egaming.domain.util.AppConstant;
-import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.service.custom.payment.PaymentProcessorStrategy;
 import com.cwg.egaming.service.custom.util.MessageDigestGenerator;
 import com.cwg.egaming.service.dto.ResponseStatusDto;
@@ -100,7 +99,7 @@ public class PaydirectPaymentProcessorStrategy implements PaymentProcessorStrate
                     .lastName(abstractPayloadDto.getPayerName())
                     .email(email)
                     .itemCode(abstractPayloadDto.getItemCode())
-                    .location(abstractPayloadDto.getPayerAddress() != null?abstractPayloadDto.getPayerAddress():"")
+                    .location(abstractPayloadDto.getPayerAddress() != null?abstractPayloadDto.getPayerAddress():"not specified")
                     .paymentDate(AppConstant.dateFormat.format(ZonedDateTime.now()))
                     .paymentMethodName("CASH")
                     .serviceNumber(transactionId)
