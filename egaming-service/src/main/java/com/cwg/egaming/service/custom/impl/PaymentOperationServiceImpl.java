@@ -342,11 +342,12 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     }
 
     @Override
-    public Optional<PaymentOptionDto> retrieveOnePaymentOptionByName(String paymentOptionName) {
+    public Optional<PaymentOptionDto> retrieveOnePaymentOptionByNameAndCategory(String paymentOptionName, String category) {
         if (!Optional.ofNullable(paymentOptionName).isPresent()) return Optional.empty();
 
         LOGGER.info("*** Retrieving PaymentOption by Name {}***", paymentOptionName);
-        Optional<List<PaymentOption>> foundPaymentOption = paymentOptionService.getRepository().findByName(paymentOptionName);
+        Optional<List<PaymentOption>> foundPaymentOption = paymentOptionService.getRepository()
+                .findByNameAndAndCategory(paymentOptionName, category);
         LOGGER.info("*** Finished Payment Option retrieval by name ***");
 
         return (foundPaymentOption.isPresent() && !foundPaymentOption.get().isEmpty()) ?

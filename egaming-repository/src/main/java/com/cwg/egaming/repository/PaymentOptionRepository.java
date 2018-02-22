@@ -19,5 +19,7 @@ public interface PaymentOptionRepository extends JpaRepository<PaymentOption, St
 
     Optional<List<PaymentOption>> findByName(String paymentOptionName);
 
+    Optional<List<PaymentOption>> findByNameAndAndCategory(String paymentOptionName, String category);
+
     Optional<List<PaymentOption>> findByPaymentMethod_IdAndDocumentTypeId(String paymentMethodId, String documentTypeId);
 }

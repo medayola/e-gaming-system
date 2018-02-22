@@ -185,7 +185,8 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
                                                                       CurrentAppUserDto currentAppUserDto)
             throws BillGenerationException {
         Optional<PaymentOptionDto> selectedPaymentOptionDto
-                = paymentOperationService.retrieveOnePaymentOptionByName(demandNoticeDtoList.get(0).getCode());
+                = paymentOperationService.retrieveOnePaymentOptionByNameAndCategory(
+                        demandNoticeDtoList.get(0).getCode(), AppConstant.PaymentCategory.API_LEVEL);
 
         if(!selectedPaymentOptionDto.isPresent()) return Optional.empty();
 

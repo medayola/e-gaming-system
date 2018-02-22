@@ -179,4 +179,9 @@ public class AgentTypeMB extends BaseBackingBean implements Serializable {
 
         this.agentTypeList = companies.get();
     }
+
+    public static void main(String[] args) {
+        String a = "\u20A6";
+        System.out.println(a);
+    }
 }
