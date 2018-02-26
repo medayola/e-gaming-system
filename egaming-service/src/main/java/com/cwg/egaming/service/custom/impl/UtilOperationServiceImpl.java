@@ -89,6 +89,40 @@ public class UtilOperationServiceImpl implements UtilOperationService {
         //return Optional.empty();
     }
 
+    @Override
+    public Optional<AppUser> verifyEntityExistence(String email, String phone, AppConstant.EntityType entity)
+            throws ModelAlreadyExistException {
+        if(email == null || entity == null)
+            throw new ModelAlreadyExistException("searchValue","No Search Value/Type");
+
+        LOGGER.debug("*** Checking for Entity existence with the value {} or {}***", email, phone);
+        switch (entity) {
+            case USER_EMAIL: {
+                Optional<AppUser> userOptional = appUserService.getRepository().findByEmail(email);
+                return userOptional;
+            }
+            case USER_PHONE: {
+                Optional<AppUser> userOptional = appUserService.getRepository().findByPhoneNumber(phone);
+                return userOptional;
+            }
+            case USER_EMAIL_OR_PHONE: {
+                /*Optional<AppUser> userOptional = appUserService.getRepository().findByEmail(email);
+                if(userOptional.isPresent()) return userOptional;
+                userOptional = appUserService.getRepository().findByPhoneNumber(phone);*/
+                Optional<AppUser> userOptional = appUserService.getRepository().findByEmailOrPhoneNumber(email, phone);
+                return userOptional;
+            }
+            default: {
+                AppUser userOptional = appUserService.findByID(email);
+                return Optional.ofNullable(userOptional);
+            }
+
+        }
+
+        //return Optional.empty();
+    }
+
+
 
     @Override
     public List<FormGroup> generateFormGroupObjectFromJson(String jsonString) {

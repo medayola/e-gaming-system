@@ -621,7 +621,6 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
             String address = customerProductDetailsDto.getCustomerDetails().getCustomerAddress();
 
             LOGGER.info("Email 1: {}", email.length());
-            LOGGER.info("Address: {}", address.length());
 
             email = (email != null && !email.isEmpty())? email : "NA";
             address = (address != null && !address.isEmpty())? address : "Not Supplied";

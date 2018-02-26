@@ -26,6 +26,8 @@ public interface UtilOperationService {
 
     Optional<AppUser> verifyEntityExistence(String searchValue, AppConstant.EntityType entity) throws ModelAlreadyExistException;
 
+    Optional<AppUser> verifyEntityExistence(String email, String phoneNo, AppConstant.EntityType entity) throws ModelAlreadyExistException;
+
     List<FormGroup> generateFormGroupObjectFromJson(final String jsonString);
 
     String generateJsonObjectFromFormGroup(final List<FormGroup> fg);

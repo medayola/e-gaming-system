@@ -24,6 +24,7 @@
                 <a href="#">                            
                     <div class="profile-image">
                         <h:graphicImage id="idPermitLogo"
+                                        rendered="#{not empty request.userPrincipal.principal}"
                                         value="/resources/images/#{request.userPrincipal.principal.profilePicture}"
                                         styleClass="img-responsive"
                                         style="width: 36px; height: 36px; border-radius: 100%; " />

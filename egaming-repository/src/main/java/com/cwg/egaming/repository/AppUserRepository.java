@@ -64,5 +64,9 @@ public interface AppUserRepository extends JpaRepository<AppUser, String> {
     @Query("select a from AppUser a where a.email = ?1 or a.appUserDetail.phoneNumber = ?1")
     Optional<AppUser> findByEmailOrPhoneNumber(String emailOrPhone);
 
+    @Query("select a from AppUser a where a.email = ?1 or a.appUserDetail.phoneNumber = ?2")
+    Optional<AppUser> findByEmailOrPhoneNumber(String email, String phone);
+
+
 
 } 

@@ -189,16 +189,26 @@ public class UserOperationServiceImpl implements UserOperationService {
             throws ModelAlreadyExistException {
         if(customUserDto == null) return Optional.empty();
 
-        String searchValue = (customUserDto.getAppUser().getEmail() != null
+        /*String searchValue = (customUserDto.getAppUser().getEmail() != null
                 && !customUserDto.getAppUser().getEmail().isEmpty())?customUserDto.getAppUser().getEmail():
-                customUserDto.getAppUserDetail().getPhoneNumber();
+                customUserDto.getAppUserDetail().getPhoneNumber();*/
 
-        if(customUserDto.getAppUser().getEmail() == null) customUserDto.getAppUser().setEmail(searchValue);
+        String email = (customUserDto.getAppUser().getEmail() != null
+                && !customUserDto.getAppUser().getEmail().isEmpty())?customUserDto.getAppUser().getEmail() :"NA";
 
+        String phoneNumber = (customUserDto.getAppUserDetail().getPhoneNumber() != null
+                && !customUserDto.getAppUserDetail().getPhoneNumber().isEmpty())?
+                customUserDto.getAppUserDetail().getPhoneNumber():"NA";
+
+        LOGGER.info("Logged Service {} and {}", email, phoneNumber);
+        if(customUserDto.getAppUser().getEmail() == null) customUserDto.getAppUser().setEmail(phoneNumber);
+
+        LOGGER.info("Verifying User Existence {} ", email);
         // Check for the user existence by Email or Phone Number
         Optional<AppUser> appUser = utilOperationService.verifyEntityExistence(
-                searchValue, AppConstant.EntityType.USER_EMAIL_OR_PHONE);
+                email, phoneNumber, AppConstant.EntityType.USER_EMAIL_OR_PHONE);
 
+        LOGGER.info("Verified User Existence {} ", appUser.isPresent());
         if(appUser.isPresent()) return appUser;
 
         Optional<CustomUserDto> customUserDto1;
