@@ -31,6 +31,7 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DemandNoticeOperationServiceImpl.class);
     private static final String DEMAND_NOTICE[] = {"name","address","phone","mobile","email","company","code"};
+    private static final String DEFAULT_NOTICE_REF = "Not Generated";
 
     private FeeCalculatorOperationService feeCalculatorOperationService;
     private UtilOperationService utilOperationService;
@@ -94,7 +95,7 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
                 DemandNoticeDto demandNoticeDto = DemandNoticeDto.builder()
                         .billIssueDate(AppConstant.dateFormatNoDate2.format(ZonedDateTime.now()))
                         .billNumber(utilOperationService.getTranRef())
-                        .customerReferenceNumber(utilOperationService.getTranRef())
+                        .customerReferenceNumber(DEFAULT_NOTICE_REF)
                         .yearOfBilling(AppConstant.dateFormatYearOnly.format(ZonedDateTime.now()))
                         .policyTypeDto(documentTypeDto.get())
                         .formDataDto(formDataDto)
@@ -103,10 +104,6 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
 
                 List<FormGroup> formGroupList
                         = utilOperationService.generateFormGroupObjectFromJson(formDataDto.getFormDataEntry());
-
-                /*List<String> errorList1 = utilOperationService.validateFormGroupEntries(formGroupList);
-
-                errorList.addAll(errorList1);*/
 
                 formGroupList.forEach(formGroup -> {
 

@@ -5,7 +5,10 @@ import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.service.dto.CustomUserDto;
 import com.cwg.egaming.service.dto.DashboardDto;
 
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -40,4 +43,13 @@ public interface DashboardService {
     Optional<CompanyTypeDto> retrieveCompanyTypeById(String companyTypeId);
 
     Optional<AppGroupDto> getAppGroupByName(String name);
+
+
+    Map<String, List<Object[]>> retrieveTotalRevenue();
+
+    Map<String, List<Object[]>> retrieveRevenueByMonthRange(LocalDate startDate, LocalDate endDate);
+
+    Map<String, List<Object[]>> retrieveRevenueByWeekRange(LocalDate startDate, LocalDate endDate);
+
+    Map<String, List<Object[]>> retrieveRevenueByDailyRange(LocalDate startDate, LocalDate endDate);
 }

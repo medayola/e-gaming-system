@@ -10,6 +10,7 @@ import com.cwg.egaming.service.dto.FeeBuilderDto;
 import com.cwg.egaming.service.dto.FormGroup;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 
+import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Map;
@@ -53,6 +54,8 @@ public interface UtilOperationService {
     String getHomePageUrl(String appUserTypeId);
 
     long convertToKobo(final double amount);
+
+    List<LocalDate> getFirstAndLastDateInAMonth(LocalDate startDate, LocalDate endDate);
 
     String getRelationalOperatorType(String type);
 

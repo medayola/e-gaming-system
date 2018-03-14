@@ -29,6 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.text.MessageFormat;
+import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.*;
 
@@ -488,6 +489,17 @@ public class UtilOperationServiceImpl implements UtilOperationService {
     @Override
     public long convertToKobo(final double amount) {
         return (long)(amount * 100);
+    }
+
+    @Override
+    public List<LocalDate> getFirstAndLastDateInAMonth(LocalDate startDate, LocalDate endDate) {
+        List<LocalDate> localDates = new ArrayList<>();
+
+        // Add the startDate and EndDate
+        localDates.add(startDate.withDayOfMonth(1));
+        localDates.add(endDate.withDayOfMonth(endDate.lengthOfMonth()));
+
+        return localDates;
     }
 
     @Override

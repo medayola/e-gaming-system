@@ -4,6 +4,7 @@ package com.cwg.egaming.web.controller;
 import com.cwg.egaming.domain.AppGroup;
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
+import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.DashboardService;
 import com.cwg.egaming.service.dto.CustomUserDto;
 import com.cwg.egaming.service.gen.AppGroupService;
@@ -22,6 +23,11 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
+import java.math.MathContext;
+import java.math.RoundingMode;
+import java.time.ZonedDateTime;
+import java.time.temporal.WeekFields;
 import java.util.*;
 
 
@@ -41,15 +47,19 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private DashboardDto dashboardDto;*/
     @Getter@Setter private DashboardModel dashboardModel;
     @Getter@Setter private DonutChartModel donutChartModel;
+    @Getter@Setter private String option = "total";
 
     @Autowired
     private AppGroupService appGroupService;
     @Autowired
     private DashboardService dashboardService;
 
+    private BigDecimal largest;
+    private String title = "EGMS Revenue";
+
     //===================PIE/BAR CHART======================//
     @Getter@Setter private BarChartModel barChartModel;
-    @Getter@Setter private HorizontalBarChartModel horizontalBarChartModel;
+    /*@Getter@Setter private HorizontalBarChartModel horizontalBarChartModel;
     @Getter@Setter private PieChartModel pieChartModel;
     @Getter@Setter private PieChartModel appUserPieChartModel;
     @Getter@Setter private BarChartModel appUserBarChartModel;
@@ -58,9 +68,9 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private BarChartModel companyTypeBarChartModel;
     @Getter@Setter private BarChartModel appGroupBarChartModel;
     @Getter@Setter private CartesianChartModel cartChart;
-
+*/
     //=====================AGENT DETAILS=====================//
-    @Getter@Setter private PreAgentRegDto preAgentRegDto;
+    /*@Getter@Setter private PreAgentRegDto preAgentRegDto;
     @Getter@Setter private PreAgentRegDto selectedPreAgentRegDto;
     @Getter@Setter private List<PreAgentRegDto> preAgentRegDtoList;
 
@@ -91,7 +101,7 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private CompanyTypeDto companyType;
     @Getter@Setter private CompanyTypeDto selectedCompanyType;
     @Getter@Setter private List<CompanyTypeDto> companyTypeList;
-
+*/
 
 
     public void initDashboardContent() {
@@ -100,13 +110,109 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
             dashboardDto = dashboardService.createDashboard();
             LOGGER.info("Finished building the dashboard content... {}", dashboardDto.toString());
         }*/
+        createBarChartModel();
     }
 
-   /* public static void main(String[] args) {
-        System.out.println("Id" + EncDec.INSTANCE.encryptAndEncode("2C66C1F683314943B4579AA7F64C41A6"));
+    private void createBarChartModel() {
+        barChartModel = initBarModel();
+        barChartModel.setTitle(title);
+        barChartModel.setAnimate(true);
+        barChartModel.setLegendPosition("ne");
+        barChartModel.setShadow(true);
+        barChartModel.setShowPointLabels(true);
+        barChartModel.setShowDatatip(true);
+        BigDecimal maxValue = roundUpLargest(largest);
+        Axis yAxis = barChartModel.getAxis(AxisType.Y);
+        yAxis.setMin(0);
+        yAxis.setTickInterval(""+(maxValue.doubleValue() / 5));
+        yAxis.setTickFormat("%'.0f");
+        yAxis.setMax(maxValue);
+//        barChartModel.getAxis(AxisType.X).setTickAngle(-60);
     }
-*/
-    public void initDashboardModel(){
+
+    private BarChartModel initBarModel() {
+        BarChartModel model = new BarChartModel();
+        Map<String, List<Object[]>> revenue = fetchChartData();
+
+        largest = new BigDecimal(0.0);
+
+        revenue.forEach((name, data) -> {
+            ChartSeries revenueSeries = new ChartSeries();
+
+            String label = name;
+            label = (label.length() <= 10)?label:label.substring(0, 10);
+
+            revenueSeries.setLabel(label);
+            data.forEach(rev -> {
+
+                revenueSeries.set(name.equals(rev[0])?" ":rev[0], new BigDecimal(rev[1].toString()));
+                largest = getLargest(new BigDecimal(rev[1].toString()));
+
+            });
+
+            model.addSeries(revenueSeries);
+
+        });
+
+        return model;
+    }
+
+    public Map<String, List<Object[]>> fetchChartData() {
+
+       Map<String, List<Object[]>> resultSet;
+        ZonedDateTime zonedDateTime = ZonedDateTime.now();
+
+        switch (option) {
+            case "month": {
+                resultSet = dashboardService.retrieveRevenueByMonthRange(
+                        zonedDateTime.toLocalDate(), zonedDateTime.toLocalDate());
+
+                title = zonedDateTime.getMonth().name() + " " +zonedDateTime.getYear();
+            }
+                break;
+            case "week": {
+                resultSet = dashboardService.retrieveRevenueByWeekRange(
+                        ZonedDateTime.now().toLocalDate(), ZonedDateTime.now().toLocalDate());
+
+                title = "(Weekly)" + zonedDateTime.getMonth().name() + " " +zonedDateTime.getYear();
+            }
+                break;
+            case "day": {
+                resultSet = dashboardService.retrieveRevenueByDailyRange(
+                        ZonedDateTime.now().toLocalDate(), ZonedDateTime.now().toLocalDate());
+
+                title = "WEEK " + zonedDateTime.get(WeekFields.ISO.weekOfMonth()) + " of " +
+                        zonedDateTime.getMonth().name() + " " +zonedDateTime.getYear();
+            }
+                break;
+            default: resultSet = dashboardService.retrieveTotalRevenue();
+        }
+
+        return resultSet;
+
+    }
+
+    private BigDecimal getLargest(BigDecimal bigDecimal) {
+        return (largest.compareTo(bigDecimal) <= 0)? bigDecimal : largest;
+    }
+
+    private BigDecimal roundUpLargest(BigDecimal bigDecimal) {
+        BigDecimal rounded = bigDecimal.round(new MathContext(1));
+
+        String newValue = "1" + rounded.toPlainString().substring(1);
+        return rounded.add(new BigDecimal(newValue));
+    }
+
+    public void initChartValueEvent() {
+        LOGGER.info("Selected Option is {}", option);
+        createBarChartModel();
+    }
+
+
+   /* public static void main(String[] args) {
+        System.out.println("Id" + EncDec.INSTANCE.encryptAndEncode("88413EA86B0F4B53A7492899019FACA5"));
+    }*/
+    /*public void initDashboardModel(){
         // Initialize the dashboard model
         createDonutModels();
         this.dashboardModel = new DefaultDashboardModel();
@@ -450,6 +556,66 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
         createAppUserDetailsBarModel();
         createCompanyTypeBarModel();
 
+    }*/
+
+    /*private void createBarChartModel() {
+        barChartModel = initBarModel();
+        barChartModel.setTitle("EGMS Revenue");
+        barChartModel.setAnimate(true);
+//        barChartModel.setLegendPosition("z");
+        barChartModel.setShadow(true);
+        barChartModel.setShowPointLabels(true);
+        barChartModel.setShowDatatip(true);
+        BigDecimal maxValue = roundUpLargest(largest);
+        Axis yAxis = barChartModel.getAxis(AxisType.Y);
+        yAxis.setMin(0);
+        yAxis.setTickInterval(""+(maxValue.doubleValue() / 5));
+        yAxis.setTickFormat("%'.0f");
+        yAxis.setMax(maxValue);
+//        barChartModel.getAxis(AxisType.X).setTickAngle(-60);
     }
+
+    private BarChartModel initBarModel() {
+        BarChartModel model = new BarChartModel();
+        List<Object[]> revenue = fetchChartData();
+
+        ChartSeries revenueSeries = new ChartSeries();
+        largest = new BigDecimal(0.0);
+
+        revenue.forEach(rev -> {
+            String label = rev[0].toString();
+            label = (label.length() <= 10)?label:label.substring(0, 10);
+            revenueSeries.set(label, new BigDecimal(rev[1].toString()));
+
+            largest = getLargest(new BigDecimal(rev[1].toString()));
+        });
+
+        String seriesColor = "4bb2c5,58BA27,FFCC33,F74A4A";
+
+        model.setSeriesColors(seriesColor);
+        model.setExtender("ext");
+        model.addSeries(revenueSeries);
+
+        return model;
+    }*/
+
+    /*public List<Object[]> fetchChartData() {
+
+        Optional<List<Object[]>> resultSet = Optional.empty();
+
+        switch (option) {
+            case "month": resultSet = dashboardService.retrieveRevenueByMonthRange(
+                    ZonedDateTime.now().toLocalDate(), ZonedDateTime.now().toLocalDate());
+                break;
+            case "week": resultSet = dashboardService.retrieveTotalRevenue();
+                break;
+            case "day": resultSet = dashboardService.retrieveTotalRevenue();
+                break;
+            default: resultSet = dashboardService.retrieveTotalRevenue();
+        }
+
+        return (resultSet.isPresent())?resultSet.get() : new ArrayList<>();
+
+    }*/
 
 }

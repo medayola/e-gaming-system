@@ -6,6 +6,7 @@ import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.custom.PaymentOperationService;
 import com.cwg.egaming.service.custom.SettlementAndSplittingOperationService;
 import com.cwg.egaming.service.dto.PaymentUpdateRequestDto;
+import com.cwg.egaming.service.dto.SettlementRequestDto;
 import com.cwg.egaming.service.dto.api.ApiError;
 import com.cwg.egaming.service.dto.api.ApiErrors;
 import com.cwg.egaming.service.dto.api.ApiResponse;
@@ -132,6 +133,96 @@ public class PaymentCallbackAPI extends ApiBase {
         LOGGER.info("Request Processed Successfully with status Ok {}", response);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
+
+
+
+    @ResponseStatus(HttpStatus.OK)
+    @RequestMapping(value = ApiBase.PEFORM_OUTSTANDING_SETTLEMENT)
+    public ResponseEntity<ApiResponse> performOutstandingSettlement(
+            @RequestBody List<SettlementRequestDto> requestDtoList) {
+
+        LOGGER.info("\n*********** UPDATING PENDING SETTLEMENT TRANSACTION ************");
+        LOGGER.info(" **** Settlement Request Payload {} ***", requestDtoList);
+
+        ApiResponse response = null;
+        List<ApiError> apiErrors = new ArrayList<>();
+
+        LOGGER.info("**** Validating the Request Payload ***");
+        apiErrors = validateEntries(requestDtoList);
+
+        if(!apiErrors.isEmpty()) {
+            LOGGER.error("Invalid Request {}", apiErrors);
+            response = ApiResponse.builder()
+                    .statusCode(HttpStatus.NO_CONTENT.value())
+                    .apiErrors(new ApiErrors(apiErrors.size(), apiErrors))
+                    .build();
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+
+
+        List<PaymentDto> paymentDtoList = new ArrayList<>();
+
+        try {
+
+            for(SettlementRequestDto requestDto : requestDtoList) {
+                //internal transaction id sent out
+                String switch_trans_id = requestDto.getTransactionId(); //Get this from the switch response
+                LOGGER.info("*** CallBack: Retrieve the selected Switch Transaction Id {}", switch_trans_id);
+
+                // Retrieve the selected SwitchBillPayment
+                LOGGER.info("Retrieve the selected PaymentInvoice {}", switch_trans_id, requestDto.getAmountPaid());
+                Optional<PaymentInvoiceDto> paymentInvoiceDto =
+                        paymentOperationService.findPaymentInvoiceBySwitchId(switch_trans_id);
+
+                if(!paymentInvoiceDto.isPresent()) {
+                    apiErrors.add(new ApiError(HttpStatus.NOT_FOUND.value() + "",
+                            "Transaction Id does not exist"));
+
+                    LOGGER.error("Invalid Request {}", apiErrors);
+                    return new ResponseEntity<>(ApiResponse.builder()
+                            .statusCode(HttpStatus.NOT_FOUND.value())
+                            .apiErrors(new ApiErrors(apiErrors.size(), apiErrors))
+                            .build(),
+                            HttpStatus.BAD_REQUEST);
+                }
+
+                Optional<PaymentDto> paymentDto
+                        = paymentOperationService.findPaymentByInvoiceId(paymentInvoiceDto.get().getId());
+
+                if(paymentDto.isPresent()) paymentDtoList.add(paymentDto.get());
+            }
+
+            paymentDtoList.forEach( paymentDto -> {
+                // Make a call to process the settlement details
+                processSettlementDetails(Optional.ofNullable(paymentDto));
+            });
+
+        }catch (Exception ex) {
+            ex.printStackTrace();
+            apiErrors.add(new ApiError(HttpStatus.NOT_FOUND.value()+"", ex.getMessage()));
+
+            LOGGER.error("Error: Invalid Request {}", apiErrors);
+            return new ResponseEntity<>(ApiResponse.builder()
+                    .statusCode(HttpStatus.NOT_FOUND.value())
+                    .apiErrors(new ApiErrors(apiErrors.size(), apiErrors))
+                    .build(),
+                    HttpStatus.BAD_REQUEST);
+        }
+
+
+        //Process the success
+        if(apiErrors.isEmpty()) {
+            response = ApiResponse.builder()
+                    .statusCode(0)
+                    .requestedCommand(ApiBase.PEFORM_OUTSTANDING_SETTLEMENT)
+                    .requestSuccessful(true)
+                    .build();
+        }
+
+        LOGGER.info("Request Processed Successfully with status Ok {}", response);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
 
 
 

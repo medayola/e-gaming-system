@@ -34,6 +34,17 @@ filename.length: 45
 # receipt as mail attachment
 receipt.file.download.path: /
 
+#test url -- https://sandbox.interswitchng.com/
+interswitch.get.transaction.status.base.url:  https://sandbox.interswitchng.com/
+interswitch.get.transaction.status.api.url: webpay
+
+# report settings
+report.output.path: /
+receipt.template.file: receipt_template.html
+demand.notice.logo.filename: enugu_logo.jpg
+demand.notice.coalogo.filename: enugu.arm.jpg
+
+
 cron:
   notification:
     reminder: 0+0+0/3+*+*+?
@@ -95,7 +106,7 @@ smslive247.sendMsg.uri: http://www.smslive247.com/http/index.aspx?cmd=sendmsg&se
 
 spring:
     profiles:
-      active: production
+      active: development
     datasource:
         dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
         driverClassName: com.mysql.jdbc.Driver
@@ -172,7 +183,7 @@ rabbitmq:
 email.host: mail.cwlgroup.com
 email.port: 587
 email.username: info.lagosinsure-lsc@cwlgroup.com
-email.password: P@$$W0rd##_4
+email.password: CWG2016Mailnetwork@2016##
 email.from: EGMS <info.lagosinsure-lsc@cwlgroup.com>
 email.enableSsl: true
 email.smtpAuth: true
@@ -206,14 +217,14 @@ rabbitmq:
 email.host: mail.cwlgroup.com
 email.port: 587
 email.username: info.lagosinsure-lsc@cwlgroup.com
-email.password: P@$$W0rd##_4
+email.password: CWG2016Mailnetwork@2016##
 email.from: EGMS <info.lagosinsure-lsc@cwlgroup.com>
 email.enableSsl: true
 email.smtpAuth: true
 email.replyTo: info.lagosinsure-lsc@cwlgroup.com
 
 #App URL
-cip.app.url: http://104.237.155.165:8557
+cip.app.url: http://localhost:8557
 #cip.app.url: http://localhost:8778
 ---
 spring:
@@ -263,7 +274,7 @@ rabbitmq:
 email.host: mail.cwlgroup.com
 email.port: 587
 email.username: info.lagosinsure-lsc@cwlgroup.com
-email.password: P@$$W0rd##_4
+email.password: CWG2016Mailnetwork@2016##
 email.from: EGMS <info.lagosinsure-lsc@cwlgroup.com>
 email.enableSsl: true
 email.smtpAuth: true

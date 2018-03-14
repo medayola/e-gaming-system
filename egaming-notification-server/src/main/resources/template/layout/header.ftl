@@ -24,6 +24,6 @@
                         <img alt="Enugu Gaming Commission"
                              class="img-responsive"
                              style="display:inline-block;margin-left:5px; margin-top: 5px; width: 20%; height: 20%"
-                             src="${headers.mainAppUrl}/resources/images/logo/logo.png"/>
+                             src="${headers.mainAppUrl}/resources/images/logo/logo1.png"/>
                     </td>
                 </tr>

@@ -5,6 +5,7 @@ import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.custom.DashboardService;
 import com.cwg.egaming.service.custom.NotificationService;
+import com.cwg.egaming.service.custom.UtilOperationService;
 import com.cwg.egaming.service.dto.CustomGroupRole;
 import com.cwg.egaming.service.dto.CustomUserDto;
 import com.cwg.egaming.service.dto.DashboardDto;
@@ -15,10 +16,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.ZonedDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalAdjusters;
+import java.time.temporal.WeekFields;
+import java.util.*;
 
 /**
  * @Author: Josiah Adetayo
@@ -32,41 +37,66 @@ public class DashboardServiceImpl implements DashboardService {
 
     // Inject the appropriate Service(s)
 
-    @Override
-    public Optional<DashboardDto> createDashboard(String userType) {
-        return null;
-    }
-
-
-    @Autowired
-    AppUserService appUserService;
-    @Autowired
-    AppUserTypeService appUserTypeService;
-    @Autowired
-    AppUserDetailService appUserDetailService;
-    @Autowired
-    AppGroupService appGroupService;
-    @Autowired
-    AppGroupRoleService appGroupRoleService;
-    @Autowired
-    AppRoleService appRoleService;
-    @Autowired
-    AppUserLoginHistoryService appUserLoginHistoryService;
-    @Autowired
-    CompanyTypeService companyTypeService;
-    @Autowired
+    private AppUserService appUserService;
+    private AppUserTypeService appUserTypeService;
+    private AppUserDetailService appUserDetailService;
+    private AppGroupService appGroupService;
+    private AppGroupRoleService appGroupRoleService;
+    private AppRoleService appRoleService;
+    private AppUserLoginHistoryService appUserLoginHistoryService;
+    private CompanyTypeService companyTypeService;
     private PreAgentRegService preAgentRegService;
-    @Autowired
     private AgentRegStatusService agentRegStatusService;
+    private NotificationService notificationService;
+    private BeneficiarySettlementService beneficiarySettlementService;
+    private UtilOperationService utilOperationService;
 
     @Autowired
-    NotificationService notificationService;
+    public DashboardServiceImpl(AppUserService appUserService,
+                                AppUserTypeService appUserTypeService,
+                                AppUserDetailService appUserDetailService,
+                                AppGroupService appGroupService,
+                                AppGroupRoleService appGroupRoleService,
+                                AppRoleService appRoleService,
+                                AppUserLoginHistoryService appUserLoginHistoryService,
+                                CompanyTypeService companyTypeService,
+                                PreAgentRegService preAgentRegService,
+                                AgentRegStatusService agentRegStatusService,
+                                NotificationService notificationService,
+                                BeneficiarySettlementService beneficiarySettlementService,
+                                UtilOperationService utilOperationService) {
+
+        this.appUserService = appUserService;
+        this.appUserTypeService = appUserTypeService;
+        this.appUserDetailService = appUserDetailService;
+        this.appGroupService = appGroupService;
+        this.appGroupRoleService = appGroupRoleService;
+        this.appRoleService = appRoleService;
+        this.appUserLoginHistoryService = appUserLoginHistoryService;
+        this.companyTypeService = companyTypeService;
+        this.preAgentRegService = preAgentRegService;
+        this.agentRegStatusService = agentRegStatusService;
+        this.notificationService = notificationService;
+        this.beneficiarySettlementService = beneficiarySettlementService;
+        this.utilOperationService = utilOperationService;
+    }
 
     @Value("${default.profile.picture}")
     private String defaultProfilePicture;
 
     @Value("${token.expiration.days}")
     private int tokenExpirationInDays;
+
+    private static final int NO_OF_DAYS = 6;
+
+    private  BigDecimal amount;
+
+    private int counter;
+
+    @Override
+    public Optional<DashboardDto> createDashboard(String userType) {
+        return null;
+    }
 
 
     @Override
@@ -138,6 +168,48 @@ public class DashboardServiceImpl implements DashboardService {
         return appGroup;
     }
 
+
+    @Override
+    public Map<String, List<Object[]>> retrieveTotalRevenue() {
+        List<Object[]> resultSet = beneficiarySettlementService.getRepository().getTotalRevenueGroupByBeneficiaryName();
+
+        return convertToMap(resultSet);
+    }
+
+    @Override
+    public Map<String, List<Object[]>> retrieveRevenueByMonthRange(LocalDate startDate, LocalDate endDate) {
+
+        List<LocalDate> localDates = utilOperationService.getFirstAndLastDateInAMonth(startDate, endDate);
+
+        List<Object[]> resultSet = beneficiarySettlementService.getRepository()
+                .getRevenueByMonth(java.sql.Date.valueOf(localDates.get(0)), java.sql.Date.valueOf(localDates.get(1)));
+
+        return convertToMap(resultSet);
+    }
+
+    @Override
+    public Map<String, List<Object[]>> retrieveRevenueByWeekRange(LocalDate startDate, LocalDate endDate) {
+        List<LocalDate> localDates = utilOperationService.getFirstAndLastDateInAMonth(startDate, endDate);
+
+        List<Object[]> resultSet = beneficiarySettlementService.getRepository()
+                .getRevenueByWeek(java.sql.Date.valueOf(localDates.get(0)), java.sql.Date.valueOf(localDates.get(1)));
+
+        long noOfWeeks = ChronoUnit.WEEKS.between(localDates.get(0), localDates.get(1)) + 1;
+
+        return convertToMap(resultSet, noOfWeeks, localDates.get(0), true);
+    }
+
+    @Override
+    public Map<String, List<Object[]>> retrieveRevenueByDailyRange(LocalDate startDate, LocalDate endDate) {
+
+        List<LocalDate> localDates = utilOperationService.getFirstAndLastDateInAMonth(startDate, endDate);
+
+        List<Object[]> resultSet = beneficiarySettlementService.getRepository()
+                .getRevenueByWeek(java.sql.Date.valueOf(localDates.get(0)), java.sql.Date.valueOf(localDates.get(1)));
+
+        return convertToMap(resultSet, 0, startDate, false);
+    }
+
     @Override
     public Optional<List<AppUserDetailDto>> retrieveAppUserDetailByUserType(AppUserTypeDto appUserTypeDto) {
         AppUserType appUserType =  appUserTypeService.dto2Entity(appUserTypeDto);
@@ -204,6 +276,121 @@ public class DashboardServiceImpl implements DashboardService {
     /*************************************************************************************************/
     /*********************************** SUPPORTING METHODS *******************************************/
     /*************************************************************************************************/
+
+    private Map<String,List<Object[]>> convertToMap(List<Object[]> resultSet) {
+
+        Map<String, List<Object[]>> pivotData = new HashMap<>();
+
+        resultSet.forEach( rs -> {
+
+            if(pivotData.containsKey(rs[0].toString())) {
+                List<Object[]> previousObject = pivotData.get(rs[0].toString());
+                previousObject.add(rs);
+            }else {
+                List<Object[]> newObject = new ArrayList<>();
+                newObject.add(rs);
+                pivotData.put(rs[0].toString(), newObject);
+            }
+        });
+
+        return pivotData;
+    }
+
+    private Map<String,List<Object[]>> convertToMap(List<Object[]> resultSet, long noOfWeeks,
+                                                    LocalDate date, boolean isWeekly) {
+
+        Map<String, List<Object[]>> pivotData = new HashMap<>();
+
+        resultSet.forEach( rs -> {
+
+            if(isWeekly) rs[3] = ZonedDateTime.parse(rs[2].toString()).get(WeekFields.ISO.weekOfMonth());
+
+            if(pivotData.containsKey(rs[0].toString())) {
+                List<Object[]> previousObject = pivotData.get(rs[0].toString());
+                previousObject.add(rs);
+            }else {
+                List<Object[]> newObject = new ArrayList<>();
+                newObject.add(rs);
+                pivotData.put(rs[0].toString(), newObject);
+            }
+        });
+
+        return (isWeekly)? generateWeeklyPivotData(pivotData, noOfWeeks)
+                :generateDailyPivotData(pivotData, date);
+    }
+
+    private Map<String, List<Object[]>> generateWeeklyPivotData(Map<String, List<Object[]>> weeks, long noOfWeeks) {
+
+        Map<String, List<Object[]>> pivotData = new HashMap<>();
+        counter = 0;
+
+        while(++counter <= noOfWeeks) {
+
+            weeks.forEach((k, v) -> {
+                Object[] data = {"Week "+ counter, 0};
+                amount = new BigDecimal(0);
+
+                v.forEach(o -> {
+
+                    if(Integer.parseInt(o[3].toString()) == counter)
+                        amount = amount.add(new BigDecimal(o[1].toString()));
+                });
+
+                data[1] = amount.doubleValue();
+
+                if(pivotData.containsKey(k)) {
+                    List<Object[]> previousObject = pivotData.get(k);
+                    previousObject.add(data);
+                }else {
+                    List<Object[]> newObject = new ArrayList<>();
+                    newObject.add(data);
+                    pivotData.put(k, newObject);
+                }
+
+            });
+
+        }
+
+        return pivotData;
+    }
+
+    private Map<String, List<Object[]>> generateDailyPivotData(Map<String, List<Object[]>> days, LocalDate date) {
+
+        Map<String, List<Object[]>> pivotData = new HashMap<>();
+        counter = -1;
+        LocalDate weekStartDate = date.with(TemporalAdjusters.previousOrSame(WeekFields.ISO.getFirstDayOfWeek()));
+
+        while(++counter <= NO_OF_DAYS) {
+
+            LocalDate selectDate = weekStartDate.plusDays(counter);
+
+            days.forEach((k, v) -> {
+                Object[] data = {selectDate.toString(), 0};
+                amount = new BigDecimal(0);
+
+                v.forEach(o -> {
+
+                    if(selectDate.compareTo(ZonedDateTime.parse(o[2].toString()).toLocalDate()) == 0)
+                        amount = amount.add(new BigDecimal(o[1].toString()));
+                });
+
+                data[1] = amount.doubleValue();
+
+                if(pivotData.containsKey(k)) {
+                    List<Object[]> previousObject = pivotData.get(k);
+                    previousObject.add(data);
+                }else {
+                    List<Object[]> newObject = new ArrayList<>();
+                    newObject.add(data);
+                    pivotData.put(k, newObject);
+                }
+
+            });
+
+        }
+
+        return pivotData;
+    }
 
 
     private List<AppGroupRole> getUserPermissionGroup(List<AppUserPermission> userPermissionsList,

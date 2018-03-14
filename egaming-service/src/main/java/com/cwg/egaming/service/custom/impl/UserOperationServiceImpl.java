@@ -110,10 +110,10 @@ public class UserOperationServiceImpl implements UserOperationService {
                     return Optional.empty();
 
                 // Send User Notification
-                /*sendUserAccountNotification(
+                sendUserAccountNotification(
                         AppConstant.UserAccountManagementNotificationType.FIRST_TIME_LOGIN.getUserAccountType(),
                         appUserDetail.getFirstName()+" "+appUserDetail.getLastName(), entity.get(),
-                        token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);*/
+                        token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);
 
                 //send sms Notification
                 /*sendUserAccountSMSNotification(

@@ -22,6 +22,13 @@ import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.util.Assert;
 
 import java.math.BigDecimal;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.*;
 import java.util.*;
 
 /**
@@ -35,8 +42,8 @@ import java.util.*;
 public class ApplicationTest extends AbstractApplicationTest {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ApplicationTest.class);
-
-
+    int counter = 0;
+    BigDecimal amount;
 
     @Test
     public void loadContext() {
@@ -213,4 +220,212 @@ public class ApplicationTest extends AbstractApplicationTest {
             }
         }
     }
+
+    @Test
+    public  void totalCategorizedRevenueTest(){
+
+        /*Optional<List<Object[]>> resultSet = dashboardService.retrieveTotalRevenue();
+
+        resultSet.get().forEach( rs -> {
+            LOGGER.info("{} ",rs.length);
+            for(Object obj : rs)
+                LOGGER.info("{} ", obj);
+        });*/
+    }
+
+    @Test
+    public  void monthlyRevenueTest(){
+//        ZonedDateTime zonedDateTime = ZonedDateTime.now();
+//
+//        String startDate = "2017-12-01";
+//        String endDate = AppConstant.dateFormatNoDate2.format(zonedDateTime);
+
+//        LocalDate startDate = LocalDate.of(2017, 12, 1); //"2017-12-01";
+//        LocalDate endDate = ZonedDateTime.now().toLocalDate();
+
+        LocalDate startDate = LocalDate.of(2018,02,01);
+        LocalDate endDate = LocalDate.of(2018,02,28);
+
+
+
+        LOGGER.info("Start Date: {}\nEnd Date: {}", startDate, endDate);
+        //System.out.printf("first day of week (0 or 1) == %d \n",
+//                ChronoField.DAY_OF_WEEK.range().getMinimum());
+
+//        LocalDate initial =  ZonedDateTime.now().toLocalDate();//   LocalDate.of(2014, 2, 13);
+//        LocalDate start = initial.withDayOfMonth(1);
+//        LocalDate end = initial.withDayOfMonth(initial.lengthOfMonth());
+
+
+//        Date date1 = java.sql.Date.valueOf(start);
+
+//        LOGGER.info("{}***", date1);
+//        Date date2 = null;
+
+        /*SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            date1 = simpleDateFormat.parse(startDate);
+            date2 = simpleDateFormat.parse(endDate);
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+*/
+       /* Optional<List<Object[]>> resultSet = dashboardService.retrieveRevenueByMonthRange(startDate, endDate);
+
+        resultSet.get().forEach( rs -> {
+            LOGGER.info("{} ",rs.length);
+            for(Object obj : rs)
+                LOGGER.info("{} ", obj);
+        });*/
+    }
+
+    @Test
+    public  void weeklyRevenueTest(){
+
+//        LocalDate startDate = ZonedDateTime.now().toLocalDate();
+//        LocalDate endDate = ZonedDateTime.now().toLocalDate();
+
+        LocalDate startDate = LocalDate.of(2018,02,01);
+        LocalDate endDate = LocalDate.of(2018,02,28);
+/*
+        Optional<List<Object[]>> resultSet = dashboardService.retrieveRevenueByWeekRange(startDate, endDate);
+
+        resultSet.get().forEach( rs -> {
+            LOGGER.info("{} ",rs.length);
+            for(Object obj : rs)
+                LOGGER.info("{} ", obj);
+        });
+
+        LOGGER.info("No of Weeks {}", ChronoUnit.WEEKS.between(startDate, endDate));
+        long noOfWeeks = ChronoUnit.WEEKS.between(startDate, endDate) + 1;
+
+        Map<String, List<Object[]>> weeks = new HashMap<>();
+        Map<String, List<Object[]>> pivotData = new HashMap<>();
+
+        resultSet.get().forEach( rs -> {
+            rs[3] = ZonedDateTime.parse(rs[2].toString())
+                    .get(WeekFields.ISO.weekOfMonth());
+
+            if(weeks.containsKey(rs[0].toString())) {
+                List<Object[]> previousObject = weeks.get(rs[0].toString());
+                previousObject.add(rs);
+            }else {
+                List<Object[]> newObject = new ArrayList<>();
+                newObject.add(rs);
+                weeks.put(rs[0].toString(), newObject);
+            }
+        });
+
+        weeks.forEach((k, v) -> {
+            v.forEach(o -> {
+                LOGGER.info("{} == {}", k, o);
+                ZonedDateTime date = ZonedDateTime.parse(o[2].toString());
+                int day = date.get(WeekFields.ISO.weekOfMonth());
+                LOGGER.info("Week # {}", day);
+            });
+
+        });
+
+        counter = 0;
+
+        while(++counter <= noOfWeeks) {
+
+            weeks.forEach((k, v) -> {
+                Object[] data = {"Week "+ counter, 0};
+               amount = new BigDecimal(0);
+
+                v.forEach(o -> {
+
+                    if(Integer.parseInt(o[3].toString()) == counter)
+                        amount = amount.add(new BigDecimal(o[1].toString()));
+                });
+
+                data[1] = amount.doubleValue();
+
+                if(pivotData.containsKey(k)) {
+                    List<Object[]> previousObject = pivotData.get(k);
+                    previousObject.add(data);
+                }else {
+                    List<Object[]> newObject = new ArrayList<>();
+                    newObject.add(data);
+                    pivotData.put(k, newObject);
+                }
+
+            });
+
+        }
+
+        pivotData.forEach((k, v) -> {
+            v.forEach(o -> {
+                LOGGER.info("{} == {}", k, o);
+            });
+
+        });*/
+
+    }
+
+    @Test
+    public void dailyRevenueTest() {
+
+        LocalDate startDate = LocalDate.of(2018,02,01);
+        LocalDate endDate = LocalDate.of(2018,02,28);
+
+//        Optional<List<Object[]>> resultSet = dashboardService.retrieveRevenueByWeekRange(startDate, endDate);
+//        Map<String, List<Object[]>> days = dashboardService.retrieveRevenueByWeekRange(startDate, endDate);
+        Map<String, List<Object[]>> pivotData = new HashMap<>();
+
+
+//        LocalDate weekStartDate = startDate.with(TemporalAdjusters.previousOrSame(WeekFields.ISO.getFirstDayOfWeek()));
+
+        long noOfWeeks = ChronoUnit.WEEKS.between(startDate, endDate) + 1;
+
+        int weekNo = LocalDate.now().get(WeekFields.ISO.weekOfMonth());
+        LOGGER.info("{} ", weekNo);
+
+
+       /* LocalDate weekEndDate = weekStartDate.plusDays(6);
+        LOGGER.info("\n Monday Date {}\n Sunday Date {}", weekStartDate, weekEndDate);
+
+        counter = -1;
+        int noOfDays = 6;
+
+        while(++counter <= noOfDays) {
+
+            LocalDate selectDate = weekStartDate.plusDays(counter);
+
+            days.forEach((k, v) -> {
+                Object[] data = {selectDate.toString(), 0};
+                amount = new BigDecimal(0);
+
+                v.forEach(o -> {
+
+                    if(selectDate.compareTo(ZonedDateTime.parse(o[2].toString()).toLocalDate()) == 0)
+                        amount = amount.add(new BigDecimal(o[1].toString()));
+                });
+
+                data[1] = amount.doubleValue();
+
+                if(pivotData.containsKey(k)) {
+                    List<Object[]> previousObject = pivotData.get(k);
+                    previousObject.add(data);
+                }else {
+                    List<Object[]> newObject = new ArrayList<>();
+                    newObject.add(data);
+                    pivotData.put(k, newObject);
+                }
+
+            });
+
+        }*/
+
+        pivotData.forEach((k, v) -> {
+            v.forEach(o -> {
+                LOGGER.info("{} == {}", k, o);
+            });
+
+        });
+
+
+    }
+
 }

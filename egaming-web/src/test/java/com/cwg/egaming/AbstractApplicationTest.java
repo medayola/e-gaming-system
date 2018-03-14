@@ -29,5 +29,6 @@ public abstract class AbstractApplicationTest {
     @Autowired TemplateOperationService templateOperationService;
     @Autowired DocumentOperationService documentOperationService;
     @Autowired WorkflowOperationService workflowOperationService;
+    @Autowired DashboardService dashboardService;
 
 }
