@@ -163,10 +163,13 @@ public class PaymentOptionMB extends BaseBackingBean implements Serializable {
 
     public void filterList() {
 
-        if (searchEntry == null || searchEntry.isEmpty()) {
+        if(searchEntry == null || searchEntry.isEmpty()) {
             initList();
             return;
         }
+
+        Optional<List<PaymentOptionDto>> optionDtos = paymentOperationService.searchForPolicyType(searchEntry);
+        this.paymentOptionList = optionDtos.get();
     }
 
 

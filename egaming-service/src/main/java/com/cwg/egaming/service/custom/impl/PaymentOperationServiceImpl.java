@@ -366,6 +366,15 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     }
 
     @Override
+    public Optional<List<PaymentOptionDto>> searchForPolicyType(String searchValue) {
+        List<PaymentOption> paymentOptionList= paymentOptionService.getRepository().searchForEntityList(searchValue);
+
+        return (paymentOptionList.isEmpty()) ? Optional.empty() :
+                Optional.of((List<PaymentOptionDto>) paymentOptionService.entities2DTOs(paymentOptionList));
+
+    }
+
+    @Override
     public Optional<PaymentOptionDto> deletePaymentOption(Optional<PaymentOptionDto> paymentOptionDto) throws ModelNotFoundException {
         if (!paymentOptionDto.isPresent()) throw new ModelNotFoundException("", "Invalid Payment Option!");
 
