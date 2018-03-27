@@ -13,7 +13,7 @@
             <span>Dear ${headers.requesterFirstName},</span>
             <br/>
             <br/>
-            We have received your request to change the password on your EGMS account.
+            We have received your request to change the password on your ESGC account.
             <br/>
             <br/>
             <b>Password Reset Code : </b>  ${headers.passwordResetCode}
@@ -27,7 +27,7 @@
             <a class="btn btn-primary"
                href="${headers.mainAppUrl}/password-reset-complete.srf?xf=${headers.requesterEncUserId}"
                target="_top">
-                Change Password
+                Reset Password
             </a>
             <br/>
             <br/>
@@ -35,7 +35,8 @@
             <p/>
             <p/>
 
-            Thanks for choosing EGMS.
+            Regards,
+            Enugu State Gaming Commission.
 
         <#include "../layout/signature.ftl">
 

@@ -3,7 +3,7 @@
         <br><br>
 
         <br>
-        <strong><a href="http://www.cip.com">www.gaminginenugu.com</a></strong><br>
+        <strong><a href="https://www.gaminginenugu.com">www.gaminginenugu.com</a></strong><br>
         <span class="ios-footer">
              <strong> follow us : </strong><br>
           <a target="_blank" href="https://www.facebook.com/egms-897932020305145/"><i class="fa fa-facebook"></i>facebook</a>
@@ -14,7 +14,7 @@
         <br><br>
         For more information or inquiries, kindly contact us via <br/>
         <i class="fa fa-phone pr-5 pl-10"></i>+234(0) 814 138 1197 or
-        <a href="mailto:info@dcip.com?Subject=Lagos Digitalized CI" target="_top">info@dcip.com</a>.
+        <a href="mailto:nfo@gaminginenugu.com?Subject=Enugu State Gaming Commission" target="_top">info@gaminginenugu.com</a>.
         <br><br>
 
     </td>

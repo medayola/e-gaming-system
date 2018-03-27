@@ -21,7 +21,7 @@
                 <tbody>
                 <tr>
                     <td align="center" valign="center">
-                        <img alt="Enugu Gaming Commission"
+                        <img alt="Enugu State Gaming Commission"
                              class="img-responsive"
                              style="display:inline-block;margin-left:5px; margin-top: 5px; width: 20%; height: 20%"
                              src="${headers.mainAppUrl}/resources/images/logo/logo1.png"/>

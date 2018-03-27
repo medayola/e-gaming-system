@@ -5,137 +5,377 @@
       xmlns:ui="http://java.sun.com/jsf/facelets"
       xmlns:p="http://primefaces.org/ui"
       xmlns:c="http://java.sun.com/jsp/jstl/core">
-
 <h:head>
 
-    <title>Lagos State Digitalized Compulsory Insurance</title>
+    <!-- Basic Page Needs -->
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="description" content="E-GMS Enugu Gaming Platform" />
+    <meta name="author" content="CWGPLC" />
 
-    <link rel="shortcut icon" href="#{resource['vanilla-layout:img/favicon.png']}" type="image/png" />
+    <!-- Page Title -->
+    <title> Account Activation :: E-GMS Enugu Gaming Platform </title>
 
-    <h:outputStylesheet name="css/plugins.css" library="vanilla-layout" />
-    <h:outputStylesheet name="css/main.css" library="vanilla-layout" />
-    <h:outputStylesheet name="css/responsive.css" library="vanilla-layout" />
+    <link rel="shortcut icon" href="#{resource['vanilla-layout:images/fav.png']}" type="image/png" />
 
-    <h:outputScript name="js/nanoscroller.js" library="atlantis-layout" />
-    <h:outputScript name="js/layout.js" library="atlantis-layout" />
+    <!-- Mobile Specific Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Bootstrap core CSS -->
+    <h:outputStylesheet name="css/bootstrap.min.css" library="vanilla-layout" />
+    <!-- Font Awesome CSS -->
+    <h:outputStylesheet name="fonts/font-awesome/css/font-awesome.min.css" library="vanilla-layout" />
+    <!-- Flex Slider -->
+    <h:outputStylesheet name="css/flexslider.css" library="vanilla-layout" />
+    <!-- Owl Carousel -->
+    <h:outputStylesheet name="css/owl.carousel.min.css" library="vanilla-layout" />
+    <h:outputStylesheet name="css/owl.theme.min.css" library="vanilla-layout" />
+    <!-- Custom styles for this template -->
+    <h:outputStylesheet name="css/style2.css" library="vanilla-layout" />
+    <!-- Custom styles for the menu -->
+    <h:outputStylesheet name="css/styles.css" library="vanilla-layout" />
+
+    <h:outputStylesheet>
+        .activation_box {
+            margin: 2% auto;
+            width: 50%;
+            padding: 2%;
+            overflow: hidden;
+            background: #FFFFFF;
+            border: solid thin #CECECE;
+        }
+
+        .activation_header {
+            font-size: 1.8em;
+            padding: 1% 0;
+            color: #606060;
+            border-bottom: solid thin #CECECE;
+        }
+
+        .label_content {
+            margin: 2% 0;
+            display: block;
+            font-size: 1.0em;
+        }
+
+        .activation_btn {
+            height: 50px;
+        }
+
+
+    </h:outputStylesheet>
+
+
+
+
 </h:head>
-
-<f:view>
-    <f:metadata>
-        <f:viewParam name="token" value="#{accountManagementMB.userTokenId}" required="false" />
-        <f:viewAction action="#{accountManagementMB.initActivationToken}"/>
-    </f:metadata>
-</f:view>
-
-<h:body styleClass="loaded">
-    <div id="preloader">
-        <div class="loader">
-            <img src="#{resource['vanilla-layout:img/three-dots.svg']}" width="60" alt="" />
+<f:metadata>
+    <f:viewParam name="token" value="#{accountManagementMB.userTokenId}" required="false" />
+    <f:viewAction action="#{accountManagementMB.initActivationToken}"/>
+</f:metadata>
+<h:body styleClass="homepage">
+    <!-- Preloader -->
+    <!-- Preloader -->
+    <div class="loader-wrapper">
+        <div class="sk-cube-grid">
+            <div class="sk-cube sk-cube1"></div>
+            <div class="sk-cube sk-cube2"></div>
+            <div class="sk-cube sk-cube3"></div>
+            <div class="sk-cube sk-cube4"></div>
+            <div class="sk-cube sk-cube5"></div>
+            <div class="sk-cube sk-cube6"></div>
+            <div class="sk-cube sk-cube7"></div>
+            <div class="sk-cube sk-cube8"></div>
+            <div class="sk-cube sk-cube9"></div>
         </div>
-    </div><!-- Preloader -->
-    <div id="page" class="page">
-        <header id="header" class="header9" style="height:105px;">
-            <nav class="" navbar="">
-                <div class="container">
-                    <div class="navbar-header">
-                        <button type="button" class="nav-btn navbar-toggle collapsed" data-toggle="collapse"
-                                data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-                            <span class="sr-only">Toggle navigation</span>
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                        </button>
-                        <a href="#" class="brand"><img src="#{resource['vanilla-layout:img/uploads/logo.png']}"
-                                                       style="width:230px; height:81px;" alt="Lagos State Digitalized Compulsory Insurance"/></a>
-                    </div>
-                    <div id="navbar" class="collapse navbar-collapse navbar-right">
-                        <ul class="nav navbar-nav nav-menu">
-                            <li class="active"><a data-scroll="" href="/">Home <span class="sr-only">(current)</span></a></li>
-                        </ul>
-                    </div><!--/.navbar-collapse -->
-                </div>
-                <!-- Navigation Bar -->
-            </nav>
-        </header> <!-- Header -->
+    </div>
 
-        <section id="hero8" class="hero_section editBG hero8" style="background-color: rgba(0, 0, 0, 0);
-                background-image: url(#{resource['vanilla-layout:img/hero/banner3.jpg']});"
-                 src="#{resource['vanilla-layout:img/hero/banner3.jpg']}">
-            <div class="container height-100">
-                <div class="display-table">
-                    <div class="table-cell">
-                        <div class="col-md-3 col-sm-3"></div>
-                        <div class="col-md-6 col-sm-6">
-                            <div class="form_container editBG">
-                                <h4 class="text-white editContent fz-24 mb-30">
-                                    <span style="color: rgba(99,224,252,.87); text-align: center">
-                                        Complete Registration
-                                    </span> <br />
-                                </h4>
-                                <div class="reg_form_wtap editContent">
-                                    <h:form id="loginFormId" prependId="false" enctype="multipart/form-data"
-                                            styleClass="form-horizontal reg_form mb-20">
-                                        <p:messages id="msg" showDetail="true" showSummary="false" autoUpdate="true" />
-                                        <div class="form-group">
-                                            <div class="col-sm-12">
-                                                <p:password id="userName" required="true"
-                                                             value="#{accountManagementMB.strPassword}"
-                                                             match="passwd"
-                                                             feedback="true"
-                                                             requiredMessage="* Please Enter your Password"
-                                                             validatorMessage="Password Do not Match"
-                                                             styleClass="form-control"
-                                                             placeholder="Enter New Password" />
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <div class="col-sm-12">
-                                                <p:password id="passwd" required="true"
-                                                            value="#{accountManagementMB.strPassword}"
-                                                            requiredMessage="* Please Enter Confirmation Password"
-                                                            styleClass="form-control"
-                                                            placeholder="Re-Enter Password" />
-                                            </div>
-                                        </div>
 
-                                        <p:commandButton id="btnLoginId" value=" Activate Account "
-                                                         actionListener="#{accountManagementMB.saveUserActivation}"
-                                                         icon="fa fa-check-square-o"
-                                                         ajax="false"
-                                                         update="@form" styleClass="fs_btn "/>
+    <!-- Page Wrapper -->
+    <div class="wrapper">
 
-                                    </h:form>
+        <!-- Header Section -->
+        <header>
+            <div class="header-area">
+
+                <!-- Top Contact Info -->
+                <div class="row logo-top-info">
+                    <div class="container">
+                        <div class="col-md-3 logo">
+                            <!-- Main Logo -->
+                            <a href="index.xhtml"><img src="#{resource['vanilla-layout:images/logo.png']}" alt="Offshore Logo" /></a>
+                            <!-- Responsive Toggle Menu -->
+                            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                                <span class="sr-only"> Main Menu </span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </button>
+                        </div>
+                        <div class="col-md-9 top-info-social">
+                            <div class="pull-right">
+                                <div class="top-info">
+                                    <div class="call">
+                                        <h3> CALL US </h3>
+                                        <p> +2348141381197 </p>
+                                    </div>
+                                    <div class="email">
+                                        <h3> EMAIL US </h3>
+                                        <p> Support@gaminginenugu.com </p>
+                                    </div>
+
+                                </div>
+                                <div class="social">
+                                    <ul class="social-icons">
+                                        <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                                        <li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+                                        <li><a href="#"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section><!-- /.hero_section -->
 
-        <section id="widget6" class="widget6 editBlock align-center padding">
-            <div class="container editContent">
-                <h2 style="color:black;">Lagos State Digitalized Compulsory Insurance</h2>
-                <ul class="social_menu">
-                    <li><a href="#">Facebook</a></li>
-                    <li><a href="#">Twitter</a></li>
-                    <li><a href="#">Google+</a></li>
-                    <li><a href="#">Instagram</a></li>
-                    <li><a href="#">linkedin</a></li>
-                </ul>
+                <!-- Main Navigation Section -->
+                <nav id="navbar" class="collapse navbar-collapse main-menu">
+                    <div class="container">
+                        <div id='cssmenu'>
+                            <ul>
+                                <li class="active"> <a href="/ss/index"> Home </a></li>
+                                <li><a href="/ss/about"> About</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
             </div>
-        </section><!-- /.widget_section -->
-        <footer class="footer2 editBlock">
-            <p class="editContent">© 2017 Lagos State Digitalized Compulsory Insurance Powered by CWG Plc</p>
+        </header>
+        <!-- Header Section -->
+
+        <!-- Main Content Section -->
+        <main class="main">
+
+            <section class="home-slider">
+            </section>
+
+            <!-- Section here -->
+            <section class="home-services-other">
+                <div class="container">
+                    <div class="activation_box">
+                        <div class="activation_header">
+                            Create New Password
+                        </div>
+
+                        <div>
+
+                            <span class="label_content" style="line-height: 1.6">
+                                To complete the activation process you need to assign a new password to
+                                your EGMS user account.
+                            </span>
+
+                            <h:form id="loginFormId" prependId="false" enctype="multipart/form-data"
+                                    styleClass="form-horizontal">
+                                <p:messages id="msg" showDetail="true" showSummary="false" autoUpdate="true" />
+
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <label for="userName">New Password </label>
+                                    </div>
+
+                                    <div class="col-sm-12">
+                                        <p:password id="userName" required="true"
+                                                    value="#{accountManagementMB.strPassword}"
+                                                    match="passwd"
+                                                    feedback="true"
+                                                    requiredMessage="* Please Enter your Password"
+                                                    validatorMessage="Password Do not Match"
+                                                    styleClass="form-control"
+                                                    placeholder="Enter the New Password" />
+                                    </div>
+
+                                    <div class="col-sm-12">
+                                        8 characters minimum, contains digit (0-9), lowercase (a-z), uppercase (A-Z)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <label for="passwd">Confirm new Password </label>
+                                    </div>
+
+                                    <div class="col-sm-12">
+                                        <p:password id="passwd" required="true"
+                                                    value="#{accountManagementMB.strPassword}"
+                                                    requiredMessage="* Please Enter Confirmation Password"
+                                                    styleClass="form-control"
+                                                    placeholder="Re-Enter Password" />
+                                    </div>
+
+                                </div>
+
+                                    <p:commandButton id="btnLoginId" value=" Activate Account "
+                                                     actionListener="#{accountManagementMB.saveUserActivation}"
+                                                     ajax="false"
+                                                     update="@form" styleClass="fs_btn activation_btn"/>
+
+                            </h:form>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+        <!-- Main Content Section -->
+
+        <!-- Footer Section -->
+        <footer>
+            <div class="footer">
+                <div class="container">
+                    <!-- Prefooter Section -->
+                    <div class="row pre-footer">
+                        <div class="col-md-4">
+                            <div class="contact-box">
+                                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                                <div class="contact-details">
+                                    <h4 class="pre-footer-title">HEAD OFFICE</h4>
+                                    <p>Enugu  State Gaming Commission, 28 Okpara Avenue, former CCB Building, left wing, first floor, Enugu. </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="contact-box">
+                                <i class="fa fa-phone" aria-hidden="true"></i>
+                                <div class="contact-details">
+                                    <h4 class="pre-footer-title">CALL US</h4>
+                                    <p>SUPPORT1: +2348141381197
+                                        <br /> SUPPORT2: +2348141381198</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="contact-box">
+                                <i class="fa fa-envelope" aria-hidden="true"></i>
+                                <div class="contact-details">
+                                    <h4 class="pre-footer-title">EMAIL US</h4>
+                                    <p>Support@gaminginenugu.com<br /><br /></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Prefooter Section -->
+
+                    <!-- Footer widgets -->
+                    <div class="row widgets">
+                        <div class="col-md-4 col-sm-6">
+                            <div class="about-txt widget">
+                                <img src="#{resource['vanilla-layout:images/footer-logo.png']}" alt="logo" />
+
+                                <p>Enugu State Gaming Commission was established under an Edict in 1991. It has the mandate for the regulation, promotion, control and taxation of gaming activities such as casino, lotteries, lotto, pools betting, and such other games. Its operations are directed at providing a healthy ambient socioeconomic environment for gaming culture in the State, and in that regard increasing Internally Generated Revenue (IGR) for the State.</p>
+
+                                <div class="widgets-social">
+                                    <a href="#"> <i class="fa fa-facebook" aria-hidden="true"></i> </a>
+                                    <a href="#"> <i class="fa fa-twitter" aria-hidden="true"></i></a>
+                                    <a href="#"> <i class="fa fa-linkedin" aria-hidden="true"></i></a>
+                                    <a href="#"> <i class="fa fa-instagram" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-6">
+                            <div class="quick-links widget">
+                                <h2 class="widget-title">REGISTRATION</h2>
+                                <ul>
+                                    <li> <a href="/ss/registration?t=8BA8785B_848D"> Proprietor</a> </li>
+                                    <li> <a href="/ss/registration?t=8F794BCC_339F"> Agent</a> </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="spacer-50 visible-sm"></div>
+
+                        <div class="col-md-3 col-sm-6">
+                            <div class="our-services widget">
+                                <h2 class="widget-title">LEGISLATION</h2>
+                                <ul>
+                                    <li> <a href="#"> Enugu Gaming Laws </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Betting </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Promotions </a> </li>
+                                    <li> <a href="#"> Rules &amp; Regulations for Proprietors / Agents </a> </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="newsletter widget">
+                                <h2 class="widget-title">Newsletter</h2>
+                                <p>Subscribe to our newsletters to receive latest news and updates.</p>
+                                <!-- ============= Mailchimp Subscribe Form ============= -->
+
+                                <form action="#" id="subscribeform" method="post">
+                                    <div class="form-group">
+                                        <input type="email" id="email" name="email" placeholder="Enter your email" class="form-control" title="Please enter your email" data-msg-email="Please enter a valid email" />
+                                    </div>
+                                    <button type="submit" class="btn btn-block" id="js-subscribe-btn"> Subscribe Now! </button>
+
+                                    <div id="js-subscribe-result" data-success-msg="Done. Subscribed" data-error-msg="Oops. Error!"></div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Footer widgets -->
+                </div>
+            </div>
+            <!-- Copyright -->
+            <div class="copyright">
+                <div class="container">
+                    <div class="row copyright-bar">
+                        <div class="col-md-6">
+                            <p>Copyright © 2017 E-GMS. All rights reserved.</p>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <p> <a href="#"> Terms of use</a> <a href="#">Privacy Policy</a> <span></span></p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Copyright -->
         </footer>
-    </div><!-- /#page -->
+        <!-- Footer Section -->
 
-    <h:outputScript name="js/plugins.js" library="vanilla-layout" />
+        <!-- back-to-top link -->
+        <a href="#0" class="cd-top"> Top </a>
+
+    </div>
+    <!-- Page Wrapper -->
+
+    <!-- Jquery Library -->
+    <h:outputScript name="js/jquery.min.js" library="vanilla-layout" />
+    <!-- Bootstrap core JavaScript -->
+    <h:outputScript name="js/bootstrap.min.js" library="vanilla-layout" />
+    <!-- jQuery Flex Slider -->
+    <h:outputScript name="js/jquery.flexslider-min.js" library="vanilla-layout" />
+    <!-- Owl Carousel -->
+    <h:outputScript name="js/owl.carousel.min.js" library="vanilla-layout" />
+    <!-- Counter JS -->
+    <h:outputScript name="js/waypoints.min.js" library="vanilla-layout" />
+    <h:outputScript name="js/jquery.counterup.min.js" library="vanilla-layout" />
+    <!-- Back to top -->
+    <h:outputScript name="js/back-to-top.js" library="vanilla-layout" />
+    <!-- Form Validation -->
+    <h:outputScript name="js/validate.js" library="vanilla-layout" />
+    <!-- Subscribe Form JS -->
+    <h:outputScript name="js/subscribe.js" library="vanilla-layout" />
+    <!-- Main JS -->
     <h:outputScript name="js/main.js" library="vanilla-layout" />
 
-    <h:outputStylesheet name="css/nanoscroller.css" library="atlantis-layout" />
-    <h:outputStylesheet name="css/animate.css" library="atlantis-layout" />
-    <h:outputStylesheet name="css/layout-dark.css" library="atlantis-layout" />
+    <h:outputScript name="js/script.js" library="vanilla-layout" />
 </h:body>
+
+<span id="siteseal">
+    <h:outputScript asynctype="text/javascript" src="https://seal.godaddy.com/getSeal?sealID=TrHAZ1g17AwR1Z7xbgM7esnEjmwDXdzrg9h1JH87rFXNBJIbtjxBaHuHlqob">
+
+    </h:outputScript>
+</span>
 
 </html>

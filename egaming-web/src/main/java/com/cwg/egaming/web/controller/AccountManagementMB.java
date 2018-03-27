@@ -24,8 +24,12 @@ import java.util.Optional;
 public class AccountManagementMB extends BaseBackingBean implements Serializable {
     private  static  final Logger LOGGER = LoggerFactory.getLogger(AccountManagementMB.class);
 
+    private UserOperationService userOperationService;
+
     @Autowired
-    UserOperationService userOperationService;
+    public AccountManagementMB(UserOperationService userOperationService) {
+        this.userOperationService = userOperationService;
+    }
 
     @Getter@Setter private CustomUserDto customUserDto;
     @Getter@Setter private String userTokenId;

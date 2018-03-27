@@ -2,7 +2,7 @@
 <p/>
 <br class="content-block">
 Kind regards, <br/>
-CWG Plc. Team.
+CWG Plc.
 
 </br>
 </br>

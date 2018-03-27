@@ -40,8 +40,6 @@ public class UserOperationServiceImpl implements UserOperationService {
 
     private  static  final Logger LOGGER = LoggerFactory.getLogger(UserOperationServiceImpl.class);
 
-
-
     @Autowired AppUserService appUserService;
     @Autowired AppUserTypeService appUserTypeService;
     @Autowired AppUserDetailService appUserDetailService;
@@ -60,6 +58,9 @@ public class UserOperationServiceImpl implements UserOperationService {
 
     @Value("${token.expiration.days}")
     private int tokenExpirationInDays;
+
+    private static final String EMAIL_PATTERN = "(^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9]+)" +
+            "*(\\.[A-Za-z]{2,})$)|(^\\s*$)";
 
 
     @Override
@@ -109,11 +110,14 @@ public class UserOperationServiceImpl implements UserOperationService {
                 if(!entity.isPresent())
                     return Optional.empty();
 
+                String email = entity.get().getEmail();
+
                 // Send User Notification
-                sendUserAccountNotification(
-                        AppConstant.UserAccountManagementNotificationType.FIRST_TIME_LOGIN.getUserAccountType(),
-                        appUserDetail.getFirstName()+" "+appUserDetail.getLastName(), entity.get(),
-                        token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);
+                if(email != null && email.matches(EMAIL_PATTERN))
+                    sendUserAccountNotification(
+                            AppConstant.UserAccountManagementNotificationType.FIRST_TIME_LOGIN.getUserAccountType(),
+                            appUserDetail.getFirstName()+" "+appUserDetail.getLastName(), entity.get(),
+                            token, AppConstant.NotificationTemplateType.ACCOUNT_ACTIVATION);
 
                 //send sms Notification
                 /*sendUserAccountSMSNotification(

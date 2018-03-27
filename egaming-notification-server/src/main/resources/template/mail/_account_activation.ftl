@@ -13,7 +13,7 @@
             <br/>
             <br/>
 
-            An EGMS account, <strong>${headers.userName}</strong> has been created for you. To activate it,
+            An ESGC account, <strong>${headers.userName}</strong> has been created for you. To activate it,
             please click on the link below
 
             <br/>
@@ -29,7 +29,7 @@
             <p/>
             <p/>
 
-            Welcome to the Enugu Gaming  Commission program (EGMS).
+            Welcome to the Enugu State Gaming Commission System (ESGC).
 
         <#include "../layout/signature.ftl">
 
