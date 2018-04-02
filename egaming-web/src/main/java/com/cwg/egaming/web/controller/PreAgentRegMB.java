@@ -34,7 +34,7 @@ import java.util.*;
 @ManagedBean
 @Component
 @Scope("view")
-public class PreAgentRegMB extends BaseBackingBean implements Serializable {
+public class    PreAgentRegMB extends BaseBackingBean implements Serializable {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PreAgentRegMB.class);
     private static final String ENTITY_URL = "/app/agent";

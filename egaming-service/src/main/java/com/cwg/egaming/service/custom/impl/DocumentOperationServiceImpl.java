@@ -4,7 +4,6 @@ package com.cwg.egaming.service.custom.impl;
 import com.cwg.egaming.domain.*;
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
-import com.cwg.egaming.domain.util.ID;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
@@ -21,7 +20,6 @@ import org.springframework.stereotype.Service;
 
 import java.io.File;
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -29,7 +27,6 @@ import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 
 /**
@@ -1495,5 +1492,17 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
         private boolean isNull(Object object) {
             return (object == null);
         }
+
+
+
+
+    @Override
+    public Optional<List<PolicyTypeDto>> searchForPolicyType(String searchValue) {
+        List<PolicyType> policyTypeList = policyTypeService.getRepository().searchForEntityList(searchValue);
+
+        return (policyTypeList.isEmpty())?Optional.empty():
+                Optional.of((List<PolicyTypeDto>) policyTypeService.entities2DTOs(policyTypeList));
+    }
+
 
     }

@@ -1,6 +1,5 @@
 package com.cwg.egaming.service.custom;
 
-import com.cwg.egaming.domain.DocumentCategory;
 import com.cwg.egaming.domain.DocumentHolder;
 import com.cwg.egaming.domain.UploadedDocument;
 import com.cwg.egaming.domain.dto.*;
@@ -197,5 +196,11 @@ public interface DocumentOperationService {
     Optional<DocumentDto> retrieveDocumentByAppFormId(String transactionId);
 
     Optional<DocumentSearchResultDto> retrieveDocumentByDocumentNumber(String searchEntry);
+
+    Optional<List<PolicyTypeDto>> searchForPolicyType(String searchValue);
+
+
+
+
 
 }

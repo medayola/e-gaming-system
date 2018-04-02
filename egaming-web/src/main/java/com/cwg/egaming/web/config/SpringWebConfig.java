@@ -43,7 +43,7 @@ import java.util.List;
 		MultiAppSecurityConfiguration.class
 })
 
-public class SpringWebConfig extends WebMvcConfigurerAdapter {
+public class         SpringWebConfig extends WebMvcConfigurerAdapter {
 
 	/*@Value("${biller.image.file.path}")
 	private String billerImagePath;
