@@ -6,6 +6,7 @@ import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.DashboardService;
+import com.cwg.egaming.service.dto.CustomAgentDto;
 import com.cwg.egaming.service.dto.CustomUserDto;
 import com.cwg.egaming.service.gen.AppGroupService;
 import com.cwg.egaming.web.util.BaseBackingBean;
@@ -69,6 +70,10 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
 */
     //=====================AGENT DETAILS=====================//
     @Getter@Setter private Map<String, Integer> registrationCount;
+    @Getter@Setter private List<CustomAgentDto> customAgentDtoList;
+    private List<CustomAgentDto> allCustomAgentDto;
+    @Getter private String stakeholderTitle;
+
     /*@Getter@Setter private PreAgentRegDto preAgentRegDto;
     @Getter@Setter private PreAgentRegDto selectedPreAgentRegDto;
     @Getter@Setter private List<PreAgentRegDto> preAgentRegDtoList;
@@ -120,8 +125,22 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
 
     }
 
+    public void initStakeholderDetails(String category) {
+        Optional<List<CustomAgentDto>> customAgentDtos = dashboardService.retrieveAllStakeholder();
+
+        allCustomAgentDto = (customAgentDtos.isPresent())? customAgentDtos.get() : new ArrayList<>();
+
+        filterAgentListByCategory(category);
+
+        stakeholderTitle = category;
+    }
+
     public Integer getRegistrationCount(String contentType) {
         return registrationCount.get(contentType);
+    }
+
+    public void filterAgentListByCategory(String category) {
+        customAgentDtoList = dashboardService.retrieveStakeholderByCategory(allCustomAgentDto, category);
     }
 
     private void createBarChartModel() {

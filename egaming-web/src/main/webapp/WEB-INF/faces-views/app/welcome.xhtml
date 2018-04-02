@@ -8,6 +8,7 @@
     <f:view>
         <f:metadata>
             <f:viewAction action="#{dashboardMB.initDashboardContent}"/>
+            <f:viewAction action="#{dashboardMB.initStakeholderDetails('Proprietor')}"/>
         </f:metadata>
     </f:view>
 
@@ -124,7 +125,7 @@
                 </div>
             </div>
 
-            <div class="ui-g-12 ui-md-8 chat" style="display: #{(p:ifAllGranted('ROLE_VIEW_EXECUTIVE_DASHBOARD'))?'display':'none'}">
+            <div class="ui-g-12 ui-md-8 ui-lg-8 chat" style="display: #{(p:ifAllGranted('ROLE_VIEW_EXECUTIVE_DASHBOARD'))?'display':'none'}">
                 <p:panel header="Revenue Graph" style="overflow: hidden">
 
                     <!-- Header Section -->
@@ -155,6 +156,36 @@
                     </div>
 
 
+                </p:panel>
+            </div>
+
+            <div class="ui-g-12 ui-md-4 ui-lg-4 contacts">
+                <p:panel header="Registered #{dashboardMB.stakeholderTitle}" style="min-height:360px">
+                    <ul>
+                        <ui:repeat value="#{dashboardMB.customAgentDtoList}" var="entity" >
+                            <li class="clearfix">
+                                <p:graphicImage
+                                        value="/resources/images/logo/#{entity.preAgentRegDto.companyLogo}"
+                                        style="height: 45px; border-radius: 100%;"
+                                        width="45"/>
+
+                                <div class="contact-info">
+                                    <span class="name">#{entity.preAgentRegDto.profileName}</span>
+                                    <span class="location">
+                                        #{entity.preAgentRegDto.email} / #{entity.preAgentRegDto.phoneNumber}
+                                    </span>
+                                </div>
+
+                                <div class="contact-actions">
+                                    <span class="connection-status online">
+                                        #{entity.preAgentRegDto.staffStrength} Agent(s)
+                                    </span>
+                                    <!--<i class="fa fa-eye">View</i>-->
+                                </div>
+
+                            </li>
+                        </ui:repeat>
+                    </ul>
                 </p:panel>
             </div>
 

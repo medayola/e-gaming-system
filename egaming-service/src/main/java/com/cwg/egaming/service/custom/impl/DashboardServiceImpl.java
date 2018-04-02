@@ -172,6 +172,16 @@ public class DashboardServiceImpl implements DashboardService {
     }
 
     @Override
+    public Optional<List<CustomAgentDto>> retrieveAllStakeholder() {
+        return reportOperationService.getAllAgents();
+    }
+
+    @Override
+    public List<CustomAgentDto> retrieveStakeholderByCategory(List<CustomAgentDto> customAgentDtoList, String category) {
+        return reportOperationService.getAllAgentsByCategory(customAgentDtoList, category);
+    }
+
+    @Override
     public Map<String, Integer> retrieveStakeholderRegistrationCount() {
 
         final Map<String, Integer> agentRegistrationAndDocumentCount

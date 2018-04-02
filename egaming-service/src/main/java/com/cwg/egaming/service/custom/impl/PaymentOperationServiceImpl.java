@@ -707,7 +707,9 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
 
         Optional<List<PaymentInvoice>> paymentInvoice
                 = paymentInvoiceService.getRepository().findByBillTransactionRef(applicationFormId);
-        LOGGER.info("findByBillTransactionRef {}", paymentInvoice);
+
+        //LOGGER.info("findByBillTransactionRef {}", paymentInvoice);
+
         return (paymentInvoice.isPresent() && !paymentInvoice.get().isEmpty())?
                 Optional.of(paymentInvoiceService.entity2DTO(paymentInvoice.get().get(0))):Optional.empty();
     }

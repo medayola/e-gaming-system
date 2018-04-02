@@ -1,6 +1,10 @@
 package com.cwg.egaming.service.custom;
 
+import com.cwg.egaming.service.dto.CustomAgentDto;
+
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * @Author: Josiah Adetayo
@@ -14,6 +18,10 @@ public interface ReportOperationService {
     Map<String, Integer> getIssuedLicenseCount();
 
     Map<String, Integer> getApplicationsCount();
+
+    Optional<List<CustomAgentDto>> getAllAgents();
+
+    List<CustomAgentDto> getAllAgentsByCategory(List<CustomAgentDto> agentDtoList, String category);
 
 
 }

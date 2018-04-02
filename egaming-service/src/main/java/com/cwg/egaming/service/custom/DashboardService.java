@@ -2,6 +2,7 @@ package com.cwg.egaming.service.custom;
 
 import com.cwg.egaming.domain.AppUser;
 import com.cwg.egaming.domain.dto.*;
+import com.cwg.egaming.service.dto.CustomAgentDto;
 import com.cwg.egaming.service.dto.CustomUserDto;
 import com.cwg.egaming.service.dto.DashboardDto;
 
@@ -44,6 +45,10 @@ public interface DashboardService {
     Optional<CompanyTypeDto> retrieveCompanyTypeById(String companyTypeId);
 
     Optional<AppGroupDto> getAppGroupByName(String name);
+
+    Optional<List<CustomAgentDto>> retrieveAllStakeholder();
+
+    List<CustomAgentDto> retrieveStakeholderByCategory(List<CustomAgentDto> customAgentDtoList, String category);
 
     Map<String, Integer> retrieveStakeholderRegistrationCount();
 

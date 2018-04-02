@@ -12,10 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.ZonedDateTime;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 /**
  * @Author: Josiah Adetayo
@@ -105,6 +102,51 @@ public class ReportOperationServiceImpl implements ReportOperationService {
         applicationsCount.put("unpaid_application", totalUnpaidApplicationCount);
 
         return applicationsCount;
+    }
+
+    @Override
+    public Optional<List<CustomAgentDto>> getAllAgents() {
+
+        Optional<List<CustomAgentDto>> customAgentDtos = agentOperationService.retrieveAllCustomAgentRegistration();
+
+        return (customAgentDtos.isPresent())? customAgentDtos : Optional.empty();
+    }
+
+    @Override
+    public List<CustomAgentDto> getAllAgentsByCategory(List<CustomAgentDto> agentDtoList, String category) {
+
+        List<CustomAgentDto> foundAgentDtoList = new ArrayList<>();
+
+        for(CustomAgentDto cad : agentDtoList) {
+            if(cad.getAgentTypeDto().getName().equalsIgnoreCase(category)) foundAgentDtoList.add(cad);
+        }
+
+        // Perform Agent sub categorization
+        if(AppConstant.StakeholderType.STAKEHOLDER_NAME[1].equalsIgnoreCase(category))
+            foundAgentDtoList = performAgentSubCategorization(foundAgentDtoList, agentDtoList);
+
+        return foundAgentDtoList;
+    }
+
+    private List<CustomAgentDto> performAgentSubCategorization(List<CustomAgentDto> foundAgentDtoList,
+                                                               List<CustomAgentDto> agentDtoList) {
+
+        for(CustomAgentDto cad : foundAgentDtoList) {
+
+            int noOfAgentLinked = 0;
+
+            // Loop through the entire list
+            for(CustomAgentDto cad1 : agentDtoList) {
+                log.info("{} == {}", cad.getPreAgentRegDto().getProfileName(), cad1.getPreAgentRegDto().getCompanyTypeName());
+                // Count the number of Agents registered under the proprietor
+                if(cad.getPreAgentRegDto().getProfileName().equalsIgnoreCase(
+                        cad1.getPreAgentRegDto().getCompanyTypeName())) noOfAgentLinked++;
+            }
+
+            cad.getPreAgentRegDto().setStaffStrength(""+noOfAgentLinked);
+        }
+
+        return foundAgentDtoList;
     }
 
     private Integer getAgentCount(List<CustomAgentDto> customAgentDtoList, String agentType) {

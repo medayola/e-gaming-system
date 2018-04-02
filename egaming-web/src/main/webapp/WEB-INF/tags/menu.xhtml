@@ -47,7 +47,8 @@
 
                         </p:submenu>
 
-                        <p:submenu id="um_customization3" label=" Manage License" icon="fa fa-id-card-o">
+                        <p:submenu id="um_customization3" label=" Manage License"
+                                   rendered="#{p:ifAllGranted('ROLE_MANAGE_USER_DOCUMENT')}" icon="fa fa-id-card-o">
 
                             <p:menuitem id="view_license" value="My License" icon="fa fa-eye"
                                         rendered="#{p:ifAllGranted('ROLE_MANAGE_USER_DOCUMENT')}"
@@ -213,7 +214,7 @@
                                      actionListener="#{navigationMB.redirectToPage('setting/bank/list')}" ajax="false" />
 
                          <p:menuitem id="om_bank" value="Manage Company Type" icon="fa fa-fw fa-briefcase"
-                                     rendered="true"
+                                     rendered="#{p:ifAllGranted('ROLE_MANAGE_ATTACHMENT')}"
                                      actionListener="#{navigationMB.redirectToPage('setting/company/type')}" ajax="false" />
 
                          <p:menuitem id="om_agent_type" value="Manage Agent Type" icon="fa fa-fw fa-cloud"
