@@ -92,8 +92,12 @@
                         <i class="fa fa-cloud"></i>
                     </div>
                     <div class="ui-g-8">
-                        <span class="overview-box-count">0</span>
-                        <span class="overview-box-name">Premises</span>
+                        <span class="overview-box-count">
+                            <h:outputLabel value="#{dashboardMB.getRegistrationCount('paid_application')}">
+                                <f:convertNumber pattern="#,###" />
+                            </h:outputLabel>
+                        </span>
+                        <span class="overview-box-name">Registration</span>
                     </div>
                     <div class="ui-g-12 overview-box-footer">
                         <!--%20 more than last week-->
@@ -106,11 +110,16 @@
                         <i class="fa fa-key"></i>
                     </div>
                     <div class="ui-g-8">
-                        <span class="overview-box-count">0</span>
+                        <span class="overview-box-count">
+                            <h:outputLabel value="#{dashboardMB.getRegistrationCount('All_Document')}">
+                                <f:convertNumber pattern="#,###" />
+                            </h:outputLabel>
+                        </span>
                         <span class="overview-box-name">License</span>
                     </div>
                     <div class="ui-g-12 overview-box-footer">
-                        %50 less than last week
+                        #{dashboardMB.getRegistrationCount("expired_Document")} Expired,
+                        #{dashboardMB.getRegistrationCount("valid_Document")} Valid
                     </div>
                 </div>
             </div>

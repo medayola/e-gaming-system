@@ -120,8 +120,8 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
 
     }
 
-    public Integer getRegistrationCount(String agentName) {
-        return registrationCount.get(agentName);
+    public Integer getRegistrationCount(String contentType) {
+        return registrationCount.get(contentType);
     }
 
     private void createBarChartModel() {

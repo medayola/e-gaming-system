@@ -3,10 +3,7 @@ package com.cwg.egaming.service.custom.impl;
 import com.cwg.egaming.domain.*;
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
-import com.cwg.egaming.service.custom.AgentOperationService;
-import com.cwg.egaming.service.custom.DashboardService;
-import com.cwg.egaming.service.custom.NotificationService;
-import com.cwg.egaming.service.custom.UtilOperationService;
+import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.CustomAgentDto;
 import com.cwg.egaming.service.dto.CustomGroupRole;
 import com.cwg.egaming.service.dto.CustomUserDto;
@@ -53,6 +50,7 @@ public class DashboardServiceImpl implements DashboardService {
     private BeneficiarySettlementService beneficiarySettlementService;
     private UtilOperationService utilOperationService;
     private AgentOperationService agentOperationService;
+    private ReportOperationService reportOperationService;
 
     @Autowired
     public DashboardServiceImpl(AppUserService appUserService,
@@ -68,7 +66,7 @@ public class DashboardServiceImpl implements DashboardService {
                                 NotificationService notificationService,
                                 BeneficiarySettlementService beneficiarySettlementService,
                                 UtilOperationService utilOperationService,
-                                AgentOperationService agentOperationService) {
+                                ReportOperationService reportOperationService) {
 
         this.appUserService = appUserService;
         this.appUserTypeService = appUserTypeService;
@@ -83,7 +81,7 @@ public class DashboardServiceImpl implements DashboardService {
         this.notificationService = notificationService;
         this.beneficiarySettlementService = beneficiarySettlementService;
         this.utilOperationService = utilOperationService;
-        this.agentOperationService = agentOperationService;
+        this.reportOperationService = reportOperationService;
     }
 
     @Value("${default.profile.picture}")
@@ -176,28 +174,26 @@ public class DashboardServiceImpl implements DashboardService {
     @Override
     public Map<String, Integer> retrieveStakeholderRegistrationCount() {
 
-        Optional<List<CustomAgentDto>> customAgentDtos = agentOperationService.retrieveAllCustomAgentRegistration();
+        final Map<String, Integer> agentRegistrationAndDocumentCount
+                = reportOperationService.getStakeholderRegistrationCount();
 
-        if(!customAgentDtos.isPresent()) return new HashMap<>();
+        Map<String, Integer> mapResult = new HashMap<>();
 
-        Map<String, Integer> stakeholderCount = new HashMap<>();
-        int STAKEHOLDER_COUNT = 0;
-        String STAKEHOLDER_TYPE[] = {"Proprietor", "Agent"};
+        //agentRegistrationAndDocumentCount = reportOperationService.getStakeholderRegistrationCount();
 
-        for(CustomAgentDto cad : customAgentDtos.get()) {
-            if(cad.getAgentTypeDto().getName().equalsIgnoreCase(STAKEHOLDER_TYPE[0])) STAKEHOLDER_COUNT++;
-        }
+        mapResult = reportOperationService.getIssuedLicenseCount();
 
-        stakeholderCount.put(STAKEHOLDER_TYPE[0], STAKEHOLDER_COUNT);
-        STAKEHOLDER_COUNT = 0;
+        mapResult.forEach((k,v) ->
+                agentRegistrationAndDocumentCount.put(k, v)
+        );
 
-        for(CustomAgentDto cad : customAgentDtos.get()) {
-            if(cad.getAgentTypeDto().getName().equalsIgnoreCase(STAKEHOLDER_TYPE[1])) STAKEHOLDER_COUNT++;
-        }
+        mapResult = reportOperationService.getApplicationsCount();
 
-        stakeholderCount.put(STAKEHOLDER_TYPE[1], STAKEHOLDER_COUNT);
+        mapResult.forEach((k,v) ->
+                agentRegistrationAndDocumentCount.put(k, v)
+        );
 
-        return stakeholderCount;
+        return agentRegistrationAndDocumentCount;
     }
 
     @Override

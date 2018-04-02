@@ -6,6 +6,7 @@ import com.cwg.egaming.domain.PolicyType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
+import java.time.ZonedDateTime;
 import java.util.List;
 
 
@@ -31,5 +32,7 @@ public interface DocumentRepository extends JpaRepository<Document, String> {
     @Query("SELECT count(c.policyType), c.policyType.name, c.policyType.logo from Document c " +
             "group by c.policyType.name, c.policyType.logo")
     List<Object[]> getPolicyTypeCount();
+
+    List<Document> findDocumentByExpiryDateIsBefore(ZonedDateTime today);
 
 } 

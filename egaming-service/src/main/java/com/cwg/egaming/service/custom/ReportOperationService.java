@@ -13,6 +13,7 @@ public interface ReportOperationService {
 
     Map<String, Integer> getIssuedLicenseCount();
 
+    Map<String, Integer> getApplicationsCount();
 
 
 }

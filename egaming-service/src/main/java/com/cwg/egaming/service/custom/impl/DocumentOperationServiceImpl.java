@@ -1428,7 +1428,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                             paymentOperationService.findPaymentInvoiceByApplicatinFormId(cad.getApplicationFormDto().getId());
 
                     if(paymentInvoiceDto.isPresent()) {
-                        LOGGER.info("Setting Payment Status {}",paymentInvoiceDto.get().getPaymentStatusId());
+//                        LOGGER.info("Setting Payment Status {}",paymentInvoiceDto.get().getPaymentStatusId());
                         cad.setPaymentStatus(paymentInvoiceDto.get().getPaymentStatusId()
                                 .equals(AppConstant.PaymentStatus.PAID));
 
