@@ -5,6 +5,7 @@ import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.service.dto.CustomUserDto;
 import com.cwg.egaming.service.dto.DashboardDto;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
@@ -44,6 +45,7 @@ public interface DashboardService {
 
     Optional<AppGroupDto> getAppGroupByName(String name);
 
+    Map<String, Integer> retrieveStakeholderRegistrationCount();
 
     Map<String, List<Object[]>> retrieveTotalRevenue();
 

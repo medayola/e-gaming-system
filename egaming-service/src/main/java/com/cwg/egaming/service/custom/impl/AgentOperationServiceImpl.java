@@ -89,12 +89,12 @@ public class AgentOperationServiceImpl implements AgentOperationService {
 
         for (PreAgentReg preAgentReg: preAgentRegList){
             CompanyType companyType = preAgentReg.getCompanyType();
-            LOGGER.info("{}", companyType);
+            //LOGGER.info("{}", companyType);
             AgentType agentType = (!companyType.getCreatedBy().equalsIgnoreCase(AGENT_SELECTOR))?
                     companyType.getAgentType()
                     :agentTypeService.findByID(AppConstant.StakeholderType.STAKEHOLDER_ID[2]);
 
-            // Build Custom Agent Dto and to list
+            // Build Custom Agent Dto and add to list
             customAgentDtos.add(CustomAgentDto.builder()
                     .preAgentRegDto(preAgentRegService.entity2DTO(preAgentReg))
                     .companyTypeDto(companyTypeService.entity2DTO(companyType))

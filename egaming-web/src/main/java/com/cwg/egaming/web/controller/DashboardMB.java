@@ -49,10 +49,8 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private DonutChartModel donutChartModel;
     @Getter@Setter private String option = "total";
 
-    @Autowired
-    private AppGroupService appGroupService;
-    @Autowired
-    private DashboardService dashboardService;
+    @Autowired private AppGroupService appGroupService;
+    @Autowired private DashboardService dashboardService;
 
     private BigDecimal largest;
     private String title = "EGMS Revenue";
@@ -70,6 +68,7 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private CartesianChartModel cartChart;
 */
     //=====================AGENT DETAILS=====================//
+    @Getter@Setter private Map<String, Integer> registrationCount;
     /*@Getter@Setter private PreAgentRegDto preAgentRegDto;
     @Getter@Setter private PreAgentRegDto selectedPreAgentRegDto;
     @Getter@Setter private List<PreAgentRegDto> preAgentRegDtoList;
@@ -110,7 +109,19 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
             dashboardDto = dashboardService.createDashboard();
             LOGGER.info("Finished building the dashboard content... {}", dashboardDto.toString());
         }*/
+        createWidgetReport();
         createBarChartModel();
+    }
+
+    private void createWidgetReport() {
+        registrationCount = dashboardService.retrieveStakeholderRegistrationCount();
+
+        LOGGER.info("No of Registration Count {}", registrationCount.size());
+
+    }
+
+    public Integer getRegistrationCount(String agentName) {
+        return registrationCount.get(agentName);
     }
 
     private void createBarChartModel() {
