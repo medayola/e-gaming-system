@@ -113,7 +113,9 @@ public class ReportOperationServiceImpl implements ReportOperationService {
     }
 
     @Override
-    public List<CustomAgentDto> getAllAgentsByCategory(List<CustomAgentDto> agentDtoList, String category) {
+    public List<CustomAgentDto> getAllAgentsByCategory(List<CustomAgentDto> agentDtoList,
+                                                       String category,
+                                                       String agentName) {
 
         List<CustomAgentDto> foundAgentDtoList = new ArrayList<>();
 
@@ -124,12 +126,21 @@ public class ReportOperationServiceImpl implements ReportOperationService {
         // Perform Agent sub categorization
         if(AppConstant.StakeholderType.STAKEHOLDER_NAME[1].equalsIgnoreCase(category))
             foundAgentDtoList = performAgentSubCategorization(foundAgentDtoList, agentDtoList);
+        else if(AppConstant.StakeholderType.STAKEHOLDER_NAME[2].equalsIgnoreCase(category))
+            foundAgentDtoList = performAgentSubCategorization(agentName, agentDtoList);
 
         return foundAgentDtoList;
     }
 
+    @Override
+    public List<CustomAgentDto> getAllAgentsByCategory(List<CustomAgentDto> agentDtoList, String category) {
+        return getAllAgentsByCategory(agentDtoList, category, "");
+    }
+
     private List<CustomAgentDto> performAgentSubCategorization(List<CustomAgentDto> foundAgentDtoList,
                                                                List<CustomAgentDto> agentDtoList) {
+
+        log.info("\n********************** STARTED PROPRIETOR SUB-CATEGORIZATION *************************");
 
         for(CustomAgentDto cad : foundAgentDtoList) {
 
@@ -137,7 +148,7 @@ public class ReportOperationServiceImpl implements ReportOperationService {
 
             // Loop through the entire list
             for(CustomAgentDto cad1 : agentDtoList) {
-                log.info("{} == {}", cad.getPreAgentRegDto().getProfileName(), cad1.getPreAgentRegDto().getCompanyTypeName());
+
                 // Count the number of Agents registered under the proprietor
                 if(cad.getPreAgentRegDto().getProfileName().equalsIgnoreCase(
                         cad1.getPreAgentRegDto().getCompanyTypeName())) noOfAgentLinked++;
@@ -146,8 +157,32 @@ public class ReportOperationServiceImpl implements ReportOperationService {
             cad.getPreAgentRegDto().setStaffStrength(""+noOfAgentLinked);
         }
 
+        log.info("\n********************** FINISHED PROPRIETOR SUB-CATEGORIZATION *************************");
+
         return foundAgentDtoList;
     }
+
+    private List<CustomAgentDto> performAgentSubCategorization(String proprietor,
+                                                               List<CustomAgentDto> agentDtoList) {
+
+        log.info("\n********************** STARTED AGENT CATEGORIZATION *************************");
+
+        List<CustomAgentDto> foundAgentDtoList = new ArrayList<>();
+
+        // Loop through the entire list
+        for(CustomAgentDto cad1 : agentDtoList) {
+
+            // Count the number of Agents registered under the proprietor
+            if(cad1.getPreAgentRegDto().getCompanyTypeName().equalsIgnoreCase(proprietor)) foundAgentDtoList.add(cad1);
+
+        }
+
+        log.info("\n********************** FINISHED PROPRIETOR CATEGORIZATION *************************");
+
+        return foundAgentDtoList;
+    }
+
+
 
     private Integer getAgentCount(List<CustomAgentDto> customAgentDtoList, String agentType) {
 

@@ -160,8 +160,46 @@
             </div>
 
             <div class="ui-g-12 ui-md-4 ui-lg-4 contacts">
-                <p:panel header="Registered #{dashboardMB.stakeholderTitle}" style="min-height:360px">
+                <p:outputPanel id="agentRptId" >
+                    <p:panel header="Registered #{dashboardMB.stakeholderTitle}" style="min-height:360px">
                     <ul>
+                        <li class="clearfix"
+                            style="display: #{(dashboardMB.stakeholderTitle eq 'Agent')?'display':'none'}; background-color: #f7f7f9">
+
+                            <h:commandLink type="button" >
+                                <p:graphicImage
+                                        value="/resources/images/back_button.svg"
+                                        style="height: 45px; border-radius: 100%;"
+                                        width="35"/>
+                                <p:ajax listener="#{dashboardMB.filterAgentListByCategory('Proprietor', dashboardMB.selectedCustomAgentDto)}"
+                                        update="@form:agentRptId"
+                                        event="click" />
+                            </h:commandLink>
+
+                            <p:graphicImage
+                                    value="/resources/images/logo/#{dashboardMB.selectedCustomAgentDto.preAgentRegDto.companyLogo}"
+                                    style="height: 45px; border-radius: 100%;"
+                                    width="45"/>
+
+                            <div class="contact-info">
+                                <span class="name">
+                                    #{dashboardMB.selectedCustomAgentDto.preAgentRegDto.profileName}
+                                </span>
+                                <span class="location">
+                                    #{dashboardMB.selectedCustomAgentDto.preAgentRegDto.email} /
+                                    #{dashboardMB.selectedCustomAgentDto.preAgentRegDto.phoneNumber}
+                                </span>
+                            </div>
+
+                            <div class="contact-actions">
+                                <span class="connection-status" style="color: #343436; font-size: x-large">
+                                    #{dashboardMB.selectedCustomAgentDto.preAgentRegDto.staffStrength}
+                                    <i class="fa fa-users"></i>
+                                </span>
+                            </div>
+
+                        </li>
+
                         <ui:repeat value="#{dashboardMB.customAgentDtoList}" var="entity" >
                             <li class="clearfix">
                                 <p:graphicImage
@@ -170,15 +208,23 @@
                                         width="45"/>
 
                                 <div class="contact-info">
-                                    <span class="name">#{entity.preAgentRegDto.profileName}</span>
+                                    <span class="name">
+                                        <h:commandLink type="button" >
+                                            #{entity.preAgentRegDto.profileName}
+                                            <p:ajax listener="#{dashboardMB.filterAgentListByCategory('Agent', entity)}"
+                                                    update="@form:agentRptId"
+                                                    event="click" />
+                                        </h:commandLink>
+                                    </span>
                                     <span class="location">
                                         #{entity.preAgentRegDto.email} / #{entity.preAgentRegDto.phoneNumber}
                                     </span>
                                 </div>
 
                                 <div class="contact-actions">
-                                    <span class="connection-status online">
-                                        #{entity.preAgentRegDto.staffStrength} Agent(s)
+                                    <span class="connection-status online"
+                                          style="display: #{dashboardMB.stakeholderTitle eq 'Agent'?'none':'display'}">
+                                            #{entity.preAgentRegDto.staffStrength} Agent(s)
                                     </span>
                                     <!--<i class="fa fa-eye">View</i>-->
                                 </div>
@@ -187,6 +233,7 @@
                         </ui:repeat>
                     </ul>
                 </p:panel>
+                </p:outputPanel>
             </div>
 
             <!--<div class="ui-g-12 ui-md-4">-->

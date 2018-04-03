@@ -50,6 +50,9 @@ public interface DashboardService {
 
     List<CustomAgentDto> retrieveStakeholderByCategory(List<CustomAgentDto> customAgentDtoList, String category);
 
+    List<CustomAgentDto> retrieveStakeholderByCategory(List<CustomAgentDto> customAgentDtoList,
+                                                       String category, String agentName);
+
     Map<String, Integer> retrieveStakeholderRegistrationCount();
 
     Map<String, List<Object[]>> retrieveTotalRevenue();

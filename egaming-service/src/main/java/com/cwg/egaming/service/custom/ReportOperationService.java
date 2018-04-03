@@ -23,5 +23,7 @@ public interface ReportOperationService {
 
     List<CustomAgentDto> getAllAgentsByCategory(List<CustomAgentDto> agentDtoList, String category);
 
+    List<CustomAgentDto> getAllAgentsByCategory(List<CustomAgentDto> agentDtoList, String category, String agentName);
+
 
 }

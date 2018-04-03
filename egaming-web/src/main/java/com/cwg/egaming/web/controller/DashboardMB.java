@@ -71,6 +71,7 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
     //=====================AGENT DETAILS=====================//
     @Getter@Setter private Map<String, Integer> registrationCount;
     @Getter@Setter private List<CustomAgentDto> customAgentDtoList;
+    @Getter@Setter private CustomAgentDto selectedCustomAgentDto;
     private List<CustomAgentDto> allCustomAgentDto;
     @Getter private String stakeholderTitle;
 
@@ -130,17 +131,23 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
 
         allCustomAgentDto = (customAgentDtos.isPresent())? customAgentDtos.get() : new ArrayList<>();
 
-        filterAgentListByCategory(category);
-
-        stakeholderTitle = category;
+        filterAgentListByCategory(category, initCustomAgentDto());
     }
 
     public Integer getRegistrationCount(String contentType) {
         return registrationCount.get(contentType);
     }
 
-    public void filterAgentListByCategory(String category) {
-        customAgentDtoList = dashboardService.retrieveStakeholderByCategory(allCustomAgentDto, category);
+    public void filterAgentListByCategory(String category, CustomAgentDto customAgentDto) {
+
+        stakeholderTitle = category;
+        selectedCustomAgentDto = customAgentDto;
+
+        customAgentDtoList = dashboardService.retrieveStakeholderByCategory(
+                allCustomAgentDto,
+                category,
+                selectedCustomAgentDto.getPreAgentRegDto().getProfileName());
+
     }
 
     private void createBarChartModel() {
@@ -238,6 +245,13 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
         createBarChartModel();
     }
 
+    private CustomAgentDto initCustomAgentDto() {
+        return CustomAgentDto.builder()
+                .preAgentRegDto(PreAgentRegDto.builder().build())
+                .agentTypeDto(AgentTypeDto.builder().build())
+                .companyTypeDto(CompanyTypeDto.builder().build())
+                .build();
+    }
 
    /* public static void main(String[] args) {
         System.out.println("Id" + EncDec.INSTANCE.encryptAndEncode("88413EA86B0F4B53A7492899019FACA5"));
