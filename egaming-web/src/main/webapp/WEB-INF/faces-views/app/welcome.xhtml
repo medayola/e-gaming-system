@@ -62,7 +62,7 @@
             <div class="ui-g-12 ui-md-6 ui-lg-3">
                 <div class="ui-g card overview-box overview-box-1">
                     <div class="ui-g-4 overview-box-icon">
-                        <i class="fa fa-inbox"></i>
+                        <i class="fa fa-user"></i>
                     </div>
                     <div class="ui-g-8">
                         <span class="overview-box-count">#{dashboardMB.getRegistrationCount("Proprietor")}</span>
@@ -76,7 +76,7 @@
             <div class="ui-g-12 ui-md-6 ui-lg-3">
                 <div class="ui-g card overview-box overview-box-2">
                     <div class="ui-g-4 overview-box-icon">
-                        <i class="fa fa-map-marker"></i>
+                        <i class="fa fa-users"></i>
                     </div>
                     <div class="ui-g-8">
                         <span class="overview-box-count">#{dashboardMB.getRegistrationCount("Agent")}</span>
@@ -90,7 +90,7 @@
             <div class="ui-g-12 ui-md-6 ui-lg-3">
                 <div class="ui-g card overview-box overview-box-3">
                     <div class="ui-g-4 overview-box-icon">
-                        <i class="fa fa-cloud"></i>
+                        <i class="fa fa-pencil-square-o"></i>
                     </div>
                     <div class="ui-g-8">
                         <span class="overview-box-count">
@@ -98,7 +98,9 @@
                                 <f:convertNumber pattern="#,###" />
                             </h:outputLabel>
                         </span>
+                        <a href="/app/report/payment/list" >
                         <span class="overview-box-name">Registration</span>
+                        </a>
                     </div>
                     <div class="ui-g-12 overview-box-footer">
                         <!--%20 more than last week-->
@@ -107,8 +109,7 @@
             </div>
             <div class="ui-g-12 ui-md-6 ui-lg-3">
                 <div class="ui-g card overview-box overview-box-4">
-                    <div class="ui-g-4 overview-box-icon">
-                        <i class="fa fa-key"></i>
+                    <div class="ui-g-4 overview-box-icon"><i class="fa fa-certificate"></i>
                     </div>
                     <div class="ui-g-8">
                         <span class="overview-box-count">
@@ -162,7 +163,7 @@
             <div class="ui-g-12 ui-md-4 ui-lg-4 contacts">
                 <p:outputPanel id="agentRptId" >
                     <p:panel header="Registered #{dashboardMB.stakeholderTitle}" style="min-height:360px">
-                    <ul>
+                    <ul class="fadeInRight animated">
                         <li class="clearfix"
                             style="display: #{(dashboardMB.stakeholderTitle eq 'Agent')?'display':'none'}; background-color: #f7f7f9">
 

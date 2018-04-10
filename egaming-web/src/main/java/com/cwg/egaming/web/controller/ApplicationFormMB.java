@@ -50,6 +50,7 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
     @Autowired private TemplateOperationService templateOperationService;
     @Autowired private PaymentOperationService paymentOperationService;
     @Autowired private UtilOperationService utilOperationService;
+    @Autowired private ReportOperationService reportOperationService;
 
     @Getter@Setter private PolicyTypeDto policyTypeDto;
     @Getter@Setter private PolicyTypeDto selectedPolicyTypeDto;
@@ -174,12 +175,30 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
                     applicationFormDtoOptional.get()
                     :new ArrayList<>();
 
-            LOGGER.info("Got all Applications {}", customApplicationDtoList.size());
+            LOGGER.info("All Applications {}", customApplicationDtoList.size());
         }catch (Exception ex) {
             LOGGER.error("Invalid Request: {}", ex.getLocalizedMessage());
             redirect("/");
         }
     }
+
+    public void initAllApplicationsWithPaidStatus() {
+        try {
+            Optional<List<CustomApplicationDto>> applicationFormDtoOptional = reportOperationService
+                    .getAllApplicationWithPaymentStatus(AppConstant.PaymentStatus.PAID);
+
+            this.customApplicationDtoList = applicationFormDtoOptional.isPresent()?
+                    applicationFormDtoOptional.get()
+                    :new ArrayList<>();
+
+            LOGGER.info("All Paid Transaction {}", customApplicationDtoList.size());
+        }catch (Exception ex) {
+            LOGGER.error("Invalid Request: {}", ex.getLocalizedMessage());
+            redirect("/");
+        }
+    }
+
+
 
     public void initReviewalProcess() {
         if (documentOperationService != null) {

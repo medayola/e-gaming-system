@@ -30,6 +30,8 @@ public interface AppConstant {
     String APP_ENTITY_PARAM_PAGE = REWRITE_APP_BASE + "/{entity}/{page}.jsf";
     String APP_MULTIPLE_ENTITY_PARAM_PAGE = REWRITE_APP_BASE + "/{entity}/{path}/{page}.jsf";
 
+    String SERVER_ERROR_VIEW_PAGE = REWRITE_APP_BASE + "/error";
+
     String GET_REQUEST = "GET";
     String POST_REQUEST = "POST";
 

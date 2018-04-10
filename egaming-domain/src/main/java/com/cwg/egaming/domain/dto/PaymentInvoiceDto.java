@@ -25,10 +25,10 @@ public class PaymentInvoiceDto implements java.io.Serializable {
 	*/
 	 private  String requestSwitch;
 	 private  String walletId;
-    private  String paymentOptionId;
+     private  String paymentOptionId;
 	 private  String switchResponse;
-    private  String paymentStatusId;
-	private  String paymentItemId;
+     private  String paymentStatusId;
+	 private  String paymentItemId;
 	 private  String billTransactionRef;
 	 private  String switchTransactionId;
 	 private  Character status;

@@ -6,6 +6,7 @@ import com.cwg.egaming.domain.dto.DocumentDto;
 import com.cwg.egaming.domain.dto.FormFieldTypeDto;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.dto.CustomApplicationDto;
+import com.cwg.egaming.service.dto.PaymentTransactionDto;
 import com.cwg.egaming.service.dto.ResponseStatusDto;
 import com.cwg.egaming.service.dto.model.AbstractPayloadDto;
 import com.cwg.egaming.service.dto.model.TaskResult;
@@ -200,6 +201,17 @@ public class ApplicationTest extends AbstractApplicationTest {
         if(documentCategoryDtoOptional.isPresent())
             documentCategoryDtoOptional.get().forEach(customDocumentCategory ->
             LOGGER.info("*** details: {} ***", customDocumentCategory));
+        else LOGGER.error("No result found");
+    }
+
+    @Test
+    public void checkPaymentByApplicationFormIdTest() {
+        Optional<PaymentTransactionDto> paymentTransactionDtoOptional
+                = paymentOperationService
+                .findPaymentByApplicationFormId("61A43EC7627745F19F0BC76E643ABAFA");
+
+        if(paymentTransactionDtoOptional.isPresent())
+            LOGGER.info("*** details: {} ***", paymentTransactionDtoOptional.get());
         else LOGGER.error("No result found");
     }
 
@@ -425,6 +437,19 @@ public class ApplicationTest extends AbstractApplicationTest {
 
         });
 
+
+    }
+
+
+    @Test
+    public void paidApplicationsTest() {
+        Optional<List<CustomApplicationDto>> customApplicationDtos
+                = documentOperationService.getAllCustomApplicationForms();
+
+        List<CustomApplicationDto> customApplicationDtoList = (customApplicationDtos.isPresent())?
+                customApplicationDtos.get():new ArrayList<>();
+
+        LOGGER.info("Total Applications count {}", customApplicationDtoList.size());
 
     }
 

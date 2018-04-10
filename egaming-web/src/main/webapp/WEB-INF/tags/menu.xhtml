@@ -274,7 +274,16 @@
                                                 actionListener="#{navigationMB.redirectToPage('report/agent/list?rt=DC')}"
                                                 ajax="false"/>
                                 </p:submenu>
+                                <p:submenu id="om_transaction_rpts" label="Transaction"
+                                           icon="fa fa-fw fa-sitemap" rendered="true">
 
+                                    <p:menuitem id="om_allTransRpt" value="All Transactions"
+                                                icon="fa fa-fw fa-users"
+                                                rendered="#{(p:ifAllGranted('ROLE_VIEW_AGENT_ENROLLMENT_REPORT'))}"
+                                                actionListener="#{navigationMB.redirectToPage('report/payment/list?rt=A')}"
+                                                ajax="false"/>
+
+                                </p:submenu>
                             </pa:menu>
                         </h:form>
                     </div>

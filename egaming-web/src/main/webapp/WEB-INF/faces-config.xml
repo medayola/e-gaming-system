@@ -5,6 +5,13 @@
         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd"
         version="2.2">
 
+
+    <factory>
+        <exception-handler-factory>
+            com.cwg.egaming.web.exceptions.CustomExceptionHandlerFactory
+        </exception-handler-factory>
+    </factory>
+
     <!--http://www.codebulb.ch/2015/05/jsf-validation-localization-i18n-by-example-part-1.html-->
     <!--http://stackoverflow.com/questions/2668161/internationalization-in-jsf-when-to-use-message-bundle-and-resource-bundle/2668602#2668602-->
     <!--http://stackoverflow.com/questions/4830588/localization-in-jsf-how-to-remember-selected-locale-per-session-instead-of-per-->

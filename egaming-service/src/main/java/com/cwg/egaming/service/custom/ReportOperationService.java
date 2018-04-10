@@ -1,6 +1,7 @@
 package com.cwg.egaming.service.custom;
 
 import com.cwg.egaming.service.dto.CustomAgentDto;
+import com.cwg.egaming.service.dto.CustomApplicationDto;
 
 import java.util.List;
 import java.util.Map;
@@ -25,5 +26,6 @@ public interface ReportOperationService {
 
     List<CustomAgentDto> getAllAgentsByCategory(List<CustomAgentDto> agentDtoList, String category, String agentName);
 
+    Optional<List<CustomApplicationDto>> getAllApplicationWithPaymentStatus(String status);
 
 }

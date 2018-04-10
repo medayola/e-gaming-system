@@ -124,6 +124,8 @@ public interface PaymentOperationService {
 
     Optional<PaymentInvoiceDto> findPaymentInvoiceByApplicatinFormId(String applicationFormId);
 
+    Optional<PaymentTransactionDto> findPaymentByApplicationFormId(String applicationFormId);
+
     Optional<PaymentDto> findPaymentByInvoiceId(String invoiceId);
 
     Optional<PaymentInvoiceDto> findOnePaymentInvoiceById(String invoiceId);

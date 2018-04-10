@@ -137,6 +137,11 @@ public class ReportOperationServiceImpl implements ReportOperationService {
         return getAllAgentsByCategory(agentDtoList, category, "");
     }
 
+    @Override
+    public Optional<List<CustomApplicationDto>> getAllApplicationWithPaymentStatus(String status) {
+        return documentOperationService.getCustomApplicationFormsWithPaymentStatus(status);
+    }
+
     private List<CustomAgentDto> performAgentSubCategorization(List<CustomAgentDto> foundAgentDtoList,
                                                                List<CustomAgentDto> agentDtoList) {
 

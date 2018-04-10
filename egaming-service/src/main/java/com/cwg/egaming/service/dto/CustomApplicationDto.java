@@ -36,6 +36,8 @@ public class CustomApplicationDto implements Serializable{
     private String logo;
     private boolean paymentStatus;
     private BigDecimal amountPaid;
+    private BigDecimal applicationAmount;
+    private ZonedDateTime paymentDate;
 
     public CustomApplicationDto(){}
 

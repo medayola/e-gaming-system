@@ -715,6 +715,29 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     }
 
     @Override
+    public Optional<PaymentTransactionDto> findPaymentByApplicationFormId(String applicationFormId) {
+        if(applicationFormId == null) return Optional.empty();
+
+        PaymentTransactionDto paymentTransactionDto = PaymentTransactionDto.builder().build();
+
+        Optional<List<Payment>> payment = paymentService.getRepository()
+                                        .findByPaymentInvoice_BillTransactionRef(applicationFormId);
+
+        boolean isFound = (payment.isPresent() && !payment.get().isEmpty());
+
+        if(isFound) {
+            Payment payment1 = payment.get().get(0);
+
+            paymentTransactionDto = PaymentTransactionDto.builder()
+                    .paymentInvoiceDto(paymentInvoiceService.entity2DTO(payment1.getPaymentInvoice()))
+                    .paymentDto(paymentService.entity2DTO(payment1))
+                    .build();
+        }
+
+        return (isFound)? Optional.of(paymentTransactionDto) : Optional.empty();
+    }
+
+    @Override
     public Optional<PaymentDto> findPaymentByInvoiceId(String invoiceId) {
         if(invoiceId == null) return Optional.empty();
 
