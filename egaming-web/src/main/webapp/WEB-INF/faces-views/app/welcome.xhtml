@@ -58,15 +58,15 @@
 
     <ui:define name="content">
         <h:form>
-        <div class="ui-g dashboard">
+            <div class="ui-g dashboard">
             <div class="ui-g-12 ui-md-6 ui-lg-3">
                 <div class="ui-g card overview-box overview-box-1">
                     <div class="ui-g-4 overview-box-icon">
                         <i class="fa fa-user"></i>
                     </div>
                     <div class="ui-g-8">
-                        <span class="overview-box-count">#{dashboardMB.getRegistrationCount("Proprietor")}</span>
-                        <span class="overview-box-name">Proprietors</span>
+                        <span class="overview-box-count">#{dashboardMB.getRegistrationCount('Proprietor')}</span>
+                        <span class="overview-box-name">Proprietor</span>
                     </div>
                     <div class="ui-g-12 overview-box-footer">
                         <!--%12 more than yesterday-->
@@ -99,7 +99,7 @@
                             </h:outputLabel>
                         </span>
                         <a href="/app/report/payment/list" >
-                        <span class="overview-box-name">Registration</span>
+                        <span class="overview-box-name">Payment</span>
                         </a>
                     </div>
                     <div class="ui-g-12 overview-box-footer">
@@ -210,12 +210,20 @@
 
                                 <div class="contact-info">
                                     <span class="name">
-                                        <h:commandLink type="button" >
+                                        <h:commandLink type="button" rendered="#{dashboardMB.stakeholderTitle eq 'Proprietor'}">
                                             #{entity.preAgentRegDto.profileName}
                                             <p:ajax listener="#{dashboardMB.filterAgentListByCategory('Agent', entity)}"
                                                     update="@form:agentRptId"
                                                     event="click" />
                                         </h:commandLink>
+
+                                        <h:commandLink type="button" rendered="#{dashboardMB.stakeholderTitle eq 'Agent'}">
+                                            #{entity.preAgentRegDto.profileName}
+                                            <p:ajax listener="#{dashboardMB.redirectToTransactionPage(entity,'/app/report/payment/list?at=')}"
+                                                    update="@form:agentRptId"
+                                                    event="click" />
+                                        </h:commandLink>
+
                                     </span>
                                     <span class="location">
                                         #{entity.preAgentRegDto.email} / #{entity.preAgentRegDto.phoneNumber}
@@ -227,6 +235,14 @@
                                           style="display: #{dashboardMB.stakeholderTitle eq 'Agent'?'none':'display'}">
                                             #{entity.preAgentRegDto.staffStrength} Agent(s)
                                     </span>
+                                    <br />
+                                    <h:commandLink type="button" style="font-size: smaller; color: #ff0033"
+                                                   rendered="#{dashboardMB.stakeholderTitle eq 'Proprietor'}">
+                                        View Transaction
+                                        <p:ajax listener="#{dashboardMB.redirectToTransactionPage(entity,'/app/report/payment/list?at=')}"
+                                                update="@form:agentRptId"
+                                                event="click" />
+                                    </h:commandLink>
                                     <!--<i class="fa fa-eye">View</i>-->
                                 </div>
 

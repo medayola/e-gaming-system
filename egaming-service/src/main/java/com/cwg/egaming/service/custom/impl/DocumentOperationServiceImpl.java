@@ -761,21 +761,13 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
     public Optional<List<CustomApplicationDto>> getCustomApplicationFormsWithPaymentStatus(String status) {
 
         List<ApplicationForm> applicationFormList = applicationFormService.findAll();
-        List<CustomApplicationDto> customApplicationDtoList = new ArrayList<>();
 
         List<CustomApplicationDto> convertedCustomApplicationDtoList = (!applicationFormList.isEmpty())?
                 convertToCustomApplicationDto(applicationFormList, true)
                 :new ArrayList<>();
 
-        convertedCustomApplicationDtoList.forEach(customApplicationDto -> {
-            if(AppConstant.PaymentStatus.PAID.equals(status)) {
-                if (customApplicationDto.isPaymentStatus()) customApplicationDtoList.add(customApplicationDto);
-            }
-            else if(AppConstant.PaymentStatus.NOT_PAID.equals(status)) {
-                if (!customApplicationDto.isPaymentStatus()) customApplicationDtoList.add(customApplicationDto);
-            }
-
-        });
+        List<CustomApplicationDto> customApplicationDtoList
+                = extractApplicationWithPayment(convertedCustomApplicationDtoList, status);
 
         return (!customApplicationDtoList.isEmpty())? Optional.of(customApplicationDtoList):Optional.empty();
     }
@@ -791,6 +783,21 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
         }
 
     @Override
+    public Optional<List<CustomApplicationDto>> getCustomApplicationFormsByApplicantId(String applicantId) {
+        if(applicantId == null) return Optional.empty();
+
+        List<ApplicationForm> applicationFormList = applicationFormService.getRepository()
+                .findByDocumentHolder_Id(applicantId);
+
+        List<CustomApplicationDto> customApplicationDtoList
+                = extractApplicationWithPayment(
+                        convertToCustomApplicationDto(applicationFormList, true),
+                        AppConstant.PaymentStatus.PAID);
+
+        return (!customApplicationDtoList.isEmpty())? Optional.of(customApplicationDtoList) : Optional.empty();
+    }
+
+    @Override
     public Optional<CustomApplicationDto> getCustomApplicationFormByReference(String refNumber) {
         if(refNumber == null) return Optional.empty();
         Optional<ApplicationForm> applicationForm = applicationFormService.getRepository().findByReferenceCode(refNumber);
@@ -799,23 +806,14 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                 Optional.of(convertToCustomApplicationDto(applicationForm.get())):Optional.empty();
     }
 
-    private String getAgentRegStatus(String statusId) {
-            if(statusId == null) return "";
-
-            Optional<AgentRegStatus> agentRegStatus = agentRegStatusService.getRepository()
-                    .findAgentRegStatusByStatusCodeEquals(Integer.parseInt(statusId));
-
-            return agentRegStatus.isPresent()? agentRegStatus.get().getId():"";
-        }
-
-        @Override
-        public Optional<CustomApplicationDto> getApplicationFormById(String applicationId) {
+    @Override
+    public Optional<CustomApplicationDto> getApplicationFormById(String applicationId) {
             if(applicationId == null) return Optional.empty();
             ApplicationForm applicationForm = applicationFormService.findByID(applicationId);
 
             return (applicationForm != null)?
                     Optional.of(convertToCustomApplicationDto(applicationForm)):Optional.empty();
-        }
+    }
 
         /*********************************************************************************************
          * Application Form Services
@@ -1376,6 +1374,33 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
         /******************************************   SUPPORTING METHODS *************************************************/
         /*****************************************************************************************************************/
 
+        private List<CustomApplicationDto> extractApplicationWithPayment(
+                List<CustomApplicationDto> convertedCustomApplicationDtoList, String status) {
+
+            List<CustomApplicationDto> customApplicationDtoList = new ArrayList<>();
+
+            convertedCustomApplicationDtoList.forEach(customApplicationDto -> {
+                if(AppConstant.PaymentStatus.PAID.equals(status)) {
+                    if (customApplicationDto.isPaymentStatus()) customApplicationDtoList.add(customApplicationDto);
+                }
+                else if(AppConstant.PaymentStatus.NOT_PAID.equals(status)) {
+                    if (!customApplicationDto.isPaymentStatus()) customApplicationDtoList.add(customApplicationDto);
+                }
+
+            });
+
+            return customApplicationDtoList;
+        }
+
+        private String getAgentRegStatus(String statusId) {
+            if(statusId == null) return "";
+
+            Optional<AgentRegStatus> agentRegStatus = agentRegStatusService.getRepository()
+                    .findAgentRegStatusByStatusCodeEquals(Integer.parseInt(statusId));
+
+            return agentRegStatus.isPresent()? agentRegStatus.get().getId():"";
+        }
+
         private List<CustomAttachmentDto> convertToCustomAttachmentDto(List<Attachment> attachmentList) {
 
             // Create the CustomAttachmentDto List
@@ -1448,6 +1473,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
 //                    Optional<PaymentInvoiceDto> paymentInvoiceDto =
 //                            paymentOperationService.findPaymentInvoiceByApplicatinFormId(cad.getApplicationFormDto().getId());
 
+                    cad.setApplicationAmount(cad.getApplicationFormDto().getAmount());
                     Optional<PaymentTransactionDto> paymentDto =
                             paymentOperationService.findPaymentByApplicationFormId(cad.getApplicationFormDto().getId());
 
@@ -1458,8 +1484,6 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                                 .equals(AppConstant.PaymentStatus.PAID));
 
                         cad.setAmountPaid(cad.getApplicationFormDto().getAmount());
-                        cad.setAmountPaid(cad.getApplicationFormDto().getAmount());
-
                         cad.setPaymentDate(paymentDto.get().getPaymentDto().getPaymentDate());
                     }
                 }

@@ -252,6 +252,29 @@ public class UserOperationServiceImpl implements UserOperationService {
         return Optional.of(userDto);
     }
 
+    @Override
+    public Optional<CustomUserDto> retrieveOneAppUserByUserDetails(CustomUserDto customUserDto) {
+        if(customUserDto == null)
+            return Optional.empty();
+
+        // Retrieve the user details by supplying the first and last names, and the phone number
+        List<AppUserDetail> appUserDetailList = appUserDetailService
+                .getRepository().findByUserDetails(
+                        customUserDto.getAppUserDetail().getFirstName(),
+                        customUserDto.getAppUserDetail().getLastName(),
+                        customUserDto.getAppUserDetail().getPhoneNumber());
+
+        // Retrieve the AppUser Object based on it's availability
+        AppUser appUser = (!appUserDetailList.isEmpty())?appUserDetailList.get(0).getAppUser() : null;
+
+        if(appUser == null)
+            return Optional.empty();
+
+        // BUILD CUSTOM USER DTO
+        CustomUserDto userDto = convertToCustomUserDto(appUser);
+
+        return Optional.of(userDto);
+    }
 
     @Override
     public Optional<List<CustomUserDto>> retrieveAllAppUser() {
@@ -290,8 +313,6 @@ public class UserOperationServiceImpl implements UserOperationService {
             return Optional.empty();
 
     }
-
-
 
     @Override
     public Optional<AppGroupRole> saveGroupAssignedPermission(AppGroup appGroup, List<AppRole> appRoleList,

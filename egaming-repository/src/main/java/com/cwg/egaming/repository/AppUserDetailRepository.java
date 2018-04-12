@@ -22,4 +22,7 @@ public interface AppUserDetailRepository extends JpaRepository<AppUserDetail, St
     Optional<AppUserDetail> findByUserId(String id);
 
     Optional<List<AppUserDetail>> findByAppUserType(AppUserType appUser);
+
+    @Query("select a from AppUserDetail  a where a.firstName = ?1 and a.lastName = ?2 and a.phoneNumber = ?3")
+    List<AppUserDetail> findByUserDetails(String firstName, String lastName, String phoneNumber);
 } 

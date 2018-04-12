@@ -26,6 +26,7 @@ public abstract class AbstractApplicationTest {
     @Autowired NotificationService notificationService;
     @Autowired PaydirectPaymentProcessorStrategy paydirectPaymentProcessorStrategy;
     @Autowired UtilOperationService utilOperationService;
+    @Autowired AgentOperationService agentOperationService;
     @Autowired TemplateOperationService templateOperationService;
     @Autowired DocumentOperationService documentOperationService;
     @Autowired WorkflowOperationService workflowOperationService;

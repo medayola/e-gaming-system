@@ -4,6 +4,7 @@
                 xmlns:ui="http://java.sun.com/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui"
                 xmlns:pe="http://primefaces.org/ui/extensions"
+                xmlns:fn="http://xmlns.jcp.org/jsp/jstl/functions"
                 template="/WEB-INF/template/template.xhtml">
 
     <ui:define name="title">Application Review</ui:define>
@@ -304,7 +305,7 @@
                                                                 </div>
 
                                                                 <div class="ui-field-md-12">
-                                                                    <p:inputNumber id="money" value="#{data.value}"
+                                                                    <p:inputNumber id="money" value="#{fn:replace(data.value,'/g','0')}"
                                                                                    required="#{data.required}"
                                                                                    styleClass="form-control-custom"
                                                                                    validatorMessage="Please enter Numbers Only"

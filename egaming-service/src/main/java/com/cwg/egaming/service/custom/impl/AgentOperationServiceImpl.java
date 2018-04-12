@@ -4,14 +4,8 @@ import com.cwg.egaming.domain.*;
 import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
-import com.cwg.egaming.service.custom.AgentOperationService;
-import com.cwg.egaming.service.custom.DocumentOperationService;
-import com.cwg.egaming.service.custom.ReviewerOperationService;
-import com.cwg.egaming.service.custom.UtilOperationService;
-import com.cwg.egaming.service.dto.CustomAgentDto;
-import com.cwg.egaming.service.dto.CustomAttachmentDto;
-import com.cwg.egaming.service.dto.CustomUserDto;
-import com.cwg.egaming.service.dto.FormGroup;
+import com.cwg.egaming.service.custom.*;
+import com.cwg.egaming.service.dto.*;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.service.exception.ModelNotFoundException;
 import com.cwg.egaming.service.gen.*;
@@ -45,6 +39,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
     @Autowired private ApplicationFormSelectedAgentService selectedAgentService;
     @Autowired private ReviewerOperationService reviewerOperationService;
     @Autowired private UtilOperationService utilOperationService;
+    @Autowired private UserOperationService userOperationService;
 
 
     @Value("${fa.icon}")
@@ -215,6 +210,58 @@ public class AgentOperationServiceImpl implements AgentOperationService {
 
         return  (agentRegStatusList.isEmpty())?Optional.empty():
          Optional.of((List<AgentRegStatusDto>) agentRegStatusService.entities2DTOs(agentRegStatusList));
+    }
+
+    @Override
+    public Optional<CustomAgentDto> fetchAgentLinkedAppUser(String agentId) {
+
+        LOGGER.info("Validating Agent Supplied ID {}", agentId);
+        if(agentId == null) return Optional.empty();
+
+        String foundAppUserId = "";
+        PreAgentRegDto preAgentRegDto = PreAgentRegDto.builder().build();
+        Optional<CustomUserDto> customUserDto = Optional.empty();
+
+        // Fetch the agent with the ID
+        List<ApplicationFormSelectedAgent> selectedAgents
+                = selectedAgentService.getRepository().findByPreAgentReg_IdOrderByCreatedDateDesc(agentId);
+
+        if(selectedAgents != null && !selectedAgents.isEmpty()) {
+            Optional<CustomApplicationDto> applicationDto
+                    = documentOperationService.getApplicationFormById(selectedAgents.get(0).getApplicationForm().getId());
+
+            foundAppUserId = applicationDto.get().getDocumentHolderDto().getId();
+            preAgentRegDto = preAgentRegService.entity2DTO(selectedAgents.get(0).getPreAgentReg());
+
+            // Get the Linked user via Application Form
+            LOGGER.info("Fetching the linked user via Application Form for {}", preAgentRegDto.getProfileName());
+
+            // Fetch the attached user
+            customUserDto = userOperationService.retrieveOneAppUser(
+                    CustomUserDto.builder().id(foundAppUserId).build() );
+        }else {
+            // Get the linked user via User Details
+            Optional<PreAgentRegDto> agentRegDto = retrieveOneAgentRegistration(agentId);
+
+            preAgentRegDto = (agentRegDto.isPresent())?agentRegDto.get(): preAgentRegDto;
+
+            // Get the linked user via User Details
+            customUserDto = userOperationService.retrieveOneAppUserByUserDetails(
+                    CustomUserDto.builder()
+                            .appUserDetail(AppUserDetailDto.builder()
+                                    .firstName(preAgentRegDto.getProfileName())
+                                    .lastName(preAgentRegDto.getContactPerson())
+                                    .phoneNumber(preAgentRegDto.getPhoneNumber())
+                                    .build())
+                            .build());
+        }
+
+
+
+        return (customUserDto.isPresent())?Optional.of(CustomAgentDto.builder()
+                .preAgentRegDto(preAgentRegDto)
+                .appUserDto(customUserDto.get().getAppUser())
+                .build()) : Optional.empty();
     }
 
     @Override

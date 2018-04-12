@@ -24,6 +24,8 @@ public interface ApplicationFormSelectedAgentRepository extends JpaRepository<Ap
 
     Optional<ApplicationFormSelectedAgent> findByPreAgentReg_Id(String agentId);
 
+    List<ApplicationFormSelectedAgent> findByPreAgentReg_IdOrderByCreatedDateDesc(String agentId);
+
     List<ApplicationFormSelectedAgent> findByPreAgentReg(PreAgentReg preAgentReg);
 
 } 

@@ -28,4 +28,6 @@ public interface ReportOperationService {
 
     Optional<List<CustomApplicationDto>> getAllApplicationWithPaymentStatus(String status);
 
+    Optional<List<CustomApplicationDto>> getAllApplicationByAgent(String agentId);
+
 }

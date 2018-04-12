@@ -5,6 +5,7 @@ import com.cwg.egaming.domain.dto.ApplicationFormDto;
 import com.cwg.egaming.domain.dto.DocumentDto;
 import com.cwg.egaming.domain.dto.FormFieldTypeDto;
 import com.cwg.egaming.domain.util.AppConstant;
+import com.cwg.egaming.service.dto.CustomAgentDto;
 import com.cwg.egaming.service.dto.CustomApplicationDto;
 import com.cwg.egaming.service.dto.PaymentTransactionDto;
 import com.cwg.egaming.service.dto.ResponseStatusDto;
@@ -213,6 +214,21 @@ public class ApplicationTest extends AbstractApplicationTest {
         if(paymentTransactionDtoOptional.isPresent())
             LOGGER.info("*** details: {} ***", paymentTransactionDtoOptional.get());
         else LOGGER.error("No result found");
+    }
+
+    @Test
+    public void retrieveAgentLinkedUserByAgentId() {
+        Optional<CustomAgentDto> customAgentDto
+                = agentOperationService.fetchAgentLinkedAppUser("14077DDC686948889E85CFD8C63CF16E");
+
+        LOGGER.info("Test custom agent dto {}\n{}", customAgentDto.get(),
+                customAgentDto.get().getAppUserDto().getId());
+
+        Optional<List<CustomApplicationDto>> customApplicationDtos =
+                documentOperationService.getCustomApplicationFormsByApplicantId(customAgentDto.get()
+                        .getAppUserDto().getId());
+
+        LOGGER.info("Custom Application dto {}", customApplicationDtos.get().size());
     }
 
     @Test

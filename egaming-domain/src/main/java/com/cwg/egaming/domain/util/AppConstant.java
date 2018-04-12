@@ -194,6 +194,26 @@ public interface AppConstant {
         SPLIT_ONLY;
     }
 
+    enum ReportType
+    {
+        ALL_DOCUMENT("All_Document"),
+        EXPIRED_DOCUMENT("expired_Document"),
+        VALID_DOCUMENT("valid_Document"),
+        PAID_APPLICATION("paid_application"),
+        UNPAID_APPLICATION("ubpaid_application"),
+        PROPRIETOR("Proprietor"),
+        AGENT("Agent");
+
+        private String report_type;
+
+        ReportType(String report_type) {
+            this.report_type = report_type;
+        }
+
+        public String getReport_type() {
+            return this.report_type;
+        }
+    }
 
     enum NotificationTemplateType {
         CONTACT_US,

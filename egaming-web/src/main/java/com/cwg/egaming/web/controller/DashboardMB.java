@@ -150,6 +150,15 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
 
     }
 
+    public void redirectToTransactionPage(CustomAgentDto entity, String url) {
+        redirect(url + encryptAndEncodeItem(entity.getPreAgentRegDto().getId()));
+    }
+
+
+
+
+
+
     private void createBarChartModel() {
         barChartModel = initBarModel();
         barChartModel.setTitle(title);

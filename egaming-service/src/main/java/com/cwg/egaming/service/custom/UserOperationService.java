@@ -36,6 +36,8 @@ public interface UserOperationService {
 
     Optional<CustomUserDto> retrieveOneAppUser(CustomUserDto customUserDto);
 
+    Optional<CustomUserDto> retrieveOneAppUserByUserDetails(CustomUserDto customUserDto);
+
     Optional<CustomUserDto> retrieveOneAppUserByEmailOrPhone(String uniqueId);
 
     Optional<List<CustomUserDto>> retrieveAllAppUser();

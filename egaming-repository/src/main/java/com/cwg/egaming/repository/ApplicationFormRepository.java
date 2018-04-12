@@ -23,4 +23,6 @@ public interface ApplicationFormRepository extends JpaRepository<ApplicationForm
     List<ApplicationForm> findByApplicationStatusId(String statusId);
 
     List<ApplicationForm> findByApplicationStateId(String statusId);
+
+    List<ApplicationForm> findByDocumentHolder_Id(String applicantId);
 }

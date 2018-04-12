@@ -142,6 +142,26 @@ public class ReportOperationServiceImpl implements ReportOperationService {
         return documentOperationService.getCustomApplicationFormsWithPaymentStatus(status);
     }
 
+    @Override
+    public Optional<List<CustomApplicationDto>> getAllApplicationByAgent(String agentId) {
+        // Retrieve the appropriate agent
+        Optional<CustomAgentDto> foundCustomAgentDto = agentOperationService.fetchAgentLinkedAppUser(agentId);
+
+        log.debug("Found Custom Agent {}", foundCustomAgentDto.isPresent());
+        if(!foundCustomAgentDto.isPresent()) return Optional.empty();
+
+        log.debug("Finding Agent Transactions ");
+
+        Optional<List<CustomApplicationDto>> foundCustomApplicationDtos =
+                documentOperationService.getCustomApplicationFormsByApplicantId(
+                        foundCustomAgentDto.get().getAppUserDto().getId() );
+
+        log.debug("Found Agent Transaction? {}", foundCustomAgentDto.isPresent());
+
+        return foundCustomApplicationDtos;
+
+    }
+
     private List<CustomAgentDto> performAgentSubCategorization(List<CustomAgentDto> foundAgentDtoList,
                                                                List<CustomAgentDto> agentDtoList) {
 

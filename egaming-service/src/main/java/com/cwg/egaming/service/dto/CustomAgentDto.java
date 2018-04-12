@@ -2,6 +2,7 @@ package com.cwg.egaming.service.dto;
 
 
 import com.cwg.egaming.domain.dto.AgentTypeDto;
+import com.cwg.egaming.domain.dto.AppUserDto;
 import com.cwg.egaming.domain.dto.CompanyTypeDto;
 import com.cwg.egaming.domain.dto.PreAgentRegDto;
 import lombok.AllArgsConstructor;
@@ -18,6 +19,7 @@ public class CustomAgentDto implements Serializable {
     private PreAgentRegDto preAgentRegDto;
     private CompanyTypeDto companyTypeDto;
     private AgentTypeDto agentTypeDto;
+    private AppUserDto appUserDto;
 
     public CustomAgentDto() {
     }
@@ -28,6 +30,7 @@ public class CustomAgentDto implements Serializable {
                 "preAgentRegDto=" + preAgentRegDto +
                 ", companyTypeDto=" + companyTypeDto +
                 ", agentTypeDto=" + agentTypeDto +
+                ", appUserDto=" + appUserDto +
                 '}';
     }
 }

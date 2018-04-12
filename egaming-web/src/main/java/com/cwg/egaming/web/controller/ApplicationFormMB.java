@@ -69,6 +69,7 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
     //====================================================//
     @Getter@Setter private boolean formFound;
     @Getter@Setter private String userComment;
+    @Getter@Setter private String agentId;
     @Getter private String fullFilePath;
     @Getter@Setter private CustomFormDto customFormDto;
     private DynaFormRow row;
@@ -184,7 +185,15 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
 
     public void initAllApplicationsWithPaidStatus() {
         try {
-            Optional<List<CustomApplicationDto>> applicationFormDtoOptional = reportOperationService
+
+            Optional<List<CustomApplicationDto>> applicationFormDtoOptional;
+
+            // Check if agentId was supplied
+            if(agentId != null && !agentId.isEmpty()) {
+                applicationFormDtoOptional
+                        = reportOperationService.getAllApplicationByAgent(decryptAndDecodeItem(agentId));
+            }else
+                applicationFormDtoOptional = reportOperationService
                     .getAllApplicationWithPaymentStatus(AppConstant.PaymentStatus.PAID);
 
             this.customApplicationDtoList = applicationFormDtoOptional.isPresent()?
@@ -194,6 +203,7 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
             LOGGER.info("All Paid Transaction {}", customApplicationDtoList.size());
         }catch (Exception ex) {
             LOGGER.error("Invalid Request: {}", ex.getLocalizedMessage());
+            ex.printStackTrace();
             redirect("/");
         }
     }
@@ -405,9 +415,11 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
                 row = fg.getModel().createRegularRow();
                 row.addLabel(""); // Leave blank to allow dynamic setting on the form page for the application
                 row.addControl(frm, frm.getFieldType());
+                frm.setValue(removeExtraQuote(frm.getValue()));
             });
         });
     }
+
 
     public void makePayment(){
         try {
@@ -477,5 +489,11 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
                 +agentType.getName()
                 +agentType.getDescription());
     }*/
+
+    private Object removeExtraQuote(Object object) {
+        if(object == null) return object;
+
+        return object.toString().replaceAll("\"","");
+    }
 
 }

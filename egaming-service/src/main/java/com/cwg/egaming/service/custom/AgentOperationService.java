@@ -33,6 +33,8 @@ public interface AgentOperationService {
 
     Optional<List<AgentRegStatusDto>> fetchAllAgentRegistration();
 
+    Optional<CustomAgentDto> fetchAgentLinkedAppUser(String agentId);
+
     Optional<List<PreAgentRegDto>> searchForAgentRegDto(String agentId, int statusCode);
 
     Optional<List<PreAgentRegDto>> searchForAgentRegDtoByProfileName(String profileName);
