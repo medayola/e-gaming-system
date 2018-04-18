@@ -18,7 +18,8 @@
     <application>
         <!--this is used in the pages-->
         <resource-bundle>
-            <base-name>i18n.messages</base-name>
+            <base-name>ReportMessages</base-name>
+            <!--<base-name>i18n.messages</base-name>-->
             <var>bundle</var>
         </resource-bundle>
 
@@ -36,6 +37,7 @@
         <!--this is used when an exception is thrown from the backing bean or any other layer below the backing bean
         internally-->
         <message-bundle>ValidationMessages</message-bundle>
+        <message-bundle>ReportMessages</message-bundle>
 
         <action-listener>org.primefaces.application.DialogActionListener</action-listener>
         <navigation-handler>org.primefaces.application.DialogNavigationHandler</navigation-handler>

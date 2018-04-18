@@ -1,61 +1,27 @@
-<ui:composition xmlns="http://www.w3.org/1999/xhtml"
-                xmlns:h="http://java.sun.com/jsf/html"
-                xmlns:f="http://java.sun.com/jsf/core"
-                xmlns:ui="http://java.sun.com/jsf/facelets"
-                xmlns:p="http://primefaces.org/ui"
-                template="/WEB-INF/template/template.xhtml">
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="error.css">
+    <link href='https://fonts.googleapis.com/css?family=Aclonica' rel='stylesheet'>
+    <style>
+        body {
+            font-family: 'Aclonica';font-size: 14px;
 
-    <ui:define name="title">Dashboard</ui:define>
+        }
+    </style>
+</head>
+<body>
 
-    <ui:define name="viewname">Dashboard</ui:define>
+<div style="margin: 0 auto; width: 80%">
+    <section class="content">
 
-    <ui:define name="head">
-        <script type="text/javascript">
-            //<![CDATA[
-            function skinBar() {
-                this.cfg.shadow = false;
-                this.cfg.title = '';
-                this.cfg.seriesColors = ['#68bafc', '#f97bb2'];
-                this.cfg.grid = {
-                    background: '#ffffff',
-                    borderColor: '#ffffff',
-                    gridLineColor: '#F5F5F5',
-                    shadow: false
-                };
-                this.cfg.axesDefaults = {
-                    borderWidth: 0.1,
-                    borderColor: 'bdbdbd',
-                    rendererOptions: {
-                        textColor: '#666F77'
-                    }
-                };
-                this.cfg.seriesDefaults = {
-                    shadow: false,
-                    lineWidth: 1,
-                    renderer: $.jqplot.BarRenderer,
-                    markerOptions: {
-                        shadow: false,
-                        size: 7,
-                        style: 'circle'
-                    }
-                }
-            }
-            //]]>
-        </script>
-        <style type="text/css">
-            .main-content {
-                padding: 0;
-            }
-        </style>
-    </ui:define>
-
-    <ui:define name="content">
-        <h:form id="dashboard">
-            <div class="ui-g dashboard">
-                Error 404
-
-            </div>
-        </h:form>
-    </ui:define>
-
-</ui:composition>
+        <br />
+        <br />
+        <img src="/resources/images/sorry.jpg" class="shake" />
+        <br /><br /><br /><br /><br /><br /><br /><p></p>
+        <p style="font-size:20px">Your request could not be processed at this time</p>
+        <p>Try again later or click <a href="" class="btn btn-success">here</a> to go back to the previous page</p>
+    </section>
+</div>
+</body>
+</html>

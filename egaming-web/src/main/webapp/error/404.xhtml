@@ -2,9 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://java.sun.com/jsf/html"
       xmlns:f="http://java.sun.com/jsf/core"
-      xmlns:ui="http://java.sun.com/jsf/facelets"
-      xmlns:p="http://primefaces.org/ui"
-      xmlns:c="http://java.sun.com/jsp/jstl/core">
+      >
 
 <h:head>
     <f:facet name="first">
@@ -16,9 +14,84 @@
     <title>404 Page</title>
 
     <link rel="shortcut icon" href="/resources/images/favicon-ico.png" type="image/png" />
+    <link href='https://fonts.googleapis.com/css?family=Aclonica' rel='stylesheet' />
+
+    <h:outputStylesheet>
+        body {
+            font-family: 'Aclonica';font-size: 22px;
+        }
+
+        .content {
+            margin: 5% 0 0 0%;
+        }
+        .shake {
+            display:inline-block
+        }
+        .shake {
+            display:block;
+            position:relative;
+        }
+        img{
+            display: block;
+            height: 400px;
+            width: 400px;
+
+        }
+        h2.shake,
+        .shake.inline {
+            display:inline-block
+        }
+        h1,p,h2{
+            color:#000000;
+        }
+        a.button {
+            -webkit-appearance: button;
+            -moz-appearance: button;
+            appearance: button;
+
+            text-decoration: none;
+            color: initial;
+        }
+        @-webkit-keyframes spaceboots {
+            0% { -webkit-transform: translate(2px, 1px) rotate(0deg); }
+            10% { -webkit-transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { -webkit-transform: translate(-3px, 0px) rotate(1deg); }
+            30% { -webkit-transform: translate(0px, 2px) rotate(0deg); }
+            40% { -webkit-transform: translate(1px, -1px) rotate(1deg); }
+            50% { -webkit-transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { -webkit-transform: translate(-3px, 1px) rotate(0deg); }
+            70% { -webkit-transform: translate(2px, 1px) rotate(-1deg); }
+            80% { -webkit-transform: translate(-1px, -1px) rotate(1deg); }
+            90% { -webkit-transform: translate(2px, 2px) rotate(0deg); }
+            100% { -webkit-transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        .shake:hover,
+        .shake:focus {
+            -webkit-animation-name: spaceboots;
+            -webkit-animation-duration: 0.8s;
+            -webkit-transform-origin:50% 50%;
+            -webkit-animation-iteration-count: infinite;
+            -webkit-animation-timing-function: linear;
+        }
+    </h:outputStylesheet>
 </h:head>
 
 <h:body>
-<h3>Page Not Found</h3>
+
+    <div style="margin: 0 auto; width: 30%">
+        <div class="content">
+
+            <br />
+            <br />
+            <img src="/resources/images/error5.gif" class="shake" style="align-self: center" />
+            <br />
+            <br />
+            <p>Page could not be found</p>
+
+            <button style="font-size: 15px" class="btn btn-success">Go to previous page </button>
+
+        </div>
+    </div>
+
 </h:body>
 </html>

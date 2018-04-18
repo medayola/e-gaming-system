@@ -65,7 +65,7 @@
                         <i class="fa fa-user"></i>
                     </div>
                     <div class="ui-g-8">
-                        <span class="overview-box-count">#{dashboardMB.getRegistrationCount('Proprietor')}</span>
+                        <span class="overview-box-count">#{dashboardMB.getReportItem(bundle['REPORT.PROPRIETOR'])}</span>
                         <span class="overview-box-name">Proprietor</span>
                     </div>
                     <div class="ui-g-12 overview-box-footer">
@@ -79,7 +79,7 @@
                         <i class="fa fa-users"></i>
                     </div>
                     <div class="ui-g-8">
-                        <span class="overview-box-count">#{dashboardMB.getRegistrationCount("Agent")}</span>
+                        <span class="overview-box-count">#{dashboardMB.getReportItem(bundle['REPORT.AGENT'])}</span>
                         <span class="overview-box-name">Agent</span>
                     </div>
                     <div class="ui-g-12 overview-box-footer">
@@ -94,7 +94,7 @@
                     </div>
                     <div class="ui-g-8">
                         <span class="overview-box-count">
-                            <h:outputLabel value="#{dashboardMB.getRegistrationCount('paid_application')}">
+                            <h:outputLabel value="#{dashboardMB.getReportItem(bundle['REPORT.PAID_APPLICATION'])}">
                                 <f:convertNumber pattern="#,###" />
                             </h:outputLabel>
                         </span>
@@ -113,17 +113,18 @@
                     </div>
                     <div class="ui-g-8">
                         <span class="overview-box-count">
-                            <h:outputLabel value="#{dashboardMB.getRegistrationCount('All_Document')}">
+                            <h:outputLabel value="#{dashboardMB.getReportItem(bundle['REPORT.ALL_DOCUMENT'])}">
                                 <f:convertNumber pattern="#,###" />
                             </h:outputLabel>
+
                         </span>
                         <a href="/app/report/document/license" >
                             <span class="overview-box-name">License</span>
                         </a>
                     </div>
                     <div class="ui-g-12 overview-box-footer">
-                        #{dashboardMB.getRegistrationCount("expired_Document")} Expired,
-                        #{dashboardMB.getRegistrationCount("valid_Document")} Valid
+                        #{dashboardMB.getReportItem(bundle['REPORT.EXPIRED_DOCUMENT'])} Expired,
+                        #{dashboardMB.getReportItem(bundle['REPORT.VALID_DOCUMENT'])} Valid
                     </div>
                 </div>
             </div>
@@ -174,7 +175,7 @@
                                         value="/resources/images/back_button.svg"
                                         style="height: 45px; border-radius: 100%;"
                                         width="35"/>
-                                <p:ajax listener="#{dashboardMB.filterAgentListByCategory('Proprietor', dashboardMB.selectedCustomAgentDto)}"
+                                <p:ajax listener="#{dashboardMB.filterAgentListByCategory(bundle['REPORT.PROPRIETOR'], dashboardMB.selectedCustomAgentDto)}"
                                         update="@form:agentRptId"
                                         event="click" />
                             </h:commandLink>
@@ -212,14 +213,14 @@
 
                                 <div class="contact-info">
                                     <span class="name">
-                                        <h:commandLink type="button" rendered="#{dashboardMB.stakeholderTitle eq 'Proprietor'}">
+                                        <h:commandLink type="button" rendered="#{dashboardMB.stakeholderTitle eq bundle['REPORT.PROPRIETOR']}">
                                             #{entity.preAgentRegDto.profileName}
-                                            <p:ajax listener="#{dashboardMB.filterAgentListByCategory('Agent', entity)}"
+                                            <p:ajax listener="#{dashboardMB.filterAgentListByCategory(bundle['REPORT.AGENT'], entity)}"
                                                     update="@form:agentRptId"
                                                     event="click" />
                                         </h:commandLink>
 
-                                        <h:commandLink type="button" rendered="#{dashboardMB.stakeholderTitle eq 'Agent'}">
+                                        <h:commandLink type="button" rendered="#{dashboardMB.stakeholderTitle eq bundle['REPORT.AGENT']}">
                                             #{entity.preAgentRegDto.profileName}
                                             <p:ajax listener="#{dashboardMB.redirectToTransactionPage(entity,'/app/report/payment/list?at=')}"
                                                     update="@form:agentRptId"
@@ -235,11 +236,11 @@
                                 <div class="contact-actions">
                                     <span class="connection-status online"
                                           style="display: #{dashboardMB.stakeholderTitle eq 'Agent'?'none':'display'}">
-                                            #{entity.preAgentRegDto.staffStrength} Agent(s)
+                                             #{entity.preAgentRegDto.staffStrength} Agent(s)
                                     </span>
                                     <br />
                                     <h:commandLink type="button" style="font-size: smaller; color: #ff0033"
-                                                   rendered="#{dashboardMB.stakeholderTitle eq 'Proprietor'}">
+                                                   rendered="#{dashboardMB.stakeholderTitle eq bundle['REPORT.PROPRIETOR']}">
                                         View Transaction
                                         <p:ajax listener="#{dashboardMB.redirectToTransactionPage(entity,'/app/report/payment/list?at=')}"
                                                 update="@form:agentRptId"

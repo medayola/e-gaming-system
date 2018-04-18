@@ -69,7 +69,7 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private CartesianChartModel cartChart;
 */
     //=====================AGENT DETAILS=====================//
-    @Getter@Setter private Map<String, Integer> registrationCount;
+    private Map<String, Integer> registrationCount;
     @Getter@Setter private List<CustomAgentDto> customAgentDtoList;
     @Getter@Setter private CustomAgentDto selectedCustomAgentDto;
     private List<CustomAgentDto> allCustomAgentDto;
@@ -155,6 +155,9 @@ public class DashboardMB extends BaseBackingBean implements Serializable {
     }
 
 
+    public Object getReportItem(String key) {
+        return registrationCount.get(key);
+    }
 
 
 
