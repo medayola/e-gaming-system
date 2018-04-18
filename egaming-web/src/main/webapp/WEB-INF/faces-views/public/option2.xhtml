@@ -67,12 +67,14 @@
                             <div>
 
                                 <span class="custom_h3">
-
-                                    <h:outputText value="#{paymentMB.customerProductDetailsDto.customerDetails.customerName}"/>
+                                    <h:outputText value="#{paymentMB.customerProductDetailsDto.customerDetails.customerName}"
+                                                  style="font-weight: bolder" />
                                 </span>
+
                                 <span class="custom_h3">
                                     Payment for
-                                    <h:outputText value="#{paymentMB.customerProductDetailsDto.productDetails.productName}" />
+                                    <h:outputText value="#{paymentMB.customerProductDetailsDto.productDetails.productName}"
+                                                  style="font-weight: bolder" />
                                     (<span style="color: #007030">
                                         ₦ <h:outputText value="#{paymentMB.customerProductDetailsDto.productDetails.productPrice}">
                                             <f:convertNumber pattern="#,###.00" />
