@@ -50,6 +50,13 @@
                 display: block;
             }
 
+            .price {
+                font-size: 18px;
+                margin-top: 15px;
+                display: inline-block;
+                font-weight: 400;
+            }
+
         </style>
 
     </ui:define>
@@ -61,22 +68,29 @@
                     <div class="ui-g">
                         <!-- LEFT PANE -->
                         <div class="card ui-g-12 ui-md-12" style="overflow: hidden;">
-                            <div style="width: 100%; border-bottom: solid 1px rgba(153,153,153,0.37)" class="clearfix">
-                                <h2 style="float: left; ">Payment Method</h2>
+                            <div style="width: 100%; border-bottom: solid 1px rgba(153,153,153,0.37); color: #5f666c;"
+                                 class="clearfix">
+                                <h2 style="float: left; ">
+                                    <strong>CONFIRM PAYMENT</strong>
+                                </h2>
+                            </div>
+                            <div style="margin: 2% 0">
+                                <p>
+                                    Please confirm your payment details, and select the desired payment option
+                                </p>
                             </div>
                             <div>
 
                                 <span class="custom_h3">
-                                    <h:outputText value="#{paymentMB.customerProductDetailsDto.customerDetails.customerName}"
-                                                  style="font-weight: bolder" />
+                                    (#{paymentMB.customerProductDetailsDto.customerDetails.customerName})
                                 </span>
 
                                 <span class="custom_h3">
-                                    Payment for
+                                    <span style="color: #FC6916; padding-right: 10px;">Payment for</span>
                                     <h:outputText value="#{paymentMB.customerProductDetailsDto.productDetails.productName}"
-                                                  style="font-weight: bolder" />
+                                                   />
                                     (<span style="color: #007030">
-                                        ₦ <h:outputText value="#{paymentMB.customerProductDetailsDto.productDetails.productPrice}">
+                                        ₦ <h:outputText value="#{paymentMB.customerProductDetailsDto.productDetails.productPrice}" styleClass="price">
                                             <f:convertNumber pattern="#,###.00" />
                                         </h:outputText>
                                     </span>)
