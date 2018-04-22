@@ -247,10 +247,13 @@
                                         </div>
 
                                         <p:commandButton id="btnLoginId" value="Login"
+                                                         onclick="this.disabled=true"
                                                          actionListener="#{loginMB.login}"
                                                          icon="fa fa-user"
-                                                         update="@form"
+                                                         oncomplete="this.disabled=#{!facesContext.validationFailed}"
+                                                         update="@this"
                                                          styleClass="fs_btn"/>
+
                                         <div style="padding: 5px 0px; color: #AD0303; font-size: small; text-align: center; width: 100%;">
                                             <!--<c:if test="${param.status=='error'}">-->
                                             <label style="color: rgba(173, 3, 3,.87); line-height: 18px;">

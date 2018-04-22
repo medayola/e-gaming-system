@@ -88,6 +88,7 @@ public class ReceiptMB extends BaseBackingBean implements Serializable {
     **************************************************/
    public void initCustomerReference () {
 
+       //removeFromSession(getCurrentSession());
 
        if (paymentOperationService != null) {
            LOGGER.info("*** Retrieving Payment Receipt {} ***", transactionId);

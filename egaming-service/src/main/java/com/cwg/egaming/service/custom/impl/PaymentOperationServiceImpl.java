@@ -516,7 +516,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
     public Optional<Map<String, List<FormField>>> processPaymentViaPaymentProcessor(CustomerProductDetailsDto customerProductDetailsDto,
                                                                          PaymentOptionDto selectedPaymentOptionDto,
                                                                          CurrentAppUserDto currentAppUserDto)
-            throws InvalidPaymentProcessorException {
+            throws InvalidPaymentProcessorException, DuplicateApplicationReferenceException {
 
 
         LOGGER.info("*** Current AppUser {} ***", currentAppUserDto);
@@ -533,7 +533,7 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         PaymentOption paymentOption = paymentOptionService.dto2Entity(selectedPaymentOptionDto);
         if(!Optional.ofNullable(paymentOption).isPresent()) return Optional.empty();
 
-        LOGGER.info("*************Am here ***************");
+        LOGGER.info("*************ONLINE INVOICING PROCESSING STARTED ***************");
 
         try {
             PaymentMethod paymentMethod = paymentOption.getPaymentMethod();
@@ -571,42 +571,42 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
 
             // Build a mapping of the processor url and formfields
             Map<String, List<FormField>> urlAndFieldsMap = new HashMap<>();
-            urlAndFieldsMap.put(paymentMethod.getPaymentProcessorUrl(),
-                    formFields);
+            urlAndFieldsMap.put(paymentMethod.getPaymentProcessorUrl(), formFields);
 
-            //addToSession("formField", urlAndFieldsMap);
 
             //Create and store the Switch Selected, as well as, some necessary details
-            PaymentInvoice paymentInvoice = PaymentInvoice.builder()
-                    .billTransactionRef(customerProductDetailsDto.getProductDetails().getProductId()) // This will be gotten from the Bill Reference passed
-                    .paymentOption(paymentOption)
-                    .requestSwitch(paymentMethod.getName())
-                    .switchTransactionId(trans_id)
-                    .paymentStatus(paymentStatusService.findByID(AppConstant.PaymentStatus.NOT_PAID))
-                    .build();
+            PaymentInvoice paymentInvoice = buildInvoice(trans_id, paymentOption, paymentMethod,
+                    customerProductDetailsDto, currentAppUserDto);
 
             // Save the SwitchBillPayment - I'm coming back
-            return (paymentInvoiceService.saveNew(paymentInvoice, currentAppUserDto) != null) ?
-                    Optional.of(urlAndFieldsMap) : Optional.empty();
+            return (paymentInvoice != null) ? Optional.of(urlAndFieldsMap) : Optional.empty();
+
 
         }catch (Exception ex){
             LOGGER.debug("Failed Transaction {}", ex.getMessage());
+
+            String message = (ex != null)?
+                    (ex instanceof DuplicateApplicationReferenceException) ? ex.getMessage()
+                            : "We could not process this transaction for some reasons."
+                    : "It seems the payment processing service is offline";
+
+            throw new DuplicateApplicationReferenceException(message);
         }
-        return Optional.empty();
+//        return Optional.empty();
     }
 
     @Override
     public Optional<ResponseStatusDto> processPaymentViaPaymentProcessor(CustomerProductDetailsDto customerProductDetailsDto,
                                                                          PaymentOptionDto selectedPaymentOptionDto,
                                                                          int authCode, CurrentAppUserDto currentAppUserDto)
-            throws InvalidPaymentProcessorException {
+            throws InvalidPaymentProcessorException, DuplicateApplicationReferenceException {
 
 
         LOGGER.info(" am here {} ", currentAppUserDto);
 
         if(customerProductDetailsDto == null || selectedPaymentOptionDto == null ) return Optional.empty();
         LOGGER.info("Name {} ", customerProductDetailsDto.getCustomerDetails().getCustomerName());
-        LOGGER.info("Email{}", customerProductDetailsDto.getCustomerDetails().getCustomerEmail());
+        LOGGER.info("Email {}", customerProductDetailsDto.getCustomerDetails().getCustomerEmail());
         LOGGER.info("Payment Name {} ", selectedPaymentOptionDto.getName());
 
         // Generate the transaction ID
@@ -614,14 +614,14 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         PaymentOption paymentOption = paymentOptionService.dto2Entity(selectedPaymentOptionDto);
         if(paymentOption == null) return Optional.empty();
 
-        LOGGER.info("*************Am here ***************");
+        LOGGER.info("\n************* PREPARING EXTERNAL CALL TO PAYDIRECT ***************\n");
 
         try {
             PaymentMethod paymentMethod = paymentOption.getPaymentMethod();
             String transName = paymentMethod.getSwitchTransactionResponseFieldName();
 
             BigDecimal amount = customerProductDetailsDto.getProductDetails().getProductPrice();
-            LOGGER.info("total amount is {} ", amount);
+            LOGGER.info("Total Amount is {} ", amount);
 
             String paymentProcName = paymentMethod.getName();
             LOGGER.info("Payment Method Name {}", paymentProcName);
@@ -654,20 +654,17 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                     .callbackURL(paymentMethod.getPaymentProcessorUrl())
                     .build();
 
-            PaymentInvoice paymentInvoice = PaymentInvoice.builder()
-                    .billTransactionRef(customerProductDetailsDto.getProductDetails().getProductId()) // This will be gotten from the Bill Reference passed
-                    .paymentOption(paymentOption)
-                    .requestSwitch(paymentMethod.getName())
-                    .switchTransactionId(trans_id)
-                    .paymentStatus(paymentStatusService.findByID(AppConstant.PaymentStatus.NOT_PAID))
-                    .build();
-
-           PaymentInvoice paymentInvoice1 = paymentInvoiceService.saveNew(paymentInvoice, currentAppUserDto);
+            // Prevent duplicate invoicing
+           PaymentInvoice paymentInvoice1 = buildInvoice(trans_id, paymentOption, paymentMethod,
+                    customerProductDetailsDto, currentAppUserDto);
 
             LOGGER.info("\n***payload generated {} \n", abstractPayloadDto);
             // Build the complete payload here
 
             if(paymentInvoice1 != null){
+                // Set the Transaction ID to the most saved one
+                abstractPayloadDto.setTransactionId(paymentInvoice1.getSwitchTransactionId());
+
                 ResponseStatusDto responseStatusDto = paydirectPaymentProcessorStrategy
                         .getTransactionStatus(abstractPayloadDto);
 
@@ -682,12 +679,67 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
                             Optional.of(responseStatusDto) : Optional.empty();
                 }
 
-            }
+            }else throw new DuplicateApplicationReferenceException("No Transaction to be processed");
 
         }catch (Exception ex){
-            LOGGER.debug("Failed Transaction {}", ex.getMessage());
+            LOGGER.info("Failed Transaction {}", ex.getMessage());
+            String message = (ex != null)?
+                    (ex instanceof DuplicateApplicationReferenceException) ? ex.getMessage()
+                            : "We could not process this transaction for some reasons."
+                    : "It seems the payment processing service is offline";
+
+            throw new DuplicateApplicationReferenceException(message);
         }
         return Optional.empty();
+    }
+
+    private PaymentInvoice buildInvoice(String trans_id, PaymentOption paymentOption, PaymentMethod paymentMethod,
+                                        CustomerProductDetailsDto customerProductDetailsDto,
+                                        CurrentAppUserDto currentAppUserDto) throws DuplicateApplicationReferenceException {
+
+        //Check for empty entries
+        if(trans_id == null || customerProductDetailsDto == null )
+            throw new DuplicateApplicationReferenceException("No Transaction to Process");
+
+
+        // Prevent duplicate invoicing
+        // Retrieve any previous transaction
+        Optional<PaymentInvoice> foundPaymentInvoice = paymentInvoiceService.getRepository()
+                .findByBillTransactionRefOrderByCreatedDate(
+                        customerProductDetailsDto.getProductDetails().getProductId());
+
+        LOGGER.info("Is this a New Transaction? {}", foundPaymentInvoice.isPresent()?"No, It Isn't":"Yes, It's");
+
+        // Check for the existence and paid status of this transaction
+        if(foundPaymentInvoice.isPresent()
+                && foundPaymentInvoice.get().getPaymentStatus().equals(AppConstant.PaymentStatus.PAID))
+            throw new DuplicateApplicationReferenceException("This transaction has a paid status");
+
+        // Check for the existence and processed status of this transaction
+        if(foundPaymentInvoice.isPresent() && foundPaymentInvoice.get().getSwitchResponse() != null
+                    && foundPaymentInvoice.get().getSwitchResponse()
+                .matches("(?s).*\\b(true|successfully|responseCode:00|Success).*"))
+                throw new DuplicateApplicationReferenceException("This transaction has been treated");
+
+        // Build a new Invoice Object
+        PaymentInvoice paymentInvoice = PaymentInvoice.builder()
+                .billTransactionRef(customerProductDetailsDto.getProductDetails().getProductId()) // This will be gotten from the Bill Reference passed
+                .paymentOption(paymentOption)
+                .requestSwitch(paymentMethod.getName())
+                .switchTransactionId(trans_id)
+                .paymentStatus(paymentStatusService.findByID(AppConstant.PaymentStatus.NOT_PAID))
+                .build();
+
+        try {
+            // Give back the Saved (New)/Existing (Not Processed) Invoice
+            return (foundPaymentInvoice.isPresent())? foundPaymentInvoice.get():
+                    paymentInvoiceService.saveNew(paymentInvoice, currentAppUserDto);
+
+        } catch (Exception e) {
+            LOGGER.error("*** I could not save the new Invoice *** [{}]", e.getMessage());
+            throw new DuplicateApplicationReferenceException("This Transaction cannot be processed");
+        }
+
     }
 
     @Override
@@ -1120,6 +1172,5 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
         }
         return Optional.of(cart1);
     }
-
 
 }

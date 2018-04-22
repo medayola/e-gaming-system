@@ -15,6 +15,7 @@ import com.cwg.egaming.service.dto.CustomPaymentOptionDto;
 import com.cwg.egaming.service.dto.CustomerProductDetailsDto;
 import com.cwg.egaming.service.dto.ResponseStatusDto;
 import com.cwg.egaming.service.dto.model.FormField;
+import com.cwg.egaming.service.exception.DuplicateApplicationReferenceException;
 import com.cwg.egaming.service.exception.InvalidPaymentProcessorException;
 import com.cwg.egaming.service.exception.ModelNotFoundException;
 import com.cwg.egaming.web.util.BaseBackingBean;
@@ -94,14 +95,7 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
    public void initPaymentProcessor () {
        if (paymentOperationService != null) {
            LOGGER.info("*** Retrieving Payment Method  ***");
-           /*Optional<List<PaymentMethodDto>> paymentMethodDtoOptional =
-                   paymentOperationService.retrieveAllPaymentMethod();
 
-           this.paymentMethodListDto = (paymentMethodDtoOptional.isPresent()) ? paymentMethodDtoOptional.get()
-                   : new ArrayList<>();
-
-           LOGGER.info("*** Retrieved {} Payment Method***",
-                   this.paymentMethodListDto.size());*/
 
            customerProductDetailsDto = (CustomerProductDetailsDto) getFromSession(cartCode);
            LOGGER.info("Policy {}", customerProductDetailsDto);
@@ -120,8 +114,6 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
                redirect(DEFAULT_URL);
            }
 
-
-
        }
    }
 
@@ -134,6 +126,10 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
            LOGGER.info("*** Initializing New Payment Object *** {}", selectedPaymentOptionDto);
 
            try {
+               // Check if the application has already been invoiced for payment
+//               paymentOperationService.validatePaymentDuplicateEntry(customerProductDetailsDto);
+//               paymentOperationService.findPaymentInvoiceByApplicatinFormId(customerProductDetailsDto.getProductDetails().getProductCode())
+
                if(selectedPaymentOptionDto.getCategory().equalsIgnoreCase(AppConstant.PaymentCategory.API_LEVEL)) {
 
                    Optional<ResponseStatusDto> responseStatusDto = paymentOperationService
@@ -145,7 +141,7 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
                        return;
                    }
                    LOGGER.info("Found objectMap {}", responseStatusDto.get());
-                   addToSession(getCurrentSession(), responseStatusDto.get());
+//                   addToSession(getCurrentSession(), responseStatusDto.get());
 
                    redirect("/pay/customer-reference?transactionId=" +
                            responseStatusDto.get().getPayDirectResponseDto().getResponseEntity().getBody().getServiceNumber());
@@ -172,6 +168,9 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
            } catch (InvalidPaymentProcessorException e) {
                e.printStackTrace();
                addErrorMessage("The Chosen Payment Processor Service is currently unavailable");
+           } catch (DuplicateApplicationReferenceException e) {
+               //e.printStackTrace();
+               addErrorMessage(e.getMessage());
            }
 
        }

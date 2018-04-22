@@ -22,6 +22,8 @@ public interface PaymentInvoiceRepository extends JpaRepository<PaymentInvoice, 
 
     Optional<List<PaymentInvoice>> findByBillTransactionRef(String applicationId);
 
+    Optional<PaymentInvoice> findByBillTransactionRefOrderByCreatedDate(String applicationId);
+
     @Query("select p from PaymentInvoice p where p.createdBy=:userId")
     PaymentInvoice findInvoiceByUserId(@Param("userId") String userId);
 } 

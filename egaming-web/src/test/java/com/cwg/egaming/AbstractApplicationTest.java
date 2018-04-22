@@ -6,6 +6,7 @@ import com.cwg.egaming.service.custom.workflow.engine.Context;
 import com.cwg.egaming.service.custom.workflow.engine.WorkflowActivity;
 import com.cwg.egaming.service.gen.AgentRegStatusService;
 import com.cwg.egaming.service.gen.ApplicationFormService;
+import com.cwg.egaming.service.gen.PaymentInvoiceService;
 import com.cwg.egaming.service.gen.PaymentService;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -22,6 +23,7 @@ public abstract class AbstractApplicationTest {
 //    @Autowired Context context;
 //    @Autowired  WorkflowActivity workflowActivity;
     @Autowired PaymentService paymentService;
+    @Autowired PaymentInvoiceService paymentInvoiceService;
     @Autowired SettlementAndSplittingOperationService splittingOperationService;
     @Autowired NotificationService notificationService;
     @Autowired PaydirectPaymentProcessorStrategy paydirectPaymentProcessorStrategy;

@@ -5,10 +5,7 @@ import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
-import com.cwg.egaming.service.exception.BillGenerationException;
-import com.cwg.egaming.service.exception.DataUploadException;
-import com.cwg.egaming.service.exception.InvalidCartContentException;
-import com.cwg.egaming.service.exception.InvalidPaymentProcessorException;
+import com.cwg.egaming.service.exception.*;
 import com.itextpdf.text.DocumentException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -181,6 +178,7 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
     private Optional<List<DemandNoticeDto>> generatePaymentReferences(List<DemandNoticeDto> demandNoticeDtoList,
                                                                       CurrentAppUserDto currentAppUserDto)
             throws BillGenerationException {
+
         Optional<PaymentOptionDto> selectedPaymentOptionDto
                 = paymentOperationService.retrieveOnePaymentOptionByNameAndCategory(
                         demandNoticeDtoList.get(0).getCode(), AppConstant.PaymentCategory.API_LEVEL);
@@ -208,6 +206,9 @@ public class DemandNoticeOperationServiceImpl implements DemandNoticeOperationSe
 
             }catch (InvalidPaymentProcessorException ipe) {
                 LOGGER.error("Demand Notice Process Error: {}", ipe.getMessage());
+                return;
+            } catch (DuplicateApplicationReferenceException e) {
+                LOGGER.error("Demand Notice Application Reference Error: {}", e.getMessage());
                 return;
             }
         });

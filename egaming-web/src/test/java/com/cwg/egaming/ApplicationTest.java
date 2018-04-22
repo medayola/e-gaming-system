@@ -1,6 +1,7 @@
 package com.cwg.egaming;
 
 import com.cwg.egaming.domain.ApplicationForm;
+import com.cwg.egaming.domain.PaymentInvoice;
 import com.cwg.egaming.domain.dto.ApplicationFormDto;
 import com.cwg.egaming.domain.dto.DocumentDto;
 import com.cwg.egaming.domain.dto.FormFieldTypeDto;
@@ -12,6 +13,7 @@ import com.cwg.egaming.service.dto.ResponseStatusDto;
 import com.cwg.egaming.service.dto.model.AbstractPayloadDto;
 import com.cwg.egaming.service.dto.model.TaskResult;
 import com.cwg.egaming.service.dto.service.GenericSmsDto;
+import com.cwg.egaming.service.exception.DuplicateApplicationReferenceException;
 import com.cwg.egaming.service.exception.InvalidDocumentDetailsException;
 import com.cwg.egaming.service.exception.ModelNotFoundException;
 import com.cwg.egaming.web.WebAppServer;
@@ -466,6 +468,28 @@ public class ApplicationTest extends AbstractApplicationTest {
                 customApplicationDtos.get():new ArrayList<>();
 
         LOGGER.info("Total Applications count {}", customApplicationDtoList.size());
+
+    }
+
+    @Test
+    public void duplicatePaymentInvoiceTest() {
+
+        try {
+            Optional<PaymentInvoice> paymentInvoice
+                    = paymentInvoiceService.getRepository()
+                    .findByBillTransactionRefOrderByCreatedDate("6ED4388E15824E45BBC4DD2EA2E585FA");
+
+            if(paymentInvoice.isPresent()
+                    && (paymentInvoice.get().getSwitchResponse() != null
+                        && paymentInvoice.get().getSwitchResponse()
+                    .matches("(?s).*\\b(true|successfully|responseCode:00|Success).*")))
+                    LOGGER.error("Throw Exception Here!!!");
+
+
+            LOGGER.info("Found {}", paymentInvoice.isPresent()?paymentInvoice.get():null);
+        }catch (StackOverflowError sof) {
+            LOGGER.info("Found more than 1 record {}", sof.getMessage());
+        }
 
     }
 

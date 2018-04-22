@@ -99,13 +99,13 @@ public interface PaymentOperationService {
     Optional<Map<String, List<FormField>>> processPaymentViaPaymentProcessor(CustomerProductDetailsDto customerProductDetailsDto,
                                                                              PaymentOptionDto selectedPaymentOptionDto,
                                                                              CurrentAppUserDto currentAppUserDto)
-            throws InvalidPaymentProcessorException;
+            throws InvalidPaymentProcessorException, DuplicateApplicationReferenceException;
 
     Optional<ResponseStatusDto> processPaymentViaPaymentProcessor(CustomerProductDetailsDto customerProductDetailsDto,
                                                                              PaymentOptionDto selectedPaymentOptionDto,
                                                                              int authCode,
                                                                              CurrentAppUserDto currentAppUserDto)
-            throws InvalidPaymentProcessorException;
+            throws InvalidPaymentProcessorException, DuplicateApplicationReferenceException;
 
 
 
