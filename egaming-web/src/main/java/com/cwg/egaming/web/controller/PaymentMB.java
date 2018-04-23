@@ -126,10 +126,6 @@ public class PaymentMB extends BaseBackingBean implements Serializable {
            LOGGER.info("*** Initializing New Payment Object *** {}", selectedPaymentOptionDto);
 
            try {
-               // Check if the application has already been invoiced for payment
-//               paymentOperationService.validatePaymentDuplicateEntry(customerProductDetailsDto);
-//               paymentOperationService.findPaymentInvoiceByApplicatinFormId(customerProductDetailsDto.getProductDetails().getProductCode())
-
                if(selectedPaymentOptionDto.getCategory().equalsIgnoreCase(AppConstant.PaymentCategory.API_LEVEL)) {
 
                    Optional<ResponseStatusDto> responseStatusDto = paymentOperationService

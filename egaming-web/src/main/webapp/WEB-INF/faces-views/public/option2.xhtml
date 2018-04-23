@@ -50,12 +50,54 @@
                 display: block;
             }
 
-            .price {
-                font-size: 18px;
-                margin-top: 15px;
-                display: inline-block;
-                font-weight: 400;
+            .btn {
+                display: inline-block !important;
+                font-weight: 400 !important;
+                text-align: center !important;
+                white-space: nowrap !important;
+                vertical-align: middle !important;
+                -webkit-user-select: none !important;
+                -moz-user-select: none !important;
+                -ms-user-select: none !important;
+                user-select: none !important;
+                border: 1px solid transparent !important;
+                border-top-color: transparent !important;
+                border-right-color: transparent !important;
+                border-bottom-color: transparent !important;
+                border-left-color: transparent !important;
+                padding: .375rem .75rem !important;
+                /*font-size: 1rem !important;*/
+                line-height: 1.5 !important;
+                border-radius: .25rem !important;
+                transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out !important;
             }
+
+            .btn-success {
+                color: #fff !important;
+                background-color: #28a745 !important;
+                border-color: #28a745 !important;
+            }
+
+            .btn-success:hover {
+                color: #fff !important;
+                background-color: #289745 !important;
+                border-color: #289745 !important;
+            }
+
+
+
+            .btn-primary {
+                color: #fff !important;
+                background-color: #007bff !important;
+                border-color: #007bff !important;
+            }
+
+            .btn-danger {
+                color: #fff !important;
+                background-color: #dc3545 !important;
+                border-color: #dc3545 !important;
+            }
+
 
         </style>
 
@@ -63,6 +105,7 @@
 
     <ui:define name="content">
         <div style="width: 80%; margin: 0 auto">
+            <p:messages showDetail="false" closable="true" autoUpdate="true" />
             <h:form id="beneficiaryTypeForm" prependId="false" >
                 <div class="ui-fluid">
                     <div class="ui-g">
@@ -128,12 +171,12 @@
                                                                 <h3 class="card-title">#{entity.description}</h3>
                                                                 <h6 class="card-subtitle mb-2 text-muted">To Pay</h6>
                                                                 <p class="card-text">Click on the Button below</p>
-                                                                <p:commandLink style="text-align: center; text-decoration: none;"
-                                                                               styleClass="btn btn-primary"
-                                                                >
+                                                                <p:commandButton style="text-align: center; text-decoration: none; width: 25%"
+                                                                               styleClass="btn btn-success"
+                                                                                 type="button"
+                                                                                 value="Pay">
                                                                     <p:ajax listener="#{paymentMB.onPaymentOptionSelected(entity)}" event="click" />
-                                                                    Pay
-                                                                </p:commandLink>
+                                                                </p:commandButton>
 
                                                             </div>
                                                         </div>

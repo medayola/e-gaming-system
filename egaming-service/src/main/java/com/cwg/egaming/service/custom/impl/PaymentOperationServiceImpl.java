@@ -683,9 +683,9 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
 
         }catch (Exception ex){
             LOGGER.info("Failed Transaction {}", ex.getMessage());
-            String message = (ex != null)?
-                    (ex instanceof DuplicateApplicationReferenceException) ? ex.getMessage()
-                            : "We could not process this transaction for some reasons."
+            String message = (ex.getMessage() != null)?
+                    ((ex instanceof DuplicateApplicationReferenceException) ? ex.getMessage()
+                            : "We could not process this transaction for some reasons.")
                     : "It seems the payment processing service is offline";
 
             throw new DuplicateApplicationReferenceException(message);
@@ -712,14 +712,14 @@ public class PaymentOperationServiceImpl implements PaymentOperationService {
 
         // Check for the existence and paid status of this transaction
         if(foundPaymentInvoice.isPresent()
-                && foundPaymentInvoice.get().getPaymentStatus().equals(AppConstant.PaymentStatus.PAID))
+                && foundPaymentInvoice.get().getPaymentStatus().getId().equals(AppConstant.PaymentStatus.PAID))
             throw new DuplicateApplicationReferenceException("This transaction has a paid status");
 
         // Check for the existence and processed status of this transaction
         if(foundPaymentInvoice.isPresent() && foundPaymentInvoice.get().getSwitchResponse() != null
                     && foundPaymentInvoice.get().getSwitchResponse()
                 .matches("(?s).*\\b(true|successfully|responseCode:00|Success).*"))
-                throw new DuplicateApplicationReferenceException("This transaction has been treated");
+                throw new DuplicateApplicationReferenceException("This transaction has already been processed");
 
         // Build a new Invoice Object
         PaymentInvoice paymentInvoice = PaymentInvoice.builder()
