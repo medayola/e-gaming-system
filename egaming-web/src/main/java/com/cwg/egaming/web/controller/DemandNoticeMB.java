@@ -3,6 +3,7 @@ package com.cwg.egaming.web.controller;
 import com.cwg.egaming.domain.dto.ApplicationFormDto;
 import com.cwg.egaming.domain.dto.FormDataDto;
 import com.cwg.egaming.domain.dto.PolicyTypeDto;
+import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.custom.DemandNoticeOperationService;
 import com.cwg.egaming.service.custom.DocumentOperationService;
 import com.cwg.egaming.service.custom.PolicyOperationService;
@@ -31,7 +32,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- *	AttachmentController by JCodeGenTool v1.2
+ *	DemandNoticeController by JCodeGenTool v1.2
  * @Author: Josiah Adetayo
  * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
  *
@@ -42,8 +43,6 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
 
     private  static  final Logger LOGGER = LoggerFactory.getLogger(DemandNoticeMB.class);
     private static final String ENTITY_URL = "/app/document";
-    private static final String DOCUMENT_TYPE = "Demand Notice"; // Temporary implementation
-    private static final String DEMAND_NOTICE[] = {"name","address","phone","mobile","email","company","code"};
 
     @Autowired private PolicyOperationService policyTypeService;
     @Autowired private DocumentOperationService documentOperationService;
@@ -100,7 +99,7 @@ public class DemandNoticeMB extends BaseBackingBean implements Serializable{
     public void initList(){
         if(policyTypeService != null) {
             Optional<List<PolicyTypeDto>> listOptional
-                    = policyTypeService.retrievePolicyTypeWithFormDefinitionByName(DOCUMENT_TYPE);
+                    = policyTypeService.retrievePolicyTypeWithFormDefinitionByName(AppConstant.DocumentType.DEMAND_NOTICE);
 
             this.policyTypeDtoList = (listOptional.isPresent())?
                     listOptional.get()

@@ -62,6 +62,14 @@ public class PolicyOperationServiceImpl implements PolicyOperationService {
     }
 
     @Override
+    public Optional<List<PolicyTypeDto>> retrieveAllPolicyTypeByRFP(boolean visibility) {
+        List<PolicyType> policyTypeList = policyTypeService.getRepository().findByPublicVisibility(visibility);
+
+        return (!policyTypeList.isEmpty())?Optional.of
+                ((List<PolicyTypeDto>) policyTypeService.entities2DTOs(policyTypeList)):Optional.empty();
+    }
+
+    @Override
     public Optional<List<PolicyTypeDto>> retrieveAllPolicyTypeByDocumentCategoryAndVisibility(
             String documentCategoryId, boolean visibility) {
         if(!Optional.ofNullable(documentCategoryId).isPresent()) return Optional.empty();

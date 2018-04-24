@@ -696,7 +696,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
 
         // Retrieve the CompanyType List
         List<CompanyType> companyTypeList = (categoryName.contains(AppConstant.StakeholderType.STAKEHOLDER_NAME[1]))?
-                companyTypeService.getRepository().findByCreatedByNot(createdBy):
+                companyTypeService.getRepository().findByCreatedByNotAndAgentType_IdNot(createdBy, AppConstant.StakeholderType.STAKEHOLDER_ID[3]):
                 companyTypeService.getRepository().findByCreatedBy(createdBy);
 
         if(companyTypeList.isEmpty()) return new ArrayList<>();
@@ -785,6 +785,17 @@ public class AgentOperationServiceImpl implements AgentOperationService {
         LOGGER.info("*** Retrieving Agent Type(s) ***");
         List<AgentType> agentTypeList = agentTypeService.findAll();
         LOGGER.info("*** Finished Retrieving Agent Type(s) {} ***", agentTypeList.size());
+
+        if(agentTypeList.isEmpty()) return Optional.empty();
+
+        return Optional.of((List<AgentTypeDto>)agentTypeService.entities2DTOs(agentTypeList));
+    }
+
+    @Override
+    public Optional<List<AgentTypeDto>> retrieveAllRegularAgentType(String exclusionId) {
+        LOGGER.info("*** Retrieving All Regular Agent Type(s) ***");
+        List<AgentType> agentTypeList = agentTypeService.getRepository().findByAgentTypeWithoutId(exclusionId);
+        LOGGER.info("*** Finished Retrieving All Regular Agent Type(s) {} ***", agentTypeList.size());
 
         if(agentTypeList.isEmpty()) return Optional.empty();
 

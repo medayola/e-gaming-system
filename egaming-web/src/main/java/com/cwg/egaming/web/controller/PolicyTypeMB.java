@@ -124,6 +124,20 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
         }
     }
 
+    public void initTenderList(){
+        if(policyTypeService != null) {
+            Optional<List<PolicyTypeDto>> listOptional
+                    = policyTypeService.retrieveAllPolicyTypeByVisibility(
+                            AppConstant.DocumentTypeAccess.PUBLIC_ACCESS_VIEW);
+
+            this.policyTypeList = (listOptional.isPresent())?
+                    listOptional.get()
+                    :new ArrayList<>();
+        }
+    }
+
+
+
     public void initNew(){
         if (policyTypeService != null){
             LOGGER.info("*** Policy Type Object Created ***");

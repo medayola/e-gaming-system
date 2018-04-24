@@ -138,8 +138,8 @@ public interface AppConstant {
         String BROKER = "8F794BCC_339F";
         String AGENT = "7446050B_A984";
         String STAKEHOLDER_ID[] = {"---", "E3E8DFD4E9C143019398E457A3167982",
-                "F65C3DC6D233450794443A18EE173FDB", "3BABBA659DF8459FBD8635D3748BF9B1"};
-        String STAKEHOLDER_NAME[] = {"---", "Proprietor", "Agent", "Independent Agent"};
+                "F65C3DC6D233450794443A18EE173FDB", "8E9666632B8A4B609CE65263E1909528"};
+        String STAKEHOLDER_NAME[] = {"---", "Proprietor", "Agent", "Bidder"};
         String DEFAULT_BANK = "0AE6F479EDE640F0A01AB91ACBA53200";
         String DEFAULT_COMPANY_TYPE = "";
     }
@@ -147,6 +147,11 @@ public interface AppConstant {
     interface DocumentTypeAccess {
         boolean PUBLIC_ACCESS_VIEW = true;
         boolean PRIVATE_ACCESS_VIEW = false;
+    }
+
+    interface DocumentType {
+        String DEMAND_NOTICE = "Demand Notice";
+        String TENDER_RFP = "RFP";
     }
 
     interface RegexType {

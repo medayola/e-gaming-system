@@ -3,6 +3,7 @@ package com.cwg.egaming;
 import com.cwg.egaming.domain.ApplicationForm;
 import com.cwg.egaming.domain.PaymentInvoice;
 import com.cwg.egaming.domain.dto.ApplicationFormDto;
+import com.cwg.egaming.domain.dto.CompanyTypeDto;
 import com.cwg.egaming.domain.dto.DocumentDto;
 import com.cwg.egaming.domain.dto.FormFieldTypeDto;
 import com.cwg.egaming.domain.util.AppConstant;
@@ -492,5 +493,25 @@ public class ApplicationTest extends AbstractApplicationTest {
         }
 
     }
+
+
+    @Test
+    public void excludeBidderFromAgentListTest() {
+
+        try {
+            List<CompanyTypeDto> companyTypeDtos = agentOperationService.retrieveCompanyTypeByDocumentCategory("Proprietor");
+
+
+            LOGGER.info("Found {}", !companyTypeDtos.isEmpty()?companyTypeDtos.size():null);
+
+        }catch (StackOverflowError sof) {
+            LOGGER.info("Found more than 1 record {}", sof.getMessage());
+        }
+
+    }
+
+
+
+
 
 }

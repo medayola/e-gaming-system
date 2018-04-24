@@ -464,31 +464,6 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
     }
 
 
-//    public void filterList() {
-//
-//        if(searchEntry == null || searchEntry.isEmpty()) {
-//            initList();
-//            return;
-//        }
-//
-//        Optional<List<CustomApplicationDto>> aPolicyTypeDto = documentOperationService.searchForPolicyType(searchEntry);
-//        this.customApplicationDtoList = aPolicyTypeDto.get();
-//    }
-
-
-    /*public static void main(String[] args) {
-        DozerBeanMapper dozerBeanMapper = new DozerBeanMapper();
-        AgentTypeDto agentTypeDto = AgentTypeDto.builder()
-                .name("Test Man")
-                .description("A test...")
-                .build();
-
-        AgentType agentType = dozerBeanMapper.map(agentTypeDto, AgentType.class);
-
-        System.err.println("Converted Agent "
-                +agentType.getName()
-                +agentType.getDescription());
-    }*/
 
     private Object removeExtraQuote(Object object) {
         if(object == null) return object;

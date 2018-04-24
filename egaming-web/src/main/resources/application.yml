@@ -72,7 +72,7 @@ async.name.prefix: egms-
 ---
 spring:
   profiles:
-    active: production
+    active: development
   datasource:
     dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
     driverClassName: com.mysql.jdbc.Driver
@@ -110,7 +110,7 @@ spring.jpa.open-in-view: true
 spring:
   profiles: development
   datasource:
-    url: jdbc:mysql://localhost:3306/gaming_test?useUnicode=true&characterEncoding=utf8&useSSL=false&zeroDateTimeBehavior=convertToNull
+    url: jdbc:mysql://localhost:3306/e_gaming?useUnicode=true&characterEncoding=utf8&useSSL=false&zeroDateTimeBehavior=convertToNull
     username: dev
     password: test@4$
 # Captcha KEYS

@@ -145,7 +145,20 @@
                                 </li>
                                 <li><a href="https://www.gaminginenugu.com/news/"> NEWS </a> </li>
                                 <!--<li><a href="http://localhost/news/"> NEWS </a> </li>-->
-                                <li><a href="#"> CAREERS </a> </li>
+                                <li><a href="/ss/eoi-registration"> Tender </a>
+                                    <ul>
+                                        <ui:repeat value="#{documentCategoryMB.customDocumentCategoryList}" var="entity">
+                                            <li class='has-sub'><a href='#'>#{entity.name}</a>
+                                                <ul>
+                                                    <ui:repeat value="#{entity.policyTypeDtoList}" var="documentType">
+                                                        <li> <a href="/ss/registration?t=#{policyTypeMB.encodeId(documentType.id)}"> #{documentType.name}</a> </li>
+                                                    </ui:repeat>
+                                                </ul>
+                                            </li>
+                                        </ui:repeat>
+
+                                    </ul>
+                                </li>
                                 <!--<li><a href="/account/signup"> SIGN UP </a> </li>-->
                                 <li><a href="/ss/contact"> CONTACT</a> </li>
                                 <li><a href="/account/sign-in"> LOGIN</a> </li>

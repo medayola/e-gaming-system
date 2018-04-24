@@ -97,6 +97,8 @@ public interface AgentOperationService {
 
     Optional<List<AgentTypeDto>> retrieveAllAgentType();
 
+    Optional<List<AgentTypeDto>> retrieveAllRegularAgentType(String exclusionId);
+
     Optional<AgentTypeDto> deleteAgentType(Optional<AgentTypeDto> agentTypeDto)
             throws ModelNotFoundException;
 

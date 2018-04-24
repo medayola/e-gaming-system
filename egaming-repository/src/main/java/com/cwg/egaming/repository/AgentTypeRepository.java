@@ -19,4 +19,10 @@ public interface AgentTypeRepository extends JpaRepository<AgentType, String> {
     @Query("select c from AgentType c " +
             "where c.name like concat('%',?1,'%') and c.status != 'D'")
     List<AgentType> searchForEntityList(final String queryValue);
+
+    @Query("select c from AgentType c " +
+            "where c.id <> ?1")
+    List<AgentType> findByAgentTypeWithoutId(final String id);
+
+
 } 

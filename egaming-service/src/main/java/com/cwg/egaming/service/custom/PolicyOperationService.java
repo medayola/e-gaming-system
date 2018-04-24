@@ -19,6 +19,8 @@ public interface PolicyOperationService {
 
     Optional<List<PolicyTypeDto>> retrieveAllPolicyTypeByVisibility(boolean visibility);
 
+    Optional<List<PolicyTypeDto>> retrieveAllPolicyTypeByRFP(boolean visibility);
+
     Optional<List<PolicyTypeDto>> retrieveAllPolicyTypeByDocumentCategoryAndVisibility(
             String documentCategoryId, boolean visibility);
 

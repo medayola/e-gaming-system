@@ -163,6 +163,7 @@ public class    PreAgentRegMB extends BaseBackingBean implements Serializable {
 
                 Optional<CustomUserDto> customUserDto1
                         = userOperationService.retrieveOneAppUserByEmailOrPhone(appUserDto.getEmail());
+
                 customUserDto = customUserDto1.isPresent()?customUserDto1.get():CustomUserDto.builder().build();
 
                 Optional<PreAgentRegDto> preAgentRegDtoOptional
@@ -374,36 +375,6 @@ public class    PreAgentRegMB extends BaseBackingBean implements Serializable {
                 .toString());
     }
 
-   /* private void initiatePayment(PreAgentRegDto entity, PolicyTypeDto policyType) {
-
-        CustomerDetailDto customerDetailDto= CustomerDetailDto.builder()
-                .customerId(entity.getId())
-                .customerEmail(entity.getEmail())
-                .customerName(entity.getProfileName())
-                .customerPhone(entity.getPhoneNumber())
-                .customerAddress(entity.getAddress())
-                .build();
-
-        ProductDetailDto productDetailDto= ProductDetailDto.builder()
-                .productId(entity.getId())
-//                .productCode(policyType.getId().substring(0, 11))
-                .productCode(policyType.getId())
-                .productDescription(policyType.getDescription())
-                .productName(policyType.getName())
-                .productPrice(policyType.getApplicationFee())
-                .build();
-
-        CustomerProductDetailsDto customerProductDetailsDto= CustomerProductDetailsDto.builder()
-                .customerDetails(customerDetailDto)
-                .productDetails(productDetailDto)
-                .build();
-
-        addToSession(entity.getId(),customerProductDetailsDto);
-        redirect(new StringBuilder(PUBLIC_PAYMENT_SELECTION_PAGE)
-                .append(entity.getId())
-                .toString());
-    }*/
-
     /*************************************************
      * Event Handlers
      * @param
@@ -452,15 +423,6 @@ public class    PreAgentRegMB extends BaseBackingBean implements Serializable {
 
         buildDropDownOnSelection();
 
-        /*Optional<SystemAttachmentDto> systemAttachmentDto = documentOperationService.
-                retrieveOneDocumentByAgentType(agentTypeId);
-
-        Optional<List<CustomAttachmentDto>> customAttachmentDtoListOptional =
-                documentOperationService.retrieveAttachmentByTypeId((systemAttachmentDto.isPresent())?
-                        systemAttachmentDto.get().getId():"");
-
-        this.customAttachmentDtoList = customAttachmentDtoListOptional.isPresent()?
-                customAttachmentDtoListOptional.get():new ArrayList<>();*/
     }
 
     public void onDocumentTypeSelected() {
