@@ -57,6 +57,7 @@
         <f:viewAction action="#{preAgentRegMB.initReg}"/>
         <f:viewAction action="#{policyTypeMB.initPublicList}" />
         <f:viewAction action="#{documentCategoryMB.initCustomCategoryList}" />
+        <f:viewAction action="#{documentCategoryMB.initTenderCategoryList}" />
         <f:viewAction action="#{policyCartMB.initApplicationForm}" />
     </f:metadata>
 </f:view>
@@ -68,106 +69,9 @@
     <div class="wrapper">
 
         <!-- Header Section -->
-        <header>
-            <div class="header-area">
-
-                <!-- Top Contact Info -->
-                <div class="row logo-top-info">
-                    <div class="container">
-                        <div class="col-md-3 logo">
-                            <!-- Main Logo -->
-                            <a href="index.xhtml"><img src="#{resource['vanilla-layout:images/logo.png']}" alt="Offshore Logo" /></a>
-                            <!-- Responsive Toggle Menu -->
-                            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
-                                <span class="sr-only"> Main Menu </span>
-                                <span class="icon-bar"></span>
-                                <span class="icon-bar"></span>
-                                <span class="icon-bar"></span>
-                            </button>
-                        </div>
-                        <div class="col-md-9 top-info-social">
-                            <div class="pull-right">
-                                <div class="top-info">
-                                    <div class="call">
-                                        <h3> CALL US </h3>
-                                        <p> +2347038502918 </p>
-                                    </div>
-                                    <div class="email">
-                                        <h3> EMAIL US </h3>
-                                        <p> Support@gaminginenugu.com </p>
-                                    </div>
-
-                                </div>
-                                <div class="social">
-                                    <ul class="social-icons">
-                                        <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-                                        <li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-                                        <li><a href="#"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Main Navigation Section -->
-                <nav id="navbar" class="collapse navbar-collapse main-menu">
-                    <div class="container">
-                        <div id='cssmenu'>
-                            <ul>
-                                <li > <a href="/ss/index"> Home </a></li>
-                                <li><a href="/ss/about"> About</a></li>
-                                <li><a href="/ss/profile"> Organization Profile </a></li>
-                                <li class="dropdown"><a href="#"> Legislation </a>
-                                    <ul>
-                                        <li> <a href="#"> Enugu Gaming Laws</a> </li>
-                                        <li> <a href="#"> Rules &amp; Regulations for Betting </a> </li>
-                                        <li> <a href="#"> Rules &amp; Regulations for Promotions</a> </li>
-                                        <li> <a href="#"> Rules &amp; Regulations for Proprietors / Agents </a> </li>
-                                    </ul>
-                                </li>
-                                <li class="active"><a href="#"> Register </a>
-                                    <ul>
-                                        <ui:repeat value="#{documentCategoryMB.customDocumentCategoryList}" var="entity">
-                                            <li class='has-sub'><a href='#'>#{entity.name}</a>
-                                                <ul>
-                                                    <ui:repeat value="#{entity.policyTypeDtoList}" var="documentType">
-                                                        <li> <a href="/ss/registration?t=#{policyTypeMB.encodeId(documentType.id)}"> #{documentType.name}</a> </li>
-                                                    </ui:repeat>
-                                                </ul>
-                                            </li>
-                                        </ui:repeat>
-
-
-                                        <!--<li> <a href="/ss/registration?t=8BA8785B_848D"> Proprietor</a> </li>
-                                        <li> <a href="/ss/registration?t=8F794BCC_339F"> Agent</a> </li>-->
-                                    </ul>
-                                </li>
-                                <li><a href="https://www.gaminginenugu.com/news/"> NEWS </a> </li>
-                                <!--<li><a href="http://localhost/news/"> NEWS </a> </li>-->
-                                <li><a href="/ss/eoi-registration"> Tender </a>
-                                    <ul>
-                                        <ui:repeat value="#{documentCategoryMB.customDocumentCategoryList}" var="entity">
-                                            <li class='has-sub'><a href='#'>#{entity.name}</a>
-                                                <ul>
-                                                    <ui:repeat value="#{entity.policyTypeDtoList}" var="documentType">
-                                                        <li> <a href="/ss/registration?t=#{policyTypeMB.encodeId(documentType.id)}"> #{documentType.name}</a> </li>
-                                                    </ui:repeat>
-                                                </ul>
-                                            </li>
-                                        </ui:repeat>
-
-                                    </ul>
-                                </li>
-                                <!--<li><a href="/account/signup"> SIGN UP </a> </li>-->
-                                <li><a href="/ss/contact"> CONTACT</a> </li>
-                                <li><a href="/account/sign-in"> LOGIN</a> </li>
-                            </ul>
-                        </div>
-                    </div>
-                </nav>
-            </div>
-        </header>
+        <ui:include src="header.xhtml" >
+            <ui:param name="register" value="active" />
+        </ui:include>
         <!-- Header Section -->
 
         <!-- Main Content Section -->

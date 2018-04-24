@@ -53,6 +53,7 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
     @Getter@Setter private PolicyTypeDto policyType;
     @Getter@Setter private PolicyTypeDto selectedPolicyType;
     @Getter@Setter private List<PolicyTypeDto> policyTypeList;
+    @Getter@Setter private List<PolicyTypeDto> tenderDocumentTypeList;
     @Getter@Setter private String  policyTypeId;
     @Getter@Setter private WorkflowTypeDto workflowTypeDto;
     @Getter@Setter private List<WorkflowTypeDto> workflowTypeDtoList;
@@ -128,11 +129,9 @@ public class PolicyTypeMB extends BaseBackingBean implements Serializable {
         if(policyTypeService != null) {
             Optional<List<PolicyTypeDto>> listOptional
                     = policyTypeService.retrieveAllPolicyTypeByVisibility(
-                            AppConstant.DocumentTypeAccess.PUBLIC_ACCESS_VIEW);
+                            AppConstant.DocumentTypeAccess.PRIVATE_ACCESS_VIEW);
 
-            this.policyTypeList = (listOptional.isPresent())?
-                    listOptional.get()
-                    :new ArrayList<>();
+            this.tenderDocumentTypeList = (listOptional.isPresent())? listOptional.get() : new ArrayList<>();
         }
     }
 

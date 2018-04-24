@@ -18,4 +18,8 @@ public interface DocumentCategoryRepository extends JpaRepository<DocumentCatego
     @Query("select d from DocumentCategory d " +
             "where d.name like concat('%',?1,'%')")
     List<DocumentCategory> searchForEntityList(final String queryValue);
+
+    List<DocumentCategory> findAllByName(String categoryName);
+
+
 } 

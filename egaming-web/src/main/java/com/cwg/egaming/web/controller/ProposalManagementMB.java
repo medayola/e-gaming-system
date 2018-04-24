@@ -1,20 +1,17 @@
 package com.cwg.egaming.web.controller;
 
-import com.cwg.egaming.domain.dto.ApplicationFormDto;
-import com.cwg.egaming.domain.dto.FormDataDto;
-import com.cwg.egaming.domain.dto.PolicyTypeDto;
+
+import com.cwg.egaming.domain.dto.*;
 import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
-import com.cwg.egaming.service.exception.InvalidCartContentException;
+import com.cwg.egaming.service.dto.model.TaskResult;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
 import lombok.Setter;
-import org.primefaces.event.SelectEvent;
-import org.primefaces.event.UnselectEvent;
-import org.primefaces.extensions.model.dynaform.DynaFormModel;
-import org.primefaces.extensions.model.dynaform.DynaFormRow;
+import org.primefaces.event.FileUploadEvent;
+import org.primefaces.model.UploadedFile;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,233 +19,429 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
+import javax.annotation.ManagedBean;
 import java.io.File;
 import java.io.Serializable;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
+
 
 /**
- * Created by Abiodun.Ayeola on 7/6/2017.
+ * ProposalManagementController by JCodeGenTool v1.2
+ *
+ * @Author: Josiah Adetayo
+ * @Email: j.adetayo@bcs.org.uk, josiah.adetayo@cwg-plc.com
  */
+@ManagedBean
 @Component
 @Scope("view")
-public class ProposalManagementMB extends BaseBackingBean implements Serializable{
+public class ProposalManagementMB extends BaseBackingBean implements Serializable {
 
-    private  static  final Logger LOGGER = LoggerFactory.getLogger(ProposalManagementMB.class);
-    private static final String ENTITY_URL = "/ss/eoi-registration";
+    private static final Logger LOGGER = LoggerFactory.getLogger(ProposalManagementMB.class);
+    private static final String ENTITY_URL = "/app/agent";
+    private static final String SELF_ENTITY_URL = "/ss/registration";
 
-    @Autowired private PolicyOperationService policyTypeService;
+
+
+    @Autowired private AgentOperationService agentOperationService;
     @Autowired private DocumentOperationService documentOperationService;
-    @Autowired private TemplateOperationService templateOperationService;
-    @Autowired private PaymentOperationService paymentOperationService;
-    @Autowired private UtilOperationService utilOperationService;
-    @Autowired private ReportOperationService reportOperationService;
+    @Autowired private FileUploadManagerService fileUploadManagerService;
+    @Autowired private UserOperationService userOperationService;
+    @Autowired private PolicyOperationService policyTypeService;
+    @Autowired private WorkflowOperationService workflowOperationService;
 
-    @Getter@Setter private PolicyTypeDto policyTypeDto;
-    @Getter@Setter private PolicyTypeDto selectedPolicyTypeDto;
-    @Getter@Setter private List<PolicyTypeDto> policyTypeDtoList;
-    @Getter@Setter private String  policyTypeDtoId;
-    @Getter@Setter private ApplicationFormDto applicationFormDto;
-    @Getter@Setter private ApplicationFormDto selectedApplicationFormDto;
-    @Getter@Setter private List<ApplicationFormDto> applicationFormDtoList;
-    @Getter@Setter private CustomApplicationDto customApplicationDto;
-    @Getter@Setter private CustomApplicationDto selectedCustomApplicationDto;
-    @Getter@Setter private List<CustomApplicationDto> customApplicationDtoList;
-    @Getter@Setter private String applicationFormId;
+    @Getter@Setter private PreAgentRegDto preAgentRegDto;
+
+//    @Getter@Setter private PolicyTypeDto policyTypeDto;
+    @Getter@Setter private PreAgentRegDto selectedPreAgentRegDto;
+    @Getter@Setter private List<PreAgentRegDto> preAgentRegDtoList;
+    @Getter@Setter private List<AgentTypeDto> agentTypeList;
+    @Getter@Setter private List<CustomAgentDto> customAgentDtos;
+    @Getter@Setter private CustomAgentDto selectedCustomAgentDtos;
+
+
+    @Getter@Setter private AgentRegStatusDto agentRegStatusDto;
+    @Getter@Setter private AgentRegStatusDto selectedAgentRegStatusDto;
+    @Getter@Setter private List<AgentRegStatusDto> agentRegStatusDtoList;
+
+    @Getter@Setter private List<UploadedDocumentDto> uploadedDocumentDtoList;
+    @Getter@Setter private UploadedDocumentDto uploadedDocumentDto;
+    @Getter@Setter private String preAgentRegId;
     @Getter@Setter private String reviewType;
 
+    @Getter@Setter private List<CustomAttachmentDto> customAttachmentDtoList;
+    @Getter@Setter private CustomAttachmentDto selectedCustomAttachmentDto;
+    @Getter@Setter private List<String> boardMembers;
+    @Getter@Setter private UploadedFile uploadedFile;
+    @Getter@Setter private PaymentDto paymentDto;
+    @Getter@Setter private AppUserDto appUserDto;
+    @Getter@Setter private CustomUserDto customUserDto;
+
+    @Getter@Setter private Map<String, Object> companyTypeMap;
+    @Getter@Setter private Map<String, Object> agentTypeMap;
+    @Getter@Setter private String bankId;
+    @Getter@Setter private String policyId;
+    @Getter@Setter private String policyName;
+    @Getter@Setter private String companyTypeId;
+    @Getter@Setter private String agentTypeId;
 
     //====================================================//
-    @Getter@Setter private String agentId;
-    @Getter private String fullFilePath;
-    @Getter@Setter private CustomFormDto customFormDto;
-    private DynaFormRow row;
-    @Getter@Setter private List<FormGroup> formGroupList;
+    @Getter@Setter private AgentTypeDto agentTypeDto;
+    @Getter@Setter private Map<String, Object> policyTypeMap;
+
+    @Getter@Setter private PolicyTypeDto policyType;
+    @Getter@Setter private String fileName;
+    @Getter@Setter private String directory;
     @Getter@Setter private boolean newAndEditBtn = true;
+    @Getter@Setter private boolean formShown;
     @Getter@Setter private String searchEntry;
-    BigDecimal amount;
+    @Getter@Setter private String userComment;
+    @Getter private String companyLogo;
+    @Getter private int totalRequiredDocumentCount;
+
+    private String filePath;
 
     @Value("${file.upload.temp.path}")
     private String fileUploadTempPath;
+
+    @Value("${company.logo.path}")
+    private String companyLogoPath;
+
+    @Value("${filename.length}")
+    private int fileNameLength;
+
+    @Value("${default.company.logo}")
+    private String defaultCompanyLogo;
 
 
 
     /****************************************************
      * Page Initialization Activity
      ***************************************************/
-    public void initList(){
-        if(policyTypeService != null) {
-            Optional<List<PolicyTypeDto>> listOptional
-                    = policyTypeService.retrievePolicyTypeWithFormDefinitionByName(AppConstant.DocumentType.TENDER_RFP);
-
-            this.policyTypeDtoList = (listOptional.isPresent())?
-                    listOptional.get()
-                    :new ArrayList<>();
-
-            LOGGER.info("**** A total of {} Tender Document Type(s) was/were defined ****",this.policyTypeDtoList.size());
-        }
-    }
-
-    public void initNew(){
-        if (policyTypeService != null){
-            LOGGER.info("*** Document Type Object Created ***");
-            this.policyTypeDto = PolicyTypeDto.builder().build();
-        }
-    }
-
-    public void initAllApplications() {
+    public void initNew(CustomFormDto customFormDto) {
         try {
-            Optional<List<CustomApplicationDto>> applicationFormDtoOptional = documentOperationService
-                    .getAllCustomApplicationForms();
+            if(customFormDto.isDefaultTemplate()) {
+                addWarnMessage("This Application does not have a defined Form");
+                return;
+            }
 
-            this.customApplicationDtoList = applicationFormDtoOptional.isPresent()?
-                    applicationFormDtoOptional.get()
-                    :new ArrayList<>();
+            if (agentOperationService != null) {
+                LOGGER.info("Search for records with the email or phone number {}", appUserDto.getEmail());
 
-            LOGGER.info("All Applications {}", customApplicationDtoList.size());
-        }catch (Exception ex) {
-            LOGGER.error("Invalid Request: {}", ex.getLocalizedMessage());
-            redirect("/");
-        }
-    }
+                Optional<CustomUserDto> customUserDto1
+                        = userOperationService.retrieveOneAppUserByEmailOrPhone(appUserDto.getEmail());
 
-    public void initAllApplicationsWithPaidStatus() {
-        try {
+                customUserDto = customUserDto1.isPresent()?customUserDto1.get():CustomUserDto.builder().build();
 
-            Optional<List<CustomApplicationDto>> applicationFormDtoOptional;
+                Optional<PreAgentRegDto> preAgentRegDtoOptional
+                        = agentOperationService.retrieveOneAgentByEmailOrPhone(appUserDto.getEmail());
 
-            // Check if agentId was supplied
-            if(agentId != null && !agentId.isEmpty()) {
-                applicationFormDtoOptional
-                        = reportOperationService.getAllApplicationByAgent(decryptAndDecodeItem(agentId));
-            }else
-                applicationFormDtoOptional = reportOperationService
-                    .getAllApplicationWithPaymentStatus(AppConstant.PaymentStatus.PAID);
+                LOGGER.info("*** Initialize New Agent Registration Object ***");
+                this.preAgentRegDto = (preAgentRegDtoOptional.isPresent())?preAgentRegDtoOptional.get():
+                        PreAgentRegDto.builder()
+                        .companyLogo(defaultCompanyLogo)
+                        .bankId(getDefaultBank())
+                        .phoneNumber(appUserDto.getEmail())
+//                        .selectedDate(new Date())
+                        .build();
 
-            this.customApplicationDtoList = applicationFormDtoOptional.isPresent()?
-                    applicationFormDtoOptional.get()
-                    :new ArrayList<>();
+                if(preAgentRegDtoOptional.isPresent())
+                    this.preAgentRegDto.setSelectedDate(
+                        AppConstant.simpleDateFormat.parse(this.preAgentRegDto.getEstablishmentYear()+"-02-01"));
 
-            LOGGER.info("All Paid Transaction {}", customApplicationDtoList.size());
-        }catch (Exception ex) {
-            LOGGER.error("Invalid Request: {}", ex.getLocalizedMessage());
+                initializeDocumentTypeAndItsAttachment();
+
+                boardMembers = new ArrayList<>();
+                directory = UUID.randomUUID().toString();
+                filePath = "";
+                buildDropdown();
+                buildDropDownOnSelection();
+
+            } else
+                redirect("/");
+        } catch (Exception ex) {
             ex.printStackTrace();
+            LOGGER.info("*** Wrong/No Registration Type Selected ***");
             redirect("/");
         }
     }
 
+    public void initReg() {
+        LOGGER.info("*** Initializing User mail object ***");
+        appUserDto = AppUserDto.builder().build();
+    }
 
-    public void initApplicationForm() {
-        try {
-            Optional<CustomApplicationDto> applicationFormDtoOptional = documentOperationService
-                    .getApplicationFormById(
-                            EncDec.INSTANCE.decodeAndDecrypt(applicationFormId));
+    private void initializeDocumentTypeAndItsAttachment() {
+        LOGGER.info("*** Decrypting and decoding document type ID ***");
+        policyId = decryptAndDecodeItem(preAgentRegId);
+        LOGGER.info("*** Retrieving the selected Document Type ***");
+        onPolicyTypeSelected();
+        LOGGER.info("*** Finished Document Type Retrieval and Initializing the associated attachment ***");
+        onDocumentTypeSelected();
+        LOGGER.info("*** Finished initializing the attachment for the selected Document Type ***");
+    }
 
-            if(!applicationFormDtoOptional.isPresent()) {redirect(DEFAULT_URL); return;}
-            this.customApplicationDto = applicationFormDtoOptional.get();
-            this.applicationFormDto = customApplicationDto.getApplicationFormDto();
+    public void saveNewEntity(List<FormGroup> formGroupList, PolicyTypeDto policyTypeDto1) {
+        if (agentOperationService != null && documentOperationService != null &&
+                this.preAgentRegDto != null) {
 
-            LOGGER.info("*** Retrieved Application Form {}", applicationFormDto);
-            makePayment();
-        }catch (Exception ex) {
-            LOGGER.error("Invalid Request: {}", ex.getLocalizedMessage());
-            redirect(DEFAULT_URL);
+            try {
+                policyType = policyTypeDto1;
+                LOGGER.info("*** Selected Application Type {} ***", policyType);
+
+                preAgentRegDto.setSelectedDate( new Date());
+                LOGGER.info(" EstablishmentYear {}", preAgentRegDto.getSelectedDate());
+
+                // Validate attached document
+                int documentUploadCount = documentOperationService
+                        .validateAttachedDocument(customAttachmentDtoList, totalRequiredDocumentCount);
+                if (documentUploadCount > 0) {
+                    addErrorMessage("Please Attach the "+ documentUploadCount +"missing file(s)!");
+                    return;
+                }
+
+                LOGGER.info("*** About Registering the Agent {} *** ", preAgentRegDto.getProfileName());
+                /*Optional<PreAgentRegDto> entity = agentOperationService.registerNewAgent(this.filePath, preAgentRegDto,
+                        formGroupList,
+                        customAttachmentDtoList,
+                        policyType,
+                        getCurrentAppUserDTO());*/
+                Optional<ApplicationFormDto> entity = agentOperationService.createNewApplication(this.filePath,
+                        preAgentRegDto,
+                        formGroupList,
+                        customAttachmentDtoList,
+                        policyType,
+                        getCurrentAppUserDTO());
+
+                LOGGER.info("*** Finished Registering the Agent Application for {} ***", preAgentRegDto.getProfileName()
+                        + entity.isPresent());
+
+                if (entity.isPresent()) {
+                    addInfoMessage("The New " + preAgentRegDto.getProfileName() + " Application Details (" +
+                            policyType.getName() + ") was Successfully registered!");
+
+                    // Initiate the workflow
+                    Optional<TaskResult> taskResultOptional
+                            = workflowOperationService.runWorkflow(entity, getCurrentAppUserDTO());
+
+                    boolean proceed = (taskResultOptional.isPresent())?
+                            taskResultOptional.get().isNextUserFormRequired() : false;
+
+                    if(proceed) displayPaymentPage(entity);
+                    else redirect(SELF_ENTITY_URL + "?t="+ encryptAndEncodeItem(policyType.getId()) );
+
+//                    if(policyType.getApplicationFee().longValue() > 0L) initiatePayment(entity.get(), policyType);
+//                    else redirect(SELF_ENTITY_URL + "?t="+ encryptAndEncodeItem(policyType.getId()) );
+
+                }else addErrorMessage("We're sorry Your details cannot be submitted at this time");
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
         }
     }
 
+    private void displayPaymentPage(Optional<ApplicationFormDto> entity) {
+        redirect(new StringBuilder(PUBLIC_PAYMENT_INITIALIZATION_PAGE)
+                .append(encryptAndEncodeItem(entity.get().getId()))
+                .toString());
+    }
 
     /*************************************************
      * Event Handlers
-     * @param event
+     * @param
      **************************************************/
+    public void buildDropdown() {
+        LOGGER.info("*** Build Dropdown for Bank/CompanyType/Agent Type ***");
+//        companyTypeMap = new HashMap<>();
+        policyTypeMap = new HashMap<>();
+        agentTypeMap = new HashMap<>();
 
-    public void onUploadPolicyTypeDtoSelected(PolicyTypeDto aPolicyType) {
-        LOGGER.info("Selected Document Type with name {}", aPolicyType.getName());
-        this.policyTypeDto = aPolicyType;
+        Optional<List<PolicyTypeDto>> policyTypeDto = policyTypeService.retrieveAllPolicyType();
+
+        Optional<List<AgentTypeDto>> agentTypeDtoList = agentOperationService.retrieveAllAgentType();
+
+        for (PolicyTypeDto bt : policyTypeDto.get())
+            policyTypeMap.put(bt.getName(), bt.getId());
+
+        for (AgentTypeDto bt : agentTypeDtoList.get())
+            agentTypeMap.put(bt.getName(), bt.getId());
+
     }
 
-    public BigDecimal computeAmountPayable(List<FormDataDto> formData) {
-        amount = new BigDecimal(0);
-        formData.forEach(formDataDto -> {
-            amount = amount.add(paymentOperationService.calculatePremium(
-                    utilOperationService.generateFormGroupObjectFromJson(formDataDto.getFormDataEntry()),
-                    this.policyTypeDto.getId()
-            ));
+    private void buildDropDownOnSelection() {
+        companyTypeMap = new HashMap<>();
 
+        List<CompanyTypeDto> companyTypeDtoList =
+                agentOperationService.retrieveCompanyTypeByDocumentCategory(policyType.getDocumentCategoryName());
+        LOGGER.info("*** CompanyType Type {} ***", companyTypeDtoList.size());
+
+        for (CompanyTypeDto ctd : companyTypeDtoList)
+            companyTypeMap.put(ctd.getName(), ctd.getId());
+    }
+
+    public void onAgentTypeselected() {
+        Optional<AgentTypeDto> agentTypeDto1 = agentOperationService.retrieveOneAgentType(agentTypeId);
+
+        agentTypeDto = agentTypeDto1.isPresent()?agentTypeDto1.get():AgentTypeDto.builder().build();
+        LOGGER.info("Agent Type Retrieved {}",agentTypeDto.getName());
+
+        buildDropDownOnSelection();
+
+    }
+
+    public void onDocumentTypeSelected() {
+        totalRequiredDocumentCount = 0;
+
+        Optional<List<CustomAttachmentDto>> customAttachmentDtoListOptional =
+                documentOperationService.retrieveAttachmentByTypeId((policyId != null)?
+                        policyId:"");
+
+        this.customAttachmentDtoList = customAttachmentDtoListOptional.isPresent()?
+                customAttachmentDtoListOptional.get():new ArrayList<>();
+
+        // Get the total attachment mark as required if any
+        this.customAttachmentDtoList.forEach(cad -> {
+            if(cad.getAttachmentDto().isRequiredDoc()) totalRequiredDocumentCount++;
         });
 
-        LOGGER.info("Total Amount {}", amount);
-        return amount;
     }
 
-    private void buildFormComponent(ApplicationFormDto applicationFormDto) {
-        LOGGER.info("*** Building Dynamic Form Data entries  for {}", applicationFormDto.getDocumentTypeName());
+    public void uploadImage(FileUploadEvent event) {
+        LOGGER.info("*****************************************************************************************");
+        UploadedFile file = event.getFile();
 
-        Optional<FormDataDto> formDataDto = templateOperationService.getFormDataById(applicationFormDto.getFormDataId());
-        formGroupList = new ArrayList<>();
-        if(!formDataDto.isPresent()) return;
-        formGroupList = utilOperationService.generateFormGroupObjectFromJson( formDataDto.get().getFormDataEntry());
-        buildForm();
-    }
+        if (file != null) {
+            LOGGER.info("Start Logo Uploading...");
+            int index = file.getFileName().lastIndexOf('.');
+            String path = getWebAppFilePath(companyLogoPath);
 
-    private void buildForm() {
-        formGroupList.forEach(fg -> {
-            fg.setModel(new DynaFormModel());
-            fg.getFormControls().forEach(frm -> {
-                row = fg.getModel().createRegularRow();
-                row.addLabel(""); // Leave blank to allow dynamic setting on the form page for the application
-                row.addControl(frm, frm.getFieldType());
-                frm.setValue(removeExtraQuote(frm.getValue()));
-            });
-        });
-    }
+            if (preAgentRegDto.getProfileName() == null || preAgentRegDto.getProfileName().isEmpty()) {
+//                    || preAgentRegDto.getRcNo() == null || preAgentRegDto.getRcNo().isEmpty()) {
+                addErrorMessage("Please Enter Company Profile and Registered Number! ");
+                return;
+            }
 
+            String logoFileName = preAgentRegDto.getProfileName().replace(" ", "")
+                    .concat("_").concat(preAgentRegDto.getPhoneNumber());
 
-    public void makePayment(){
-        try {
-            if(applicationFormDto != null && !paymentOperationService.checkPaymentExistenceByInvoiceId(
-                    applicationFormDto.getId(), AppConstant.PaymentStatus.PAID)) {
-                CustomerDetailDto customerDetailDto = CustomerDetailDto.builder()
-                        .customerId(customApplicationDto.getDocumentHolderDto().getId())
-                        .customerName(customApplicationDto.getFirstName()+" "+customApplicationDto.getLastName())
-                        .customerPhone(customApplicationDto.getPhoneNumber())
-                        .customerEmail((customApplicationDto.getEmail() != null
-                                && customApplicationDto.getEmail().contains("@"))?customApplicationDto.getEmail()
-                                :"na@empty.com")
-                        .build();
+            try {
+                Optional<String> fileName = fileUploadManagerService.saveSelectedImageFile(file.getInputstream(),
+                        path, logoFileName, file.getFileName().substring(index));
 
-                ProductDetailDto productDetailDto = ProductDetailDto.builder()
-                        .productId(applicationFormDto.getId())
-                        .productCode(applicationFormDto.getPolicyTypeId())
-                        .productDescription(applicationFormDto.getDocumentTypeName())
-                        .productName(applicationFormDto.getDocumentTypeName())
-                        .productPrice(applicationFormDto.getAmount())
-                        .build();
+                if (fileName.isPresent()) {
+                    addInfoMessage("The Selected Logo " + file.getFileName() + " was successfully uploaded.");
+                    this.preAgentRegDto.setCompanyLogo(fileName.get());
+                    companyLogo = fileName.get();
 
-                CustomerProductDetailsDto cpdd = CustomerProductDetailsDto.builder()
-                        .customerDetails(customerDetailDto)
-                        .productDetails(productDetailDto)
-                        .build();
+                } else
+                    addInfoMessage("The File " + file.getFileName() + "could not be uploaded.");
 
-                addToSession(applicationFormDto.getId(), cpdd);
-                redirect(new StringBuilder(PUBLIC_PAYMENT_SELECTION_PAGE).append(applicationFormDto.getId())
-                        .toString()); // Encode and encrypt the form id
-
-            }else redirect(DEFAULT_URL);
-            LOGGER.info("Application Form Id: {}", applicationFormDto);
-        } catch (Exception e) {
-            e.printStackTrace();
+            } catch (Exception ioe) {
+                ioe.printStackTrace();
+            }
+            LOGGER.info("Finished Uploading...");
         }
+
     }
 
+    public void upload(FileUploadEvent event) {
+        uploadedFile = event.getFile();
 
-    private Object removeExtraQuote(Object object) {
-        if(object == null) return object;
+        LOGGER.info("About Uploading...{}", uploadedFile);
+        if (uploadedFile != null) {
 
-        return object.toString().replaceAll("\"","");
+            String filePath = getWebAppFilePath(fileUploadTempPath);
+            fileName = uploadedFile.getFileName();
+            LOGGER.info("*** FileName {} ***", fileName);
+
+            if (fileName.length() > fileNameLength) {
+                addErrorMessage("The Name of the chosen file is too long!");
+                return;
+            }
+
+            String oldFileName = "";
+            String newDir = filePath + File.separator + directory;
+            int index = -1; // This variable will be used while changing an existing or already uploaded file
+            if (selectedCustomAttachmentDto.getFileName() != null)
+                oldFileName = selectedCustomAttachmentDto.getFileName();
+
+            try {
+                Optional<String> createdFile = fileUploadManagerService.saveSelectedDocument(
+                        uploadedFile.getInputstream(), newDir, fileName, oldFileName);
+
+                if (!createdFile.isPresent()) {
+                    addErrorMessage("The file with the name, " + fileName + " Already Exist");
+                    return;
+                }
+
+                // Get the location for the selected AttachmentDto
+                index = customAttachmentDtoList.indexOf(selectedCustomAttachmentDto);
+                // Set the fileName to the FileName of the CustomAttachmentDto
+                selectedCustomAttachmentDto.setFileName(fileName);
+                customAttachmentDtoList.set(index, selectedCustomAttachmentDto);
+
+                this.filePath = newDir;
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            addInfoMessage("Successful" + uploadedFile.getFileName() + " is uploaded.");
+        } else
+            LOGGER.info("*** Could not upload the file!");
+    }
+
+    private void initAgentAttachment(PreAgentRegDto preAgentRegDto) {
+
+        Optional<List<UploadedDocumentDto>> uploadedDocumentDtoList1 =
+                documentOperationService.retrieveAttachedDocument(preAgentRegDto.getId());
+
+        uploadedDocumentDtoList = (uploadedDocumentDtoList1.isPresent()) ?
+                uploadedDocumentDtoList1.get()
+                : new ArrayList<>();
+
+        uploadedDocumentDto = UploadedDocumentDto.builder().build();
+
+        LOGGER.info("*** Agent has {} document(s) attached", uploadedDocumentDtoList.size());
+    }
+
+    private String getDefaultBank() {
+        String strBankId = "";
+        this.bankId = "";
+        Optional<BankDto> bankDto =
+                agentOperationService.retrieveOneBank(AppConstant.StakeholderType.DEFAULT_BANK);
+        if((bankDto.isPresent())) {
+            strBankId = bankDto.get().getId();
+            this.bankId = bankDto.get().getName();
+        }
+        return strBankId;
+    }
+
+    public void onCompanyTypeSelected() {
+        Optional<CompanyTypeDto> companyTypeDto =
+                agentOperationService.retrieveOneCompanyType(preAgentRegDto.getCompanyTypeId());
+        companyTypeId = (companyTypeDto.isPresent()) ? companyTypeDto.get().getName() : "";
+    }
+
+    public void onPolicyTypeSelected() {
+        Optional<PolicyTypeDto> policyTypeDto =
+                policyTypeService.retrievePolicyTypeById(policyId);
+        policyType = (policyTypeDto.isPresent()) ? policyTypeDto.get() : PolicyTypeDto.builder().build();
+
+        LOGGER.info("*** Policy Type {} ***", policyType.getName());
+    }
+
+    public void filterByOperator() {
+
+
+        if(searchEntry == null || searchEntry.isEmpty()) {
+            return;
+        }
+
+        Optional<List<AgentTypeDto>> agentType = agentOperationService.searchAgentType(searchEntry);
+
+        this.agentTypeList = agentType.get();
     }
 
 }

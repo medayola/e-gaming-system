@@ -1,6 +1,7 @@
 package com.cwg.egaming.web.controller;
 
 import com.cwg.egaming.domain.dto.DocumentCategoryDto;
+import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.DocumentOperationService;
 import com.cwg.egaming.service.dto.CustomDocumentCategory;
@@ -40,6 +41,7 @@ public class DocumentCategoryMB  extends BaseBackingBean implements Serializable
     @Getter@Setter private List<DocumentCategoryDto> selectedDocumentCategoryDtoList;
     @Getter@Setter private String  categoryId;
     @Getter@Setter private List<CustomDocumentCategory> customDocumentCategoryList;
+    @Getter@Setter private List<CustomDocumentCategory> customTenderDocumentCategoryList;
     @Getter@Setter private boolean newAndEditBtn = true;
     @Getter@Setter private String searchEntry;
 
@@ -75,6 +77,17 @@ public class DocumentCategoryMB  extends BaseBackingBean implements Serializable
                     = documentOperationService.retrieveCustomDocumentCategory();
 
             this.customDocumentCategoryList = (DocumentCategoryDtoOptional.isPresent())?
+                    DocumentCategoryDtoOptional.get()
+                    :new ArrayList<>();
+        }
+    }
+
+    public void initTenderCategoryList() {
+        if(documentOperationService != null) {
+            Optional<List<CustomDocumentCategory>> DocumentCategoryDtoOptional
+                    = documentOperationService.retrieveCustomDocumentCategory(AppConstant.DocumentType.TENDER_RFP);
+
+            this.customTenderDocumentCategoryList = (DocumentCategoryDtoOptional.isPresent())?
                     DocumentCategoryDtoOptional.get()
                     :new ArrayList<>();
         }

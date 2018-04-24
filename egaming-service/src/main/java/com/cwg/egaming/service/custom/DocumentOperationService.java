@@ -109,6 +109,8 @@ public interface DocumentOperationService {
 
     Optional<List<DocumentCategoryDto>> retrieveAllDocumentCategory();
 
+    Optional<List<CustomDocumentCategory>> retrieveCustomDocumentCategory(String docCategoryType);
+
     Optional<List<CustomDocumentCategory>> retrieveCustomDocumentCategory();
 
     Optional<DocumentCategoryDto> retrieveDocumentCategoryById(String documentId);

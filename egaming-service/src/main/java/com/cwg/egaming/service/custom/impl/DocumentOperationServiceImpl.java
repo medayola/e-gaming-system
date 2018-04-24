@@ -567,6 +567,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
         else
             return Optional.empty();
     }
+
     @Override
     public Optional<List<DocumentCategoryDto>> retrieveAllDocumentCategory() {
         List<DocumentCategory> categoryList = documentCategoryService.findAll();
@@ -579,6 +580,33 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                 (List<DocumentCategoryDto>) documentCategoryService.entities2DTOs(categoryList);
 
         return Optional.of(categoryDtos);
+    }
+
+    @Override
+    public Optional<List<CustomDocumentCategory>> retrieveCustomDocumentCategory(String docCategoryType) {
+        List<DocumentCategory> categoryList = documentCategoryService.getRepository().findAllByName(docCategoryType);
+        List<CustomDocumentCategory> customCategoryList = new ArrayList<>();
+
+        if(categoryList.isEmpty()) return Optional.empty();
+
+        // CONVERT ENTITIES To DTO
+        categoryList.stream().forEach(dc -> {
+            Optional<List<PolicyTypeDto>> typeDtoList =
+                    policyOperationService.retrieveAllPolicyTypeByDocumentCategoryAndVisibility(dc.getId(),
+                            AppConstant.DocumentTypeAccess.PRIVATE_ACCESS_VIEW);
+
+            customCategoryList.add(
+                    CustomDocumentCategory.builder()
+                            .id(dc.getId())
+                            .name(dc.getName())
+                            .policyTypeDtoList(typeDtoList.isPresent()?typeDtoList.get():new ArrayList<>())
+                            .build()
+            );
+        });
+        LOGGER.info("*** Finished Retrieving and Building Tender Custom Document Category/Type *** {}",
+                customCategoryList.size());
+
+        return Optional.of(customCategoryList);
     }
 
     @Override
