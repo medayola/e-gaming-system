@@ -266,6 +266,28 @@ public class UtilOperationServiceImpl implements UtilOperationService {
     }
 
     @Override
+    public String generateConfirmationCode(int count) {
+        Random rand = new Random();
+
+        for(int index = 0; index < count; index++) {
+            int value = rand.nextInt(10);
+            LOGGER.info("New Value {}", value);
+        }
+
+        return null;
+    }
+
+    public static void main(String[] args) {
+        Random rand = new Random();
+        int count = 6;
+
+        for(int index = 0; index < count; index++) {
+            int value = rand.nextInt(10);
+            LOGGER.info("New Value {}", value);
+        }
+    }
+
+    @Override
     public String generateProductNumber(long number) {
         return encode(number).substring(5);
     }

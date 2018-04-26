@@ -7,6 +7,7 @@ import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
 import com.cwg.egaming.service.dto.model.TaskResult;
+import com.cwg.egaming.web.dto.ActivationBoxDto;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,6 +24,8 @@ import javax.annotation.ManagedBean;
 import java.io.File;
 import java.io.Serializable;
 import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 
 /**
@@ -95,8 +98,12 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
     @Getter@Setter private boolean formShown;
     @Getter@Setter private String searchEntry;
     @Getter@Setter private String userComment;
+    @Getter@Setter private List<Integer> activationBox;
+    @Getter@Setter private List<ActivationBoxDto> activationBoxDtoList;
+    @Getter@Setter private int noOfActivationBoxes = 6; // Externalize later
     @Getter private String companyLogo;
     @Getter private int totalRequiredDocumentCount;
+    @Getter private boolean mailSent;
 
     private String filePath;
 
@@ -166,8 +173,16 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
     }
 
     public void initReg() {
-        LOGGER.info("*** Initializing User mail object ***");
+        LOGGER.info("*** Initializing User object ***");
         appUserDto = AppUserDto.builder().build();
+        /*activationBox = IntStream.of(IntStream.range(0, noOfActivationBoxes).toArray())
+                .mapToObj(i -> i)
+                .collect(Collectors.toList());*/
+        activationBoxDtoList = new ArrayList();
+
+        for(int index = 0; index < noOfActivationBoxes; index++) {
+            activationBoxDtoList.add(ActivationBoxDto.builder().build());
+        }
     }
 
     private void initializeDocumentTypeAndItsAttachment() {
@@ -178,6 +193,20 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
         LOGGER.info("*** Finished Document Type Retrieval and Initializing the associated attachment ***");
         onDocumentTypeSelected();
         LOGGER.info("*** Finished initializing the attachment for the selected Document Type ***");
+    }
+
+    public void verifyUserEmail() {
+
+        LOGGER.info("*** Verifying User Email ***");
+
+        if(preAgentRegDto != null && preAgentRegDto.getEmail() != null) {
+            // Generate a confirmation code
+//            String confirmCode = UtilOperationService.generateConfirmationCode(noOfActivationBoxes);
+
+            // Use the notification Service here to send the user a confirmation code
+
+        }
+
     }
 
     public void saveNewEntity(List<FormGroup> formGroupList, PolicyTypeDto policyTypeDto1) {
@@ -278,6 +307,12 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
 
         for (CompanyTypeDto ctd : companyTypeDtoList)
             companyTypeMap.put(ctd.getName(), ctd.getId());
+    }
+
+    public void onProceedToPaymentClicked() {
+        LOGGER.info("Checking if values of the List of Integers changed");
+
+        for(ActivationBoxDto activationBoxDto : activationBoxDtoList) LOGGER.info("{}, ", activationBoxDto);
     }
 
     public void onAgentTypeselected() {

@@ -95,4 +95,7 @@ public interface UtilOperationService {
                                          Map<String, String> parameterMap);
 
 
+    String generateConfirmationCode(int noOfActivationBoxes);
+
+
 }
