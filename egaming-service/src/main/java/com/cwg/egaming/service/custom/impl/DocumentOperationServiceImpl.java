@@ -593,7 +593,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
         categoryList.stream().forEach(dc -> {
             Optional<List<PolicyTypeDto>> typeDtoList =
                     policyOperationService.retrieveAllPolicyTypeByDocumentCategoryAndVisibility(dc.getId(),
-                            AppConstant.DocumentTypeAccess.PRIVATE_ACCESS_VIEW);
+                            AppConstant.DocumentTypeAccess.PUBLIC_ACCESS_VIEW);
 
             customCategoryList.add(
                     CustomDocumentCategory.builder()
@@ -603,7 +603,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                             .build()
             );
         });
-        LOGGER.info("*** Finished Retrieving and Building Tender Custom Document Category/Type *** {}",
+        LOGGER.info("*** Finished Retrieving and Building Custom Document Category/Type *** {}",
                 customCategoryList.size());
 
         return Optional.of(customCategoryList);
@@ -1036,6 +1036,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                     .policyType(policyTypeService.findByID(applicationFormDto.get().getPolicyTypeId()))
                     .referenceCode(applicationFormDto.get().getReferenceCode().substring(0,8))
                     .build();
+
             LOGGER.info("Application Status {}", applicationForm.getApplicationStatusId());
             // For some reason unknown, the application status id is not getting updated
             applicationForm.setApplicationStatusId(applicationStatus);
@@ -1043,6 +1044,7 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
             // 4. Save the application form
             try {
                 ApplicationForm applicationForm1 = applicationFormService.saveNew(applicationForm, currentAppUserDto);
+
                 // Complete the linking of the application form to the selected underwriter (agent)
                 ApplicationFormSelectedAgent formSelectedAgent = agentService.saveNew(
                         ApplicationFormSelectedAgent.builder()
@@ -1050,11 +1052,12 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                                 .preAgentReg(preAgentRegService.dto2Entity(preAgentRegDto.get()))
                                 .build(),
                         currentAppUserDto);
+
                 if(formSelectedAgent != null) return Optional.of(applicationFormService.entity2DTO(applicationForm1));
 
             } catch (Exception e) {
                 LOGGER.error("*** Saving the application form  along with selected Agent failed: {}", e.getLocalizedMessage());
-                throw new InvalidCartContentException("Could not Save the Cart Details");
+                throw new InvalidCartContentException("Could not Save the Application Details");
             }
 
             return Optional.empty();

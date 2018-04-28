@@ -40,8 +40,7 @@ import java.util.stream.IntStream;
 public class ProposalManagementMB extends BaseBackingBean implements Serializable {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ProposalManagementMB.class);
-    private static final String ENTITY_URL = "/app/agent";
-    private static final String SELF_ENTITY_URL = "/ss/registration";
+    private static final String ENTITY_URL = "/ss/eoi-registration";
 
 
 
@@ -50,6 +49,7 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
     @Autowired private FileUploadManagerService fileUploadManagerService;
     @Autowired private UserOperationService userOperationService;
     @Autowired private PolicyOperationService policyTypeService;
+    @Autowired private UtilOperationService utilOperationService;
     @Autowired private WorkflowOperationService workflowOperationService;
 
     @Getter@Setter private PreAgentRegDto preAgentRegDto;
@@ -106,6 +106,7 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
     @Getter private boolean mailSent;
 
     private String filePath;
+    private String confirmCode;
 
     @Value("${file.upload.temp.path}")
     private String fileUploadTempPath;
@@ -175,14 +176,19 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
     public void initReg() {
         LOGGER.info("*** Initializing User object ***");
         appUserDto = AppUserDto.builder().build();
-        /*activationBox = IntStream.of(IntStream.range(0, noOfActivationBoxes).toArray())
-                .mapToObj(i -> i)
-                .collect(Collectors.toList());*/
-        activationBoxDtoList = new ArrayList();
 
-        for(int index = 0; index < noOfActivationBoxes; index++) {
+        preAgentRegDto = PreAgentRegDto.builder()
+                .companyLogo(defaultCompanyLogo)
+                .bankId(getDefaultBank())
+                .companyTypeId(getDefaultCompanyType())
+                .build();
+
+        filePath = "";
+
+        activationBoxDtoList = new ArrayList();
+        for(int index = 0; index < noOfActivationBoxes; index++)
             activationBoxDtoList.add(ActivationBoxDto.builder().build());
-        }
+
     }
 
     private void initializeDocumentTypeAndItsAttachment() {
@@ -200,16 +206,21 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
         LOGGER.info("*** Verifying User Email ***");
 
         if(preAgentRegDto != null && preAgentRegDto.getEmail() != null) {
+
             // Generate a confirmation code
-//            String confirmCode = UtilOperationService.generateConfirmationCode(noOfActivationBoxes);
+            confirmCode = utilOperationService.generateConfirmationCode(noOfActivationBoxes);
+            LOGGER.info("Confirmation Code {}", confirmCode);
 
             // Use the notification Service here to send the user a confirmation code
+
+            // Display the confirmation Box
+            mailSent = true;
 
         }
 
     }
 
-    public void saveNewEntity(List<FormGroup> formGroupList, PolicyTypeDto policyTypeDto1) {
+    public void saveNewEntry(List<FormGroup> formGroupList, PolicyTypeDto policyTypeDto1) {
         if (agentOperationService != null && documentOperationService != null &&
                 this.preAgentRegDto != null) {
 
@@ -217,8 +228,12 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
                 policyType = policyTypeDto1;
                 LOGGER.info("*** Selected Application Type {} ***", policyType);
 
-                preAgentRegDto.setSelectedDate( new Date());
+                this.preAgentRegDto.setSelectedDate( new Date());
                 LOGGER.info(" EstablishmentYear {}", preAgentRegDto.getSelectedDate());
+                this.preAgentRegDto.setCompanyTypeId(getDefaultCompanyType());
+
+                // Check for Availability of Attached Document Requirement
+                customAttachmentDtoList = (customAttachmentDtoList != null)? customAttachmentDtoList : new ArrayList<>();
 
                 // Validate attached document
                 int documentUploadCount = documentOperationService
@@ -228,25 +243,22 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
                     return;
                 }
 
-                LOGGER.info("*** About Registering the Agent {} *** ", preAgentRegDto.getProfileName());
-                /*Optional<PreAgentRegDto> entity = agentOperationService.registerNewAgent(this.filePath, preAgentRegDto,
-                        formGroupList,
-                        customAttachmentDtoList,
-                        policyType,
-                        getCurrentAppUserDTO());*/
+                LOGGER.info("*** About Registering the Agent {} *** ", this.preAgentRegDto.getProfileName());
+
                 Optional<ApplicationFormDto> entity = agentOperationService.createNewApplication(this.filePath,
-                        preAgentRegDto,
+                        this.preAgentRegDto,
                         formGroupList,
                         customAttachmentDtoList,
                         policyType,
                         getCurrentAppUserDTO());
 
+
                 LOGGER.info("*** Finished Registering the Agent Application for {} ***", preAgentRegDto.getProfileName()
                         + entity.isPresent());
 
                 if (entity.isPresent()) {
-                    addInfoMessage("The New " + preAgentRegDto.getProfileName() + " Application Details (" +
-                            policyType.getName() + ") was Successfully registered!");
+                    addInfoMessage("The New " + preAgentRegDto.getProfileName() + " Application Details for (" +
+                            policyType.getName() + ") was Successfully!");
 
                     // Initiate the workflow
                     Optional<TaskResult> taskResultOptional
@@ -256,7 +268,7 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
                             taskResultOptional.get().isNextUserFormRequired() : false;
 
                     if(proceed) displayPaymentPage(entity);
-                    else redirect(SELF_ENTITY_URL + "?t="+ encryptAndEncodeItem(policyType.getId()) );
+                    else redirect(ENTITY_URL + "?t="+ encryptAndEncodeItem(policyType.getId()) );
 
 //                    if(policyType.getApplicationFee().longValue() > 0L) initiatePayment(entity.get(), policyType);
 //                    else redirect(SELF_ENTITY_URL + "?t="+ encryptAndEncodeItem(policyType.getId()) );
@@ -309,10 +321,24 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
             companyTypeMap.put(ctd.getName(), ctd.getId());
     }
 
-    public void onProceedToPaymentClicked() {
-        LOGGER.info("Checking if values of the List of Integers changed");
+    public void proceedToPayment(List<FormGroup> formGroupList, PolicyTypeDto policyTypeDto1) {
 
-        for(ActivationBoxDto activationBoxDto : activationBoxDtoList) LOGGER.info("{}, ", activationBoxDto);
+        LOGGER.info("*** PROCEED TO PAYMENT METHOD FIRED ****");
+
+        String userEntry = "", findStr = " ", replacement = "";
+
+        for(ActivationBoxDto activationBoxDto : activationBoxDtoList)
+            userEntry += "" + activationBoxDto.getIntegerValue();
+
+        if(confirmCode.replaceAll(findStr, replacement).equals(userEntry)){
+
+            LOGGER.info("**** Correct Confirmation Code Entered **** ");
+
+            // Call the Save method here
+            saveNewEntry(formGroupList, policyTypeDto1);
+        }else addErrorMessage("Invalid Confirmation code entered.");
+
+
     }
 
     public void onAgentTypeselected() {
@@ -442,15 +468,27 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
     }
 
     private String getDefaultBank() {
+
         String strBankId = "";
         this.bankId = "";
         Optional<BankDto> bankDto =
                 agentOperationService.retrieveOneBank(AppConstant.StakeholderType.DEFAULT_BANK);
+
         if((bankDto.isPresent())) {
             strBankId = bankDto.get().getId();
             this.bankId = bankDto.get().getName();
         }
+
         return strBankId;
+    }
+
+    private String getDefaultCompanyType() {
+
+        List<CompanyTypeDto> companyTypeDtoList =
+                agentOperationService.retrieveAllCompanyTypeByAgentTypeId(AppConstant.StakeholderType.DEFAULT_COMPANY_TYPE);
+
+
+        return (!companyTypeDtoList.isEmpty()) ? companyTypeDtoList.get(0).getId() : "";
     }
 
     public void onCompanyTypeSelected() {

@@ -523,6 +523,8 @@ public class AgentOperationServiceImpl implements AgentOperationService {
 
             if(Optional.ofNullable(savedPreAgentReg).isPresent()) {
 
+                String agentEmail  = savedPreAgentReg.getEmail();
+
                 if( customAttachmentDtoList != null && !customAttachmentDtoList.isEmpty()
                         && Optional.ofNullable(filePath).isPresent())
                     documentOperationService.saveUploadedDocument(savedPreAgentReg.getId(), filePath,
@@ -540,7 +542,8 @@ public class AgentOperationServiceImpl implements AgentOperationService {
 
                 // Build the custom user object
                 CustomUserDto customUserDto = CustomUserDto.builder()
-                        .appUser(AppUserDto.builder().email(savedPreAgentReg.getPhoneNumber()).build())
+                        .appUser(AppUserDto.builder().email((agentEmail != null && !agentEmail.isEmpty())? agentEmail
+                                : savedPreAgentReg.getPhoneNumber()).build())
                         .appUserDetail(AppUserDetailDto.builder()
                                 .firstName(savedPreAgentReg.getProfileName())
                                 .lastName(savedPreAgentReg.getContactPerson())
@@ -919,6 +922,7 @@ public class AgentOperationServiceImpl implements AgentOperationService {
     }
 
     private CompanyType processCompanyType(PreAgentRegDto agentRegDto, PolicyTypeDto policyTypeDto) {
+        LOGGER.info("Category Name: {} == {}", policyTypeDto.getDocumentCategoryName(), agentRegDto.getCompanyTypeId());
         if(policyTypeDto.getDocumentCategoryName().contains(AppConstant.StakeholderType.STAKEHOLDER_NAME[1]))
             createCompanyType(agentRegDto);
         return companyTypeService.findByID(agentRegDto.getCompanyTypeId());

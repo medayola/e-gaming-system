@@ -35,6 +35,25 @@
     <h:outputScript name="js/nanoscroller.js" library="atlantis-layout" />
     <h:outputScript name="js/layout.js" library="atlantis-layout" />
 
+    <h:outputScript>
+        $(document).ready(function(){
+            $('.ui-inputnumber>input').keyup(function(){
+
+                var inputBox = $(this).parent().parent().next();
+
+
+                if($(this).val().length==$(this).attr("maxlength")){
+                    inputBox.find('.ui-inputnumber>input').focus();
+                }if(typeof inputBox.get(0) === 'undefined' ) {
+                    $('#box-container').find('div:first').find('.ui-inputnumber>input').focus();
+                }
+
+
+            });
+        });
+    </h:outputScript>
+
+
     <style type="text/css">
         .ui-widget {
             font-size: 100%;
@@ -169,8 +188,8 @@
                                                                  style="width: 100%; margin: 0 auto" >
 
                                                         <p:outputLabel value="Registered Business Name"
-                                                                       for="profileName" />
-                                                        <p:outputLabel value="Contact Person" for="contactPerson" />
+                                                                       for="profileName1" />
+                                                        <p:outputLabel value="Contact Person" for="contactPerson1" />
 
                                                         <p:inputText id="profileName1" size="40"
                                                                      placeholder="i.e. ABC LIMITED"
@@ -292,7 +311,7 @@
                                                 <br />
                                                 <br />
                                                 <div style="width: 70%; margin-bottom: 1%; float: left">
-                                                    <p:captcha label="Captcha"
+                                                    <p:captcha label="Captcha" rendered="false"
                                                                requiredMessage="Please click on the box to revalidate your entry"/>
                                                 </div>
 
@@ -302,23 +321,31 @@
                                                                      style="width: 100%; height: 45px"
                                                                      styleClass="btn btn-primary btn-lg">
 
+                                                        <p:ajax event="click"
+                                                                listener="#{proposalManagementMB.verifyUserEmail}"
+                                                                process="createAgentPanel1 captchaId1 @this"
+                                                                update="createAgentPanel1 mailVerification" />
+
                                                     </p:commandButton>
                                                 </div>
 
                                             </p:panel>
 
-                                            <p:panel id="mailVerification" header="E-Mail Confirmation Code"
-                                                     style="margin-top: 1%; overflow: hidden; width: 100%"
-                                                     rendered="#{proposalManagementMB.mailSent}">
 
-                                                <br />
-                                                Please enter in the box below the <strong>confirmation code</strong> sent to the email
-                                                <strong>#{proposalManagementMB.preAgentRegDto.email}</strong>
-                                                <br />
-                                                <br />
+                                            <p:outputPanel id="mailVerification">
+                                                <p:panel id="mailVerificationId" header="E-Mail Confirmation Code"
+                                                         style="margin-top: 1%; overflow: hidden; width: 100%"
+                                                         styleClass=""
+                                                         rendered="#{proposalManagementMB.mailSent}">
 
-                                                <div id="box-container"
-                                                        style="width: 100%; padding: 2%; border-bottom: solid thin #cecece;
+                                                    <br />
+                                                    Please enter in the box below the <strong>confirmation code</strong> sent to the email
+                                                    <strong>#{proposalManagementMB.preAgentRegDto.email}</strong>
+                                                    <br />
+                                                    <br />
+
+                                                    <div id="box-container"
+                                                         style="width: 100%; padding: 2%; border-bottom: solid thin #cecece;
                                                             border-top: solid thin #cecece; overflow: hidden">
 
                                                     <span style="font-size: x-large; margin: 1% 2%; float: left">
@@ -326,37 +353,41 @@
                                                     </span>
 
 
-                                                    <ui:repeat value="#{proposalManagementMB.activationBoxDtoList}" var="element" varStatus="status" >
+                                                        <ui:repeat value="#{proposalManagementMB.activationBoxDtoList}" var="element" varStatus="status" >
 
-                                                        <div id="i-#{status.index + 1}" style="width: 6%; margin: 1% 2%; float: left">
-                                                            <p:inputNumber  id="i-#{status.index + 1}" value="#{element.integerValue}" minValue="0"
-                                                                            maxValue="9"
-                                                                            maxlength="1"
-                                                                            required="true"
-                                                                            requiredMessage="Enter the missing code for box #{status.index + 1}">
-                                                                <p:ajax event="keyup" update="@this" />
-                                                            </p:inputNumber>
-                                                        </div>
+                                                            <div id="i-#{status.index + 1}" style="width: 6%; margin: 1% 2%; float: left">
+                                                                <p:inputNumber  id="i-#{status.index + 1}" value="#{element.integerValue}" minValue="0"
+                                                                                maxValue="9"
+                                                                                maxlength="1"
+                                                                                required="true"
+                                                                                requiredMessage="Enter the missing code for box #{status.index + 1}">
+                                                                    <p:ajax event="keyup" update="@this" />
+                                                                </p:inputNumber>
+                                                            </div>
 
-                                                    </ui:repeat>
+                                                        </ui:repeat>
 
 
-                                                </div>
+                                                    </div>
 
-                                                <div style="width: 25%; margin: 3%;">
-                                                    <p:commandButton type="button"
-                                                                     value="Proceed to Payment"
-                                                                     style="width: 100%; height: 45px"
-                                                                     styleClass="btn btn-primary btn-lg">
-                                                        <p:ajax event="click"
-                                                                update="mailVerification"
-                                                                process="@parent"
-                                                                listener="#{proposalManagementMB.onProceedToPaymentClicked}" />
+                                                    <div style="width: 25%; margin: 3%;">
+                                                        <p:commandButton type="button"
+                                                                         value="Proceed to Payment"
+                                                                         style="width: 100%; height: 45px"
+                                                                         styleClass="btn btn-primary btn-lg">
+                                                            <p:ajax event="click"
+                                                                    update="mailVerification"
+                                                                    process="@parent"
+                                                                    listener="#{proposalManagementMB.proceedToPayment(policyCartMB.formGroupList, policyCartMB.customFormDto.policyTypeDto)}" />
 
-                                                    </p:commandButton>
-                                                </div>
+                                                        </p:commandButton>
+                                                    </div>
 
-                                            </p:panel>
+                                                </p:panel>
+                                            </p:outputPanel>
+
+
+
 
                                         </p:tab>
 
@@ -376,13 +407,13 @@
                                             #{preAgentRegMB.selectedCustomAttachmentDto.attachmentDto.name}
                                         </strong>
 
-                                            <p:fileUpload value="#{preAgentRegMB.uploadedFile}"
-                                                          fileUploadListener="#{preAgentRegMB.upload}" mode="advanced"
+                                            <p:fileUpload value="#{proposalManagementMB.uploadedFile}"
+                                                          fileUploadListener="#{proposalManagementMB.upload}" mode="advanced"
                                                           dragDropSupport="false"
-                                                          multiple="false" update="@form:attachedId"
-                                                          sizeLimit="#{preAgentRegMB.selectedCustomAttachmentDto.attachmentDto.fileSize}"
+                                                          multiple="false"
+                                                          sizeLimit="#{proposalManagementMB.selectedCustomAttachmentDto.attachmentDto.fileSize}"
                                                           fileLimit="5"
-                                                          allowTypes="#{preAgentRegMB.selectedCustomAttachmentDto.attachmentDto.extensionRegex}"
+                                                          allowTypes="#{proposalManagementMB.selectedCustomAttachmentDto.attachmentDto.extensionRegex}"
                                                           style="width:100%"
                                                           oncomplete="PF('attachementOp').hide();" />
 
@@ -401,7 +432,6 @@
                                     <div>
                                         <p:fileUpload
                                                 fileUploadListener="#{preAgentRegMB.uploadImage}"
-                                                update="idCompanyLogo"
                                                 mode="advanced" dragDropSupport="true" auto="true" oncomplete="PF('dlg4').hide()"
                                                 sizeLimit="204800" allowTypes="/(\.|\/)(gif|jpe?g|png)$/" />
                                     </div>
@@ -476,23 +506,6 @@
     <h:outputScript name="js/main.js" library="vanilla-layout" />
     <h:outputScript name="js/script.js" library="vanilla-layout" />
 
-    <h:outputScript>
-        $(document).ready(function(){
-            $('.ui-inputnumber>input').keyup(function(){
-
-                var inputBox = $(this).parent().parent().next();
-
-
-                if($(this).val().length==$(this).attr("maxlength")){
-                    inputBox.find('.ui-inputnumber>input').focus();
-                }if(typeof inputBox.get(0) === 'undefined' ) {
-                    $('#box-container').find('div:first').find('.ui-inputnumber>input').focus();
-                }
-
-
-            });
-        });
-    </h:outputScript>
 
 </h:body>
 

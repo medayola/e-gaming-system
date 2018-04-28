@@ -34,6 +34,14 @@ public class EmailNotificationRouteBuilder extends AbstractRouteBuilder {
 	private Predicate isApprovedPolicyPayment = header(AppConstant.NotificationTemplateType.APPROVED_POLICY_PAYMENT.name())
 			.isEqualTo(AppConstant.NotificationTemplateType.APPROVED_POLICY_PAYMENT.name());
 
+	private Predicate isEmailValid = header(AppConstant.NotificationTemplateType.EMAIL_CONFIRMATION_CODE.name())
+			.isEqualTo(AppConstant.NotificationTemplateType.EMAIL_CONFIRMATION_CODE.name());
+
+
+	private Predicate isTenderDocument = header(AppConstant.NotificationTemplateType.TENDER_DOCUMENT.name())
+			.isEqualTo(AppConstant.NotificationTemplateType.TENDER_DOCUMENT.name());
+
+
 	/*private Predicate isConsumerPaid = header(AppConstant.NotificationTemplateType.CONSUMER_PAID.name())
 			.isEqualTo(AppConstant.NotificationTemplateType.CONSUMER_PAID.name());
 
@@ -83,7 +91,7 @@ public class EmailNotificationRouteBuilder extends AbstractRouteBuilder {
                 .log(LoggingLevel.ERROR, "The system could not send " +
                         "mail as it encountered EmailNotificationRouteBuilder-Exception error : \n " + simple("${exception.stacktrace}") +
                         "\n ${exception.message} \n\nsending email to queue")
-                .maximumRedeliveries(10)
+                .maximumRedeliveries(2)
                 .redeliveryDelay(5000)
                 .handled(true)
                 .to(GENERIC_EMAIL_DELIVERY_FAILURE_QUEUE)
@@ -121,7 +129,7 @@ public class EmailNotificationRouteBuilder extends AbstractRouteBuilder {
                 .end();
 
 	    /**
-         * this picks the from the queue and sends to the email processor
+         * this picks from the queue and sends to the email processor
          */
         from(GENERIC_EMAIL_DELIVERY_QUEUE)
                 .autoStartup(true).routeId("generic.email.delivery.queue_start_route")
@@ -176,8 +184,18 @@ public class EmailNotificationRouteBuilder extends AbstractRouteBuilder {
 					.to("freemarker:/template/mail/_consumer_paid_alert.ftl").endChoice()*/
 
 				.when(isTranasactionAlert)
-				.log(LoggingLevel.INFO, "this is an alert to the biller of bill payment")
-				.to("freemarker:/template/mail/_transaction_alert.ftl").endChoice()
+					.log(LoggingLevel.INFO, "this is an alert to the biller of bill payment")
+					.to("freemarker:/template/mail/_transaction_alert.ftl").endChoice()
+
+				.when(isEmailValid)
+					.log(LoggingLevel.INFO, "this is an alert to the biller of bill payment")
+					.to("freemarker:/template/mail/_email_confirmation_code.ftl").endChoice()
+
+				.when(isTenderDocument)
+					.log(LoggingLevel.INFO, "this is an alert to the bidder of tender document")
+					.to("freemarker:/template/mail/_tender_document.ftl").endChoice()
+
+
 
 				//isConsumerPaid
 		            /*.when(isNotificationBeforeExpiry)

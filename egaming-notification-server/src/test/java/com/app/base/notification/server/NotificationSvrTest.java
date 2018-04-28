@@ -77,6 +77,63 @@ public class NotificationSvrTest {
     }
 
     @Test
+    public void testSendMailForEmailConfirmationTest() {
+
+        Exchange exchange = sendGenericMailAlertProducerTemplate.send(new Processor() {
+            public void process(Exchange exchange) throws Exception {
+                exchange.setPattern(ExchangePattern.InOnly);
+                Message inMessage = exchange.getIn();
+
+                final Map<String, String> map = new HashMap<>();
+                map.put("firstName", "Kabiru Musa "+ZonedDateTime.now());
+//                map.put("policyHolder", "The Policy Holder Name");
+                map.put("mainAppUrl", "http://localhost:8557");
+                map.put("token", "1 2 4 3 5 0");
+
+
+                GenericMailDto genericMailDto = GenericMailDto.builder()
+						.notificationTemplateType(AppConstant.NotificationTemplateType.EMAIL_CONFIRMATION_CODE)
+                        .emailBody("this is the email body")
+                        .emailRecipients(Arrays.asList("josiah.adetayo@cwg-plc.com", "j.adetayo@bcs.org.uk", "francis.okechukwu@cwg-plc.com", "sherif.olaboye@cwg-plc.com"))
+                        .emailSubject("Email Confirmation")
+                        .extraObject(map)
+                        .build();
+                inMessage.setBody(genericMailDto);
+            }
+        });
+    }
+
+    @Test
+    public void testSendMailForTenderDocumentWithAttachmentTest() {
+
+        Exchange exchange = sendGenericMailAlertProducerTemplate.send(new Processor() {
+            public void process(Exchange exchange) throws Exception {
+                exchange.setPattern(ExchangePattern.InOnly);
+                Message inMessage = exchange.getIn();
+
+                final Map<String, String> map = new HashMap<>();
+                map.put("firstName", "Kabiru Musa ");
+                map.put("documentName", "Enugu State Lotto");
+//                map.put("mainAppUrl", "http://localhost:8557");
+                map.put("attachedFile", "Sample_Tender.pdf");
+                map.put("attachedFileName", "KabiruMusa_Tender.pdf");
+
+
+                GenericMailDto genericMailDto = GenericMailDto.builder()
+						.notificationTemplateType(AppConstant.NotificationTemplateType.TENDER_DOCUMENT)
+                        .emailBody("this is the email body")
+                        .emailRecipients(Arrays.asList("josiah.adetayo@cwg-plc.com"))
+                        .emailSubject("RFP - Enugu State Lotto")
+                        .extraObject(map)
+                        .build();
+                inMessage.setBody(genericMailDto);
+            }
+        });
+    }
+
+
+
+    @Test
     public void testSendSms() {
 
         Exchange exchange = sendGenericSmsAlertProducerTemplate.send(new Processor() {

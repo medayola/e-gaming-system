@@ -179,11 +179,11 @@ rabbitmq:
   password: 65?bSWyTf2
 
 
-#EMAIL
+#EMAIL - CWG2016Mailnetwork@2016##
 email.host: mail.cwlgroup.com
 email.port: 587
 email.username: info.lagosinsure-lsc@cwlgroup.com
-email.password: CWG2016Mailnetwork@2016##
+email.password: CWG2016@2016##
 email.from: EGMS <info.lagosinsure-lsc@cwlgroup.com>
 email.enableSsl: true
 email.smtpAuth: true
@@ -217,7 +217,7 @@ rabbitmq:
 email.host: mail.cwlgroup.com
 email.port: 587
 email.username: info.lagosinsure-lsc@cwlgroup.com
-email.password: CWG2016Mailnetwork@2016##
+email.password: CWG2016@2016##
 email.from: EGMS <info.lagosinsure-lsc@cwlgroup.com>
 email.enableSsl: true
 email.smtpAuth: true
@@ -226,6 +226,7 @@ email.replyTo: info.lagosinsure-lsc@cwlgroup.com
 #App URL
 cip.app.url: http://localhost:8557
 #cip.app.url: http://localhost:8778
+receipt.file.download.path: /Users/josleke/Documents/
 ---
 spring:
   profiles: staging
@@ -274,7 +275,7 @@ rabbitmq:
 email.host: mail.cwlgroup.com
 email.port: 587
 email.username: info.lagosinsure-lsc@cwlgroup.com
-email.password: CWG2016Mailnetwork@2016##
+email.password: CWG2016@2016##
 email.from: EGMS <info.lagosinsure-lsc@cwlgroup.com>
 email.enableSsl: true
 email.smtpAuth: true

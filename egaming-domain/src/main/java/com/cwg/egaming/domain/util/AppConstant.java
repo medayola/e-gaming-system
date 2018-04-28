@@ -141,7 +141,7 @@ public interface AppConstant {
                 "F65C3DC6D233450794443A18EE173FDB", "8E9666632B8A4B609CE65263E1909528"};
         String STAKEHOLDER_NAME[] = {"---", "Proprietor", "Agent", "Bidder"};
         String DEFAULT_BANK = "0AE6F479EDE640F0A01AB91ACBA53200";
-        String DEFAULT_COMPANY_TYPE = "";
+        String DEFAULT_COMPANY_TYPE = "8E9666632B8A4B609CE65263E1909528";
     }
 
     interface DocumentTypeAccess {
@@ -235,7 +235,9 @@ public interface AppConstant {
         NEW_POLICY,
         POLICY_NOTIFICATION_BEFORE_EXPIRY,
         POLICY_NOTIFICATION_AFTER_EXPIRY,
-        APPROVED_POLICY_PAYMENT
+        APPROVED_POLICY_PAYMENT,
+        EMAIL_CONFIRMATION_CODE,
+        TENDER_DOCUMENT
 
     }
 

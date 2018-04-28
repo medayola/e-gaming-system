@@ -215,6 +215,41 @@ public class EmailProcessor implements Processor {
 				break;
 
 
+			case EMAIL_CONFIRMATION_CODE:
+				LOGGER.debug("Case EMAIL_CONFIRMATION_CODE");
+				exchange.getOut().setHeader(EMAIL_CONFIRMATION_CODE.name(), EMAIL_CONFIRMATION_CODE.name());
+				map = (Map<String, Object>) dto.getExtraObject();
+
+				if (map.containsKey("firstName"))
+					exchange.getOut().setHeader("firstName", map.get("firstName").toString());
+
+				if (map.containsKey("token"))
+					exchange.getOut().setHeader("token", map.get("token").toString());
+
+				break;
+
+			case TENDER_DOCUMENT:
+				LOGGER.debug("yes --- TENDER_DOCUMENT");
+
+				exchange.getOut().setHeader(TENDER_DOCUMENT.name(), TENDER_DOCUMENT.name());
+				map = (Map<String, Object>) dto.getExtraObject();
+
+				attachedFile = (String) map.get("attachedFile");
+				String attachedFileName = (String) map.get("attachedFileName");
+				final DataHandler dataHandler1
+						= new DataHandler(new FileDataSource(
+						receiptFileDownloadPath + attachedFile));
+
+//				final DataHandler dataHandler = new DataHandler(new FileDataSource(attachedFile));
+
+				exchange.getOut().addAttachment(attachedFileName, dataHandler1);
+				if (map.containsKey("firstName"))
+					exchange.getOut().setHeader("firstName", map.get("firstName").toString());
+				if (map.containsKey("documentName"))
+					exchange.getOut().setHeader("documentName", map.get("documentName").toString());
+
+				break;
+
 			case PASSWORD_RESET:
 				LOGGER.debug("Case PASSWORD_RESET");
 				exchange.getOut().setHeader(PASSWORD_RESET.name(), PASSWORD_RESET.name());
