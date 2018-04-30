@@ -58,7 +58,7 @@ public class NotificationServiceImpl implements NotificationService {
 
     private void sendMail(String url, Object request) {
         try {
-            LOGGER.debug("About Sending Mail to URL {}", url);
+            LOGGER.info("About Sending Mail to URL {}", url);
             String status = restTemplate.postForObject(url, request, String.class);
             LOGGER.debug("Status of sent message is {} ", status);
         } catch (Exception e) {

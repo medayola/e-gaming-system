@@ -7,6 +7,7 @@ import com.cwg.egaming.domain.util.EncDec;
 import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
 import com.cwg.egaming.service.dto.model.TaskResult;
+import com.cwg.egaming.service.dto.service.GenericMailDto;
 import com.cwg.egaming.web.dto.ActivationBoxDto;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
@@ -50,6 +51,7 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
     @Autowired private UserOperationService userOperationService;
     @Autowired private PolicyOperationService policyTypeService;
     @Autowired private UtilOperationService utilOperationService;
+    @Autowired private NotificationService notificationService;
     @Autowired private WorkflowOperationService workflowOperationService;
 
     @Getter@Setter private PreAgentRegDto preAgentRegDto;
@@ -212,9 +214,35 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
             LOGGER.info("Confirmation Code {}", confirmCode);
 
             // Use the notification Service here to send the user a confirmation code
+            try {
+                List<String> recipientList = new ArrayList<>();
+                Map<String, String> optionalData = new HashMap<>();
 
-            // Display the confirmation Box
-            mailSent = true;
+                recipientList.add(preAgentRegDto.getEmail());
+
+                optionalData.put("firstName", preAgentRegDto.getProfileName());
+                optionalData.put("token", confirmCode);
+
+                GenericMailDto genericMailDto = GenericMailDto.builder()
+                        .countryId(AppConstant.CountryConstant.NIGERIA)
+                        .emailBody(preAgentRegDto.getProfileName())
+                        .emailRecipients(recipientList)
+                        .emailSubject("Email Confirmation Code")
+                        .extraObject(optionalData)
+                        .messageId(UUID.randomUUID().toString())
+                        .notificationTemplateType(AppConstant.NotificationTemplateType.EMAIL_CONFIRMATION_CODE)
+                        .build();
+
+                LOGGER.info("**** SENDING CONFIRMATION CODE ****");
+                notificationService.sendMail(genericMailDto);
+                LOGGER.info("**** CONFIRMATION CODE SENT ****");
+                // Display the confirmation Box
+                mailSent = true;
+
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+                addErrorMessage("SORRY! We could not verify your mail at this time!");
+            }
 
         }
 

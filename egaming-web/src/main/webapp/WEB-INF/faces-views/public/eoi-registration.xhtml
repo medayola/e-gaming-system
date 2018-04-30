@@ -306,12 +306,12 @@
                                                 </div>
                                             </p:panel>
 
-                                            <p:panel id="captchaId1" header="Verification" style="margin-top: 1%; overflow: hidden" rendered="true">
+                                            <p:panel id="captchaId1" header="Verification" style="margin-top: 1%; overflow: hidden" rendered="#{not proposalManagementMB.mailSent}">
                                                 To prove that you are a real person, please follow the prompt below
                                                 <br />
                                                 <br />
                                                 <div style="width: 70%; margin-bottom: 1%; float: left">
-                                                    <p:captcha label="Captcha" rendered="false"
+                                                    <p:captcha label="Captcha" rendered="true"
                                                                requiredMessage="Please click on the box to revalidate your entry"/>
                                                 </div>
 
@@ -324,7 +324,7 @@
                                                         <p:ajax event="click"
                                                                 listener="#{proposalManagementMB.verifyUserEmail}"
                                                                 process="createAgentPanel1 captchaId1 @this"
-                                                                update="createAgentPanel1 mailVerification" />
+                                                                update="createAgentPanel1 captchaId1 mailVerification" />
 
                                                     </p:commandButton>
                                                 </div>
@@ -335,7 +335,7 @@
                                             <p:outputPanel id="mailVerification">
                                                 <p:panel id="mailVerificationId" header="E-Mail Confirmation Code"
                                                          style="margin-top: 1%; overflow: hidden; width: 100%"
-                                                         styleClass=""
+                                                         styleClass="fadeInUp animated"
                                                          rendered="#{proposalManagementMB.mailSent}">
 
                                                     <br />
