@@ -30,6 +30,7 @@ file.upload.temp.path: /resources/temp
 default.profile.picture: avatar_default1.png
 default.company.logo: default_company_logo.png
 filename.length: 45
+tender.file.name: Sample_Tender.pdf
 
 # receipt as mail attachment
 receipt.file.download.path: /
@@ -192,6 +193,7 @@ email.replyTo: noreply@cwlgroup.com
 #App URL
 #cip.app.url: https://www.gaminginenugu.com
 cip.app.url: https://gaminginenugu.com/
+receipt.file.download.path: /opt/egms_app/notification/rfp
 ---
 spring:
   profiles: development

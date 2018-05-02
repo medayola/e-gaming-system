@@ -38,6 +38,7 @@ default.company.logo: default_company_logo.png
 default.document.type.logo: gameuploadlogo.png
 document.type.image.path: /resources/files
 filename.length: 45
+tender.file.name: Sample_Tender.pdf
 
 # temp Settings -- Would be moved to the DB
 scheme.name: 'Enugu State Gaming Commission'

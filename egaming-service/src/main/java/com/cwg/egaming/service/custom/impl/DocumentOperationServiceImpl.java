@@ -7,6 +7,7 @@ import com.cwg.egaming.domain.util.AppConstant;
 import com.cwg.egaming.service.config.CurrentAppUserDto;
 import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
+import com.cwg.egaming.service.dto.service.GenericMailDto;
 import com.cwg.egaming.service.exception.InvalidCartContentException;
 import com.cwg.egaming.service.exception.InvalidDocumentDetailsException;
 import com.cwg.egaming.service.exception.ModelAlreadyExistException;
@@ -16,6 +17,7 @@ import org.apache.commons.io.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
@@ -24,9 +26,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.ZonedDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 
 /**
@@ -65,8 +65,13 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
         @Autowired UserOperationService userOperationService;
         @Autowired PolicyOperationService policyOperationService;
         @Autowired PaymentOperationService paymentOperationService;
+        @Autowired NotificationService notificationService;
+
 
         private List<ApplicationForm> applicationForms;
+
+        @Value("${tender.file.name}")
+        private String tenderFileName;
 
 
         @Override
@@ -1401,7 +1406,62 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                             .build()):Optional.empty();
         }
 
-        /*****************************************************************************************************************/
+    @Override
+    public Optional<DocumentDto> sendDocumentAsAttachment(Optional<ApplicationFormDto> applicationFormDto) {
+
+       if(!applicationFormDto.isPresent()) return Optional.empty();
+
+       // Fetch the DocumentType
+       PolicyType foundPolicyType = policyTypeService.findByID(applicationFormDto.get().getPolicyTypeId());
+
+       // Fetch the Customer User needed for the applicant details
+       Optional<CustomUserDto> foundCustomUserDto = userOperationService.retrieveOneAppUser(CustomUserDto.builder()
+                    .id(applicationFormDto.get().getDocumentHolderId())
+                    .build());
+
+        LOGGER.info("Validating content of the document type and user details ...");
+        if(foundPolicyType == null || !foundCustomUserDto.isPresent()) return Optional.empty();
+        LOGGER.info("Valid content of the document type and user details found ...");
+
+        // Check if the document type qualifies to be sent as attachment
+        if(!foundPolicyType.getDocumentCategory().getName().contains(AppConstant.DocumentType.TENDER_RFP))
+            return Optional.empty();
+
+
+        String applicantName = foundCustomUserDto.get().getAppUserDetail().getFirstName();
+
+        List<String> recipientList = new ArrayList<>();
+        recipientList.add(foundCustomUserDto.get().getAppUser().getEmail());
+
+        final Map<String, String> optionalData = new HashMap<>();
+        optionalData.put("firstName", applicantName);
+        optionalData.put("documentName", foundPolicyType.getName());
+        optionalData.put("attachedFile", tenderFileName);
+        optionalData.put("attachedFileName", applicantName + "_Tender.pdf");
+
+
+        GenericMailDto genericMailDto = GenericMailDto.builder()
+                .countryId(AppConstant.CountryConstant.NIGERIA)
+                .notificationTemplateType(AppConstant.NotificationTemplateType.TENDER_DOCUMENT)
+                .emailBody(applicantName)
+                .emailRecipients(recipientList)
+                .emailSubject(foundPolicyType.getDocumentCategory().getName() + " - " + foundPolicyType.getName())
+                .extraObject(optionalData)
+                .messageId(UUID.randomUUID().toString())
+                .build();
+
+        LOGGER.info("**** SENDING DOCUMENT AS EMAIL ATTACHMENT ****");
+        try {
+            notificationService.sendMail(genericMailDto);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        LOGGER.info("**** DOCUMENT SUCCESSFULLY SENT AS EMAIL ATTACHMENT ****");
+
+        return Optional.empty();
+    }
+
+    /*****************************************************************************************************************/
         /******************************************   SUPPORTING METHODS *************************************************/
         /*****************************************************************************************************************/
 

@@ -206,7 +206,7 @@ public interface DocumentOperationService {
     Optional<List<PolicyTypeDto>> searchForPolicyType(String searchValue);
 
 
-
+    Optional<DocumentDto> sendDocumentAsAttachment(Optional<ApplicationFormDto> applicationFormDto);
 
 
 }

@@ -298,9 +298,6 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
                     if(proceed) displayPaymentPage(entity);
                     else redirect(ENTITY_URL + "?t="+ encryptAndEncodeItem(policyType.getId()) );
 
-//                    if(policyType.getApplicationFee().longValue() > 0L) initiatePayment(entity.get(), policyType);
-//                    else redirect(SELF_ENTITY_URL + "?t="+ encryptAndEncodeItem(policyType.getId()) );
-
                 }else addErrorMessage("We're sorry Your details cannot be submitted at this time");
 
             } catch (Exception e) {

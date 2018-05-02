@@ -173,8 +173,64 @@
 
                                     <p:outputPanel id="pageFlowId"  style="clear: both; margin-top: 1%">
 
-                                        <p:tab  title="Applicant  Details" >
+                                        <p:tab  id="tabId" title="Applicant  Details" >
+
                                             <p:messages id="agentRegId1" showDetail="false" />
+
+                                            <p:outputPanel id="mailVerification">
+                                                <p:panel id="mailVerificationId" header="E-Mail Confirmation Code"
+                                                         style="margin: 1% 0px; overflow: hidden; width: 100%"
+                                                         styleClass="fadeInUp animated"
+                                                         rendered="#{proposalManagementMB.mailSent}">
+
+                                                    <br />
+                                                    Please enter in the box below the <strong>confirmation code</strong> sent to the email
+                                                    <strong style="color: #008cff">#{proposalManagementMB.preAgentRegDto.email}</strong>
+                                                    <br />
+                                                    <br />
+
+                                                    <div id="box-container"
+                                                         style="width: 100%; padding: 2%; border-bottom: solid thin #cecece;
+                                                            border-top: solid thin #cecece; overflow: hidden">
+
+                                                    <span style="font-size: x-large; margin: 1% 2%; float: left">
+                                                        Confirmation Code:
+                                                    </span>
+
+
+                                                        <ui:repeat value="#{proposalManagementMB.activationBoxDtoList}" var="element" varStatus="status" >
+
+                                                            <div id="i-#{status.index + 1}" style="width: 6%; margin: 1% 2%; float: left">
+                                                                <p:inputNumber  id="i-#{status.index + 1}" value="#{element.integerValue}" minValue="0"
+                                                                                maxValue="9"
+                                                                                maxlength="1"
+                                                                                required="true"
+                                                                                requiredMessage="Enter the missing code for box #{status.index + 1}">
+                                                                    <p:ajax event="keyup" update="@this" />
+                                                                </p:inputNumber>
+                                                            </div>
+
+                                                        </ui:repeat>
+
+
+                                                    </div>
+
+                                                    <div style="width: 25%; margin: 3%;">
+                                                        <p:commandButton type="button"
+                                                                         value="Proceed to Payment"
+                                                                         style="width: 100%; height: 45px"
+                                                                         styleClass="btn btn-primary btn-lg">
+                                                            <p:ajax event="click"
+                                                                    update="mailVerification"
+                                                                    process="@parent"
+                                                                    listener="#{proposalManagementMB.proceedToPayment(policyCartMB.formGroupList, policyCartMB.customFormDto.policyTypeDto)}" />
+
+                                                        </p:commandButton>
+                                                    </div>
+
+                                                </p:panel>
+                                            </p:outputPanel>
+
 
                                             <p:panel id="createAgentPanel1" header="Applicant Profile">
                                                 <p style="margin: 2% 0px ">
@@ -306,86 +362,33 @@
                                                 </div>
                                             </p:panel>
 
-                                            <p:panel id="captchaId1" header="Verification" style="margin-top: 1%; overflow: hidden" rendered="#{not proposalManagementMB.mailSent}">
+                                            <p:panel id="captchaId1" header="Verification" style="margin-top: 1%; overflow: hidden" >
                                                 To prove that you are a real person, please follow the prompt below
                                                 <br />
                                                 <br />
                                                 <div style="width: 70%; margin-bottom: 1%; float: left">
-                                                    <p:captcha label="Captcha" rendered="true"
+                                                    <p:captcha label="Captcha"
                                                                requiredMessage="Please click on the box to revalidate your entry"/>
                                                 </div>
 
                                                 <div style="width: 25%; margin: 1%; float: right">
-                                                    <p:commandButton type="button"
-                                                                     value="PROCEED >>"
-                                                                     style="width: 100%; height: 45px"
-                                                                     styleClass="btn btn-primary btn-lg">
+                                                    <p:outputPanel id="prcdBtn">
+                                                        <p:commandButton type="button"
+                                                                         disabled="#{proposalManagementMB.mailSent}"
+                                                                         value="PROCEED >>"
+                                                                         style="width: 100%; height: 45px"
+                                                                         styleClass="btn btn-primary btn-lg">
 
-                                                        <p:ajax event="click"
-                                                                listener="#{proposalManagementMB.verifyUserEmail}"
-                                                                process="createAgentPanel1 captchaId1 @this"
-                                                                update="createAgentPanel1 captchaId1 mailVerification" />
+                                                            <p:ajax event="click"
+                                                                    listener="#{proposalManagementMB.verifyUserEmail}"
+                                                                    process="createAgentPanel1 captchaId1 @this"
+                                                                    update="createAgentPanel1 prcdBtn mailVerification" />
 
-                                                    </p:commandButton>
+                                                        </p:commandButton>
+                                                    </p:outputPanel>
                                                 </div>
 
                                             </p:panel>
-
-
-                                            <p:outputPanel id="mailVerification">
-                                                <p:panel id="mailVerificationId" header="E-Mail Confirmation Code"
-                                                         style="margin-top: 1%; overflow: hidden; width: 100%"
-                                                         styleClass="fadeInUp animated"
-                                                         rendered="#{proposalManagementMB.mailSent}">
-
-                                                    <br />
-                                                    Please enter in the box below the <strong>confirmation code</strong> sent to the email
-                                                    <strong>#{proposalManagementMB.preAgentRegDto.email}</strong>
-                                                    <br />
-                                                    <br />
-
-                                                    <div id="box-container"
-                                                         style="width: 100%; padding: 2%; border-bottom: solid thin #cecece;
-                                                            border-top: solid thin #cecece; overflow: hidden">
-
-                                                    <span style="font-size: x-large; margin: 1% 2%; float: left">
-                                                        Confirmation Code:
-                                                    </span>
-
-
-                                                        <ui:repeat value="#{proposalManagementMB.activationBoxDtoList}" var="element" varStatus="status" >
-
-                                                            <div id="i-#{status.index + 1}" style="width: 6%; margin: 1% 2%; float: left">
-                                                                <p:inputNumber  id="i-#{status.index + 1}" value="#{element.integerValue}" minValue="0"
-                                                                                maxValue="9"
-                                                                                maxlength="1"
-                                                                                required="true"
-                                                                                requiredMessage="Enter the missing code for box #{status.index + 1}">
-                                                                    <p:ajax event="keyup" update="@this" />
-                                                                </p:inputNumber>
-                                                            </div>
-
-                                                        </ui:repeat>
-
-
-                                                    </div>
-
-                                                    <div style="width: 25%; margin: 3%;">
-                                                        <p:commandButton type="button"
-                                                                         value="Proceed to Payment"
-                                                                         style="width: 100%; height: 45px"
-                                                                         styleClass="btn btn-primary btn-lg">
-                                                            <p:ajax event="click"
-                                                                    update="mailVerification"
-                                                                    process="@parent"
-                                                                    listener="#{proposalManagementMB.proceedToPayment(policyCartMB.formGroupList, policyCartMB.customFormDto.policyTypeDto)}" />
-
-                                                        </p:commandButton>
-                                                    </div>
-
-                                                </p:panel>
-                                            </p:outputPanel>
-
 
 
 
