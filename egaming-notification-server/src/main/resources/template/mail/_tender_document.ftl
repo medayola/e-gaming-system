@@ -9,7 +9,7 @@
         <div class="body-text">
 
             <br/>
-            <span>Dear ${headers.firstName},</span>
+            <span>Dear <strong>${headers.firstName},</strong></span>
             <br/>
             <br/>
 

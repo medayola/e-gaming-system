@@ -107,7 +107,7 @@ smslive247.sendMsg.uri: http://www.smslive247.com/http/index.aspx?cmd=sendmsg&se
 
 spring:
     profiles:
-      active: development
+      active: production
     datasource:
         dataSourceClassName: com.mysql.jdbc.jdbc2.optional.MysqlDataSource
         driverClassName: com.mysql.jdbc.Driver

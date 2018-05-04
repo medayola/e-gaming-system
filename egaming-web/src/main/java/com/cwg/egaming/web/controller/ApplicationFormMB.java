@@ -186,16 +186,16 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
     }
 
 
-//    public void filterList() {
-//
-//        if(searchEntry == null || searchEntry.isEmpty()) {
-//            initList();
-//            return;
-//        }
-//
-//        Optional<List<PolicyTypeDto>> aPolicyTypeDto = policyTypeService.searchForPolicyType(searchEntry);
-//        this.policyTypeDtoList = aPolicyTypeDto.get();
-//    }
+    public void filterList() {
+
+        if(searchEntry == null || searchEntry.isEmpty()) {
+            initList();
+            return;
+        }
+
+        Optional<List<PolicyTypeDto>> aPolicyTypeDto = policyTypeService.searchForPolicyType(searchEntry);
+        this.policyTypeDtoList = aPolicyTypeDto.get();
+    }
 
 
 
