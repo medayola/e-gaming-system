@@ -82,6 +82,14 @@
             border-color: #007bff !important;
         }
 
+        .btn-danger {
+            color: #fff !important;
+            background-color: #ff4000 !important;
+            border-color: #ff4000 !important;
+        }
+
+
+
         .btn {
             display: inline-block !important;
             font-weight: 400 !important;
@@ -229,7 +237,7 @@
 
                                                     </div>
 
-                                                    <div style="width: 25%; margin: 3%;">
+                                                    <div style="width: 25%; margin: 3% 1% 3% 1%; float: left">
                                                         <p:commandButton type="button"
                                                                          value="Proceed to Payment"
                                                                          style="width: 100%; height: 45px"
@@ -241,6 +249,21 @@
 
                                                         </p:commandButton>
                                                     </div>
+
+                                                    <div style="width: 25%; margin: 3% 1% 3% 0; float: left">
+                                                        <p:commandButton type="button"
+                                                                         value="Cancel"
+                                                                         style="width: 100%; height: 45px"
+                                                                         styleClass="btn btn-danger btn-lg">
+                                                            <p:ajax event="click"
+                                                                    update="mailVerification prcdBtn"
+                                                                    process="@this"
+                                                                    listener="#{proposalManagementMB.resetValidation}" />
+
+                                                        </p:commandButton>
+                                                    </div>
+
+
 
                                                 </p:panel>
                                             </p:outputPanel>
