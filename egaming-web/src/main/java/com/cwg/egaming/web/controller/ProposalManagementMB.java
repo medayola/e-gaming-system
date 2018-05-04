@@ -396,6 +396,10 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
 
     }
 
+    public void resetValidation() {
+        mailSent = false;
+    }
+
     public void onAgentTypeselected() {
         Optional<AgentTypeDto> agentTypeDto1 = agentOperationService.retrieveOneAgentType(agentTypeId);
 
