@@ -44,12 +44,10 @@
                 <div class="ui-g-12">
                     <div class="card" style="overflow: hidden;">
 
-                        <div style="width: 100%; margin-bottom: 1%; overflow: hidden; border-bottom: solid 1px #eeeeee;">
-                            <h1 style="float: left"><i class="fa fa-edit"></i> Payments </h1>
-                            <div class="pull-right search-item " style="width: 40%">
-                                <p:inputText placeholder="Filter by Title" styleClass="pull-right"
-                                             style="width: 50%"
-                                             rendered="false"
+                        <div style="width: 100%" class="clearfix">
+                            <h1 style="float: left"><i class="fa fa-lock"></i> Document Type</h1>
+                            <div class="pull-right search-item clearfix" style="width: 30%">
+                                <p:inputText placeholder="Filter by Document type"
                                              value="#{applicationFormMB.searchEntry}">
                                     <p:ajax listener="#{applicationFormMB.filterList}" update="usersListId"
                                             event="keyup" />

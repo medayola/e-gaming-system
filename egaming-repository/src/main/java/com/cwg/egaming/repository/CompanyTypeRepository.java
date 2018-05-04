@@ -1,4 +1,4 @@
-package com.cwg.egaming.repository;
+ package com.cwg.egaming.repository;
 
 
 import com.cwg.egaming.domain.CompanyType;

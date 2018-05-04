@@ -790,6 +790,14 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                     Optional.of(convertToCustomApplicationDto(applicationFormList, true)):Optional.empty();
         }
 
+//    @Override
+//    public Optional<List<CustomDocumentCategory>> getAllTenderCustomApplicationForms() {
+//        List<ApplicationForm> applicationFormList = applicationFormService.findAll();
+//
+//        return (!applicationFormList.isEmpty())?
+//                Optional.of(convertToCustomApplicationDto(applicationFormList, true)):Optional.empty();
+//    }
+
     @Override
     public Optional<List<CustomApplicationDto>> getCustomApplicationFormsWithPaymentStatus(String status) {
 
@@ -1584,6 +1592,43 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
 
             return customApplicationDtoList;
         }
+
+//
+//    private List<CustomDocumentCategory> convertToTenderApplicationDto(List<ApplicationForm> applicationFormList,
+//                                                                     boolean requiresPaymentStatus) {
+//
+//        // Create the TenderApplicationDto List
+//        List<CustomDocumentCategory> customDocumentCategoryList = new ArrayList<>();
+//
+//        for(ApplicationForm applicationForm : applicationFormList) {
+//
+//            //Build custom dto
+//            CustomDocumentCategory cad = convertToTenderApplicationDto(applicationForm);
+//            if(requiresPaymentStatus) {
+//
+////                    Optional<PaymentInvoiceDto> paymentInvoiceDto =
+////                            paymentOperationService.findPaymentInvoiceByApplicatinFormId(cad.getApplicationFormDto().getId());
+//
+//                cad.setApplicationAmount(cad.getApplicationFormDto().getAmount());
+//                Optional<PaymentTransactionDto> paymentDto =
+//                        paymentOperationService.findPaymentByApplicationFormId(cad.getApplicationFormDto().getId());
+//
+//                if(paymentDto.isPresent()) {
+////                        LOGGER.info("Invoice ID: {}, \nSetting Payment Status {}",paymentInvoiceDto.get().getId(),
+////                                paymentInvoiceDto.get().getPaymentStatusId());
+//                    cad.setPaymentStatus(paymentDto.get().getPaymentInvoiceDto().getPaymentStatusId()
+//                            .equals(AppConstant.PaymentStatus.PAID));
+//
+//                    cad.setAmountPaid(cad.getApplicationFormDto().getAmount());
+//                    cad.setPaymentDate(paymentDto.get().getPaymentDto().getPaymentDate());
+//                }
+//            }
+//            // Add the CustomApplicationFormDto to the List
+//            customApplicationDtoList.add(cad);
+//        }
+//
+//        return customApplicationDtoList;
+//    }
 
 
 

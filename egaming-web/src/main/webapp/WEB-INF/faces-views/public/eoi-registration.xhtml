@@ -268,7 +268,8 @@
 
 
                                                         <p:outputLabel value="Company Phone Number" for="phone1" />
-                                                        <p:outputLabel value="Company Email Address" for="email1" rendered="true" />
+                                                        <p:outputLabel  value="Company Email Address" for="email1" rendered="true"/>
+
 
 
                                                         <p:inputText id="phone1" size="40"  required="true"
@@ -285,10 +286,13 @@
                                                                      value="#{proposalManagementMB.preAgentRegDto.email}"
                                                                      rendered="true"
                                                                      validatorMessage="Invalid Email address"
+
                                                                      placeholder="abcbusiness@yahoo.com">
                                                             <f:validateRegex
                                                                     pattern="(^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$)|(^\s*$)"/>
+                                                            <p:tooltip id="toolTipFade" for="email1" value="Please input an active email address " position="top"/>
                                                         </p:inputText>
+
 
                                                         <p:outputLabel value="Head Office Address" for="address1" />
                                                         <p:outputLabel value="" />

@@ -123,6 +123,7 @@ public interface DocumentOperationService {
     Optional<List<ApplicationFormDto>> getApplicationFormsByStatus(String statusId);
 
     Optional<List<CustomApplicationDto>> getAllCustomApplicationForms();
+//    Optional<List<CustomDocumentCategory>> getAllTenderCustomApplicationForms();
 
     Optional<List<CustomApplicationDto>> getCustomApplicationFormsWithPaymentStatus(String status);
 

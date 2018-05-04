@@ -25,6 +25,8 @@
 
 
             From the Enugu State Gaming Commission System (ESGC).
+            <br/><br />
+            Good Luck
 
         <#include "../layout/signature.ftl">
 

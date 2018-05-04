@@ -52,6 +52,7 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
     @Autowired private UtilOperationService utilOperationService;
     @Autowired private ReportOperationService reportOperationService;
 
+
     @Getter@Setter private PolicyTypeDto policyTypeDto;
     @Getter@Setter private PolicyTypeDto selectedPolicyTypeDto;
     @Getter@Setter private List<PolicyTypeDto> policyTypeDtoList;
@@ -62,6 +63,7 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
     @Getter@Setter private CustomApplicationDto customApplicationDto;
     @Getter@Setter private CustomApplicationDto selectedCustomApplicationDto;
     @Getter@Setter private List<CustomApplicationDto> customApplicationDtoList;
+    @Getter@Setter private List<CustomDocumentCategory>  customDocumentCategoryList;
     @Getter@Setter private String applicationFormId;
     @Getter@Setter private String reviewType;
 
@@ -182,6 +184,21 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
             redirect("/");
         }
     }
+
+
+    public void filterList() {
+
+        if(searchEntry == null || searchEntry.isEmpty()) {
+            initList();
+            return;
+        }
+
+        Optional<List<PolicyTypeDto>> aPolicyTypeDto = policyTypeService.searchForPolicyType(searchEntry);
+        this.policyTypeDtoList = aPolicyTypeDto.get();
+    }
+
+
+
 
     public void initAllApplicationsWithPaidStatus() {
         try {

@@ -94,7 +94,7 @@ public class NotificationSvrTest {
                 GenericMailDto genericMailDto = GenericMailDto.builder()
 						.notificationTemplateType(AppConstant.NotificationTemplateType.EMAIL_CONFIRMATION_CODE)
                         .emailBody("this is the email body")
-                        .emailRecipients(Arrays.asList("josiah.adetayo@cwg-plc.com", "j.adetayo@bcs.org.uk", "francis.okechukwu@cwg-plc.com", "sherif.olaboye@cwg-plc.com"))
+                        .emailRecipients(Arrays.asList("josiah.adetayo@cwg-plc.com", "francis.okechukwu@cwg-plc.com", "medayola@gmail.com"))
                         .emailSubject("Email Confirmation")
                         .extraObject(map)
                         .build();
@@ -122,7 +122,7 @@ public class NotificationSvrTest {
                 GenericMailDto genericMailDto = GenericMailDto.builder()
 						.notificationTemplateType(AppConstant.NotificationTemplateType.TENDER_DOCUMENT)
                         .emailBody("this is the email body")
-                        .emailRecipients(Arrays.asList("josiah.adetayo@cwg-plc.com"))
+                        .emailRecipients(Arrays.asList("medayola@gmail.com"))
                         .emailSubject("RFP - Enugu State Lotto")
                         .extraObject(map)
                         .build();
@@ -144,7 +144,7 @@ public class NotificationSvrTest {
                 GenericSmsDto genericSmsDto
                         = GenericSmsDto.builder()
                         .messageId("Hakunatata0123")
-                        .message("Hsappy Birthday Mummy  I love You from Olamide"+ ZonedDateTime.now())
+                        .message("Happy Birthday Mummy  I love You from Olamide"+ ZonedDateTime.now())
                         .messageRecipientNo(Arrays.asList("08075511649","08039470497"))
                         .build();
                 //, "08023408235","07062373435", "08097208339"
