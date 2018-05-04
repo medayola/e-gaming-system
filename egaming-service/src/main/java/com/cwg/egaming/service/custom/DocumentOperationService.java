@@ -132,6 +132,7 @@ public interface DocumentOperationService {
     Optional<List<CustomApplicationDto>> getCustomApplicationFormsByApplicantId(String applicantId);
 
     Optional<CustomApplicationDto> getCustomApplicationFormByReference(String refNumber);
+    Optional<CustomApplicationDto> getCustomApplicationFormByDocName(String policyName);
 
     Optional<List<ApplicationFormDto>> getApplicationForms(String refCode, String status);
 

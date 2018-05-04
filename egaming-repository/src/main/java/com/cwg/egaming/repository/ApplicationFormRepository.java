@@ -16,8 +16,10 @@ import java.util.Optional;
  */
 public interface ApplicationFormRepository extends JpaRepository<ApplicationForm, String> {
 
+
     Optional<ApplicationForm> findByReferenceCode(String refCode);
 
+    Optional<ApplicationForm> findByDocumentTypeName(String docName);
     List<ApplicationForm> findByReferenceCodeAndApplicationStatusId(String refCode, String statusId);
 
     List<ApplicationForm> findByApplicationStatusId(String statusId);

@@ -186,16 +186,16 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
     }
 
 
-    public void filterList() {
-
-        if(searchEntry == null || searchEntry.isEmpty()) {
-            initList();
-            return;
-        }
-
-        Optional<List<PolicyTypeDto>> aPolicyTypeDto = policyTypeService.searchForPolicyType(searchEntry);
-        this.policyTypeDtoList = aPolicyTypeDto.get();
-    }
+//    public void filterList() {
+//
+//        if(searchEntry == null || searchEntry.isEmpty()) {
+//            initList();
+//            return;
+//        }
+//
+//        Optional<List<PolicyTypeDto>> aPolicyTypeDto = policyTypeService.searchForPolicyType(searchEntry);
+//        this.policyTypeDtoList = aPolicyTypeDto.get();
+//    }
 
 
 
@@ -270,6 +270,21 @@ public class ApplicationFormMB extends BaseBackingBean implements Serializable{
         searchEntry = "";
         formFound = applicationDtoOptional.isPresent();
         LOGGER.info("*** Finished Retrieving Application with status {} ", formFound);
+    }
+
+
+    public void retrieveDocumentTypeApplication() {
+        LOGGER.info("*** About Retrieving Application with Document Name {} ", searchEntry);
+        Optional<CustomApplicationDto> applicationDtoOptional =
+                documentOperationService.getCustomApplicationFormByDocName(searchEntry);
+
+        customApplicationDto = applicationDtoOptional.isPresent()?applicationDtoOptional.get():
+                CustomApplicationDto.builder().build();
+
+        // Reset the searchEntry
+        searchEntry = "";
+        formFound = applicationDtoOptional.isPresent();
+        LOGGER.info("*** Finished Retrieving Application with Name {} ", formFound);
     }
 
     public void saveReview(int actionType, String actionName) {

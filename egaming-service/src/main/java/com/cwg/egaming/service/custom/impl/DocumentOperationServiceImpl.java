@@ -847,6 +847,17 @@ public class DocumentOperationServiceImpl implements DocumentOperationService {
                 Optional.of(convertToCustomApplicationDto(applicationForm.get())):Optional.empty();
     }
 
+
+
+    @Override
+    public Optional<CustomApplicationDto> getCustomApplicationFormByDocName(String policyName) {
+        if(policyName == null) return Optional.empty();
+        Optional<ApplicationForm> applicationForm = applicationFormService.getRepository().findByDocumentTypeName(policyName);
+
+        return (applicationForm.isPresent())?
+                Optional.of(convertToCustomApplicationDto(applicationForm.get())):Optional.empty();
+    }
+
     @Override
     public Optional<CustomApplicationDto> getApplicationFormById(String applicationId) {
             if(applicationId == null) return Optional.empty();
