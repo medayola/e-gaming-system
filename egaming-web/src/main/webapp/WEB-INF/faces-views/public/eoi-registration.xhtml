@@ -37,20 +37,29 @@
 
     <h:outputScript>
         $(document).ready(function(){
-            $('.ui-inputnumber>input').keyup(function(){
+            // Call the function within the oncomplete attribute in the primefaces component
+            changeInputFocus();
+        });
 
-                var inputBox = $(this).parent().parent().next();
+        function changeInputFocus() {
+            $('.ui-inputnumber').keyup(function(){
+
+                var parentElement = $(this).parent().next();
+                var inputBox = $(this).find('input');
 
 
-                if($(this).val().length==$(this).attr("maxlength")){
-                    inputBox.find('.ui-inputnumber>input').focus();
+                if(inputBox.val().length==inputBox.attr("maxlength")){
+                    parentElement.find('input').focus();
                 }if(typeof inputBox.get(0) === 'undefined' ) {
-                    $('#box-container').find('div:first').find('.ui-inputnumber>input').focus();
+                    $('#box-container')
+                            .find('div:first')
+                            .find('.ui-inputnumber')
+                            .find('input').focus();
                 }
 
 
             });
-        });
+        }
     </h:outputScript>
 
 
@@ -290,7 +299,7 @@
                                                             <p:ajax event="blur"
                                                                     process="@this"
                                                                     update="agtPanelId" />
-                                                            <p:tooltip id="toolTipFade1" for="phone1" value="Please Input an active Mobile/Phone" position="top"/>
+                                                            <p:tooltip id="toolTipFade1" for="phone1" value="Please Input an active Mobile/Phone" showEvent="focus" hideEvent="blur" position="top"/>
                                                         </p:inputText>
 
                                                         <p:inputText id="email1" size="40"
@@ -303,10 +312,10 @@
                                                                      placeholder="abcbusiness@yahoo.com">
                                                             <f:validateRegex
                                                                     pattern="(^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$)|(^\s*$)"/>
+                                                            <p:tooltip id="toolTipFade" for="email1" value="Please Input an active email address" showEvent="focus" hideEvent="blur" position="top"/>
                                                             <p:ajax event="blur"
                                                                     process="@this"
                                                                     update="agtPanelId" />
-                                                            <p:tooltip id="toolTipFade" for="email1" value="Please Input an active email address" position="top"/>
                                                         </p:inputText>
 
                                                         <p:outputLabel value="Head Office Address" for="address1" />
@@ -394,14 +403,15 @@
                                                     <p:outputPanel id="prcdBtn">
                                                         <p:commandButton type="button"
                                                                          disabled="#{proposalManagementMB.mailSent}"
-                                                                         value="PROCEED >>"
+                                                                         value=" SUBMIT "
                                                                          style="width: 100%; height: 45px"
                                                                          styleClass="btn btn-primary btn-lg">
 
                                                             <p:ajax event="click"
                                                                     listener="#{proposalManagementMB.verifyUserEmail}"
                                                                     process="createAgentPanel1 captchaId1 @this"
-                                                                    update="createAgentPanel1 prcdBtn mailVerification" />
+                                                                    update="createAgentPanel1 prcdBtn mailVerification"
+                                                                    oncomplete="changeInputFocus();" />
 
                                                         </p:commandButton>
                                                     </p:outputPanel>
