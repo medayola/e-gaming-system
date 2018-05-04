@@ -1,6 +1,7 @@
 package com.cwg.egaming.service.custom;
 
 import com.cwg.egaming.domain.AppUser;
+import com.cwg.egaming.domain.dto.AppUserDto;
 import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
 import com.cwg.egaming.domain.dto.PaymentMethodDto;
 import com.cwg.egaming.domain.util.AppConstant;
@@ -28,6 +29,8 @@ public interface UtilOperationService {
     Optional<AppUser> verifyEntityExistence(String searchValue, AppConstant.EntityType entity) throws ModelAlreadyExistException;
 
     Optional<AppUser> verifyEntityExistence(String email, String phoneNo, AppConstant.EntityType entity) throws ModelAlreadyExistException;
+
+    Optional<AppUserDto> verifyContactExistence(String email, String phoneNo, AppConstant.EntityType entity) throws ModelAlreadyExistException;
 
     List<FormGroup> generateFormGroupObjectFromJson(final String jsonString);
 
