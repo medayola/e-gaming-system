@@ -8,6 +8,7 @@ import com.cwg.egaming.service.custom.*;
 import com.cwg.egaming.service.dto.*;
 import com.cwg.egaming.service.dto.model.TaskResult;
 import com.cwg.egaming.service.dto.service.GenericMailDto;
+import com.cwg.egaming.service.exception.ModelAlreadyExistException;
 import com.cwg.egaming.web.dto.ActivationBoxDto;
 import com.cwg.egaming.web.util.BaseBackingBean;
 import lombok.Getter;
@@ -22,6 +23,10 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.ManagedBean;
+import javax.faces.application.FacesMessage;
+import javax.faces.component.UIComponent;
+import javax.faces.context.FacesContext;
+import javax.faces.validator.ValidatorException;
 import java.io.File;
 import java.io.Serializable;
 import java.util.*;
@@ -203,11 +208,36 @@ public class ProposalManagementMB extends BaseBackingBean implements Serializabl
         LOGGER.info("*** Finished initializing the attachment for the selected Document Type ***");
     }
 
+    public void verifyEmailAndPhoneNoEntry(FacesContext context, UIComponent component, Object value) {
+
+        if(value == null) return;
+
+        LOGGER.info("Email {} and Phone Number {}", preAgentRegDto.getEmail(), preAgentRegDto.getPhoneNumber());
+        String searchValue = value.toString();
+
+        try {
+
+            if( utilOperationService.verifyContactExistence(searchValue, searchValue,
+                    AppConstant.EntityType.USER_EMAIL_OR_PHONE).isPresent()) {
+                FacesMessage message = new FacesMessage("The entry "+searchValue+" Already Exist!");
+                message.setSeverity(FacesMessage.SEVERITY_ERROR);
+
+                context.addMessage(component.getClientId(context), message);
+                throw new ValidatorException(message);
+            }
+
+        } catch (ModelAlreadyExistException e) {
+            addErrorMessage("This Email or Phone number has been used!");
+        }
+    }
+
     public void verifyUserEmail() {
 
         LOGGER.info("*** Verifying User Email ***");
 
         if(preAgentRegDto != null && preAgentRegDto.getEmail() != null) {
+
+            //verifyEmailAndPhoneNoEntry();
 
             // Generate a confirmation code
             confirmCode = utilOperationService.generateConfirmationCode(noOfActivationBoxes);

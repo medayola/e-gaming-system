@@ -2,6 +2,7 @@ package com.cwg.egaming.service.custom.impl;
 
 import com.cwg.egaming.domain.AppUser;
 import com.cwg.egaming.domain.AppUserType;
+import com.cwg.egaming.domain.dto.AppUserDto;
 import com.cwg.egaming.domain.dto.DocumentCycleDto;
 import com.cwg.egaming.domain.dto.PaymentInvoiceDto;
 import com.cwg.egaming.domain.dto.PaymentMethodDto;
@@ -107,9 +108,6 @@ public class UtilOperationServiceImpl implements UtilOperationService {
                 return userOptional;
             }
             case USER_EMAIL_OR_PHONE: {
-                /*Optional<AppUser> userOptional = appUserService.getRepository().findByEmail(email);
-                if(userOptional.isPresent()) return userOptional;
-                userOptional = appUserService.getRepository().findByPhoneNumber(phone);*/
                 Optional<AppUser> userOptional = appUserService.getRepository().findByEmailOrPhoneNumber(email, phone);
                 return userOptional;
             }
@@ -123,7 +121,14 @@ public class UtilOperationServiceImpl implements UtilOperationService {
         //return Optional.empty();
     }
 
+    @Override
+    public Optional<AppUserDto> verifyContactExistence(String email, String phoneNo, AppConstant.EntityType entity)
+            throws ModelAlreadyExistException {
 
+        Optional<AppUser> userOptional = verifyEntityExistence(email, phoneNo, entity);
+
+        return (userOptional.isPresent())? Optional.of(appUserService.entity2DTO(userOptional.get())) : Optional.empty();
+    }
 
     @Override
     public List<FormGroup> generateFormGroupObjectFromJson(String jsonString) {

@@ -100,6 +100,11 @@
             border-color: #006bcc !important;
         }
 
+        ul li, ol li {
+            color: #ffffff;
+            line-height: 1.8;
+        }
+
     </style>
 </h:head>
 
@@ -233,10 +238,14 @@
 
 
                                             <p:panel id="createAgentPanel1" header="Applicant Profile">
+
+                                                <p:messages id="agtPanelId" showDetail="true" closable="true" showSummary="false" />
+
                                                 <p style="margin: 2% 0px ">
                                                     Enter your information and <i>Click Proceed</i> to continue.<br />
                                                     <strong>Note:</strong> Fields mark * are mandatory.
                                                 </p>
+
                                                 <div class="ui-fluid">
                                                     <p:panelGrid id="display1" columns="2"  styleClass="ui-panelgrid-blank"
                                                                  columnClasses="ui-grid-col-6,ui-grid-col-6"
@@ -275,8 +284,13 @@
                                                                      requiredMessage="Mobile/Phone is required"
                                                                      value="#{proposalManagementMB.preAgentRegDto.phoneNumber}"
                                                                      validatorMessage="Invalid Phone Number"
+                                                                     validator="#{proposalManagementMB.verifyEmailAndPhoneNoEntry}"
                                                                      placeholder="08010010090">
-                                                            <f:validateRegex pattern="^0[7-9][0-4]\d{8}$"/>
+                                                            <f:validateRegex pattern="^0[7-9][0-4]\d{8}$" />
+                                                            <p:ajax event="blur"
+                                                                    process="@this"
+                                                                    update="agtPanelId" />
+
                                                         </p:inputText>
 
                                                         <p:inputText id="email1" size="40"
@@ -285,9 +299,13 @@
                                                                      value="#{proposalManagementMB.preAgentRegDto.email}"
                                                                      rendered="true"
                                                                      validatorMessage="Invalid Email address"
+                                                                     validator="#{proposalManagementMB.verifyEmailAndPhoneNoEntry}"
                                                                      placeholder="abcbusiness@yahoo.com">
                                                             <f:validateRegex
                                                                     pattern="(^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$)|(^\s*$)"/>
+                                                            <p:ajax event="blur"
+                                                                    process="@this"
+                                                                    update="agtPanelId" />
                                                         </p:inputText>
 
                                                         <p:outputLabel value="Head Office Address" for="address1" />
